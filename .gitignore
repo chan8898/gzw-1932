@@ -1,0 +1,7 @@
+build/
+out/
+cache/
+*.blend1
+__pycache__/
+.pytest_cache/
+*.png.tmp
