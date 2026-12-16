@@ -1,5 +1,5 @@
 {
-  "commit": "479670d65c313310700b2ecfc5033db51be36797",
+  "commit": "18eb66329f033282ecbcfee770eb1d1b5d848502",
   "scenes": {
     "xiying": {
       "manifest": "c86edcfd770645d5d4069400efe36164bb84539640c0998b9be5cae0af0ab837",
@@ -20,7 +20,7 @@
   "frames": {
     "xiying/QA_white_preview_0000": {
       "params": {
-        "commit": "479670d65c313310700b2ecfc5033db51be36797",
+        "commit": "18eb66329f033282ecbcfee770eb1d1b5d848502",
         "manifest": "c86edcfd770645d5d4069400efe36164bb84539640c0998b9be5cae0af0ab837",
         "region": "xiying",
         "blender": "4.3.2",
@@ -55,12 +55,12 @@
         "seed": 1932,
         "projection": "ORTHO"
       },
-      "seconds": 6.439,
+      "seconds": 7.947,
       "sha256": "e3faa9e632b64e780699e249d4686f6377bf8a94c7eb3515ae9d371a2cacb059"
     },
     "xiying/S02_evidence_preview_0575": {
       "params": {
-        "commit": "479670d65c313310700b2ecfc5033db51be36797",
+        "commit": "18eb66329f033282ecbcfee770eb1d1b5d848502",
         "manifest": "c86edcfd770645d5d4069400efe36164bb84539640c0998b9be5cae0af0ab837",
         "region": "xiying",
         "blender": "4.3.2",
@@ -95,12 +95,12 @@
         "seed": 1932,
         "projection": "PERSP"
       },
-      "seconds": 9.236,
+      "seconds": 7.176,
       "sha256": "5931e928c46ca310e8a275bbbc4d14594be2773cc2584f20f157794f378ae934"
     },
     "xiying/S02_white_preview_0000": {
       "params": {
-        "commit": "479670d65c313310700b2ecfc5033db51be36797",
+        "commit": "18eb66329f033282ecbcfee770eb1d1b5d848502",
         "manifest": "c86edcfd770645d5d4069400efe36164bb84539640c0998b9be5cae0af0ab837",
         "region": "xiying",
         "blender": "4.3.2",
@@ -135,12 +135,12 @@
         "seed": 1932,
         "projection": "PERSP"
       },
-      "seconds": 6.607,
+      "seconds": 6.682,
       "sha256": "45a9e0e4d2cbd0676325bc6ce662a3c20d9e4abab9ac86a72fb973a3b9d6ff73"
     },
     "xiying/S02_white_preview_0288": {
       "params": {
-        "commit": "479670d65c313310700b2ecfc5033db51be36797",
+        "commit": "18eb66329f033282ecbcfee770eb1d1b5d848502",
         "manifest": "c86edcfd770645d5d4069400efe36164bb84539640c0998b9be5cae0af0ab837",
         "region": "xiying",
         "blender": "4.3.2",
@@ -175,12 +175,12 @@
         "seed": 1932,
         "projection": "PERSP"
       },
-      "seconds": 6.239,
+      "seconds": 5.98,
       "sha256": "1710cdf68f55ead729a4c32f16707922a0f9332a558cbeb3af5a80306ce8a418"
     },
     "xiying/S02_white_preview_0575": {
       "params": {
-        "commit": "479670d65c313310700b2ecfc5033db51be36797",
+        "commit": "18eb66329f033282ecbcfee770eb1d1b5d848502",
         "manifest": "c86edcfd770645d5d4069400efe36164bb84539640c0998b9be5cae0af0ab837",
         "region": "xiying",
         "blender": "4.3.2",
@@ -215,12 +215,12 @@
         "seed": 1932,
         "projection": "PERSP"
       },
-      "seconds": 9.471,
+      "seconds": 8.595,
       "sha256": "f458f34898506b3b1e85a75d0b1dded2d41b571a259fdf105b89fcf7a5b9191f"
     },
     "xiying/S02_white_smoke_0575": {
       "params": {
-        "commit": "479670d65c313310700b2ecfc5033db51be36797",
+        "commit": "18eb66329f033282ecbcfee770eb1d1b5d848502",
         "manifest": "c86edcfd770645d5d4069400efe36164bb84539640c0998b9be5cae0af0ab837",
         "region": "xiying",
         "blender": "4.3.2",
@@ -255,12 +255,12 @@
         "seed": 1932,
         "projection": "PERSP"
       },
-      "seconds": 1.298,
+      "seconds": 1.37,
       "sha256": "a42f4acc4080d9154f557066990de06b6aa7022beceaf256c7a40a06b6c4c77b"
     },
     "xichi_road/QA_white_preview_0000": {
       "params": {
-        "commit": "479670d65c313310700b2ecfc5033db51be36797",
+        "commit": "18eb66329f033282ecbcfee770eb1d1b5d848502",
         "manifest": "0e6cbf925593a178f123b0676107c40d18e15755cc41bcc90d07c02a05a242aa",
         "region": "xichi_road",
         "blender": "4.3.2",
@@ -295,12 +295,12 @@
         "seed": 1932,
         "projection": "ORTHO"
       },
-      "seconds": 6.455,
+      "seconds": 8.484,
       "sha256": "2d0ca9959032504d44d4b169b7ceae5156dac6f039c8e79e5a658dcd4e0dfa70"
     },
     "xichi_road/S04a_gray_smoke_0096": {
       "params": {
-        "commit": "479670d65c313310700b2ecfc5033db51be36797",
+        "commit": "18eb66329f033282ecbcfee770eb1d1b5d848502",
         "manifest": "0e6cbf925593a178f123b0676107c40d18e15755cc41bcc90d07c02a05a242aa",
         "region": "xichi_road",
         "blender": "4.3.2",
@@ -335,12 +335,12 @@
         "seed": 1932,
         "projection": "PERSP"
       },
-      "seconds": 1.205,
+      "seconds": 1.481,
       "sha256": "674fd2a7688d21dc721c5f856f4a0fc7bac819752b0b6521966077d4b43f6c08"
     },
     "chikan/QA_white_preview_0000": {
       "params": {
-        "commit": "479670d65c313310700b2ecfc5033db51be36797",
+        "commit": "18eb66329f033282ecbcfee770eb1d1b5d848502",
         "manifest": "5eeffa5d31d799f42400bd5f1b0e9f30423f5bf2b91cf46aff0785b98e2c54f4",
         "region": "chikan",
         "blender": "4.3.2",
@@ -375,12 +375,12 @@
         "seed": 1932,
         "projection": "ORTHO"
       },
-      "seconds": 6.908,
+      "seconds": 9.368,
       "sha256": "d8b9ca59f0ec868496c1e44b0f1844b6ad6e8113f6ea51dd2f981931030ecad0"
     },
     "chikan/S05_evidence_preview_0288": {
       "params": {
-        "commit": "479670d65c313310700b2ecfc5033db51be36797",
+        "commit": "18eb66329f033282ecbcfee770eb1d1b5d848502",
         "manifest": "5eeffa5d31d799f42400bd5f1b0e9f30423f5bf2b91cf46aff0785b98e2c54f4",
         "region": "chikan",
         "blender": "4.3.2",
@@ -415,12 +415,12 @@
         "seed": 1932,
         "projection": "PERSP"
       },
-      "seconds": 11.768,
+      "seconds": 12.841,
       "sha256": "426afdda38bf087af92689f32882504fb65906ead03feeeb5e4ab849c3cea304"
     },
     "chikan/S05_white_preview_0000": {
       "params": {
-        "commit": "479670d65c313310700b2ecfc5033db51be36797",
+        "commit": "18eb66329f033282ecbcfee770eb1d1b5d848502",
         "manifest": "5eeffa5d31d799f42400bd5f1b0e9f30423f5bf2b91cf46aff0785b98e2c54f4",
         "region": "chikan",
         "blender": "4.3.2",
@@ -455,12 +455,12 @@
         "seed": 1932,
         "projection": "PERSP"
       },
-      "seconds": 14.342,
+      "seconds": 16.965,
       "sha256": "470bbb37ac99ba208b04a7f5a912a17aad838490a7f347b40ec8686dcfd94440"
     },
     "chikan/S05_white_preview_0288": {
       "params": {
-        "commit": "479670d65c313310700b2ecfc5033db51be36797",
+        "commit": "18eb66329f033282ecbcfee770eb1d1b5d848502",
         "manifest": "5eeffa5d31d799f42400bd5f1b0e9f30423f5bf2b91cf46aff0785b98e2c54f4",
         "region": "chikan",
         "blender": "4.3.2",
@@ -495,12 +495,12 @@
         "seed": 1932,
         "projection": "PERSP"
       },
-      "seconds": 13.261,
+      "seconds": 15.423,
       "sha256": "b44c6b6ebfed926bc067c614fb66e9cc13ff8a9e99a0cb131c9740cb7c194f42"
     },
     "chikan/S05_white_preview_0575": {
       "params": {
-        "commit": "479670d65c313310700b2ecfc5033db51be36797",
+        "commit": "18eb66329f033282ecbcfee770eb1d1b5d848502",
         "manifest": "5eeffa5d31d799f42400bd5f1b0e9f30423f5bf2b91cf46aff0785b98e2c54f4",
         "region": "chikan",
         "blender": "4.3.2",
@@ -535,12 +535,12 @@
         "seed": 1932,
         "projection": "PERSP"
       },
-      "seconds": 14.382,
+      "seconds": 15.964,
       "sha256": "36fac935a8276dcfaa36056443600f0c69cd475023fc56d02a7ec8b8b18847d5"
     },
     "chikan/S05_white_smoke_0288": {
       "params": {
-        "commit": "479670d65c313310700b2ecfc5033db51be36797",
+        "commit": "18eb66329f033282ecbcfee770eb1d1b5d848502",
         "manifest": "5eeffa5d31d799f42400bd5f1b0e9f30423f5bf2b91cf46aff0785b98e2c54f4",
         "region": "chikan",
         "blender": "4.3.2",
@@ -575,8 +575,48 @@
         "seed": 1932,
         "projection": "PERSP"
       },
-      "seconds": 1.444,
+      "seconds": 1.75,
       "sha256": "eabe0a08ff5fbeaa8d844d9ab730d502d2df771fcb266bb6dd8447ca731aab2e"
+    },
+    "chikan/S07_white_preview_0623": {
+      "params": {
+        "commit": "18eb66329f033282ecbcfee770eb1d1b5d848502",
+        "manifest": "5eeffa5d31d799f42400bd5f1b0e9f30423f5bf2b91cf46aff0785b98e2c54f4",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 623,
+        "mode": "white",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          9.0,
+          -1.0,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -5.235987663269043
+        ],
+        "lens_mm": 32.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 13.934,
+      "sha256": "a1aad8fe4c69bcf88b451d7bb3d8686b19f2377762eca20e92ed7cccbece502b"
     }
   },
   "gallery": {
@@ -646,6 +686,20 @@
       ],
       "sha256": "948abdeb263f51ce0f05cb651f3f95d04c3720590d3d4fe3eab0aacfc3c0d775",
       "bytes": 74809
+    },
+    "ref_S02_vs_SP02.jpg": {
+      "frames": [
+        "xiying/S02_white_preview_0575"
+      ],
+      "sha256": "39fa0798bed622e3fa1f87615d189dc8cf9479a1f293f624190665db983b7a2e",
+      "bytes": 48772
+    },
+    "ref_S07_vs_SP04.jpg": {
+      "frames": [
+        "chikan/S07_white_preview_0623"
+      ],
+      "sha256": "2c0acc404bd227e448f95e07a81bee59263a6cead941974449233636672ec8ec",
+      "bytes": 54486
     }
   }
 }
