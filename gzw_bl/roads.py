@@ -129,10 +129,25 @@ def chikan(site):
     w = site.params("R06")["width"] / 2
     sections = [((-w, y, 0.015), (w, y, 0.015)) for y in (-250, 250)]
     site.put("R06", "R06", ribbon(sections), "transition")
-    channel(site, "R06", "R06.drain", [((-w - 0.4, y, 0), (-w, y, 0)) for y in (-250, 250)])
+    from gzw.chikan import MOUTHS
+
+    # Leave uninterrupted stone landings and building foundations. West drain
+    # runs along the inner edge of the column line, clear of the arcade posts.
+    gaps = [(y - 1.2, y + 1.2) for y in MOUTHS if y not in (0, -46)] + [
+        (-47.55, -44.8),
+        (-1.55, 19.2),
+    ]
+    spans = []
+    start = -250
+    for lo, hi in sorted(gaps):
+        spans.append((start, lo))
+        start = hi
+    spans.append((start, 250))
+    for i, (lo, hi) in enumerate(spans):
+        channel(site, "R06", f"R06.drain.{i}", [((-5, y, 0), (-4.6, y, 0)) for y in (lo, hi)])
     walks = Parts()
-    for a, b in [(-7, -4.4), (4, 7)]:
-        for c, d in [(-250, -3.5), (3.5, 250)] if a > 0 else [(-250, 250)]:
+    for a, b in [(-7, -5), (-4.6, -4), (4, 7)]:
+        for c, d in [(-250, -3.5), (3.5, 250)] if a > 0 else spans:
             plane(walks, a, b, c, d, 0.018)
     site.put("R06", "R06.walks", walks, "stone")
     p = site.params("R_dz")

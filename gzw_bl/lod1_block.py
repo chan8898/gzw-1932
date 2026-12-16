@@ -1,6 +1,5 @@
 """District massing and distant proxies for the detailed Xiying collections."""
 
-from .roads import old_street
 from .terrain import elevation
 from .units import Parts
 
@@ -199,84 +198,6 @@ def xiying(site):
             site.put("L_xy", name + ".veranda", veranda_mesh, "lime")
 
 
-def stairs(site, key):
-    p = site.params(key)
-    x, y = site.xy(key)
-    steps = Parts()
-    w = p["width"] / 2
-    n = p["steps"]
-    # One extended middle tread as a provisional rest platform.
-    unit = p["length"] / (n + 1)
-    end = x
-    for i in range(1, n + 1):
-        start = end - unit * (2 if i == n // 2 else 1)
-        steps.box(start, end, y - w, y + w, 0, p["drop"] * i / n)
-        end = start
-    site.put(key, key, steps, "stone")
-
-
-def chikan(site):
-    landmarks(site, ["B08", "B_sqa"])
-    for key in ("P04", "P05"):
-        stairs(site, key)
-    wall = Parts()
-    wall.box(-24, -4, -1.46, -1.2, 0, site.params("W_sqa")["top_z"])
-    site.put("W_sqa", "W_sqa", wall, "red_brick")
-    # No guessed locations for the eight unidentified stairways.
-    for side in [-1, 1]:
-        for i in range(44):
-            a = -120 + i * 4.5
-            b = a + 4.48
-            if side > 0 and any(a < y + 4 and b > y - 2 for y in [0, -46]):
-                continue
-            name = f"SH.{side}.{i:02d}"
-            rng = site.rng(name)
-            setback = rng.uniform(0.06, 0.31)
-            edges = [old_street(t) for t in (a, (a + b) / 2, b)]
-            if side < 0:
-                hi = min(x - w / 2 for x, w in edges) - 0.43 - setback
-                lo = hi - site.params("SH")["depth"]
-            else:
-                lo = max(x + w / 2 for x, w in edges) + setback
-                hi = -24.6
-            e = rng.uniform(*site.params("SH")["eaves_range"])
-            block(
-                site,
-                "SH",
-                name,
-                (lo, hi, a, b),
-                min(8, e + rng.uniform(0.82, 1.5)),
-                e,
-                across=True,
-                approx=side > 0,
-                split=3.32,
-            )
-    for side, key in [(-1, "Q_w"), (1, "Q_e")]:
-        for i in range(-30, 30):
-            a, b = i * 8, i * 8 + 7.98
-            if side < 0 and (a < 20 and b > -15 or a < -44 and b > -48):
-                continue
-            if side > 0 and any(a < y + 4 and b > y - 4 for y in range(-240, 241, 60)):
-                continue
-            lo, hi = sorted((side * 7, side * 20))
-            body = Parts()
-            body.box(lo, hi, a, b, 0, 4.2)
-            body.box(min(lo, side * 4), max(hi, side * 4), a, b, 4.2, 9)
-            site.put(key, f"{key}.{i}", body, "lime")
-    for x in range(27, 220, 40):
-        for y in range(-210, 240, 60):
-            block(
-                site,
-                "L_sm",
-                f"L_sm.{x}.{y}",
-                (max(21, x - 13), x + 13, y - 22, y + 22),
-                9,
-                7.5,
-                across=True,
-                approx=True,
-            )
-
-
 def rural(site):
     x, y = site.xy("village")
     for i in range(4):
@@ -291,4 +212,4 @@ def rural(site):
 
 
 def build(site):
-    {"xiying": xiying, "xichi_road": rural, "chikan": chikan}[site.region](site)
+    {"xiying": xiying, "xichi_road": rural}[site.region](site)

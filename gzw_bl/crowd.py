@@ -25,10 +25,36 @@ def plan(site, shot):
     duration = shot["duration_s"]
     rng = site.rng("people/" + name)
     limits = site.params("people_xy" if site.region == "xiying" else "people_ck")["density"][name]
-    if name in ("S05", "S07"):
-        # Library layout only. T4 supplies surveyed arcade clearances.
-        bounds = (-65, 65, -5.6, 5.6) if name == "S05" else (-85, 85, -4.3, 4.3)
-        return [("resident", "walk", p) for p in lanes(rng, limits, bounds, duration)]
+    if name == "S05":
+        result = []
+        for j, y in enumerate([21, 17, 12, 8, 4, 0, -4, -9]):
+            # Pedestrians stay ahead of the camera until the turn.
+            p = Path(-29 + (-0.79 if j % 2 else 0.78), y, 0, -rng.uniform(1.16, 1.22))
+            p = avoid(p, [v for _, _, v in result], duration)
+            result.append(("resident", "walk", p))
+        return result
+    if name == "S07":
+        result = [
+            ("puller", "pull", Path(-0.85, -21, 0, 1.12)),
+            ("porter", "carry", Path(1.43, 22, 0, -0.84, 0.93)),
+        ]
+        for j, (x, y, v) in enumerate(
+            [
+                (5.54, 9, 0.52),
+                (-2.64, 13, 0.43),
+                (5.23, 21, 0.65),
+                (-2.6, -8, -0.6),
+                (-2.42, 28, 0.35),
+                (5.48, -13, -0.55),
+                (0.04, 33, -0.51),
+                (5.62, 43, 0),
+                (-1.8, -17, -0.51),
+                (2.35, -15, 0),
+            ]
+        ):
+            p = avoid(Path(x, y, 0, v), [v for _, _, v in result], duration)
+            result.append(("resident", "walk" if p.vy else "stand", p))
+        return result
     if name == "S02":
         n = population(rng, limits)
         result = [

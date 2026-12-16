@@ -214,7 +214,12 @@ def build(region, year=1932, tide=None):
     trenches = roads.build(site)
     terrain.build(site, trenches)
     water.build(site, tide)
-    lod1_block.build(site)
+    if region == "chikan":
+        from . import chikan
+
+        chikan.build(site, project)
+    else:
+        lod1_block.build(site)
     if region == "xiying":
         from . import craft, vegetation
         from .props import pole
