@@ -1,0 +1,2245 @@
+广州湾 1932 · T7A 实际回归记录
+T6 base 0ac53806158d5ccbb62ff59b0bae353b05c21ebd
+T7A render c78a5a726319d041b3d9ee88d7e3ee70101f1dfa
+Codex Cloud, Linux, Blender 4.3.2 CPU, four render threads
+日志哈希按原始字节计算，正文整理换行及行尾空格，构建与渲染日志仅摘录测量行，保留失败栈。失败历史不计入复跑成功数。
+
+========================================================================
+doctor
+Log SHA-256 764df8abb0a6f59e03586916071a1ce6698efb01e0a2181e34a66f77753c7029
+开发和 CPU 预览基线 Blender 4.3.2 已获批准，正式生产基线未获批准
+Blender 4.3.2
+blender 4.3.2+dfsg-2
+blender-data 4.3.2+dfsg-2
+/usr/bin/blender: OK
+/workspace/gzw-1932/cache/oidn-2.5.1.x86_64.linux/bin/oidnDenoise: OK
+No broken requirements found.
+bpy 4.3.2
+Cycles CPU /usr/bin/blender 4.3.2 3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+Blender 4.3.2
+
+Blender quit
+External OIDN 2.5.1
+  Type: CPU
+ ... ass               V->V       Render ASS subtitles onto input video using the libass library.
+ ... subtitles         V->V       Render text subtitles onto input video using the libass library.
+ V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)
+ V....D libx264rgb           libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB (codec h264)
+Noto Sans CJK SC
+Noto Serif CJK SC
+可选对照图缺失 S-P01_wharf.jpg
+可选对照图缺失 S-P02_government_house.jpg
+可选对照图缺失 S-P03_chinese_area.jpg
+可选对照图缺失 S-P04_chamber.jpg
+可选对照图缺失 S-M05_map_1931.png
+
+========================================================================
+validate
+Log SHA-256 8251d869d974791f7d636cd82f1f3fdf5542c0cef6bd26e42f911e2707241fc2
+1932 数据校验通过 · H01–H20 · 110 条来源 · 61 条对象/组 · 13 镜头 · 17 字幕 · 4812 帧 / 200.5 s
+几何、构图与渲染未执行。
+
+========================================================================
+legacy
+Log SHA-256 0d04c4a9c666111c292cedf3fc5807ec4e9ef9e7ac519bb541c57b891d7f115c
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+........................................................................ [ 37%]
+........................................................................ [ 49%]
+........................................................................ [ 62%]
+........................................................................ [ 74%]
+........................................................................ [ 86%]
+........................................................................ [ 99%]
+....                                                                     [100%]
+580 passed in 50.83s
+
+========================================================================
+unit0
+Log SHA-256 e8c24a17937c499bac143fcb02bafe262c5c5efd406c1b0a1f17afb3d7c0328c
+..............................................                           [100%]
+46 passed in 0.28s
+
+========================================================================
+all
+Log SHA-256 9cfdc76da01355344b780ec9e32ca711942cfeda1b434004c21c826dc8f65767
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+........................................................................ [ 34%]
+........................................................................ [ 46%]
+........................................................................ [ 57%]
+........................................................................ [ 69%]
+........................................................................ [ 80%]
+........................................................................ [ 92%]
+..................................................                       [100%]
+626 passed in 30.90s
+
+========================================================================
+首次运行失败。轮毂局部变量误写车轮直径。9025e00 修复，未放宽断言。
+Log SHA-256 dee4fa4c56b016acceb1149357f0a596f50358273935360d59b000a20f862926
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+Info: Saved "xiying.blend"
+PASS widths xiying {'R01': 12, 'R02': 9, 'R02x': 8, 'R02y': 8}
+PASS elevations 3/3.5/4 m, shore 3, mud 0.5..0, sea 0, open drains and landmark envelopes
+PASS B01 E08 footprint 30 21 eave 11.4 tower/roof 15.75
+PASS B02 E09 footprint 22 16 eave 9.2 tower/roof 11
+PASS B03 E10 footprint 12 42 eave 5.5 tower/roof 7
+PASS B05 E12 footprint 38 16 eave 10 tower/roof 16
+PASS B06 E12 footprint 18 14 eave 13.5 tower/roof 14
+PASS walls, B05f fence, 50% verandas, LOD boundaries
+JOINT B01 80 samples 0 duplicate 0 missing
+JOINT B02 96 samples 0 duplicate 0 missing
+JOINT B06 96 samples 0 duplicate 0 missing
+PASS joint inspection single exterior surfaces
+PASS rejected missing source and 2% footprint drift on each of five landmarks
+NDC S02 {'front': (0.6224459, 0.4525941), 'corner': (0.1624135, 0.5066733), 'tip': (0.7589922, 0.7386239), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'first_hits': {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 110, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28, 'S02.actor0.head.cane': 3, 'S02.actor0.head.skin': 1}, 'rays': 200, 'treads': 110, 'risers': 21, 'rail': 30, 'blocked': 39, 'external_fraction': 0.195, 'non_step_fraction': 0.345, 'non_tread_fraction': 0.45}
+HOLD 17 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 18 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 19 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 20 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 21 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 22 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 23 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+NDC S03c {'spires': [(0.4197099, 0.598123), (0.5802901, 0.598123)], 'hits': ['B05.spire-1.E', 'B05.spire1.E']}
+Traceback (most recent call last):
+  File "/workspace/gzw-1932/tests_blender/run_all.py", line 285, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/gzw-1932/tests_blender/run_all.py", line 246, in main
+    test_street.check(s, project)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/workspace/gzw-1932/tests_blender/test_street.py", line 165, in check
+    wheel_samples = check_roll(car, 1.1, 24)
+  File "/workspace/gzw-1932/tests_blender/test_street.py", line 109, in check_roll
+    assert abs(outer.dimensions.y - diameter) < 0.004
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'tests_blender/run_all.py', exiting.
+PASS composition limits, 23 rejection cases including original S02 clock occlusion
+PASS trees 194 tallest 13.958077265421549 linked terminalia 5 old leaves 0.05035999486261267 wood poles 29
+Blender 4.3.2
+Read blend: "/tmp/tmpwt6uvny1/xiying.blend"
+
+Blender quit
+
+========================================================================
+第二次运行失败。附属压条、栏杆伸出船壳 70 m 包络。取消 49842700410，c78a5a7 收进端点。
+Log SHA-256 2eabc7450a5ed9d12f53ecce62ca094c6404e6f569e375e158cee629517f5545
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+Info: Saved "xiying.blend"
+PASS widths xiying {'R01': 12, 'R02': 9, 'R02x': 8, 'R02y': 8}
+PASS elevations 3/3.5/4 m, shore 3, mud 0.5..0, sea 0, open drains and landmark envelopes
+PASS B01 E08 footprint 30 21 eave 11.4 tower/roof 15.75
+PASS B02 E09 footprint 22 16 eave 9.2 tower/roof 11
+PASS B03 E10 footprint 12 42 eave 5.5 tower/roof 7
+PASS B05 E12 footprint 38 16 eave 10 tower/roof 16
+PASS B06 E12 footprint 18 14 eave 13.5 tower/roof 14
+PASS walls, B05f fence, 50% verandas, LOD boundaries
+JOINT B01 80 samples 0 duplicate 0 missing
+JOINT B02 96 samples 0 duplicate 0 missing
+JOINT B06 96 samples 0 duplicate 0 missing
+PASS joint inspection single exterior surfaces
+PASS rejected missing source and 2% footprint drift on each of five landmarks
+NDC S02 {'front': (0.6224459, 0.4525941), 'corner': (0.1624135, 0.5066733), 'tip': (0.7589922, 0.7386239), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'first_hits': {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 110, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28, 'S02.actor0.head.cane': 3, 'S02.actor0.head.skin': 1}, 'rays': 200, 'treads': 110, 'risers': 21, 'rail': 30, 'blocked': 39, 'external_fraction': 0.195, 'non_step_fraction': 0.345, 'non_tread_fraction': 0.45}
+HOLD 17 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 18 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 19 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 20 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 21 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 22 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 23 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+NDC S03c {'spires': [(0.4197099, 0.598123), (0.5802901, 0.598123)], 'hits': ['B05.spire-1.E', 'B05.spire1.E']}
+PASS composition limits, 23 rejection cases including original S02 clock occlusion
+PASS trees 194 tallest 13.958077265421549 linked terminalia 5 old leaves 0.05035999486261267 wood poles 29
+PASS swept paths S02 4 minimum camera clearance 25.451 m
+PASS swept paths S03a 2 minimum camera clearance 22.602 m
+PASS swept paths S03b 2 minimum camera clearance 22.417 m
+PASS swept paths S03c 4 minimum camera clearance 17.344 m
+PASS puller 28 poses, max grip error m 0.013868356573622157
+PASS synchronized wheel intervals 1152 rejected wall penetration, wrong diameter and 5% wheel slip
+PASS sky, mist, material modes, evidence, perspective key heights and QA xiying
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+PASS repeat + reload xiying 569dae153ceb6a9edc822a8d1201d4bb8cb73c286c47c2f188cb85aae22b8e05 1917 7011382 20.036
+U R09 ['dims', 'location'] {'width': 6, 'centerline': [[0, -300], [0, 0], [0, 300]], 'bend': '直线接缓弯'}
+U fields ['form', 'dims', 'color', 'location'] {'ridges': '同向', 'horizon': '低平无山峰'}
+U village ['form', 'dims', 'color', 'location'] {'roof': '低矮瓦屋群', 'height': 5}
+U kiln ['form', 'dims', 'color', 'location'] {'height': 8, 'chimney': True}
+U pond ['form', 'dims', 'color', 'location'] {}
+U rural_banyan ['form', 'dims', 'color', 'location'] {'height': 12}
+U rural_shrub ['form', 'dims', 'color', 'location'] {'height': 1}
+U bus ['form', 'dims', 'color', 'location'] {'dust': '淡尘'}
+U ox ['dims', 'color', 'location'] {'speed': 0.9}
+Info: Saved "xichi_road.blend"
+PASS widths xichi_road {'R09': 6}
+PASS field 0 m, pond -0.18 m, road centreline 600.0000146089621
+PASS sky, mist, material modes, evidence, perspective key heights and QA xichi_road
+U R09 ['dims', 'location'] {'width': 6, 'centerline': [[0, -300], [0, 0], [0, 300]], 'bend': '直线接缓弯'}
+U fields ['form', 'dims', 'color', 'location'] {'ridges': '同向', 'horizon': '低平无山峰'}
+U village ['form', 'dims', 'color', 'location'] {'roof': '低矮瓦屋群', 'height': 5}
+U kiln ['form', 'dims', 'color', 'location'] {'height': 8, 'chimney': True}
+U pond ['form', 'dims', 'color', 'location'] {}
+U rural_banyan ['form', 'dims', 'color', 'location'] {'height': 12}
+U rural_shrub ['form', 'dims', 'color', 'location'] {'height': 1}
+U bus ['form', 'dims', 'color', 'location'] {'dust': '淡尘'}
+U ox ['dims', 'color', 'location'] {'speed': 0.9}
+PASS repeat + reload xichi_road 0aa9e8231c92b9aa5422c141de377b87e675f1b6b1c4067f5c656b65c4626175 267 1388830 1.95
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. D speculative placement, six entrances and four branches.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color', 'location'] {'centerline': [[-42.25, -120], [-42.25, 0], [-42.25, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color', 'location'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+Info: Saved "chikan.blend"
+PASS widths chikan {'R06': 8, 'R_dz': 7, 'R08.ns.0': 8, 'R08.ns.1': 8, 'R08.ns.2': 8, 'R08.ns.3': 8, 'R08.ns.4': 8, 'R08.ew.0': 8, 'R08.ew.1': 8, 'R08.ew.2': 8, 'R08.ew.3': 8, 'R08.ew.5': 8, 'R08.ew.6': 8, 'R08.ew.7': 8, 'R08.ew.8': 8}
+PASS terrace 5/0 m, P04/P05 36 steps, B08, R05 401 sections 3.3934364318847656 4.599613189697266
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS exact historical projection comparison {'SH.1.02': 'pier_U0', 'SH.1.09': 'pier_U2', 'SH.1.12': 'pier_U3', 'SH.1.37': 'pier_U6'}
+pier_U0 y -107 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U1 y -89 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U2 y -71 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U3 y -59 1331 step rays, 0 obstructions through +2.10, R06 joined
+P05 y -46 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U4 y -24.5 1331 step rays, 0 obstructions through +2.10, R06 joined
+P04 y 0 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U5 y 29 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U6 y 47 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U7 y 65 1331 step rays, 0 obstructions through +2.10, R06 joined
+PASS upper headroom all direct/branch faces 42588
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS 84 inside, width 4.225 4.76666 joint 0.1999969482421875 min gap 0.15 rear to bank 2.47161 red 8.89499282836914
+PASS 6 direct + 4 branches, 14 x 891 surface probes, 10 to R06
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 14.766000747680664, 'T_ck.2': 15.003999710083008}
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+D P04 fixed 0 /243 actual step overhead contacts []
+D P04 tree 0 /243 actual step overhead contacts []
+D P05 fixed 0 /243 actual step overhead contacts []
+D P05 tree 0 /243 actual step overhead contacts []
+PASS banyan 9 meshes vs 1185 evaluated meshes, paths clear
+PASS T4_REQUIRED D geometry: 84 shops, six direct and four branch routes
+REJECT D layout C T4D unauthorized layout
+REJECT D isolated trial T4D unauthorized layout
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D deleted branch missing or extra connector
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D disconnected endpoint changed connector transform
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D missing pavement missing pavement
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D invented location grade grade
+pier_U0 y -107 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U1 y -89 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U2 y -71 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U3 y -59 1331 step rays, 0 obstructions through +2.10, R06 joined
+P05 y -46 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U4 y -24.5 1331 step rays, 0 obstructions through +2.10, R06 joined
+P04 y 0 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U5 y 29 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U6 y 47 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U7 y 65 1331 step rays, 0 obstructions through +2.10, R06 joined
+REJECT D blocked branch ('D.branch0', Vector((-26.25439453125, -100.46154022216797, 5.00600004196167)))
+REJECT D known projection cannot excuse bank crossing bank
+REJECT D known projection cannot excuse overrun outside
+PASS no mutation persisted
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS H05 ten dry stairways, no arcade or channel across flights
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 14.766000747680664, 'T_ck.2': 15.003999710083008}
+PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+PASS S05 8 actors, swept clearance 2.762226992376016 camera min 6.560264112750585
+PASS S07 12 actors, swept clearance 0.19000000000000006 camera min 8.022468448052631
+PASS moving rickshaw 1248 wheel intervals and stationary handcart
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS rejected trim, open corner, shifted well, narrow P04, low P05, high tower, hidden marker, narrow R05 and water
+P04 projection S05 575 (0.4999999701976776, 0.37536075711250305, 17.75)
+P04 projection S06 0 (0.4999999701976776, 0.26647457480430603, 38.25)
+P04 projection S06 624 (0.4999999701976776, -0.061595454812049866, 9.75)
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+S07 hold 312 frames 137 at 477 200 198
+PASS Chikan geometry, composition and rejection checks
+S05 end (0.4999999701976776, 0.376139760017395, 17.75) 25 /25
+S06 0 (-42.25, 0.0, 6.599999904632568) (0.4999999701976776, 0.31166139245033264, 38.25)
+S06 288 (-26.0, 0.0, 6.599999904632568) (0.4999999701976776, 0.17254763841629028, 22.0)
+S06 624 (-13.75, 0.0, 4.099999904632568) (0.4999999701976776, 0.11567582935094833, 9.75)
+S06 959 (-2.03125, 0.0, 1.600000023841858) (0.4999999701976776, 0.6474897265434265, -1.9687498807907104)
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+Supplement B08.dial.E ['B08.arcade.E', 'B08.arcade.E', 'B08.arcade.E', 'B08.moulding', 'B08'] 0 /5
+Supplement B08.dial ['B08.arcade.E', 'B08', 'B08.spandrels.E', 'B08.spandrels.E', 'B08.arcade.E'] 0 /5
+Supplement B08.dial.N ['B08.arcade.E', 'B08.arcade.E', 'B08.walllime.E', 'B08.arcade.E', 'B08.arcade.E'] 0 /5
+Supplement B08.dial.W ['B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.recess.E'] 0 /5
+S07 hold 312 frames 137 at 477 200 198
+PASS S07 hold min 137 477 end 198
+S05 576 wall frames 0 near radius 0.12425880332791002 swept static margin 1.3970391284712855 sampled mobile margin 6.216801614361845 max step 0.056819915645432255
+S06 960 wall frames 0 near radius 0.12425880332791002 swept static margin 0.8883950245389024 sampled mobile margin None max step 0.1435953896748527
+S07 624 wall frames 0 near radius 0.1340192835896804 swept static margin 0.6647595405246749 sampled mobile margin 7.621542825155006 max step 0.06502457911118367
+S07 623 ((0.6686992645263672, 0.4444023370742798), (0.5060014128684998, 1.0151787996292114), (0.07409119606018066, 0.11622165888547897), 117, -0.025363564491271973, 'B08.floor', 'B08.tower')
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+PASS original S07 rejected, chosen S07 accepted
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS S05 576 frames, minimum lateral/overhead margin 0.3292045593261719 vehicle pair BVH checks 0
+PASS S07 624 frames, minimum lateral/overhead margin 0.40735622406005856 vehicle pair BVH checks 53
+PASS sky, mist, material modes, evidence, perspective key heights and QA chikan
+REJECT SH.1.00 scale (0.999, 1, 1) depth
+REJECT SH.1.00 scale (1, 0.8, 1) width
+REJECT SH.1.00 scale (1, 1.1, 1) width
+REJECT SH.1.00 location (-39, -119, 0) outside
+REJECT SH.1.00 hide_render True hidden
+REJECT SH.1.00.roof hide_viewport True hidden
+REJECT SH.1.00.roof location (-35, -117.4, 0) bank
+REJECT SH.1.00 form A grade
+REJECT SH.1.00 location_grade A grade
+REJECT 5 mm joint joint
+REJECT well on P05 blocked
+REJECT deleted pier lost stair
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. D speculative placement, six entrances and four branches.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color', 'location'] {'centerline': [[-42.25, -120], [-42.25, 0], [-42.25, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color', 'location'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+PASS repeat + reload chikan a7416b7e391670e305601e4ea1e1f47761ebc4ea0d8e6741ec3e9df67e3d0f0f 2520 1728756 15.346
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+PASS tide changes physical mesh and digest
+VARIANT B01 {'bays_front': 3, 'veranda_support': '券'} 94 231816 edd21c64e643ef3cdf67b9f5af5885be7c2608dabbe43bf5f3ed4f6fd34b5c9f
+VARIANT B01 {'bays_front': 3, 'veranda_support': '方柱'} 94 211464 d9c81feabcd1cc8ae748937dc0ca85f04437162ee6735c7b812229de650c831f
+VARIANT B01 {'bays_front': 5, 'veranda_support': '券'} 105 250420 4cdb2f90230b2f2a9731b71329c09d1c47735f50b4966d95bb94b5897340fb69
+VARIANT B01 {'bays_front': 5, 'veranda_support': '方柱'} 105 224980 ec101bbd37a5284db577e02f10a3466e4e211a4a1e71b3f12c9662d2c6368988
+VARIANT B01 {'bays_front': 7, 'veranda_support': '券'} 115 266408 ba39a234ee6772ac72881c3b7462f108e7b2a00bedc6aa2fc817449c88d02318
+VARIANT B01 {'bays_front': 7, 'veranda_support': '方柱'} 115 235880 5d398982794fab44ec55991455850f3d76a9862af69c5993a670b50fe1b3e4b6
+VARIANT B01 {'bays_front': 9, 'veranda_support': '券'} 125 280256 15962c03bf6e00abf6c946715ff5d04d7ef72487e3e37dd0460db5c7051e79ae
+VARIANT B01 {'bays_front': 9, 'veranda_support': '方柱'} 125 244640 f3e502bbaed585c4641b160342cbfb589b2a9bf473c2ade29504141f712edeb2
+VARIANT B01 {'bays_front': 11, 'veranda_support': '券'} 135 289396 d41083362e6f5b4d01ef06910f987cc321a99073d1f2318526ae6b34c5a5ead8
+VARIANT B01 {'bays_front': 11, 'veranda_support': '方柱'} 135 248692 ee789cbd11c6a266e7365eebb11779ea6aa6ff40ab817c37f7d855f12350223b
+VARIANT B03 {'floors': 1} 60 84392 0999c676888001ffe428d10b37042821a2f69aaca3fd3c6306365f6f1a8e2de5
+VARIANT B03 {'floors': 2} 89 154292 0f99971c70d6e01a89f8db6aa58736188ff7983ff92bdb9c5e40cc77c30239f8
+Traceback (most recent call last):
+  File "/workspace/gzw-1932/tests_blender/run_all.py", line 285, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/gzw-1932/tests_blender/run_all.py", line 278, in main
+    test_street.check_library(project)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/workspace/gzw-1932/tests_blender/test_street.py", line 280, in check_library
+    assert abs(hull.dimensions.y - 70) < 0.001 and min(v[2] for v in hull.bound_box) < 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'tests_blender/run_all.py', exiting.
+PASS 12 distinct geometry variants, 4 invalid specimens rejected; original project unchanged
+PASS wheel Pull 1.1 144
+PASS specimen Pull 31da1af5bf88c212cc878dc83e3fb34fd195330f806f0fe3f53495b8d26b525e
+PASS specimen Walk b99e2a8d6ff82f63b26148f3b74a6795ac0bef64ccb825f52c04932ea3fac2b6
+PASS specimen Carry 247af3aeed3ef8d6e0f9b4118399a092deea28193cb8fb5568c6f39373537954
+PASS specimen Uniform fbefe6cce886cfca00c4052c042feea9c1aff634f77db4cedb2d80c0b24c6d1e
+PASS wheel Handcart 0.9 144
+PASS specimen Handcart 790911c35b0817c3ccefe9e8ad730263abc39ef8f36b9e7efa5cf5860a58d425
+PASS wheel Ox 1.6 144
+PASS specimen Ox c789c4a80bfed629a5c9307d1e10c88e734034bfe3a37990fe69e28c38364267
+PASS wheel S04a 0.96 288
+PASS specimen S04a 2b1bcf998bf29878c919eef4818390f3a8c88aea25decdc39a0e860725d6906f
+PASS specimen Sampan 29835978b75279458c02d9d1c6d5d33f9e6c96bb075cb2314d2670dd0f637489
+PASS specimen Junk c85902fe4bfc4cb1bee6772dcdaf6ead14d0de2d6b3d2bb0680545fc20df3d8d
+Blender 4.3.2
+Read blend: "/tmp/tmpgh8vjfhi/xiying.blend"
+Read blend: "/tmp/tmpgh8vjfhi/xichi_road.blend"
+Read blend: "/tmp/tmpgh8vjfhi/chikan.blend"
+
+Blender quit
+
+========================================================================
+手动终止错误船长版本 S01a，原始日志。
+Log SHA-256 176685ff88a2db9fef782f4df0649ff4eac38d9cf7a755b4041d8197ca9ac3b6
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/xiying_1932.blend"
+Fra:120 Mem:173.97M (Peak 173.97M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | B01w.wall
+Fra:120 Mem:173.97M (Peak 173.97M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | B01w.post
+Fra:120 Mem:173.99M (Peak 173.99M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | B02w.wall
+Fra:120 Mem:173.99M (Peak 173.99M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | B02w.course
+Fra:120 Mem:173.99M (Peak 173.99M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | B02w.post
+Fra:120 Mem:174.00M (Peak 174.00M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | B05f.posts
+Fra:120 Mem:174.01M (Peak 174.01M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | B05f.iron
+Fra:120 Mem:174.06M (Peak 174.06M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | B05f.iron.E
+Fra:120 Mem:174.12M (Peak 174.12M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | B05f.posts.E
+Fra:120 Mem:174.15M (Peak 174.15M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R01
+Fra:120 Mem:174.14M (Peak 174.15M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R01.drain.-1.0
+Fra:120 Mem:174.14M (Peak 174.15M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R01.drain.-1.1
+Fra:120 Mem:174.14M (Peak 174.15M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R01.drain.1.0
+Fra:120 Mem:174.15M (Peak 174.15M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R01.drain.1.1
+Fra:120 Mem:174.15M (Peak 174.15M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R02
+Fra:120 Mem:174.15M (Peak 174.15M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R02.drain.-1.0
+Fra:120 Mem:174.15M (Peak 174.15M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R02.drain.-1.1
+Fra:120 Mem:174.15M (Peak 174.15M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R02.drain.-1.2
+Fra:120 Mem:174.15M (Peak 174.15M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R02.drain.1.0
+Fra:120 Mem:174.15M (Peak 174.15M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R02.drain.1.1
+Fra:120 Mem:174.16M (Peak 174.16M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R02.drain.1.2
+Fra:120 Mem:174.16M (Peak 174.16M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R02x
+Fra:120 Mem:174.16M (Peak 174.16M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R02x.drain.-1.0
+Fra:120 Mem:174.16M (Peak 174.16M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R02x.drain.-1.1
+Fra:120 Mem:174.16M (Peak 174.16M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R02x.drain.1.0
+Fra:120 Mem:174.16M (Peak 174.16M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R02x.drain.1.1
+Fra:120 Mem:174.16M (Peak 174.16M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R02y
+Fra:120 Mem:174.16M (Peak 174.16M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R02y.drain.-1.0
+Fra:120 Mem:174.16M (Peak 174.16M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R02y.drain.-1.1
+Fra:120 Mem:174.17M (Peak 174.17M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R02y.drain.1.0
+Fra:120 Mem:174.17M (Peak 174.17M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | land_xy
+Fra:120 Mem:174.21M (Peak 174.21M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | walk
+Fra:120 Mem:174.22M (Peak 174.22M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | shore
+Fra:120 Mem:174.22M (Peak 174.22M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | mudflat
+Fra:120 Mem:174.22M (Peak 174.22M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | sea
+Fra:120 Mem:174.24M (Peak 174.24M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | far.B01
+Fra:120 Mem:174.25M (Peak 174.25M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | far.B01.roof
+Fra:120 Mem:174.26M (Peak 174.26M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | far.B01.tower
+Fra:120 Mem:174.24M (Peak 174.26M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | far.B02
+Fra:120 Mem:174.24M (Peak 174.26M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | far.B02.roof
+Fra:120 Mem:174.24M (Peak 174.26M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | far.B03
+Fra:120 Mem:174.24M (Peak 174.26M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | far.B03.roof
+Fra:120 Mem:174.24M (Peak 174.26M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | far.B05
+Fra:120 Mem:174.25M (Peak 174.26M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | far.B05.roof
+Fra:120 Mem:174.25M (Peak 174.26M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | far.B05.spire.-1
+Fra:120 Mem:174.25M (Peak 174.26M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | far.B05.spire.1
+Fra:120 Mem:174.25M (Peak 174.26M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | far.B06
+Fra:120 Mem:174.25M (Peak 174.26M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | far.B06.roof
+Fra:120 Mem:174.26M (Peak 174.26M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | B06n
+Fra:120 Mem:174.26M (Peak 174.26M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | B06n.roof
+Fra:120 Mem:174.26M (Peak 174.26M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | B01c
+Fra:120 Mem:174.26M (Peak 174.26M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.0
+Fra:120 Mem:174.26M (Peak 174.26M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.0.roof
+Fra:120 Mem:174.27M (Peak 174.27M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.0.wall
+Fra:120 Mem:174.27M (Peak 174.27M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.0.veranda
+Fra:120 Mem:174.27M (Peak 174.27M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.1
+Fra:120 Mem:174.28M (Peak 174.28M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.1.roof
+Fra:120 Mem:174.28M (Peak 174.28M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.1.wall
+Fra:120 Mem:174.28M (Peak 174.28M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.2
+Fra:120 Mem:174.28M (Peak 174.28M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.2.roof
+Fra:120 Mem:174.28M (Peak 174.28M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.2.wall
+Fra:120 Mem:174.28M (Peak 174.28M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.3
+Fra:120 Mem:174.28M (Peak 174.28M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.3.roof
+Fra:120 Mem:174.28M (Peak 174.28M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.3.wall
+Fra:120 Mem:174.29M (Peak 174.29M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.3.veranda
+Fra:120 Mem:174.29M (Peak 174.29M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.4
+Fra:120 Mem:174.30M (Peak 174.30M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.4.roof
+Fra:120 Mem:174.30M (Peak 174.30M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.4.wall
+Fra:120 Mem:174.30M (Peak 174.30M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.5
+Fra:120 Mem:174.30M (Peak 174.30M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.5.roof
+Fra:120 Mem:174.30M (Peak 174.30M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.5.wall
+Fra:120 Mem:174.30M (Peak 174.30M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.6
+Fra:120 Mem:174.30M (Peak 174.30M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.6.roof
+Fra:120 Mem:174.31M (Peak 174.31M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.6.wall
+Fra:120 Mem:174.31M (Peak 174.31M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.11
+Fra:120 Mem:174.31M (Peak 174.31M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.11.roof
+Fra:120 Mem:174.31M (Peak 174.31M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.11.wall
+Fra:120 Mem:174.31M (Peak 174.31M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.11.veranda
+Fra:120 Mem:174.32M (Peak 174.32M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.12
+Fra:120 Mem:174.32M (Peak 174.32M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.12.roof
+Fra:120 Mem:174.32M (Peak 174.32M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.12.wall
+Fra:120 Mem:174.32M (Peak 174.32M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.12.veranda
+Fra:120 Mem:174.33M (Peak 174.33M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.13
+Fra:120 Mem:174.33M (Peak 174.33M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.13.roof
+Fra:120 Mem:174.33M (Peak 174.33M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.13.wall
+Fra:120 Mem:174.33M (Peak 174.33M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.13.veranda
+Fra:120 Mem:174.34M (Peak 174.34M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.14
+Fra:120 Mem:174.35M (Peak 174.35M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.14.roof
+Fra:120 Mem:174.35M (Peak 174.35M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.14.wall
+Fra:120 Mem:174.35M (Peak 174.35M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.15
+Fra:120 Mem:174.35M (Peak 174.35M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.15.roof
+Fra:120 Mem:174.35M (Peak 174.35M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.15.wall
+Fra:120 Mem:174.35M (Peak 174.35M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.15.veranda
+Fra:120 Mem:174.36M (Peak 174.36M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.16
+Fra:120 Mem:174.36M (Peak 174.36M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.16.roof
+Fra:120 Mem:174.36M (Peak 174.36M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.16.wall
+Fra:120 Mem:174.36M (Peak 174.36M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.16.veranda
+Fra:120 Mem:174.37M (Peak 174.37M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.17
+Fra:120 Mem:174.37M (Peak 174.37M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.17.roof
+Fra:120 Mem:174.37M (Peak 174.37M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.17.wall
+Fra:120 Mem:174.38M (Peak 174.38M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.17.veranda
+Fra:120 Mem:174.38M (Peak 174.38M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.18
+Fra:120 Mem:174.39M (Peak 174.39M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.18.roof
+Fra:120 Mem:174.39M (Peak 174.39M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.18.wall
+Fra:120 Mem:174.39M (Peak 174.39M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.19
+Fra:120 Mem:174.39M (Peak 174.39M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.19.roof
+Fra:120 Mem:174.39M (Peak 174.39M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.-1.19.wall
+Fra:120 Mem:174.39M (Peak 174.39M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.0
+Fra:120 Mem:174.40M (Peak 174.40M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.0.roof
+Fra:120 Mem:174.40M (Peak 174.40M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.1
+Fra:120 Mem:174.40M (Peak 174.40M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.1.roof
+Fra:120 Mem:174.40M (Peak 174.40M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.1.wall
+Fra:120 Mem:174.41M (Peak 174.41M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.1.veranda
+Fra:120 Mem:174.41M (Peak 174.41M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.2
+Fra:120 Mem:174.41M (Peak 174.41M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.2.roof
+Fra:120 Mem:174.42M (Peak 174.42M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.2.wall
+Fra:120 Mem:174.42M (Peak 174.42M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.2.veranda
+Fra:120 Mem:174.42M (Peak 174.42M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.3
+Fra:120 Mem:174.43M (Peak 174.43M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.3.roof
+Fra:120 Mem:174.43M (Peak 174.43M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.3.wall
+Fra:120 Mem:174.43M (Peak 174.43M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.3.veranda
+Fra:120 Mem:174.43M (Peak 174.43M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.4
+Fra:120 Mem:174.44M (Peak 174.44M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.4.roof
+Fra:120 Mem:174.44M (Peak 174.44M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.4.wall
+Fra:120 Mem:174.44M (Peak 174.44M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.4.veranda
+Fra:120 Mem:174.45M (Peak 174.45M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.5
+Fra:120 Mem:174.45M (Peak 174.45M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.5.roof
+Fra:120 Mem:174.45M (Peak 174.45M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.5.wall
+Fra:120 Mem:174.46M (Peak 174.46M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.5.veranda
+Fra:120 Mem:174.46M (Peak 174.46M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.6
+Fra:120 Mem:174.47M (Peak 174.47M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.6.roof
+Fra:120 Mem:174.47M (Peak 174.47M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.6.wall
+Fra:120 Mem:174.47M (Peak 174.47M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.11
+Fra:120 Mem:174.47M (Peak 174.47M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.11.roof
+Fra:120 Mem:174.47M (Peak 174.47M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.11.wall
+Fra:120 Mem:174.47M (Peak 174.47M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.12
+Fra:120 Mem:174.48M (Peak 174.48M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.12.roof
+Fra:120 Mem:174.47M (Peak 174.48M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.12.wall
+Fra:120 Mem:174.48M (Peak 174.48M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.13
+Fra:120 Mem:174.48M (Peak 174.48M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.13.roof
+Fra:120 Mem:174.48M (Peak 174.48M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.13.wall
+Fra:120 Mem:174.48M (Peak 174.48M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.14
+Fra:120 Mem:174.48M (Peak 174.48M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.14.roof
+Fra:120 Mem:174.49M (Peak 174.49M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.14.wall
+Fra:120 Mem:174.49M (Peak 174.49M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.15
+Fra:120 Mem:174.49M (Peak 174.49M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.15.roof
+Fra:120 Mem:174.49M (Peak 174.49M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.15.wall
+Fra:120 Mem:174.49M (Peak 174.49M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.16
+Fra:120 Mem:174.49M (Peak 174.49M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.16.roof
+Fra:120 Mem:174.50M (Peak 174.50M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.16.wall
+Fra:120 Mem:174.50M (Peak 174.50M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.16.veranda
+Fra:120 Mem:174.50M (Peak 174.50M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.17
+Fra:120 Mem:174.51M (Peak 174.51M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.17.roof
+Fra:120 Mem:174.51M (Peak 174.51M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.17.wall
+Fra:120 Mem:174.51M (Peak 174.51M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.17.veranda
+Fra:120 Mem:174.52M (Peak 174.52M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.18
+Fra:120 Mem:174.52M (Peak 174.52M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.18.roof
+Fra:120 Mem:174.52M (Peak 174.52M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.18.wall
+Fra:120 Mem:174.52M (Peak 174.52M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.18.veranda
+Fra:120 Mem:174.53M (Peak 174.53M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.19
+Fra:120 Mem:174.53M (Peak 174.53M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.19.roof
+Fra:120 Mem:174.53M (Peak 174.53M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | L_xy.1.19.wall
+Fra:120 Mem:174.53M (Peak 174.53M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.0.bark
+Fra:120 Mem:174.53M (Peak 174.53M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.0.sunleaf
+Fra:120 Mem:176.34M (Peak 176.34M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.0.leaf
+Fra:120 Mem:177.18M (Peak 177.18M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.0.oldleaf
+Fra:120 Mem:177.54M (Peak 177.54M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.1.bark
+Fra:120 Mem:177.98M (Peak 177.98M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.1.sunleaf
+Fra:120 Mem:179.16M (Peak 179.16M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.1.leaf
+Fra:120 Mem:181.98M (Peak 181.98M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.1.oldleaf
+Fra:120 Mem:182.12M (Peak 182.12M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.2.bark
+Fra:120 Mem:182.56M (Peak 182.56M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.3.scull.teak
+Fra:120 Mem:182.50M (Peak 182.56M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.3.pin.teak
+Fra:120 Mem:182.67M (Peak 182.67M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.3.cane
+Fra:120 Mem:182.68M (Peak 182.68M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.3.teak
+Fra:120 Mem:182.60M (Peak 182.68M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.2.leaf
+Fra:120 Mem:184.12M (Peak 184.28M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.2.sunleaf
+Fra:120 Mem:184.71M (Peak 184.71M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.2.scull.teak
+Fra:120 Mem:184.72M (Peak 184.72M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.2.pin.teak
+Fra:120 Mem:184.73M (Peak 184.73M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.2.cane
+Fra:120 Mem:184.74M (Peak 184.74M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.2.teak
+Fra:120 Mem:186.03M (Peak 186.03M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.2.oldleaf
+Fra:120 Mem:186.16M (Peak 186.16M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.1.scull.teak
+Fra:120 Mem:186.17M (Peak 186.17M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.1.pin.teak
+Fra:120 Mem:185.98M (Peak 186.17M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.1.cane
+Fra:120 Mem:185.98M (Peak 186.17M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.1.teak
+Fra:120 Mem:186.18M (Peak 186.18M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.3.bark
+Fra:120 Mem:186.62M (Peak 186.62M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.3.oldleaf
+Fra:120 Mem:187.05M (Peak 187.05M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.3.sunleaf
+Fra:120 Mem:187.62M (Peak 187.62M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.elbow1.skin
+Fra:120 Mem:187.82M (Peak 187.82M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.arm1.skin
+Fra:120 Mem:187.86M (Peak 187.86M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.arm1.indigo
+Fra:120 Mem:187.89M (Peak 187.89M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.foot1.cane
+Fra:120 Mem:187.91M (Peak 187.91M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.foot1.skin
+Fra:120 Mem:187.92M (Peak 187.92M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.knee1.skin
+Fra:120 Mem:187.92M (Peak 187.92M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.knee1.indigo
+Fra:120 Mem:188.04M (Peak 188.04M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.hip1.indigo
+Fra:120 Mem:188.20M (Peak 188.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.elbow-1.skin
+Fra:120 Mem:188.21M (Peak 188.21M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.arm-1.skin
+Fra:120 Mem:188.21M (Peak 188.21M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.arm-1.indigo
+Fra:120 Mem:188.36M (Peak 188.36M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.foot-1.cane
+Fra:120 Mem:188.50M (Peak 188.50M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.foot-1.skin
+Fra:120 Mem:188.51M (Peak 188.51M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.knee-1.skin
+Fra:120 Mem:188.52M (Peak 188.52M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.knee-1.indigo
+Fra:120 Mem:188.59M (Peak 188.59M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.hip-1.indigo
+Fra:120 Mem:188.62M (Peak 188.62M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.head.teak
+Fra:120 Mem:188.83M (Peak 188.83M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.head.cane
+Fra:120 Mem:188.87M (Peak 188.87M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.head.iron
+Fra:120 Mem:188.89M (Peak 188.89M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.head.skin
+Fra:120 Mem:188.93M (Peak 188.93M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.trunk.iron
+Fra:120 Mem:188.94M (Peak 188.94M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.trunk.skin
+Fra:120 Mem:188.94M (Peak 188.94M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.rower.trunk.indigo
+Fra:120 Mem:189.27M (Peak 189.27M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.scull.teak
+Fra:120 Mem:189.28M (Peak 189.28M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.pin.teak
+Fra:120 Mem:189.29M (Peak 189.29M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.cane
+Fra:120 Mem:189.30M (Peak 189.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | vendors.0.teak
+Fra:120 Mem:189.70M (Peak 189.70M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | steamer_1.khaki
+Fra:120 Mem:189.71M (Peak 189.71M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.3.leaf
+Fra:120 Mem:189.86M (Peak 189.86M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | steamer_1.linen
+Fra:120 Mem:189.87M (Peak 189.87M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | steamer_1.teak
+Fra:120 Mem:191.90M (Peak 191.90M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.4.bark
+Fra:120 Mem:193.57M (Peak 193.57M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.4.leaf
+Fra:120 Mem:195.49M (Peak 195.49M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.4.sunleaf
+Fra:120 Mem:195.77M (Peak 195.77M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | steamer_1.iron
+Fra:120 Mem:198.80M (Peak 198.80M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_xy.4.oldleaf
+Fra:120 Mem:198.93M (Peak 198.93M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_B01.0.bark
+Fra:120 Mem:203.06M (Peak 203.06M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_B01.0.sunleaf
+Fra:120 Mem:206.53M (Peak 206.95M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.14.iron
+Fra:120 Mem:206.96M (Peak 206.96M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.14.linen
+Fra:120 Mem:206.97M (Peak 206.97M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.14.teak
+Fra:120 Mem:206.97M (Peak 206.97M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.13.iron
+Fra:120 Mem:207.02M (Peak 207.02M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.13.linen
+Fra:120 Mem:207.03M (Peak 207.03M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.13.teak
+Fra:120 Mem:207.03M (Peak 207.03M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.12.iron
+Fra:120 Mem:207.08M (Peak 207.08M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.12.linen
+Fra:120 Mem:207.08M (Peak 207.08M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.12.teak
+Fra:120 Mem:207.09M (Peak 207.09M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.11.iron
+Fra:120 Mem:207.13M (Peak 207.13M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.11.linen
+Fra:120 Mem:207.14M (Peak 207.14M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.11.teak
+Fra:120 Mem:207.14M (Peak 207.14M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.10.iron
+Fra:120 Mem:207.19M (Peak 207.19M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.10.linen
+Fra:120 Mem:207.20M (Peak 207.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.10.teak
+Fra:120 Mem:207.20M (Peak 207.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.9.iron
+Fra:120 Mem:207.25M (Peak 207.25M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.9.linen
+Fra:120 Mem:207.25M (Peak 207.25M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.9.teak
+Fra:120 Mem:207.25M (Peak 207.25M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.8.iron
+Fra:120 Mem:207.30M (Peak 207.30M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.8.linen
+Fra:120 Mem:207.31M (Peak 207.31M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.8.teak
+Fra:120 Mem:207.31M (Peak 207.31M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.7.iron
+Fra:120 Mem:207.36M (Peak 207.36M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.7.linen
+Fra:120 Mem:207.36M (Peak 207.36M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.7.teak
+Fra:120 Mem:207.37M (Peak 207.37M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.6.iron
+Fra:120 Mem:207.42M (Peak 207.42M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.6.linen
+Fra:120 Mem:207.42M (Peak 207.42M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.6.teak
+Fra:120 Mem:207.42M (Peak 207.42M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.5.iron
+Fra:120 Mem:207.47M (Peak 207.47M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.5.linen
+Fra:120 Mem:207.48M (Peak 207.48M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.5.teak
+Fra:120 Mem:207.48M (Peak 207.48M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.4.iron
+Fra:120 Mem:207.53M (Peak 207.53M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.4.linen
+Fra:120 Mem:207.53M (Peak 207.53M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.4.teak
+Fra:120 Mem:207.54M (Peak 207.54M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.3.iron
+Fra:120 Mem:207.59M (Peak 207.59M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.3.linen
+Fra:120 Mem:207.59M (Peak 207.59M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.3.teak
+Fra:120 Mem:207.59M (Peak 207.59M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.2.iron
+Fra:120 Mem:207.64M (Peak 207.64M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.2.linen
+Fra:120 Mem:207.65M (Peak 207.65M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.2.teak
+Fra:120 Mem:207.65M (Peak 207.65M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.1.iron
+Fra:120 Mem:207.70M (Peak 207.70M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.1.linen
+Fra:120 Mem:207.70M (Peak 207.70M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.1.teak
+Fra:120 Mem:207.71M (Peak 207.71M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.0.linen
+Fra:120 Mem:207.71M (Peak 207.71M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.0.0.teak
+Fra:120 Mem:207.71M (Peak 207.71M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.13.iron
+Fra:120 Mem:207.78M (Peak 207.78M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.13.linen
+Fra:120 Mem:207.79M (Peak 207.79M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.13.teak
+Fra:120 Mem:207.79M (Peak 207.79M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.12.iron
+Fra:120 Mem:207.85M (Peak 207.85M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.12.linen
+Fra:120 Mem:207.86M (Peak 207.86M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.12.teak
+Fra:120 Mem:207.86M (Peak 207.86M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.11.iron
+Fra:120 Mem:207.93M (Peak 207.93M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.11.linen
+Fra:120 Mem:207.93M (Peak 207.93M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.11.teak
+Fra:120 Mem:207.94M (Peak 207.94M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.10.iron
+Fra:120 Mem:208.00M (Peak 208.00M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.10.linen
+Fra:120 Mem:208.01M (Peak 208.01M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.10.teak
+Fra:120 Mem:208.01M (Peak 208.01M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.9.iron
+Fra:120 Mem:208.08M (Peak 208.08M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.9.linen
+Fra:120 Mem:208.08M (Peak 208.08M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.9.teak
+Fra:120 Mem:208.09M (Peak 208.09M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.8.iron
+Fra:120 Mem:208.15M (Peak 208.15M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.8.linen
+Fra:120 Mem:208.16M (Peak 208.16M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.8.teak
+Fra:120 Mem:208.16M (Peak 208.16M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.7.iron
+Fra:120 Mem:208.22M (Peak 208.22M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.7.linen
+Fra:120 Mem:208.78M (Peak 208.78M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.7.teak
+Fra:120 Mem:208.78M (Peak 208.78M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.6.iron
+Fra:120 Mem:208.84M (Peak 208.84M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.6.linen
+Fra:120 Mem:208.85M (Peak 208.85M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.6.teak
+Fra:120 Mem:208.85M (Peak 208.85M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.5.iron
+Fra:120 Mem:208.92M (Peak 208.92M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.5.linen
+Fra:120 Mem:208.92M (Peak 208.92M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.5.teak
+Fra:120 Mem:208.93M (Peak 208.93M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.4.iron
+Fra:120 Mem:209.06M (Peak 209.06M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.4.linen
+Fra:120 Mem:209.48M (Peak 209.48M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.4.teak
+Fra:120 Mem:209.48M (Peak 209.48M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.3.iron
+Fra:120 Mem:209.54M (Peak 209.54M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.3.linen
+Fra:120 Mem:209.55M (Peak 209.55M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.3.teak
+Fra:120 Mem:209.55M (Peak 209.55M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.2.iron
+Fra:120 Mem:210.16M (Peak 210.16M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.2.linen
+Fra:120 Mem:210.17M (Peak 210.17M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.2.teak
+Fra:120 Mem:210.17M (Peak 210.17M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.1.iron
+Fra:120 Mem:210.23M (Peak 210.23M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.1.linen
+Fra:120 Mem:210.24M (Peak 210.24M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.1.teak
+Fra:120 Mem:210.25M (Peak 210.25M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.0.linen
+Fra:120 Mem:210.25M (Peak 210.25M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | pole_xy.1.0.teak
+Fra:120 Mem:210.26M (Peak 210.26M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | palm_B02.0.frond
+Fra:120 Mem:210.00M (Peak 210.26M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | palm_B02.0.bark
+Fra:120 Mem:210.38M (Peak 210.38M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | T_B01.0.leaf
+Fra:120 Mem:213.26M (Peak 213.26M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | palm_B01.0.frond
+Fra:120 Mem:213.46M (Peak 213.46M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | palm_B01.0.bark
+Fra:120 Mem:218.78M (Peak 219.87M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:120 Mem:218.78M (Peak 219.87M) | Time:00:00.17 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Feather
+Fra:120 Mem:218.85M (Peak 219.87M) | Time:00:00.18 | Mem:0.06M, Peak:0.06M | Scene, ViewLayer | Waiting for render to start
+Fra:120 Mem:218.86M (Peak 219.87M) | Time:00:00.18 | Mem:0.06M, Peak:0.06M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:120 Mem:218.86M (Peak 219.87M) | Time:00:00.18 | Mem:0.06M, Peak:0.06M | Scene, ViewLayer | Updating Scene
+Fra:120 Mem:218.86M (Peak 219.87M) | Time:00:00.18 | Mem:0.06M, Peak:0.06M | Scene, ViewLayer | Updating Shaders
+Fra:120 Mem:218.99M (Peak 219.87M) | Time:00:00.18 | Mem:0.11M, Peak:0.11M | Scene, ViewLayer | Updating Procedurals
+Fra:120 Mem:218.99M (Peak 219.87M) | Time:00:00.18 | Mem:0.11M, Peak:0.11M | Scene, ViewLayer | Updating Background
+Fra:120 Mem:218.99M (Peak 219.87M) | Time:00:00.18 | Mem:0.11M, Peak:0.11M | Scene, ViewLayer | Updating Camera
+Fra:120 Mem:218.99M (Peak 219.87M) | Time:00:00.18 | Mem:0.11M, Peak:0.11M | Scene, ViewLayer | Updating Meshes Flags
+Fra:120 Mem:218.99M (Peak 219.87M) | Time:00:00.18 | Mem:0.11M, Peak:0.11M | Scene, ViewLayer | Updating Objects
+Fra:120 Mem:218.99M (Peak 219.87M) | Time:00:00.18 | Mem:0.11M, Peak:0.11M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:120 Mem:219.14M (Peak 219.87M) | Time:00:00.18 | Mem:0.39M, Peak:0.39M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:120 Mem:219.14M (Peak 219.87M) | Time:00:00.18 | Mem:0.39M, Peak:0.39M | Scene, ViewLayer | Updating Particle Systems
+Fra:120 Mem:219.14M (Peak 219.87M) | Time:00:00.18 | Mem:0.39M, Peak:0.39M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:120 Mem:219.14M (Peak 219.87M) | Time:00:00.18 | Mem:0.39M, Peak:0.39M | Scene, ViewLayer | Updating Meshes
+Fra:120 Mem:225.93M (Peak 225.93M) | Time:00:00.19 | Mem:0.39M, Peak:0.39M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:120 Mem:234.36M (Peak 234.36M) | Time:00:00.19 | Mem:0.49M, Peak:0.49M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.19 | Mem:8.48M, Peak:8.48M | Scene, ViewLayer | Updating Geometry BVH vendors.3.scull.teak 59/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.19 | Mem:8.48M, Peak:8.48M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.0.sunleaf 2/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.19 | Mem:8.48M, Peak:8.48M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.0.bark 1/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.19 | Mem:8.62M, Peak:8.62M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.0.bark 1/59 | Building BVH 0%
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.19 | Mem:9.15M, Peak:9.16M | Scene, ViewLayer | Updating Geometry BVH vendors.3.pin.teak 58/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.19 | Mem:9.17M, Peak:9.17M | Scene, ViewLayer | Updating Geometry BVH vendors.3.cane 57/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.19 | Mem:9.18M, Peak:9.18M | Scene, ViewLayer | Updating Geometry BVH vendors.3.teak 56/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:9.89M, Peak:10.09M | Scene, ViewLayer | Updating Geometry BVH vendors.2.scull.teak 55/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:9.90M, Peak:10.09M | Scene, ViewLayer | Updating Geometry BVH vendors.2.pin.teak 54/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:9.97M, Peak:10.09M | Scene, ViewLayer | Updating Geometry BVH vendors.2.cane 53/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:9.98M, Peak:10.09M | Scene, ViewLayer | Updating Geometry BVH vendors.2.teak 52/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:11.03M, Peak:11.03M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.0.oldleaf 4/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:11.01M, Peak:11.17M | Scene, ViewLayer | Updating Geometry BVH vendors.1.scull.teak 51/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:11.04M, Peak:11.17M | Scene, ViewLayer | Updating Geometry BVH vendors.1.pin.teak 50/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:11.05M, Peak:11.17M | Scene, ViewLayer | Updating Geometry BVH vendors.1.cane 49/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:11.06M, Peak:11.17M | Scene, ViewLayer | Updating Geometry BVH vendors.1.teak 48/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:11.32M, Peak:11.32M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.1.bark 5/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:11.46M, Peak:11.90M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.0.leaf 3/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:11.73M, Peak:11.90M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.1.sunleaf 6/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:12.49M, Peak:12.63M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.1.leaf 7/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:13.14M, Peak:13.40M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.1.oldleaf 8/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:14.10M, Peak:14.35M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.2.bark 9/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:14.65M, Peak:14.80M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.elbow1.skin 47/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:14.66M, Peak:14.80M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.arm1.skin 46/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:14.66M, Peak:14.80M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.arm1.indigo 45/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:14.76M, Peak:14.80M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.foot1.cane 44/59 | Building BVH
+Fra:120 Mem:234.02M (Peak 234.36M) | Time:00:00.20 | Mem:14.78M, Peak:14.80M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.foot1.skin 43/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.20 | Mem:14.79M, Peak:14.80M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.knee1.skin 42/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.20 | Mem:14.79M, Peak:14.80M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.knee1.indigo 41/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.20 | Mem:14.83M, Peak:14.85M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.hip1.indigo 40/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.20 | Mem:14.92M, Peak:14.93M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.elbow-1.skin 39/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.20 | Mem:14.93M, Peak:14.94M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.arm-1.skin 38/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.20 | Mem:14.99M, Peak:14.99M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.arm-1.indigo 37/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.20 | Mem:15.03M, Peak:15.05M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.foot-1.cane 36/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.20 | Mem:15.05M, Peak:15.05M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.foot-1.skin 35/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.20 | Mem:15.11M, Peak:15.12M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.knee-1.skin 34/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.20 | Mem:15.12M, Peak:15.12M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.knee-1.indigo 33/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.20 | Mem:15.21M, Peak:15.23M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.hip-1.indigo 32/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.20 | Mem:15.24M, Peak:15.26M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.head.teak 31/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:15.34M, Peak:15.36M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.head.cane 30/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:15.44M, Peak:15.46M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.head.iron 29/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:15.46M, Peak:15.47M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.head.skin 28/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:15.57M, Peak:15.59M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.trunk.iron 27/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:15.63M, Peak:15.63M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.trunk.skin 26/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:15.63M, Peak:15.63M | Scene, ViewLayer | Updating Geometry BVH vendors.0.rower.trunk.indigo 25/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:15.79M, Peak:15.84M | Scene, ViewLayer | Updating Geometry BVH vendors.0.scull.teak 24/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:15.80M, Peak:15.84M | Scene, ViewLayer | Updating Geometry BVH vendors.0.pin.teak 23/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:15.87M, Peak:15.88M | Scene, ViewLayer | Updating Geometry BVH vendors.0.cane 22/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:15.88M, Peak:15.89M | Scene, ViewLayer | Updating Geometry BVH vendors.0.teak 21/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:15.62M, Peak:16.15M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.2.leaf 10/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:16.31M, Peak:16.31M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.2.sunleaf 11/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:16.03M, Peak:16.55M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.2.oldleaf 12/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:16.21M, Peak:16.55M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.3.bark 13/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:17.08M, Peak:17.34M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.3.oldleaf 14/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:17.90M, Peak:17.90M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.3.sunleaf 15/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:17.70M, Peak:18.21M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.4.bark 17/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:17.70M, Peak:18.21M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.3.leaf 16/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:18.82M, Peak:18.93M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.4.leaf 18/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:20.64M, Peak:20.78M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.4.sunleaf 19/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.21 | Mem:20.78M, Peak:20.78M | Scene, ViewLayer | Updating Geometry BVH Stock.T_xy.4.oldleaf 20/59 | Building BVH
+Fra:120 Mem:234.03M (Peak 234.36M) | Time:00:00.22 | Mem:20.58M, Peak:20.97M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:120 Mem:234.04M (Peak 234.36M) | Time:00:00.22 | Mem:20.58M, Peak:20.97M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:120 Mem:234.04M (Peak 234.36M) | Time:00:00.25 | Mem:37.46M, Peak:45.40M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:120 Mem:234.04M (Peak 234.36M) | Time:00:00.25 | Mem:37.46M, Peak:45.40M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:120 Mem:256.12M (Peak 256.12M) | Time:00:00.26 | Mem:37.46M, Peak:45.40M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:120 Mem:256.12M (Peak 256.12M) | Time:00:00.26 | Mem:59.54M, Peak:59.54M | Scene, ViewLayer | Updating Objects Flags
+Fra:120 Mem:256.12M (Peak 256.12M) | Time:00:00.26 | Mem:59.55M, Peak:59.55M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:120 Mem:256.12M (Peak 256.12M) | Time:00:00.26 | Mem:59.56M, Peak:59.56M | Scene, ViewLayer | Updating Images
+Fra:120 Mem:256.12M (Peak 256.12M) | Time:00:00.26 | Mem:59.56M, Peak:59.56M | Scene, ViewLayer | Updating Images | Loading sky_nishita
+Fra:120 Mem:257.12M (Peak 257.12M) | Time:00:00.37 | Mem:60.56M, Peak:60.56M | Scene, ViewLayer | Updating Camera Volume
+Fra:120 Mem:257.12M (Peak 257.12M) | Time:00:00.37 | Mem:60.56M, Peak:60.56M | Scene, ViewLayer | Updating Lookup Tables
+Fra:120 Mem:257.12M (Peak 257.12M) | Time:00:00.37 | Mem:60.64M, Peak:60.64M | Scene, ViewLayer | Updating Lights
+Fra:120 Mem:257.12M (Peak 257.12M) | Time:00:00.37 | Mem:60.64M, Peak:60.64M | Scene, ViewLayer | Updating Lights | Importance map
+Fra:120 Mem:321.15M (Peak 609.12M) | Time:00:01.39 | Mem:124.68M, Peak:284.65M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:120 Mem:321.16M (Peak 609.12M) | Time:00:01.40 | Mem:124.69M, Peak:284.65M | Scene, ViewLayer | Updating Integrator
+Fra:120 Mem:321.16M (Peak 609.12M) | Time:00:01.40 | Mem:124.69M, Peak:284.65M | Scene, ViewLayer | Updating Film
+Fra:120 Mem:321.17M (Peak 609.12M) | Time:00:01.40 | Mem:124.61M, Peak:284.65M | Scene, ViewLayer | Updating Lookup Tables
+Fra:120 Mem:321.17M (Peak 609.12M) | Time:00:01.40 | Mem:124.70M, Peak:284.65M | Scene, ViewLayer | Updating Baking
+Fra:120 Mem:321.17M (Peak 609.12M) | Time:00:01.40 | Mem:124.70M, Peak:284.65M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:120 Mem:321.19M (Peak 609.12M) | Time:00:01.40 | Mem:124.70M, Peak:284.65M | Scene, ViewLayer | Sample 0/64
+Fra:120 Mem:455.67M (Peak 609.12M) | Time:00:04.60 | Remaining:03:21.94 | Mem:259.17M, Peak:284.65M | Scene, ViewLayer | Sample 1/64
+Fra:120 Mem:455.67M (Peak 609.12M) | Time:00:29.25 | Remaining:02:50.23 | Mem:259.17M, Peak:284.65M | Scene, ViewLayer | Sample 9/64
+Fra:120 Mem:455.67M (Peak 609.12M) | Time:00:53.95 | Remaining:02:25.29 | Mem:259.17M, Peak:284.65M | Scene, ViewLayer | Sample 17/64
+Fra:120 Mem:455.67M (Peak 609.12M) | Time:01:17.72 | Remaining:01:59.06 | Mem:259.17M, Peak:284.65M | Scene, ViewLayer | Sample 25/64
+Traceback (most recent call last):
+  File "/workspace/gzw-1932/scripts/t7a_samples.py", line 269, in <module>
+    render(label)
+  File "/workspace/gzw-1932/scripts/t7a_samples.py", line 70, in render
+    execute(q["region"], requests, p, 14400)
+  File "/workspace/gzw-1932/scripts/plan_render.py", line 101, in execute
+    subprocess.run(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['blender', '-b', 'build/xiying_1932.blend', '-t', '4', '--python-exit-code', '1', '-P', 'scripts/farm_frames.py', '--', 'out/T7A/raw/xiying.json']' died with <Signals.SIGTERM: 15>.
+
+========================================================================
+修复后资产库和摇橹复验
+Log SHA-256 47eafee7b4aa1d33625afab80bf9c99dcac80c8aa2fca192a11027db614b64a3
+PASS wheel Pull 1.1 144
+PASS specimen Pull bd4e55cdd41755da5a3165953ea165d6da9ebe4b69bdf38c88d8bbcdfe751040
+PASS specimen Walk c438f899f00733896c74776ecbc8223b4004229983386eff39a7e1bbde9f0176
+PASS specimen Carry 377b7f7e7be4f4b2e7c7bad2e1bb1e4f7f4db35e3f8eac804b7a12befd49c7b4
+PASS specimen Uniform 534d994bc54ebf8679bb0e1bc23e44e296a307cfda66891cdd737bc5662463a7
+PASS wheel Handcart 0.9 144
+PASS specimen Handcart 790911c35b0817c3ccefe9e8ad730263abc39ef8f36b9e7efa5cf5860a58d425
+PASS wheel Ox 1.6 144
+PASS specimen Ox c789c4a80bfed629a5c9307d1e10c88e734034bfe3a37990fe69e28c38364267
+PASS wheel S04a 0.96 288
+PASS specimen S04a 2b1bcf998bf29878c919eef4818390f3a8c88aea25decdc39a0e860725d6906f
+PASS specimen Sampan 7752549d7c0c928e888ee401efd52ec2c05c9889c882ddde5848325d5c7309ff
+PASS specimen Junk c85902fe4bfc4cb1bee6772dcdaf6ead14d0de2d6b3d2bb0680545fc20df3d8d
+PASS specimen Steamer 590534b6e390f8be247d51ed603846ec5c0023bd9636d99f7bea8eef025aaf77
+PASS specimen Terminalia 00f73df4daa18fcc7883a58a7108793ea3e96d4e2937997e6933c33f7011a003
+PASS specimen Banyan 3f37d26d3e85a323ad6809e622a3bd22a1e1abe855c39e36877bba219841eb56
+PASS specimen Garden 527c6694b15e357669f26c9d3cf6de19ba484e2e36670bf9833cca9a170e5c67
+PASS isolated crowd plan S05 8
+PASS isolated crowd plan S07 12
+PASS rejected extra bus, wrong region, long skiff, extra sail, role, action and nearshore steamer
+SCULL PASS 5 m poses 73 max grip mm 0.62989 tip x range (-0.528, 0.528)
+SCULL PASS 7 m poses 73 max grip mm 0.62966 tip x range (-0.528, 0.528)
+SCULL PASS 6 m poses 73 max grip mm 0.63011 tip x range (-0.528, 0.528)
+SCULL rejected paired side oars frame 9
+SCULL rejected one operator frame 9
+SCULL rejected stern pin frame 9.5
+SCULL rejected pivot slip frame 9.5
+SCULL rejected grip slip frame 9.5
+SCULL rejected body phase frame 9.5
+SCULL rejected deck contact frame 9.5
+SCULL rejected boatman penetration frame 9.5
+SCULL rejected frozen torso frame 9
+SCULL rejected scull penetration frame 9
+SCULL rejected feather phase frame 4.5
+SCULL rejected sweep phase frame 4.5
+SCULL rejected missing scull frame 9
+PASS library and poses
+Blender 4.3.2
+
+Blender quit
+
+========================================================================
+base-xiying
+Log SHA-256 241daf1c10222fc2841049a044c1dbd29f2234c892571bcd12e249c878ada8aa
+BUILT xiying 1917 6079774 e9f545561c158bacb296f4291d7f26cc9f955d39db1011b3f23b636624d9a877 15.834
+BUILD_PEAK_KIB xiying 411192
+
+========================================================================
+main-xiying
+Log SHA-256 9ceff35abf7e2ce08f79f5b6bfb39ec7e610ce86c9abf956e7361664d024862e
+BUILT xiying 1917 7033462 e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae 11.669
+BUILD_PEAK_KIB xiying 449988
+
+========================================================================
+base-chikan
+Log SHA-256 fd1ffb09ef66f0c5b28de531d39bbf820cd27a9212bdb0c5c82973e36a62691d
+BUILT chikan 2520 1475840 37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217 18.88
+BUILD_PEAK_KIB chikan 500720
+
+========================================================================
+main-chikan
+Log SHA-256 38e97b182837244a566bb537cef480672b04a5dc266e07629a5d0ce430e3c502
+BUILT chikan 2520 1778244 91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65 17.779
+BUILD_PEAK_KIB chikan 532068
+
+========================================================================
+base-xichi_road
+Log SHA-256 944fee36987558b676837ff7730ddbbc9c576ca7caeb1732fad80d05315a5815
+BUILT xichi_road 266 1347754 2f7f4086ec7563dbfcd1640f847db21547502f42b7220b8757fd30070fa7c0a6 2.08
+BUILD_PEAK_KIB xichi_road 299180
+
+========================================================================
+main-xichi_road
+Log SHA-256 a8bf9b9d6183977efc20c951909f2fe73d16da92ba2b89644afe339e9f21f953
+BUILT xichi_road 267 1388830 0aa9e8231c92b9aa5422c141de377b87e675f1b6b1c4067f5c656b65c4626175 2.109
+BUILD_PEAK_KIB xichi_road 305940
+
+========================================================================
+blender -b --factory-startup -t 4 --python-exit-code 1 -P tests_blender/run_all.py -- --year 1932 · exit 0
+Log SHA-256 2e7937c634c70b639f08e5c00eb55d7622e43a4bac998574cf8ebd1cd5e7206b
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+Info: Saved "xiying.blend"
+PASS widths xiying {'R01': 12, 'R02': 9, 'R02x': 8, 'R02y': 8}
+PASS elevations 3/3.5/4 m, shore 3, mud 0.5..0, sea 0, open drains and landmark envelopes
+PASS B01 E08 footprint 30 21 eave 11.4 tower/roof 15.75
+PASS B02 E09 footprint 22 16 eave 9.2 tower/roof 11
+PASS B03 E10 footprint 12 42 eave 5.5 tower/roof 7
+PASS B05 E12 footprint 38 16 eave 10 tower/roof 16
+PASS B06 E12 footprint 18 14 eave 13.5 tower/roof 14
+PASS walls, B05f fence, 50% verandas, LOD boundaries
+JOINT B01 80 samples 0 duplicate 0 missing
+JOINT B02 96 samples 0 duplicate 0 missing
+JOINT B06 96 samples 0 duplicate 0 missing
+PASS joint inspection single exterior surfaces
+PASS rejected missing source and 2% footprint drift on each of five landmarks
+NDC S02 {'front': (0.6224459, 0.4525941), 'corner': (0.1624135, 0.5066733), 'tip': (0.7589922, 0.7386239), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'first_hits': {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 110, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28, 'S02.actor0.head.cane': 3, 'S02.actor0.head.skin': 1}, 'rays': 200, 'treads': 110, 'risers': 21, 'rail': 30, 'blocked': 39, 'external_fraction': 0.195, 'non_step_fraction': 0.345, 'non_tread_fraction': 0.45}
+HOLD 17 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 18 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 19 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 20 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 21 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 22 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 23 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+NDC S03c {'spires': [(0.4197099, 0.598123), (0.5802901, 0.598123)], 'hits': ['B05.spire-1.E', 'B05.spire1.E']}
+PASS composition limits, 23 rejection cases including original S02 clock occlusion
+PASS trees 194 tallest 13.958077265421549 linked terminalia 5 old leaves 0.05035999486261267 wood poles 29
+PASS swept paths S02 4 minimum camera clearance 25.451 m
+PASS swept paths S03a 2 minimum camera clearance 22.602 m
+PASS swept paths S03b 2 minimum camera clearance 22.417 m
+PASS swept paths S03c 4 minimum camera clearance 17.344 m
+PASS puller 28 poses, max grip error m 0.013868356573622157
+PASS synchronized wheel intervals 1152 rejected wall penetration, wrong diameter and 5% wheel slip
+PASS sky, mist, material modes, evidence, perspective key heights and QA xiying
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+PASS repeat + reload xiying e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae 1917 7033462 17.046
+U R09 ['dims', 'location'] {'width': 6, 'centerline': [[0, -300], [0, 0], [0, 300]], 'bend': '直线接缓弯'}
+U fields ['form', 'dims', 'color', 'location'] {'ridges': '同向', 'horizon': '低平无山峰'}
+U village ['form', 'dims', 'color', 'location'] {'roof': '低矮瓦屋群', 'height': 5}
+U kiln ['form', 'dims', 'color', 'location'] {'height': 8, 'chimney': True}
+U pond ['form', 'dims', 'color', 'location'] {}
+U rural_banyan ['form', 'dims', 'color', 'location'] {'height': 12}
+U rural_shrub ['form', 'dims', 'color', 'location'] {'height': 1}
+U bus ['form', 'dims', 'color', 'location'] {'dust': '淡尘'}
+U ox ['dims', 'color', 'location'] {'speed': 0.9}
+Info: Saved "xichi_road.blend"
+PASS widths xichi_road {'R09': 6}
+PASS field 0 m, pond -0.18 m, road centreline 600.0000146089621
+PASS sky, mist, material modes, evidence, perspective key heights and QA xichi_road
+U R09 ['dims', 'location'] {'width': 6, 'centerline': [[0, -300], [0, 0], [0, 300]], 'bend': '直线接缓弯'}
+U fields ['form', 'dims', 'color', 'location'] {'ridges': '同向', 'horizon': '低平无山峰'}
+U village ['form', 'dims', 'color', 'location'] {'roof': '低矮瓦屋群', 'height': 5}
+U kiln ['form', 'dims', 'color', 'location'] {'height': 8, 'chimney': True}
+U pond ['form', 'dims', 'color', 'location'] {}
+U rural_banyan ['form', 'dims', 'color', 'location'] {'height': 12}
+U rural_shrub ['form', 'dims', 'color', 'location'] {'height': 1}
+U bus ['form', 'dims', 'color', 'location'] {'dust': '淡尘'}
+U ox ['dims', 'color', 'location'] {'speed': 0.9}
+PASS repeat + reload xichi_road 0aa9e8231c92b9aa5422c141de377b87e675f1b6b1c4067f5c656b65c4626175 267 1388830 2.543
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. D speculative placement, six entrances and four branches.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color', 'location'] {'centerline': [[-42.25, -120], [-42.25, 0], [-42.25, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color', 'location'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+Info: Saved "chikan.blend"
+PASS widths chikan {'R06': 8, 'R_dz': 7, 'R08.ns.0': 8, 'R08.ns.1': 8, 'R08.ns.2': 8, 'R08.ns.3': 8, 'R08.ns.4': 8, 'R08.ew.0': 8, 'R08.ew.1': 8, 'R08.ew.2': 8, 'R08.ew.3': 8, 'R08.ew.5': 8, 'R08.ew.6': 8, 'R08.ew.7': 8, 'R08.ew.8': 8}
+PASS terrace 5/0 m, P04/P05 36 steps, B08, R05 401 sections 3.3934364318847656 4.599613189697266
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS exact historical projection comparison {'SH.1.02': 'pier_U0', 'SH.1.09': 'pier_U2', 'SH.1.12': 'pier_U3', 'SH.1.37': 'pier_U6'}
+pier_U0 y -107 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U1 y -89 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U2 y -71 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U3 y -59 1331 step rays, 0 obstructions through +2.10, R06 joined
+P05 y -46 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U4 y -24.5 1331 step rays, 0 obstructions through +2.10, R06 joined
+P04 y 0 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U5 y 29 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U6 y 47 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U7 y 65 1331 step rays, 0 obstructions through +2.10, R06 joined
+PASS upper headroom all direct/branch faces 42588
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS 84 inside, width 4.225 4.76666 joint 0.1999969482421875 min gap 0.15 rear to bank 2.47161 red 8.89499282836914
+PASS 6 direct + 4 branches, 14 x 891 surface probes, 10 to R06
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 14.766000747680664, 'T_ck.2': 15.003999710083008}
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+D P04 fixed 0 /243 actual step overhead contacts []
+D P04 tree 0 /243 actual step overhead contacts []
+D P05 fixed 0 /243 actual step overhead contacts []
+D P05 tree 0 /243 actual step overhead contacts []
+PASS banyan 9 meshes vs 1185 evaluated meshes, paths clear
+PASS T4_REQUIRED D geometry: 84 shops, six direct and four branch routes
+REJECT D layout C T4D unauthorized layout
+REJECT D isolated trial T4D unauthorized layout
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D deleted branch missing or extra connector
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D disconnected endpoint changed connector transform
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D missing pavement missing pavement
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D invented location grade grade
+pier_U0 y -107 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U1 y -89 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U2 y -71 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U3 y -59 1331 step rays, 0 obstructions through +2.10, R06 joined
+P05 y -46 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U4 y -24.5 1331 step rays, 0 obstructions through +2.10, R06 joined
+P04 y 0 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U5 y 29 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U6 y 47 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U7 y 65 1331 step rays, 0 obstructions through +2.10, R06 joined
+REJECT D blocked branch ('D.branch0', Vector((-26.25439453125, -100.46154022216797, 5.00600004196167)))
+REJECT D known projection cannot excuse bank crossing bank
+REJECT D known projection cannot excuse overrun outside
+PASS no mutation persisted
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS H05 ten dry stairways, no arcade or channel across flights
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 14.766000747680664, 'T_ck.2': 15.003999710083008}
+PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+PASS S05 8 actors, swept clearance 2.762226992376016 camera min 6.560264112750585
+PASS S07 12 actors, swept clearance 0.19000000000000006 camera min 8.022468448052631
+PASS moving rickshaw 1248 wheel intervals and stationary handcart
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS rejected trim, open corner, shifted well, narrow P04, low P05, high tower, hidden marker, narrow R05 and water
+P04 projection S05 575 (0.4999999701976776, 0.37536075711250305, 17.75)
+P04 projection S06 0 (0.4999999701976776, 0.26647457480430603, 38.25)
+P04 projection S06 624 (0.4999999701976776, -0.061595454812049866, 9.75)
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+S07 hold 312 frames 137 at 477 200 198
+PASS Chikan geometry, composition and rejection checks
+S05 end (0.4999999701976776, 0.376139760017395, 17.75) 25 /25
+S06 0 (-42.25, 0.0, 6.599999904632568) (0.4999999701976776, 0.31166139245033264, 38.25)
+S06 288 (-26.0, 0.0, 6.599999904632568) (0.4999999701976776, 0.17254763841629028, 22.0)
+S06 624 (-13.75, 0.0, 4.099999904632568) (0.4999999701976776, 0.11567582935094833, 9.75)
+S06 959 (-2.03125, 0.0, 1.600000023841858) (0.4999999701976776, 0.6474897265434265, -1.9687498807907104)
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+Supplement B08.dial.E ['B08.arcade.E', 'B08.arcade.E', 'B08.arcade.E', 'B08.moulding', 'B08'] 0 /5
+Supplement B08.dial ['B08.arcade.E', 'B08', 'B08.spandrels.E', 'B08.spandrels.E', 'B08.arcade.E'] 0 /5
+Supplement B08.dial.N ['B08.arcade.E', 'B08.arcade.E', 'B08.walllime.E', 'B08.arcade.E', 'B08.arcade.E'] 0 /5
+Supplement B08.dial.W ['B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.recess.E'] 0 /5
+S07 hold 312 frames 137 at 477 200 198
+PASS S07 hold min 137 477 end 198
+S05 576 wall frames 0 near radius 0.12425880332791002 swept static margin 1.3970391284712855 sampled mobile margin 6.221124945011432 max step 0.056819915645432255
+S06 960 wall frames 0 near radius 0.12425880332791002 swept static margin 0.8883950245389024 sampled mobile margin None max step 0.1435953896748527
+S07 624 wall frames 0 near radius 0.1340192835896804 swept static margin 0.6647595405246749 sampled mobile margin 7.638922494260311 max step 0.06502457911118367
+S07 623 ((0.6686992645263672, 0.4444023370742798), (0.5060014128684998, 1.0151787996292114), (0.07409119606018066, 0.11622165888547897), 117, -0.025363564491271973, 'B08.floor', 'B08.tower')
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+PASS original S07 rejected, chosen S07 accepted
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS S05 576 frames, minimum lateral/overhead margin 0.3292045593261719 vehicle pair BVH checks 0
+PASS S07 624 frames, minimum lateral/overhead margin 0.40735622406005856 vehicle pair BVH checks 54
+PASS sky, mist, material modes, evidence, perspective key heights and QA chikan
+REJECT SH.1.00 scale (0.999, 1, 1) depth
+REJECT SH.1.00 scale (1, 0.8, 1) width
+REJECT SH.1.00 scale (1, 1.1, 1) width
+REJECT SH.1.00 location (-39, -119, 0) outside
+REJECT SH.1.00 hide_render True hidden
+REJECT SH.1.00.roof hide_viewport True hidden
+REJECT SH.1.00.roof location (-35, -117.4, 0) bank
+REJECT SH.1.00 form A grade
+REJECT SH.1.00 location_grade A grade
+REJECT 5 mm joint joint
+REJECT well on P05 blocked
+REJECT deleted pier lost stair
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. D speculative placement, six entrances and four branches.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color', 'location'] {'centerline': [[-42.25, -120], [-42.25, 0], [-42.25, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color', 'location'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+PASS repeat + reload chikan 7f2300446633aba01ba3fa4eb2974372ee9c96e46b65d2f935da63125b2cd539 2520 1759092 22.719
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+PASS tide changes physical mesh and digest
+VARIANT B01 {'bays_front': 3, 'veranda_support': '券'} 94 231816 edd21c64e643ef3cdf67b9f5af5885be7c2608dabbe43bf5f3ed4f6fd34b5c9f
+VARIANT B01 {'bays_front': 3, 'veranda_support': '方柱'} 94 211464 d9c81feabcd1cc8ae748937dc0ca85f04437162ee6735c7b812229de650c831f
+VARIANT B01 {'bays_front': 5, 'veranda_support': '券'} 105 250420 4cdb2f90230b2f2a9731b71329c09d1c47735f50b4966d95bb94b5897340fb69
+VARIANT B01 {'bays_front': 5, 'veranda_support': '方柱'} 105 224980 ec101bbd37a5284db577e02f10a3466e4e211a4a1e71b3f12c9662d2c6368988
+VARIANT B01 {'bays_front': 7, 'veranda_support': '券'} 115 266408 ba39a234ee6772ac72881c3b7462f108e7b2a00bedc6aa2fc817449c88d02318
+VARIANT B01 {'bays_front': 7, 'veranda_support': '方柱'} 115 235880 5d398982794fab44ec55991455850f3d76a9862af69c5993a670b50fe1b3e4b6
+VARIANT B01 {'bays_front': 9, 'veranda_support': '券'} 125 280256 15962c03bf6e00abf6c946715ff5d04d7ef72487e3e37dd0460db5c7051e79ae
+VARIANT B01 {'bays_front': 9, 'veranda_support': '方柱'} 125 244640 f3e502bbaed585c4641b160342cbfb589b2a9bf473c2ade29504141f712edeb2
+VARIANT B01 {'bays_front': 11, 'veranda_support': '券'} 135 289396 d41083362e6f5b4d01ef06910f987cc321a99073d1f2318526ae6b34c5a5ead8
+VARIANT B01 {'bays_front': 11, 'veranda_support': '方柱'} 135 248692 ee789cbd11c6a266e7365eebb11779ea6aa6ff40ab817c37f7d855f12350223b
+VARIANT B03 {'floors': 1} 60 84392 0999c676888001ffe428d10b37042821a2f69aaca3fd3c6306365f6f1a8e2de5
+VARIANT B03 {'floors': 2} 89 154292 0f99971c70d6e01a89f8db6aa58736188ff7983ff92bdb9c5e40cc77c30239f8
+PASS 12 distinct geometry variants, 4 invalid specimens rejected; original project unchanged
+PASS wheel Pull 1.1 144
+PASS specimen Pull bd4e55cdd41755da5a3165953ea165d6da9ebe4b69bdf38c88d8bbcdfe751040
+PASS specimen Walk c438f899f00733896c74776ecbc8223b4004229983386eff39a7e1bbde9f0176
+PASS specimen Carry 377b7f7e7be4f4b2e7c7bad2e1bb1e4f7f4db35e3f8eac804b7a12befd49c7b4
+PASS specimen Uniform 534d994bc54ebf8679bb0e1bc23e44e296a307cfda66891cdd737bc5662463a7
+PASS wheel Handcart 0.9 144
+PASS specimen Handcart 790911c35b0817c3ccefe9e8ad730263abc39ef8f36b9e7efa5cf5860a58d425
+PASS wheel Ox 1.6 144
+PASS specimen Ox c789c4a80bfed629a5c9307d1e10c88e734034bfe3a37990fe69e28c38364267
+PASS wheel S04a 0.96 288
+PASS specimen S04a 2b1bcf998bf29878c919eef4818390f3a8c88aea25decdc39a0e860725d6906f
+PASS specimen Sampan 7752549d7c0c928e888ee401efd52ec2c05c9889c882ddde5848325d5c7309ff
+PASS specimen Junk c85902fe4bfc4cb1bee6772dcdaf6ead14d0de2d6b3d2bb0680545fc20df3d8d
+PASS specimen Steamer 590534b6e390f8be247d51ed603846ec5c0023bd9636d99f7bea8eef025aaf77
+PASS specimen Terminalia 00f73df4daa18fcc7883a58a7108793ea3e96d4e2937997e6933c33f7011a003
+PASS specimen Banyan 3f37d26d3e85a323ad6809e622a3bd22a1e1abe855c39e36877bba219841eb56
+PASS specimen Garden 527c6694b15e357669f26c9d3cf6de19ba484e2e36670bf9833cca9a170e5c67
+PASS isolated crowd plan S05 8
+PASS isolated crowd plan S07 12
+PASS rejected extra bus, wrong region, long skiff, extra sail, role, action and nearshore steamer
+SCULL PASS 5 m poses 73 max grip mm 0.62989 tip x range (-0.528, 0.528)
+SCULL PASS 7 m poses 73 max grip mm 0.62966 tip x range (-0.528, 0.528)
+SCULL PASS 6 m poses 73 max grip mm 0.63011 tip x range (-0.528, 0.528)
+SCULL rejected paired side oars frame 9
+SCULL rejected one operator frame 9
+SCULL rejected stern pin frame 9.5
+SCULL rejected pivot slip frame 9.5
+SCULL rejected grip slip frame 9.5
+SCULL rejected body phase frame 9.5
+SCULL rejected deck contact frame 9.5
+SCULL rejected boatman penetration frame 9.5
+SCULL rejected frozen torso frame 9
+SCULL rejected scull penetration frame 9
+SCULL rejected feather phase frame 4.5
+SCULL rejected sweep phase frame 4.5
+SCULL rejected missing scull frame 9
+Info: Saved "isolated.blend"
+PASS isolated east models 40 reloaded 12 x 4.48 m, all rejected on site, bank overrun m 9.500741526766724 10.479432972930336
+PASS T4 RELEASE full regression with approved D
+Blender 4.3.2
+Read blend: "/tmp/tmp6bvdfrin/xiying.blend"
+Read blend: "/tmp/tmp6bvdfrin/xichi_road.blend"
+Read blend: "/tmp/tmp6bvdfrin/chikan.blend"
+Read blend: "/tmp/tmpwxjpm4hk/isolated.blend"
+
+Blender quit
+
+========================================================================
+blender -b --factory-startup -t 4 --python-exit-code 1 -P tests_blender/t5_journey.py · exit 0
+Log SHA-256 4a5c1019a089adcf5ca10107b08762bfba3d66e9c96ff38a409b294e639242c5
+REJECT H20
+PASS S04 H20, 1152 rolling intervals, 28 dust cards, track 192 frames, 12 m, 0.9 m/s
+PASS T5 moving end S02 {'front': (0.6224459, 0.4525941), 'corner': (0.1624136, 0.5066733), 'tip': (0.7589923, 0.7386239), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'first_hits': {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 110, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28, 'S02.actor0.head.cane': 3, 'S02.actor0.head.skin': 1}, 'rays': 200, 'treads': 110, 'risers': 21, 'rail': 30, 'blocked': 39, 'external_fraction': 0.195, 'non_step_fraction': 0.345, 'non_tread_fraction': 0.45}
+PASS T5 moving end S03c {'spires': [(0.4196991, 0.596087), (0.5802486, 0.5961164)], 'hits': ['B05.spire-1.E', 'B05.spire1.E']}
+REJECT H04
+PASS S01 nearest steamer 697.0891723632812 m, chain, 4 vendors, 4 skiffs, two visible junks
+PASS S06 to S07 camera, lens, shift, aperture, focus, all 284 visible actor/vehicle mesh transforms x18
+S07 623 ((0.6673501133918762, 0.38077375292778015), (0.531701385974884, 0.8471692204475403), (0.2256576120853424, 0.1231289654970169), 198, 0.1463261842727661, 'B08.floor', 'B08.tower')
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+S07 survey vs moving end matrix max delta 5.960464477539063e-08
+PASS animated sweep S05 576 near sphere 0.135 static 1.3675741021672874 sampled mobile 6.139867168098184
+PASS animated sweep S06 960 near sphere 0.135 static 1.0070455478825935 sampled mobile 7.583292609722788
+PASS animated sweep S07 624 near sphere 0.135 static 0.6637784801760168 sampled mobile 7.583292609722788
+PASS T5 reloaded travel scenes
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/xichi_road_1932.blend"
+Read blend: "/workspace/gzw-1932/build/xiying_1932.blend"
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+========================================================================
+初版脚底中点检查，S02 有 150 次落在道路网格范围外。
+Log SHA-256 15fe07342b8d58543b0643e650c662e4687c2a963d1d5b625255b122e65a43ee
+PROFILE xichi_road ['trial.bark', 'trial.cane', 'trial.iron', 'trial.khaki', 'trial.lime', 'trial.linen', 'trial.red_brick', 'trial.road', 'trial.sea', 'trial.soil', 'trial.teak', 'trial.tile']
+REJECT unlinked PBR normal flat surface trial.bark
+PROFILE xiying ['trial.bark', 'trial.cane', 'trial.granite', 'trial.indigo', 'trial.iron', 'trial.khaki', 'trial.lime', 'trial.linen', 'trial.road', 'trial.sail', 'trial.sea', 'trial.skin', 'trial.soil', 'trial.stone', 'trial.teak', 'trial.tile', 'trial.wood']
+PROBE S01a 0 1133 3.32
+PROBE S01a 73 1133 14.216
+REJECT S01a hidden far.B01 geometry, visibility or shader drift at 79
+REJECT S01a frame-only substitution geometry, visibility or shader drift at 79
+MEASURE S01a {'cast': ['vendors.0.rower', 'vendors.1.rower', 'vendors.2.rower', 'vendors.3.rower']} 0
+PROBE S02 0 889 0.437
+PROBE S02 331 902 1.845
+REJECT S02 hidden B01 geometry, visibility or shader drift at 337
+REJECT S02 frame-only substitution geometry, visibility or shader drift at 337
+MEASURE S02 {'cast': ['S02.actor0', 'S02.actor1', 'S02.actor2', 'S02.actor3'], 'slip_m': {'n': 196, 'min': 0.0, 'max': 0.002391815185546875, 'absolute_p95': 1.1444091796875e-05}, 'gap_m': {'n': 75, 'min': -0.0005040168762207031, 'max': 0.0008435249328613281, 'absolute_p95': 0.0005807876586914062}} 150
+REJECT unlinked PBR normal flat surface trial.bark
+PROFILE chikan ['trial.bark', 'trial.blue_brick', 'trial.cane', 'trial.granite', 'trial.indigo', 'trial.iron', 'trial.lime', 'trial.linen', 'trial.red_brick', 'trial.road', 'trial.skin', 'trial.soil', 'trial.stone', 'trial.teak', 'trial.tile', 'trial.transition', 'trial.wood']
+PROBE S05 0 1746 1.062
+PROBE S05 241 1748 2.55
+REJECT S05 hidden lookout geometry, visibility or shader drift at 247
+REJECT S05 frame-only substitution geometry, visibility or shader drift at 247
+MEASURE S05 {'cast': ['S05.actor0', 'S05.actor1', 'S05.actor2', 'S05.actor3', 'S05.actor4', 'S05.actor5', 'S05.actor6', 'S05.actor7'], 'slip_m': {'n': 528, 'min': 0.0, 'max': 0.0020055770874023438, 'absolute_p95': 1.239776611328125e-05}, 'gap_m': {'n': 592, 'min': -0.0009694099426269531, 'max': 0.020999908447265625, 'absolute_p95': 0.020966053009033203}} 0
+PROBE S07 0 1790 0.757
+PROBE S07 193 1830 2.353
+REJECT S07 hidden lookout geometry, visibility or shader drift at 199
+REJECT S07 frame-only substitution geometry, visibility or shader drift at 199
+MEASURE S07 {'cast': ['S07.actor0', 'S07.actor1', 'S07.actor10', 'S07.actor11', 'S07.actor2', 'S07.actor3', 'S07.actor4', 'S07.actor5', 'S07.actor6', 'S07.actor7', 'S07.actor8', 'S07.actor9'], 'slip_m': {'n': 657, 'min': 0.0, 'max': 0.0013103485107421875, 'absolute_p95': 4.76837158203125e-06}, 'gap_m': {'n': 750, 'min': -0.0030091451480984688, 'max': 0.00017589889466762543, 'absolute_p95': 0.00300617516040802}} 0
+REJECT unlinked PBR normal flat surface trial.bark
+PASS audited assets, per-frame continuity and negative injections
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/xichi_road_1932.blend"
+Read blend: "/workspace/gzw-1932/build/xiying_1932.blend"
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+========================================================================
+scripts/t7a_probe.py 增补路肩和五点检查 · exit 0
+Log SHA-256 0ed701da59e33104b992eb02fedf0c793b3c9e25ed1cf1f29f5bdf63c09afc65
+PROFILE xichi_road ['trial.bark', 'trial.cane', 'trial.iron', 'trial.khaki', 'trial.lime', 'trial.linen', 'trial.red_brick', 'trial.road', 'trial.sea', 'trial.soil', 'trial.teak', 'trial.tile']
+REJECT unlinked PBR normal flat surface trial.bark
+PROFILE xiying ['trial.bark', 'trial.cane', 'trial.granite', 'trial.indigo', 'trial.iron', 'trial.khaki', 'trial.lime', 'trial.linen', 'trial.road', 'trial.sail', 'trial.sea', 'trial.skin', 'trial.soil', 'trial.stone', 'trial.teak', 'trial.tile', 'trial.wood']
+PROBE S01a 0 1133 0.679
+PROBE S01a 73 1133 1.793
+REJECT S01a hidden far.B01 geometry, visibility or shader drift at 79
+REJECT S01a frame-only substitution geometry, visibility or shader drift at 79
+MEASURE S01a {'cast': ['vendors.0.rower', 'vendors.1.rower', 'vendors.2.rower', 'vendors.3.rower']} 0
+PROBE S02 0 889 2.566
+PROBE S02 331 902 9.958
+REJECT S02 hidden B01 geometry, visibility or shader drift at 337
+REJECT S02 frame-only substitution geometry, visibility or shader drift at 337
+MEASURE S02 {'cast': ['S02.actor0', 'S02.actor1', 'S02.actor2', 'S02.actor3'], 'slip_m': {'n': 196, 'min': 0.0, 'max': 0.002391815185546875, 'absolute_p95': 1.1444091796875e-05}, 'gap_m': {'n': 225, 'min': -0.0005381107330322266, 'max': 0.0008435249328613281, 'absolute_p95': 0.000522613525390625}, 'footprint_m': {'n': 225, 'min': -0.0007207393646240234, 'max': 0.0005903244018554688, 'absolute_p95': 0.0006299018859863281}} 0
+REJECT unlinked PBR normal flat surface trial.bark
+PROFILE chikan ['trial.bark', 'trial.blue_brick', 'trial.cane', 'trial.granite', 'trial.indigo', 'trial.iron', 'trial.lime', 'trial.linen', 'trial.red_brick', 'trial.road', 'trial.skin', 'trial.soil', 'trial.stone', 'trial.teak', 'trial.tile', 'trial.transition', 'trial.wood']
+PROBE S05 0 1746 0.963
+PROBE S05 241 1748 2.413
+REJECT S05 hidden lookout geometry, visibility or shader drift at 247
+REJECT S05 frame-only substitution geometry, visibility or shader drift at 247
+MEASURE S05 {'cast': ['S05.actor0', 'S05.actor1', 'S05.actor2', 'S05.actor3', 'S05.actor4', 'S05.actor5', 'S05.actor6', 'S05.actor7'], 'slip_m': {'n': 528, 'min': 0.0, 'max': 0.0020055770874023438, 'absolute_p95': 1.239776611328125e-05}, 'gap_m': {'n': 592, 'min': -0.0009694099426269531, 'max': 0.020999908447265625, 'absolute_p95': 0.020966053009033203}, 'footprint_m': {'n': 592, 'min': -0.0009694099426269531, 'max': 0.006910800933837891, 'absolute_p95': 0.006694316864013672}} 0
+PROBE S07 0 1790 0.774
+PROBE S07 193 1830 2.436
+REJECT S07 hidden lookout geometry, visibility or shader drift at 199
+REJECT S07 frame-only substitution geometry, visibility or shader drift at 199
+MEASURE S07 {'cast': ['S07.actor0', 'S07.actor1', 'S07.actor10', 'S07.actor11', 'S07.actor2', 'S07.actor3', 'S07.actor4', 'S07.actor5', 'S07.actor6', 'S07.actor7', 'S07.actor8', 'S07.actor9'], 'slip_m': {'n': 657, 'min': 0.0, 'max': 0.0013103485107421875, 'absolute_p95': 4.76837158203125e-06}, 'gap_m': {'n': 750, 'min': -0.0030091451480984688, 'max': 0.00017589889466762543, 'absolute_p95': 0.00300617516040802}, 'footprint_m': {'n': 750, 'min': -0.0030091451480984688, 'max': 0.00012828130275011063, 'absolute_p95': 0.00300617516040802}} 0
+REJECT unlinked PBR normal flat surface trial.bark
+PASS audited assets, per-frame continuity and negative injections
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/xichi_road_1932.blend"
+Read blend: "/workspace/gzw-1932/build/xiying_1932.blend"
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+========================================================================
+扁担反例初次失败，骨架局部轴偏移未脱离。
+Log SHA-256 71eff5d1e449c171765b948d4c2f796b4376562016b523995ed78e7a933d4c2d
+MEASURE S02 {'S02.actor0/-1': {'n': 576, 'min_m': 0.00936337035831478, 'max_m': 0.00996788388383355}, 'S02.actor0/1': {'n': 576, 'min_m': 0.009363187891705115, 'max_m': 0.009967522556962215}}
+REJECT raised 250 mm Rick.teak
+MEASURE S07 {'S07.actor0/-1': {'n': 624, 'min_m': 0.01456982722303283, 'max_m': 0.014855973904938232}, 'S07.actor0/1': {'n': 624, 'min_m': 0.014569634451226863, 'max_m': 0.014856198616121651}, 'S07.actor1/1': {'n': 624, 'min_m': 0.005930401134976993, 'max_m': 0.005930725753864898}}
+REJECT raised 250 mm CK.Rick.teak
+Traceback (most recent call last):
+  File "/workspace/gzw-1932/scripts/t7a_grips.py", line 82, in <module>
+    q["id"]: run(q)
+             ~~~^^^
+  File "/workspace/gzw-1932/scripts/t7a_grips.py", line 72, in run
+    raise AssertionError(obj.name)
+AssertionError: S07.actor1.load.cane
+
+Error: script failed, file: 'scripts/t7a_grips.py', exiting.
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/xiying_1932.blend"
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+========================================================================
+scripts/t7a_grips.py 复跑，验证世界坐标位移 · exit 0
+Log SHA-256 13c98355bf8400afeb7be492260497cf5ef877955375eb81b343e07f905e9571
+MEASURE S02 {'S02.actor0/-1': {'n': 576, 'min_m': 0.00936337035831478, 'max_m': 0.00996788388383355}, 'S02.actor0/1': {'n': 576, 'min_m': 0.009363187891705115, 'max_m': 0.009967522556962215}}
+REJECT raised 250 mm Rick.teak
+MEASURE S07 {'S07.actor0/-1': {'n': 624, 'min_m': 0.01456982722303283, 'max_m': 0.014855973904938232}, 'S07.actor0/1': {'n': 624, 'min_m': 0.014569634451226863, 'max_m': 0.014856198616121651}, 'S07.actor1/1': {'n': 624, 'min_m': 0.005930401134976993, 'max_m': 0.005930725753864898}}
+REJECT raised 250 mm CK.Rick.teak
+REJECT raised 250 mm S07.actor1.load.cane
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/xiying_1932.blend"
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+========================================================================
+First pass · S05
+Log SHA-256 e32b64d1044bbe5c0f7bfc16adae7ba7a2fd0e48130042fe77f3183802c7ea7d
+RENDERED S05_trial_final_0288 392.82
+PEAK_KIB S05 288 1370752 1352560
+RENDERED S05_trial_preview_0000 28.137
+PEAK_KIB S05 0 1370752 1370752
+RENDERED S05_trial_preview_0288 27.344
+PEAK_KIB S05 288 1370752 1370752
+RENDERED S05_trial_preview_0575 30.307
+PEAK_KIB S05 575 1370752 1370752
+RENDERED S05_evidence_preview_0000 17.137
+PEAK_KIB S05 0 1370752 1370752
+RENDERED S05_evidence_preview_0288 16.28
+PEAK_KIB S05 288 1370752 1370752
+RENDERED S05_evidence_preview_0575 18.054
+PEAK_KIB S05 575 1370752 1370752
+
+========================================================================
+First pass · S07
+Log SHA-256 fa525b278d54dfabdcd842962d80e471f6611e77a0f39e9c94e56f492c3c3b43
+RENDERED S07_trial_final_0623 443.788
+PEAK_KIB S07 623 1366840 1351708
+RENDERED S07_trial_preview_0000 29.715
+PEAK_KIB S07 0 1366840 1366840
+RENDERED S07_trial_preview_0312 30.958
+PEAK_KIB S07 312 1366840 1366840
+RENDERED S07_trial_preview_0623 31.549
+PEAK_KIB S07 623 1366840 1366840
+RENDERED S07_evidence_preview_0000 16.904
+PEAK_KIB S07 0 1366840 1366840
+RENDERED S07_evidence_preview_0312 17.959
+PEAK_KIB S07 312 1366840 1366840
+RENDERED S07_evidence_preview_0623 18.705
+PEAK_KIB S07 623 1366840 1366840
+
+========================================================================
+seams0
+Log SHA-256 59efefcc0da703e40caf3372cefbb256ea9808615c8cb012ea7fcb3db7df1512
+SEAMS S05 1280 1280 [(0, 'S05.actor0.hip-1.indigo', (132, 174)), (0, 'S05.actor0.hip1.indigo', (158, 197)), (0, 'S05.actor1.hip-1.indigo', (133, 175)), (0, 'S05.actor1.hip1.indigo', (124, 197))]
+SEAMS S07 1600 1600 [(0, 'S07.actor2.hip-1.indigo', (53, 148)), (0, 'S07.actor2.hip1.indigo', (124, 197)), (0, 'S07.actor3.hip-1.indigo', (133, 197)), (0, 'S07.actor3.hip1.indigo', (123, 197))]
+Traceback (most recent call last):
+  File "/workspace/gzw-1932/scripts/t7a_seams.py", line 57, in <module>
+    assert sum(check()) == 0, "trousers crossing outer shirt"
+           ^^^^^^^^^^^^^^^^^
+AssertionError: trousers crossing outer shirt
+
+Error: script failed, file: 'scripts/t7a_seams.py', exiting.
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+========================================================================
+seams1
+Log SHA-256 c8e5672f18990284ebd9b36052fa0b3b1266582cbf0e2297a753359bd7694305
+SEAMS S05 1280 2 [(4, 'S05.actor7.hip-1.indigo', (11, 147)), (57, 'S05.actor7.hip-1.indigo', (11, 147))]
+SEAMS S07 1600 0 []
+Traceback (most recent call last):
+  File "/workspace/gzw-1932/scripts/t7a_seams.py", line 57, in <module>
+    assert sum(check()) == 0, "trousers crossing outer shirt"
+           ^^^^^^^^^^^^^^^^^
+AssertionError: trousers crossing outer shirt
+
+Error: script failed, file: 'scripts/t7a_seams.py', exiting.
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/out/T7A/correction/build/chikan_1932.blend"
+
+Blender quit
+
+========================================================================
+seams2
+Log SHA-256 fd89cf6a3b10275af78c643586dfd02d921855efc3c9b3286c7a0650c4618402
+SEAMS S05 1280 0 []
+SEAMS S07 1600 0 []
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/out/T7A/correction/build/chikan_1932.blend"
+
+Blender quit
+
+========================================================================
+seams3
+Log SHA-256 296a7a4464e76100b80cb0122b9d88f28fb44dfb5e5869b11953a74b60f9ee0c
+SEAMS S05 1280 0 []
+SEAMS S07 1600 0 []
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+Chikan correction · 0d92494d9b0d10e7f8d52860f8a8221d921ee919 · world-space grip and ground checks repeated
+
+========================================================================
+geo3
+Log SHA-256 8c19e1a9dfb26b7c1d91a148d6b4da437f187140daec3059ff8c403cb3735668
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+Info: Saved "xiying.blend"
+PASS widths xiying {'R01': 12, 'R02': 9, 'R02x': 8, 'R02y': 8}
+PASS elevations 3/3.5/4 m, shore 3, mud 0.5..0, sea 0, open drains and landmark envelopes
+PASS B01 E08 footprint 30 21 eave 11.4 tower/roof 15.75
+PASS B02 E09 footprint 22 16 eave 9.2 tower/roof 11
+PASS B03 E10 footprint 12 42 eave 5.5 tower/roof 7
+PASS B05 E12 footprint 38 16 eave 10 tower/roof 16
+PASS B06 E12 footprint 18 14 eave 13.5 tower/roof 14
+PASS walls, B05f fence, 50% verandas, LOD boundaries
+JOINT B01 80 samples 0 duplicate 0 missing
+JOINT B02 96 samples 0 duplicate 0 missing
+JOINT B06 96 samples 0 duplicate 0 missing
+PASS joint inspection single exterior surfaces
+PASS rejected missing source and 2% footprint drift on each of five landmarks
+NDC S02 {'front': (0.6224459, 0.4525941), 'corner': (0.1624135, 0.5066733), 'tip': (0.7589922, 0.7386239), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'first_hits': {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 110, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28, 'S02.actor0.head.cane': 3, 'S02.actor0.head.skin': 1}, 'rays': 200, 'treads': 110, 'risers': 21, 'rail': 30, 'blocked': 39, 'external_fraction': 0.195, 'non_step_fraction': 0.345, 'non_tread_fraction': 0.45}
+HOLD 17 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 18 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 19 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 20 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 21 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 22 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 23 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+NDC S03c {'spires': [(0.4197099, 0.598123), (0.5802901, 0.598123)], 'hits': ['B05.spire-1.E', 'B05.spire1.E']}
+PASS composition limits, 23 rejection cases including original S02 clock occlusion
+PASS trees 194 tallest 13.958077265421549 linked terminalia 5 old leaves 0.05035999486261267 wood poles 29
+PASS swept paths S02 4 minimum camera clearance 25.451 m
+PASS swept paths S03a 2 minimum camera clearance 22.602 m
+PASS swept paths S03b 2 minimum camera clearance 22.417 m
+PASS swept paths S03c 4 minimum camera clearance 17.344 m
+PASS puller 28 poses, max grip error m 0.013868356573622157
+PASS synchronized wheel intervals 1152 rejected wall penetration, wrong diameter and 5% wheel slip
+PASS sky, mist, material modes, evidence, perspective key heights and QA xiying
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+PASS repeat + reload xiying e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae 1917 7033462 18.801
+U R09 ['dims', 'location'] {'width': 6, 'centerline': [[0, -300], [0, 0], [0, 300]], 'bend': '直线接缓弯'}
+U fields ['form', 'dims', 'color', 'location'] {'ridges': '同向', 'horizon': '低平无山峰'}
+U village ['form', 'dims', 'color', 'location'] {'roof': '低矮瓦屋群', 'height': 5}
+U kiln ['form', 'dims', 'color', 'location'] {'height': 8, 'chimney': True}
+U pond ['form', 'dims', 'color', 'location'] {}
+U rural_banyan ['form', 'dims', 'color', 'location'] {'height': 12}
+U rural_shrub ['form', 'dims', 'color', 'location'] {'height': 1}
+U bus ['form', 'dims', 'color', 'location'] {'dust': '淡尘'}
+U ox ['dims', 'color', 'location'] {'speed': 0.9}
+Info: Saved "xichi_road.blend"
+PASS widths xichi_road {'R09': 6}
+PASS field 0 m, pond -0.18 m, road centreline 600.0000146089621
+PASS sky, mist, material modes, evidence, perspective key heights and QA xichi_road
+U R09 ['dims', 'location'] {'width': 6, 'centerline': [[0, -300], [0, 0], [0, 300]], 'bend': '直线接缓弯'}
+U fields ['form', 'dims', 'color', 'location'] {'ridges': '同向', 'horizon': '低平无山峰'}
+U village ['form', 'dims', 'color', 'location'] {'roof': '低矮瓦屋群', 'height': 5}
+U kiln ['form', 'dims', 'color', 'location'] {'height': 8, 'chimney': True}
+U pond ['form', 'dims', 'color', 'location'] {}
+U rural_banyan ['form', 'dims', 'color', 'location'] {'height': 12}
+U rural_shrub ['form', 'dims', 'color', 'location'] {'height': 1}
+U bus ['form', 'dims', 'color', 'location'] {'dust': '淡尘'}
+U ox ['dims', 'color', 'location'] {'speed': 0.9}
+PASS repeat + reload xichi_road 0aa9e8231c92b9aa5422c141de377b87e675f1b6b1c4067f5c656b65c4626175 267 1388830 2.566
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. D speculative placement, six entrances and four branches.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color', 'location'] {'centerline': [[-42.25, -120], [-42.25, 0], [-42.25, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color', 'location'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+Info: Saved "chikan.blend"
+PASS widths chikan {'R06': 8, 'R_dz': 7, 'R08.ns.0': 8, 'R08.ns.1': 8, 'R08.ns.2': 8, 'R08.ns.3': 8, 'R08.ns.4': 8, 'R08.ew.0': 8, 'R08.ew.1': 8, 'R08.ew.2': 8, 'R08.ew.3': 8, 'R08.ew.5': 8, 'R08.ew.6': 8, 'R08.ew.7': 8, 'R08.ew.8': 8}
+PASS terrace 5/0 m, P04/P05 36 steps, B08, R05 401 sections 3.3934364318847656 4.599613189697266
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS exact historical projection comparison {'SH.1.02': 'pier_U0', 'SH.1.09': 'pier_U2', 'SH.1.12': 'pier_U3', 'SH.1.37': 'pier_U6'}
+pier_U0 y -107 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U1 y -89 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U2 y -71 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U3 y -59 1331 step rays, 0 obstructions through +2.10, R06 joined
+P05 y -46 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U4 y -24.5 1331 step rays, 0 obstructions through +2.10, R06 joined
+P04 y 0 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U5 y 29 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U6 y 47 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U7 y 65 1331 step rays, 0 obstructions through +2.10, R06 joined
+PASS upper headroom all direct/branch faces 42588
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS 84 inside, width 4.225 4.76666 joint 0.1999969482421875 min gap 0.15 rear to bank 2.47161 red 8.89499282836914
+PASS 6 direct + 4 branches, 14 x 891 surface probes, 10 to R06
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 14.766000747680664, 'T_ck.2': 15.003999710083008}
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+D P04 fixed 0 /243 actual step overhead contacts []
+D P04 tree 0 /243 actual step overhead contacts []
+D P05 fixed 0 /243 actual step overhead contacts []
+D P05 tree 0 /243 actual step overhead contacts []
+PASS banyan 9 meshes vs 1185 evaluated meshes, paths clear
+PASS T4_REQUIRED D geometry: 84 shops, six direct and four branch routes
+REJECT D layout C T4D unauthorized layout
+REJECT D isolated trial T4D unauthorized layout
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D deleted branch missing or extra connector
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D disconnected endpoint changed connector transform
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D missing pavement missing pavement
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D invented location grade grade
+pier_U0 y -107 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U1 y -89 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U2 y -71 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U3 y -59 1331 step rays, 0 obstructions through +2.10, R06 joined
+P05 y -46 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U4 y -24.5 1331 step rays, 0 obstructions through +2.10, R06 joined
+P04 y 0 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U5 y 29 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U6 y 47 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U7 y 65 1331 step rays, 0 obstructions through +2.10, R06 joined
+REJECT D blocked branch ('D.branch0', Vector((-26.25439453125, -100.46154022216797, 5.00600004196167)))
+REJECT D known projection cannot excuse bank crossing bank
+REJECT D known projection cannot excuse overrun outside
+PASS no mutation persisted
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS H05 ten dry stairways, no arcade or channel across flights
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 14.766000747680664, 'T_ck.2': 15.003999710083008}
+PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+PASS S05 8 actors, swept clearance 2.762226992376016 camera min 6.560264112750585
+PASS S07 12 actors, swept clearance 0.19000000000000006 camera min 8.022468448052631
+PASS moving rickshaw 1248 wheel intervals and stationary handcart
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS rejected trim, open corner, shifted well, narrow P04, low P05, high tower, hidden marker, narrow R05 and water
+P04 projection S05 575 (0.4999999701976776, 0.37536075711250305, 17.75)
+P04 projection S06 0 (0.4999999701976776, 0.26647457480430603, 38.25)
+P04 projection S06 624 (0.4999999701976776, -0.061595454812049866, 9.75)
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+S07 hold 312 frames 137 at 477 200 198
+PASS Chikan geometry, composition and rejection checks
+S05 end (0.4999999701976776, 0.376139760017395, 17.75) 25 /25
+S06 0 (-42.25, 0.0, 6.599999904632568) (0.4999999701976776, 0.31166139245033264, 38.25)
+S06 288 (-26.0, 0.0, 6.599999904632568) (0.4999999701976776, 0.17254763841629028, 22.0)
+S06 624 (-13.75, 0.0, 4.099999904632568) (0.4999999701976776, 0.11567582935094833, 9.75)
+S06 959 (-2.03125, 0.0, 1.600000023841858) (0.4999999701976776, 0.6474897265434265, -1.9687498807907104)
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+Supplement B08.dial.E ['B08.arcade.E', 'B08.arcade.E', 'B08.arcade.E', 'B08.moulding', 'B08'] 0 /5
+Supplement B08.dial ['B08.arcade.E', 'B08', 'B08.spandrels.E', 'B08.spandrels.E', 'B08.arcade.E'] 0 /5
+Supplement B08.dial.N ['B08.arcade.E', 'B08.arcade.E', 'B08.walllime.E', 'B08.arcade.E', 'B08.arcade.E'] 0 /5
+Supplement B08.dial.W ['B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.recess.E'] 0 /5
+S07 hold 312 frames 137 at 477 200 198
+PASS S07 hold min 137 477 end 198
+S05 576 wall frames 0 near radius 0.12425880332791002 swept static margin 1.3970391284712855 sampled mobile margin 6.226808422655011 max step 0.056819915645432255
+S06 960 wall frames 0 near radius 0.12425880332791002 swept static margin 0.8883950245389024 sampled mobile margin None max step 0.1435953896748527
+S07 624 wall frames 0 near radius 0.1340192835896804 swept static margin 0.6647595405246749 sampled mobile margin 7.638922494260311 max step 0.06502457911118367
+S07 623 ((0.6686992645263672, 0.4444023370742798), (0.5060014128684998, 1.0151787996292114), (0.07409119606018066, 0.11622165888547897), 117, -0.025363564491271973, 'B08.floor', 'B08.tower')
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+PASS original S07 rejected, chosen S07 accepted
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS S05 576 frames, minimum lateral/overhead margin 0.3344573974609375 vehicle pair BVH checks 0
+PASS S07 624 frames, minimum lateral/overhead margin 0.41299816131591793 vehicle pair BVH checks 54
+PASS sky, mist, material modes, evidence, perspective key heights and QA chikan
+REJECT SH.1.00 scale (0.999, 1, 1) depth
+REJECT SH.1.00 scale (1, 0.8, 1) width
+REJECT SH.1.00 scale (1, 1.1, 1) width
+REJECT SH.1.00 location (-39, -119, 0) outside
+REJECT SH.1.00 hide_render True hidden
+REJECT SH.1.00.roof hide_viewport True hidden
+REJECT SH.1.00.roof location (-35, -117.4, 0) bank
+REJECT SH.1.00 form A grade
+REJECT SH.1.00 location_grade A grade
+REJECT 5 mm joint joint
+REJECT well on P05 blocked
+REJECT deleted pier lost stair
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. D speculative placement, six entrances and four branches.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color', 'location'] {'centerline': [[-42.25, -120], [-42.25, 0], [-42.25, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color', 'location'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+PASS repeat + reload chikan 91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65 2520 1778244 25.665
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+PASS tide changes physical mesh and digest
+VARIANT B01 {'bays_front': 3, 'veranda_support': '券'} 94 231816 edd21c64e643ef3cdf67b9f5af5885be7c2608dabbe43bf5f3ed4f6fd34b5c9f
+VARIANT B01 {'bays_front': 3, 'veranda_support': '方柱'} 94 211464 d9c81feabcd1cc8ae748937dc0ca85f04437162ee6735c7b812229de650c831f
+VARIANT B01 {'bays_front': 5, 'veranda_support': '券'} 105 250420 4cdb2f90230b2f2a9731b71329c09d1c47735f50b4966d95bb94b5897340fb69
+VARIANT B01 {'bays_front': 5, 'veranda_support': '方柱'} 105 224980 ec101bbd37a5284db577e02f10a3466e4e211a4a1e71b3f12c9662d2c6368988
+VARIANT B01 {'bays_front': 7, 'veranda_support': '券'} 115 266408 ba39a234ee6772ac72881c3b7462f108e7b2a00bedc6aa2fc817449c88d02318
+VARIANT B01 {'bays_front': 7, 'veranda_support': '方柱'} 115 235880 5d398982794fab44ec55991455850f3d76a9862af69c5993a670b50fe1b3e4b6
+VARIANT B01 {'bays_front': 9, 'veranda_support': '券'} 125 280256 15962c03bf6e00abf6c946715ff5d04d7ef72487e3e37dd0460db5c7051e79ae
+VARIANT B01 {'bays_front': 9, 'veranda_support': '方柱'} 125 244640 f3e502bbaed585c4641b160342cbfb589b2a9bf473c2ade29504141f712edeb2
+VARIANT B01 {'bays_front': 11, 'veranda_support': '券'} 135 289396 d41083362e6f5b4d01ef06910f987cc321a99073d1f2318526ae6b34c5a5ead8
+VARIANT B01 {'bays_front': 11, 'veranda_support': '方柱'} 135 248692 ee789cbd11c6a266e7365eebb11779ea6aa6ff40ab817c37f7d855f12350223b
+VARIANT B03 {'floors': 1} 60 84392 0999c676888001ffe428d10b37042821a2f69aaca3fd3c6306365f6f1a8e2de5
+VARIANT B03 {'floors': 2} 89 154292 0f99971c70d6e01a89f8db6aa58736188ff7983ff92bdb9c5e40cc77c30239f8
+PASS 12 distinct geometry variants, 4 invalid specimens rejected; original project unchanged
+PASS wheel Pull 1.1 144
+PASS specimen Pull bd4e55cdd41755da5a3165953ea165d6da9ebe4b69bdf38c88d8bbcdfe751040
+PASS specimen Walk c438f899f00733896c74776ecbc8223b4004229983386eff39a7e1bbde9f0176
+PASS specimen Carry 377b7f7e7be4f4b2e7c7bad2e1bb1e4f7f4db35e3f8eac804b7a12befd49c7b4
+PASS specimen Uniform 534d994bc54ebf8679bb0e1bc23e44e296a307cfda66891cdd737bc5662463a7
+PASS wheel Handcart 0.9 144
+PASS specimen Handcart 790911c35b0817c3ccefe9e8ad730263abc39ef8f36b9e7efa5cf5860a58d425
+PASS wheel Ox 1.6 144
+PASS specimen Ox c789c4a80bfed629a5c9307d1e10c88e734034bfe3a37990fe69e28c38364267
+PASS wheel S04a 0.96 288
+PASS specimen S04a 2b1bcf998bf29878c919eef4818390f3a8c88aea25decdc39a0e860725d6906f
+PASS specimen Sampan 7752549d7c0c928e888ee401efd52ec2c05c9889c882ddde5848325d5c7309ff
+PASS specimen Junk c85902fe4bfc4cb1bee6772dcdaf6ead14d0de2d6b3d2bb0680545fc20df3d8d
+PASS specimen Steamer 590534b6e390f8be247d51ed603846ec5c0023bd9636d99f7bea8eef025aaf77
+PASS specimen Terminalia 00f73df4daa18fcc7883a58a7108793ea3e96d4e2937997e6933c33f7011a003
+PASS specimen Banyan 3f37d26d3e85a323ad6809e622a3bd22a1e1abe855c39e36877bba219841eb56
+PASS specimen Garden 527c6694b15e357669f26c9d3cf6de19ba484e2e36670bf9833cca9a170e5c67
+PASS isolated crowd plan S05 8
+PASS isolated crowd plan S07 12
+PASS rejected extra bus, wrong region, long skiff, extra sail, role, action and nearshore steamer
+SCULL PASS 5 m poses 73 max grip mm 0.62989 tip x range (-0.528, 0.528)
+SCULL PASS 7 m poses 73 max grip mm 0.62966 tip x range (-0.528, 0.528)
+SCULL PASS 6 m poses 73 max grip mm 0.63011 tip x range (-0.528, 0.528)
+SCULL rejected paired side oars frame 9
+SCULL rejected one operator frame 9
+SCULL rejected stern pin frame 9.5
+SCULL rejected pivot slip frame 9.5
+SCULL rejected grip slip frame 9.5
+SCULL rejected body phase frame 9.5
+SCULL rejected deck contact frame 9.5
+SCULL rejected boatman penetration frame 9.5
+SCULL rejected frozen torso frame 9
+SCULL rejected scull penetration frame 9
+SCULL rejected feather phase frame 4.5
+SCULL rejected sweep phase frame 4.5
+SCULL rejected missing scull frame 9
+Info: Saved "isolated.blend"
+PASS isolated east models 40 reloaded 12 x 4.48 m, all rejected on site, bank overrun m 9.500741526766724 10.479432972930336
+PASS T4 RELEASE full regression with approved D
+Blender 4.3.2
+Read blend: "/tmp/tmpqvcefwpl/xiying.blend"
+Read blend: "/tmp/tmpqvcefwpl/xichi_road.blend"
+Read blend: "/tmp/tmpqvcefwpl/chikan.blend"
+Read blend: "/tmp/tmp5mg5khe4/isolated.blend"
+
+Blender quit
+
+========================================================================
+journey3
+Log SHA-256 2078c5823d81a9a293d78c2538294c65e985dedd6d7e842b0e7d7c0a6177e2bf
+REJECT H20
+PASS S04 H20, 1152 rolling intervals, 28 dust cards, track 192 frames, 12 m, 0.9 m/s
+PASS T5 moving end S02 {'front': (0.6224459, 0.4525941), 'corner': (0.1624136, 0.5066733), 'tip': (0.7589923, 0.7386239), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'first_hits': {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 110, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28, 'S02.actor0.head.cane': 3, 'S02.actor0.head.skin': 1}, 'rays': 200, 'treads': 110, 'risers': 21, 'rail': 30, 'blocked': 39, 'external_fraction': 0.195, 'non_step_fraction': 0.345, 'non_tread_fraction': 0.45}
+PASS T5 moving end S03c {'spires': [(0.4196991, 0.596087), (0.5802486, 0.5961164)], 'hits': ['B05.spire-1.E', 'B05.spire1.E']}
+REJECT H04
+PASS S01 nearest steamer 697.0891723632812 m, chain, 4 vendors, 4 skiffs, two visible junks
+PASS S06 to S07 camera, lens, shift, aperture, focus, all 284 visible actor/vehicle mesh transforms x18
+S07 623 ((0.6673501133918762, 0.38077375292778015), (0.531701385974884, 0.8471692204475403), (0.2256576120853424, 0.1231289654970169), 198, 0.1463261842727661, 'B08.floor', 'B08.tower')
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+S07 survey vs moving end matrix max delta 5.960464477539063e-08
+PASS animated sweep S05 576 near sphere 0.135 static 1.3675741021672874 sampled mobile 6.145763516255268
+PASS animated sweep S06 960 near sphere 0.135 static 1.0070455478825935 sampled mobile 7.583292609722788
+PASS animated sweep S07 624 near sphere 0.135 static 0.6637784801760168 sampled mobile 7.583292609722788
+PASS T5 reloaded travel scenes
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/xichi_road_1932.blend"
+Read blend: "/workspace/gzw-1932/build/xiying_1932.blend"
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+========================================================================
+grips3
+Log SHA-256 13c98355bf8400afeb7be492260497cf5ef877955375eb81b343e07f905e9571
+MEASURE S02 {'S02.actor0/-1': {'n': 576, 'min_m': 0.00936337035831478, 'max_m': 0.00996788388383355}, 'S02.actor0/1': {'n': 576, 'min_m': 0.009363187891705115, 'max_m': 0.009967522556962215}}
+REJECT raised 250 mm Rick.teak
+MEASURE S07 {'S07.actor0/-1': {'n': 624, 'min_m': 0.01456982722303283, 'max_m': 0.014855973904938232}, 'S07.actor0/1': {'n': 624, 'min_m': 0.014569634451226863, 'max_m': 0.014856198616121651}, 'S07.actor1/1': {'n': 624, 'min_m': 0.005930401134976993, 'max_m': 0.005930725753864898}}
+REJECT raised 250 mm CK.Rick.teak
+REJECT raised 250 mm S07.actor1.load.cane
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/xiying_1932.blend"
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+========================================================================
+probe2
+Log SHA-256 bce504fc3bef781646d91df9d7f6299c5186859b5520847a8bb0f52b15253110
+PROFILE xichi_road ['trial.bark', 'trial.cane', 'trial.iron', 'trial.khaki', 'trial.lime', 'trial.linen', 'trial.red_brick', 'trial.road', 'trial.sea', 'trial.soil', 'trial.teak', 'trial.tile']
+REJECT unlinked PBR normal flat surface trial.bark
+PROFILE xiying ['trial.bark', 'trial.cane', 'trial.granite', 'trial.indigo', 'trial.iron', 'trial.khaki', 'trial.lime', 'trial.linen', 'trial.road', 'trial.sail', 'trial.sea', 'trial.skin', 'trial.soil', 'trial.stone', 'trial.teak', 'trial.tile', 'trial.wood']
+PROBE S01a 0 1133 0.709
+PROBE S01a 73 1133 1.827
+REJECT S01a hidden far.B01 geometry, visibility or shader drift at 79
+REJECT S01a frame-only substitution geometry, visibility or shader drift at 79
+MEASURE S01a {'cast': ['vendors.0.rower', 'vendors.1.rower', 'vendors.2.rower', 'vendors.3.rower']} 0
+PROBE S02 0 889 0.649
+PROBE S02 331 902 2.766
+REJECT S02 hidden B01 geometry, visibility or shader drift at 337
+REJECT S02 frame-only substitution geometry, visibility or shader drift at 337
+MEASURE S02 {'cast': ['S02.actor0', 'S02.actor1', 'S02.actor2', 'S02.actor3'], 'slip_m': {'n': 196, 'min': 0.0, 'max': 0.002391815185546875, 'absolute_p95': 1.1444091796875e-05}, 'gap_m': {'n': 225, 'min': -0.0005381107330322266, 'max': 0.0008435249328613281, 'absolute_p95': 0.000522613525390625}, 'footprint_m': {'n': 225, 'min': -0.0007207393646240234, 'max': 0.0005903244018554688, 'absolute_p95': 0.0006299018859863281}} 0
+REJECT unlinked PBR normal flat surface trial.bark
+PROFILE chikan ['trial.bark', 'trial.blue_brick', 'trial.cane', 'trial.granite', 'trial.indigo', 'trial.iron', 'trial.lime', 'trial.linen', 'trial.red_brick', 'trial.road', 'trial.skin', 'trial.soil', 'trial.stone', 'trial.teak', 'trial.tile', 'trial.transition', 'trial.wood']
+PROBE S05 0 1746 0.971
+PROBE S05 241 1748 2.58
+REJECT S05 hidden lookout geometry, visibility or shader drift at 247
+REJECT S05 frame-only substitution geometry, visibility or shader drift at 247
+MEASURE S05 {'cast': ['S05.actor0', 'S05.actor1', 'S05.actor2', 'S05.actor3', 'S05.actor4', 'S05.actor5', 'S05.actor6', 'S05.actor7'], 'slip_m': {'n': 528, 'min': 0.0, 'max': 0.0020055770874023438, 'absolute_p95': 1.239776611328125e-05}, 'gap_m': {'n': 592, 'min': -0.0009694099426269531, 'max': 0.020999908447265625, 'absolute_p95': 0.020966053009033203}, 'footprint_m': {'n': 592, 'min': -0.0009694099426269531, 'max': 0.006910800933837891, 'absolute_p95': 0.006694316864013672}} 0
+PROBE S07 0 1790 0.772
+PROBE S07 193 1830 2.372
+REJECT S07 hidden lookout geometry, visibility or shader drift at 199
+REJECT S07 frame-only substitution geometry, visibility or shader drift at 199
+MEASURE S07 {'cast': ['S07.actor0', 'S07.actor1', 'S07.actor10', 'S07.actor11', 'S07.actor2', 'S07.actor3', 'S07.actor4', 'S07.actor5', 'S07.actor6', 'S07.actor7', 'S07.actor8', 'S07.actor9'], 'slip_m': {'n': 657, 'min': 0.0, 'max': 0.0013103485107421875, 'absolute_p95': 4.76837158203125e-06}, 'gap_m': {'n': 750, 'min': -0.0030091451480984688, 'max': 0.00017589889466762543, 'absolute_p95': 0.00300617516040802}, 'footprint_m': {'n': 750, 'min': -0.0030091451480984688, 'max': 0.00012828130275011063, 'absolute_p95': 0.00300617516040802}} 0
+REJECT unlinked PBR normal flat surface trial.bark
+PASS audited assets, per-frame continuity and negative injections
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/xichi_road_1932.blend"
+Read blend: "/workspace/gzw-1932/build/xiying_1932.blend"
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+========================================================================
+S01a
+Log SHA-256 385f2610a2401496b3b3507914118ac0fd33c579a15352bae4d3b3e9323b5174
+RENDERED S01a_trial_final_0120 201.797
+PEAK_KIB S01a 120 1053288 1282020
+RENDERED S01a_trial_preview_0000 15.98
+PEAK_KIB S01a 0 1053288 1282020
+RENDERED S01a_trial_preview_0120 15.158
+PEAK_KIB S01a 120 1053288 1282020
+RENDERED S01a_trial_preview_0239 15.005
+PEAK_KIB S01a 239 1053288 1282020
+RENDERED S01a_evidence_preview_0000 11.214
+PEAK_KIB S01a 0 1053288 1282020
+RENDERED S01a_evidence_preview_0120 11.766
+PEAK_KIB S01a 120 1053288 1282020
+RENDERED S01a_evidence_preview_0239 11.266
+PEAK_KIB S01a 239 1053288 1282020
+
+========================================================================
+S02
+Log SHA-256 c34ae9f0623e286732dc0b7cbe866c33d172f857a16ca2e41447b4c7862fe24a
+RENDERED S02_trial_final_0575 493.252
+PEAK_KIB S02 575 1139456 1282020
+RENDERED S02_trial_preview_0000 29.223
+PEAK_KIB S02 0 1139456 1282020
+RENDERED S02_trial_preview_0288 24.541
+PEAK_KIB S02 288 1139456 1282020
+RENDERED S02_trial_preview_0575 26.57
+PEAK_KIB S02 575 1139456 1282020
+RENDERED S02_evidence_preview_0000 20.205
+PEAK_KIB S02 0 1139456 1282020
+RENDERED S02_evidence_preview_0288 18.539
+PEAK_KIB S02 288 1139456 1282020
+RENDERED S02_evidence_preview_0575 19.277
+PEAK_KIB S02 575 1139456 1282020
+
+========================================================================
+S05
+Log SHA-256 4ac804484283be01ef5bf077dca5da9ff41ea25138fb6bbae9dee344a9872d2e
+RENDERED S05_trial_final_0288 540.963
+PEAK_KIB S05 288 1386992 1366208
+RENDERED S05_trial_preview_0000 36.999
+PEAK_KIB S05 0 1386992 1386992
+RENDERED S05_trial_preview_0288 34.761
+PEAK_KIB S05 288 1386992 1386992
+RENDERED S05_trial_preview_0575 37.904
+PEAK_KIB S05 575 1386992 1386992
+RENDERED S05_evidence_preview_0000 19.065
+PEAK_KIB S05 0 1386992 1386992
+RENDERED S05_evidence_preview_0288 17.524
+PEAK_KIB S05 288 1386992 1386992
+RENDERED S05_evidence_preview_0575 19.215
+PEAK_KIB S05 575 1386992 1386992
+
+========================================================================
+S07
+Log SHA-256 ca169562a28c4347d2474a05f97ab609e75338612f0d725c0b965e20cf7e07d3
+RENDERED S07_trial_final_0623 436.386
+PEAK_KIB S07 623 1384556 1371228
+RENDERED S07_trial_preview_0000 28.35
+PEAK_KIB S07 0 1384556 1384556
+RENDERED S07_trial_preview_0312 30.19
+PEAK_KIB S07 312 1384556 1384556
+RENDERED S07_trial_preview_0623 31.672
+PEAK_KIB S07 623 1384556 1384556
+RENDERED S07_evidence_preview_0000 15.516
+PEAK_KIB S07 0 1384556 1384556
+RENDERED S07_evidence_preview_0312 17.729
+PEAK_KIB S07 312 1384556 1384556
+RENDERED S07_evidence_preview_0623 17.938
+PEAK_KIB S07 623 1384556 1384556
+
+========================================================================
+protected
+Log SHA-256 b711a9aa3bfa22063d4f889e1c2a80905bdbe3cd8a459ff0f46cca7c7b490d91
+0ac53806158d5ccbb62ff59b0bae353b05c21ebd 299 existing tracked files unchanged at original names. Groups: AGENTS.md data docs previews review tests tests_blender
+git ls-tree -r selection SHA256 a3cdda70bf332bb890b30fb50d8b17a0a6ce43e428237d4bbdec2c14891dbfd9
+e787c0a8e9b4e2faf825715eb52068fc7f9de40d3f0dac5d88a57a00ad1d48d5 docs/SPEC.md
+8e2073703bf401563ad3836ba983d22851a3c6152bbf27473fd674776684893d docs/CODEX_TASKS.md
+b9e4170e8f3bf18685cf4d94ebb5160973f84cd7f8d80e2a6dec3bef5cc706ff docs/research/广州湾城市风貌复原研究.md
+b4a0bb689a8b7ead3111e589b6893635b36f77478eff251b0cb33757a8be1df1 docs/T4_OWNER_DECISION.md
+27091d8272e9dfa72fcb1345c4d1d36d44a2aac908084811e108720fdd59af21 docs/T7_QUALITY_BACKLOG.md
+ab24e6fa1eafd7d8b11d664f67dfa0d328c97a40be9655e7048902a782792d1f data/sources_index.yaml
+26bb90d003491f07ca9a5453ac90024bdaf39783a1643f9b7e7e50cdfe2a0c6d data/shots_1932.yaml
+
+========================================================================
+ruff
+Log SHA-256 188c1498249d13c19a5fc809aff85ebda12872d1ba3d6306f5a380218f44e4b2
+All checks passed!
+PASS actionlint T7A CPU samples + Chikan recheck
+
+========================================================================
+metrics
+Log SHA-256 4c6ae4faa8f3f63b2e31c33474800ebfa19e346f7a967233de137880d0388afd
+DECODE + SCENE S01a [960, 540] 72 24fps 2267b1562b4712ac1343b802d6895fa983f4b979324e6eb7862608cc9f4a86e8 {'n': 72, 'min': 10.322, 'max': 12.726, 'mean': 11.3463, 'median': 11.6845}
+DECODE + SCENE S01a-HD [1920, 1080] 24 24fps d47abd9cd0c35b59ce7dcd47a287cfcffc2b145974d92233102b6cda3752cabe {'n': 24, 'min': 111.2, 'max': 250.345, 'mean': 183.5908, 'median': 206.5655}
+DECODE + SCENE S02 [960, 540] 72 24fps cbf9b513ace70431d4b72094991ee0074724e6899955353bd1153bf6c13458cf {'n': 72, 'min': 16.515, 'max': 33.123, 'mean': 24.5461, 'median': 22.8285}
+DECODE + SCENE S02-HD [1920, 1080] 24 24fps 91b71571b83c215edf365176a9321b757b758c4f64786486808c6db8351a16fd {'n': 24, 'min': 285.782, 'max': 462.59, 'mean': 400.5284, 'median': 429.98350000000005}
+DECODE + SCENE S05 [960, 540] 72 24fps 401101b961ff4c15b02b1ef043fc70c9e047ba2c2cbef806260ef399d5faf39e {'n': 72, 'min': 25.707, 'max': 38.634, 'mean': 33.0272, 'median': 35.701499999999996}
+DECODE + SCENE S07 [960, 540] 72 24fps 27c7c7344a5a9ead9f079fa171bcf18e12451c2762c1c7a735b8c5576d8eb659 {'n': 72, 'min': 19.259, 'max': 29.549, 'mean': 26.1886, 'median': 28.3065}
+{
+  "S01a": {
+    "source": 120,
+    "seconds": 201.797,
+    "cycles_seconds": 195.742,
+    "oidn_seconds": 3.8983,
+    "blender_kib": 1053288,
+    "bvh_start_to_sample_s": 1.1,
+    "child_kib": 1282020,
+    "prepare_to_sample_s": 1.24,
+    "over_120": true
+  },
+  "S02": {
+    "source": 575,
+    "seconds": 493.252,
+    "cycles_seconds": 487.4548,
+    "oidn_seconds": 3.6079,
+    "blender_kib": 1139456,
+    "bvh_start_to_sample_s": 1.53,
+    "child_kib": 1282020,
+    "prepare_to_sample_s": 1.79,
+    "over_120": true
+  },
+  "S05": {
+    "source": 288,
+    "seconds": 540.963,
+    "cycles_seconds": 534.3291,
+    "oidn_seconds": 4.4559,
+    "blender_kib": 1386992,
+    "bvh_start_to_sample_s": 1.24,
+    "child_kib": 1366208,
+    "prepare_to_sample_s": 1.71,
+    "over_120": true
+  },
+  "S07": {
+    "source": 623,
+    "seconds": 436.386,
+    "cycles_seconds": 430.5598,
+    "oidn_seconds": 3.5506,
+    "blender_kib": 1384556,
+    "bvh_start_to_sample_s": 1.15,
+    "child_kib": 1371228,
+    "prepare_to_sample_s": 1.82,
+    "over_120": true
+  }
+}
