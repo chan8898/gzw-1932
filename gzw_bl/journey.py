@@ -1,6 +1,6 @@
 """Shot-local U staging of maritime and rural transport. No street anchors change."""
 
-from math import radians, tau
+from math import radians, sin, tau
 
 import bpy
 
@@ -55,6 +55,12 @@ def harbour(site):
                     site.scene.objects["sea"]["tide"],
                 )
                 boat.keyframe_insert("location", frame=f)
+            # All parts including boatman, pivot and blade share this heave.
+            for f in range(0, 241, 4):
+                boat.delta_location.z = 0.026 * sin(tau * f / 54 + i)
+                boat.delta_rotation_euler.y = 0.019 * sin(tau * f / 69 + 1.3 * i)
+                boat.keyframe_insert("delta_location", index=2, frame=f)
+                boat.keyframe_insert("delta_rotation_euler", index=1, frame=f)
             craft.linear(boat)
 
 

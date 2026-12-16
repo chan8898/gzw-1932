@@ -25,7 +25,20 @@ def build(site, key, name, speed, seconds, shot):
         (0.46, 1.79),
     ]
     for (a, z), (b, h) in itertools.pairwise(profile):
-        fabric.quad((-0.56, a, z), (0.56, a, z), (0.56, b, h), (-0.56, b, h))
+        for j in range(16):
+            x = -0.56 + j * 0.07
+
+            def canvas(u, v, height):
+                return (u, v, height + 0.069 * (1 - (u / 0.56) ** 2))
+
+            fabric.quad(
+                canvas(x, a, z),
+                canvas(x + 0.07, a, z),
+                canvas(x + 0.07, b, h),
+                canvas(x, b, h),
+            )
+        for sign in (-1, 1):
+            m("iron").tube((sign * 0.56, a, z), (sign * 0.56, b, h), 0.012)
     for s in (-1, 1):
         x = s * 0.432
         wood.tube((x, -0.3, 0.54), (x, 0.5, 0.253), 0.037)

@@ -21,8 +21,19 @@ class Parts:
     def box(self, x0, x1, y0, y1, z0, z1):
         assert x1 > x0 and y1 > y0 and z1 > z0
         self.add(
-            [(x, y, z) for z in (z0, z1) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))],
-            [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)],
+            [
+                (x, y, z)
+                for z in (z0, z1)
+                for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))
+            ],
+            [
+                (0, 3, 2, 1),
+                (4, 5, 6, 7),
+                (0, 1, 5, 4),
+                (1, 2, 6, 5),
+                (2, 3, 7, 6),
+                (3, 0, 4, 7),
+            ],
         )
 
     def roof(self, x0, x1, y0, y1, z, top, hip=0, across=False):
@@ -65,6 +76,13 @@ class Site:
         if mesh.validate():
             raise ValueError("Invalid mesh " + name)
         mesh.update()
+        if hasattr(parts, "silk"):
+            import numpy as np
+
+            smooth = np.zeros(len(mesh.polygons), dtype=bool)
+            for i, j in parts.silk:
+                smooth[i:j] = True
+            mesh.polygons.foreach_set("use_smooth", smooth)
         obj = bpy.data.objects.new(name, mesh)
         self.scene.collection.objects.link(obj)
         if obj.name != name:

@@ -27,7 +27,11 @@ PALETTE = {
 
 def library():
     for key, (gray, rgb) in PALETTE.items():
-        for mode, color in [("gray", (gray,) * 3), ("trial", rgb), ("white", (0.62,) * 3)]:
+        for mode, color in [
+            ("gray", (gray,) * 3),
+            ("trial", rgb),
+            ("white", (0.62,) * 3),
+        ]:
             plain(mode + "." + key, color)
 
 
@@ -39,7 +43,10 @@ class Shape(Parts):
         w = axis.cross(v)
         self.rings(
             [
-                [p + s * (v * cos(i * tau / n) + w * sin(i * tau / n)) for i in range(n)]
+                [
+                    p + s * (v * cos(i * tau / n) + w * sin(i * tau / n))
+                    for i in range(n)
+                ]
                 for p, s in [(a, r), (b, r if R is None else R)]
             ]
         )
@@ -52,12 +59,56 @@ class Shape(Parts):
                 j = (i + 1) % n
                 faces.append((k + i, k + j, k + n + j, k + n + i))
         faces.append(tuple(range(k + n, k + 2 * n)))
+        if not hasattr(self, "silk"):
+            self.silk = []
+        self.silk.append((len(self.faces) + 1, len(self.faces) + len(faces) - 1))
         self.add([p for ring in rings for p in ring], faces)
+
+    def sweep(self, path, radii, sides=16):
+        """Transport the profile along a bent branch, keeping a continuous seam."""
+        path = list(map(Vector, path))
+        loops = []
+        for i, (p, r) in enumerate(zip(path, radii, strict=True)):
+            axis = (path[min(i + 1, len(path) - 1)] - path[max(0, i - 1)]).normalized()
+            if not i:
+                right = axis.orthogonal().normalized()
+            right = (right - axis * right.dot(axis)).normalized()
+            up = axis.cross(right)
+            loops.append(
+                [
+                    p
+                    + r
+                    * (1 + 0.047 * sin(5 * a + i * 0.31))
+                    * (right * cos(a) + up * sin(a))
+                    for a in (j * tau / sides for j in range(sides))
+                ]
+            )
+        self.rings(loops)
+
+    def fabric(self, levels, count, folds, strength, phase=0):
+        loops = []
+        for z, x, y in levels:
+            ring = []
+            for j in range(count):
+                a = j * tau / count
+                d = 1 + strength * (
+                    sin(folds * a + phase + z * 6)
+                    + 0.47 * sin(a * 3 - z * 9)
+                    + 0.22 * sin(a * 13 + z * 44)
+                )
+                ring.append(
+                    (x * cos(a) * d, y * sin(a) * d, z + 0.002 * sin(a * 5 + phase))
+                )
+            loops.append(ring)
+        self.rings(loops)
 
     def profile(self, x, y, levels, n=12):
         self.rings(
             [
-                [(x + rx * cos(i * tau / n), y + ry * sin(i * tau / n), z) for i in range(n)]
+                [
+                    (x + rx * cos(i * tau / n), y + ry * sin(i * tau / n), z)
+                    for i in range(n)
+                ]
                 for z, rx, ry in levels
             ]
         )

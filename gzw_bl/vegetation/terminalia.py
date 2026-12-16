@@ -7,7 +7,20 @@ from .lsystem import radial, shoots
 
 def build(m, rng, h):
     wood = m("bark")
-    wood.tube((0, 0, -0.08), (0, 0, h - 0.88), 0.225, 0.048, 11)
+    wood.sweep(
+        [
+            (0, 0, -0.08),
+            (0.012, 0, 0.17),
+            (-0.035, 0.02, 0.85),
+            (-0.052, 0.04, 1.9),
+            (-0.043, 0.016, 2.55),
+            (0, 0, 0.37 * h),
+            (0, 0, 0.66 * h),
+            (0, 0, h - 0.88),
+        ],
+        [0.226, 0.22, 0.207, 0.193, 0.181, 0.167, 0.119, 0.048],
+        24,
+    )
     tips = []
     for layer, ratio in enumerate([0.37, 0.50, 0.63, 0.76, 0.88]):
         radius = [2.05, 2.32, 2.12, 1.72, 1.13][layer]
@@ -18,9 +31,24 @@ def build(m, rng, h):
             end = fork + radial(
                 a + 0.19, radius * rng.uniform(0.44, 0.62), rng.uniform(-0.24, 0.12)
             )
-            wood.tube(start, fork, 0.105, 0.068, 7)
-            wood.tube(fork, end, 0.068, 0.033, 6)
+            wood.sweep(
+                [
+                    start,
+                    start.lerp(fork, 0.45) + radial(a + 1.5, 0.085, 0.05),
+                    fork,
+                    fork.lerp(end, 0.62) + radial(a - 0.95, 0.064, -0.06),
+                    end,
+                ],
+                [0.105, 0.087, 0.068, 0.048, 0.033],
+                10,
+            )
             tips.extend([(fork, a - 0.45), (end, a)])
     shoots(
-        m, rng, tips, 2, 0.62, 0.47, m.site.common["vegetation"]["terminalia"]["red_fraction_trial"]
+        m,
+        rng,
+        tips,
+        2,
+        0.62,
+        0.47,
+        m.site.common["vegetation"]["terminalia"]["red_fraction_trial"],
     )

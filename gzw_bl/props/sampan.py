@@ -1,3 +1,4 @@
+from itertools import pairwise
 from math import acos, pi, sqrt
 
 from mathutils import Matrix, Vector
@@ -8,20 +9,37 @@ from ..craft import Model, linear
 from ..people import build as person
 
 
+def stations(length, beam, depth):
+    # Flat run amidships, finer entry at bow, transom and rising sheer.
+    n = 64 if length > 10 else 28
+    for j in range(n + 1):
+        v = j / n
+        f = v - 0.5
+        w = 1 - (0.52 * (-2 * f) ** 3.5 if f < 0 else 0.972 * (2 * f) ** 3.1)
+        yield f * length, w * beam * 0.5, depth * (0.46 + 1.24 * f * f)
+
+
 def hull(mesh, length, beam, depth):
+    samples = list(stations(length, beam, depth))
     rings = []
-    for f, w in [(-0.5, 0.48), (-0.39, 0.88), (-0.2, 1), (0.21, 1), (0.39, 0.74), (0.5, 0.028)]:
-        r = beam * w / 2
-        z = depth * (0.46 + 1.24 * f * f)
+    for y, r, z in samples:
         rings.append(
             [
-                (x * r, f * length, h)
+                (x * r, y, h)
                 for x, h in [
                     (-1, z),
+                    (-0.975, z * 0.61),
                     (-0.92, 0),
+                    (-0.88, -depth * 0.15),
+                    (-0.79, -depth * 0.275),
+                    (-0.68, -depth * 0.36),
                     (-0.58, -depth * 0.38),
                     (0.58, -depth * 0.38),
+                    (0.68, -depth * 0.36),
+                    (0.79, -depth * 0.275),
+                    (0.88, -depth * 0.15),
                     (0.92, 0),
+                    (0.975, z * 0.61),
                     (1, z),
                     (0.86, z),
                     (0.66, 0.073),
@@ -31,6 +49,17 @@ def hull(mesh, length, beam, depth):
             ]
         )
     mesh.rings(rings[::-1])
+    for sign in (-1, 1):
+        for t in [0.36, 0.68, 0.99] if length < 20 else [0.05, 0.46, 0.96]:
+            for (a, r, z), (b, s, h) in pairwise(samples):
+                # Longitudinal strakes, flush at the stem.
+                rad = 0.011 if length < 10 else 0.024 if length < 20 else 0.046
+                mesh.tube(
+                    (sign * r * (0.92 + 0.08 * t), max(a, -length / 2 + rad), z * t),
+                    (sign * s * (0.92 + 0.08 * t), min(b, length / 2 - rad), h * t),
+                    rad,
+                    n=7,
+                )
 
 
 def arm_rotations(shoulder, grip, side):
@@ -83,11 +112,17 @@ def animate(rig, oar):
         oar.keyframe_insert("rotation_euler", frame=frame)
         direction = oar.rotation_euler.to_matrix().col[1]
         # Follow the handle across the stern while keeping both feet planted.
-        torso = Matrix.Rotation(-1.39 * direction.x, 3, "Y") @ Matrix.Rotation(-0.254, 3, "X")
+        torso = Matrix.Rotation(-1.39 * direction.x, 3, "Y") @ Matrix.Rotation(
+            -0.254, 3, "X"
+        )
         key("trunk", torso, frame)
         key("head", torso.transposed() @ Matrix.Rotation(-0.19, 3, "X"), frame)
         for side, offset in zip((-1, 1), GRIPS):
-            target = to_rig @ (oar.location + offset * direction - rig.location) / rig.scale.x
+            target = (
+                to_rig
+                @ (oar.location + offset * direction - rig.location)
+                / rig.scale.x
+            )
             shoulder = Vector((0, 0, 0.825)) + torso @ Vector((side * 0.21, 0, 0.49))
             upper, lower = arm_rotations(shoulder, target, side)
             key("arm" + str(side), torso.transposed() @ upper, frame)
@@ -123,7 +158,10 @@ def build(site, key, name, shot, length=6):
     # A single flared blade; its pitch reverses at each end of a sweep.
     wood.rings(
         [
-            [(sx * w, -station, sz * thickness) for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+            [
+                (sx * w, -station, sz * thickness)
+                for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))
+            ]
             for station, w, thickness in [
                 (1.20, 0.035, 0.031),
                 (1.54, 0.095, 0.021),

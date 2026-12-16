@@ -20,12 +20,22 @@ def bake():
         luminance = 0.68 + 0.18 * v + 0.13 * veins - 0.12 * abs(x)
         im = bpy.data.images.new("Feather" if palm else "Blade", 64, 128, alpha=True)
         im.colorspace_settings.name = "Non-Color"
-        im.pixels.foreach_set(np.stack([luminance] * 3 + [mask], axis=-1).astype("f").ravel())
+        im.pixels.foreach_set(
+            np.stack([luminance] * 3 + [mask], axis=-1).astype("f").ravel()
+        )
         im.pack()
         for leaf in LEAVES:
             if (leaf == "frond") != palm:
                 continue
-            for mode in ["gray", "white", "trial", "form.A", "form.B", "form.C", "form.U"]:
+            for mode in [
+                "gray",
+                "white",
+                "trial",
+                "form.A",
+                "form.B",
+                "form.C",
+                "form.U",
+            ]:
                 if mode.startswith("form"):
                     m = bpy.data.materials[mode].copy()
                     m.name = mode + "." + leaf
@@ -57,7 +67,8 @@ def uv(objects):
         if o["surface"] in LEAVES:
             layer = o.data.uv_layers.new()
             layer.data.foreach_set(
-                "uv", np.tile(np.array([0, 0, 1, 0, 1, 1, 0, 1], "f"), len(o.data.polygons))
+                "uv",
+                np.tile(np.array([0, 0, 1, 0, 1, 1, 0, 1], "f"), len(o.data.polygons)),
             )
 
 
@@ -73,7 +84,9 @@ def shoots(m, rng, tips, depth, length, size, red=0):
             for turn in (-0.86, 0.0, 0.86):
                 b = a + turn + rng.uniform(-0.38, 0.38)
                 q = p + radial(
-                    b, length * rng.uniform(0.65, 1.1), length * rng.uniform(-0.32, 0.75)
+                    b,
+                    length * rng.uniform(0.65, 1.1),
+                    length * rng.uniform(-0.32, 0.75),
                 )
                 m("bark").tube(p, q, 0.043 / (d + 1), 0.018 / (d + 1), 5)
                 children.append((q, b))
@@ -82,11 +95,19 @@ def shoots(m, rng, tips, depth, length, size, red=0):
     for p, a in tips:
         for i in range(11):
             angle = a + i * tau / 11
-            tone = "oldleaf" if rng.random() < red else rng.choice(("sunleaf", "leaf", "leaf"))
+            tone = (
+                "oldleaf"
+                if rng.random() < red
+                else rng.choice(("sunleaf", "leaf", "leaf"))
+            )
+            # Irregular petiole tilt without changing any historical planting position.
+            angle += 0.24 * sin(3 * a + i * 2.17)
             card(
                 m(tone),
                 p,
-                radial(angle, rng.uniform(0.64, 1.12) * size, rng.uniform(-0.6, 0.8) * size),
+                radial(
+                    angle, rng.uniform(0.64, 1.12) * size, rng.uniform(-0.6, 0.8) * size
+                ),
                 size * 0.49,
                 rng.uniform(-1, 1),
             )
