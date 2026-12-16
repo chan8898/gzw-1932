@@ -20,7 +20,7 @@ from gzw_bl.scene import digest, manifest, pose
 
 def render(scene, args, shot, frame, sha):
     tag = f"{args.shot}_{args.mode}_{args.preset}_{frame:04d}"
-    output = ROOT / "out" / "T1" / scene["region"]
+    output = ROOT / "out" / getattr(args, "stage", "T1") / scene["region"]
     output.mkdir(exist_ok=True, parents=True)
     png = output / (tag + ".png")
     meta = output / (tag + ".json")
@@ -28,7 +28,7 @@ def render(scene, args, shot, frame, sha):
     pose(scene, shot, frame)
     if args.shot == "QA":
         scene.camera.data.dof.use_dof = False
-    scene.view_settings.exposure = {"S02": -0.4, "S05": -0.25}.get(args.shot, -0.4)
+    scene.view_settings.exposure = {"S02": -0.4, "S05": -0.25, "B02": 0.45}.get(args.shot, -0.4)
     mist = 0 if args.shot == "QA" else 0.58 if args.shot.startswith("S01") else 0.22
     params = {
         "commit": sha,

@@ -26,8 +26,8 @@ def read(region, shot, mode, frame):
     return image.convert("RGB")
 
 
-def save(image, name):
-    path = OUT / (name + ".jpg")
+def save(image, name, directory=OUT):
+    path = directory / (name + ".jpg")
     for q in range(95, 69, -3):
         image.save(path, quality=q, optimize=True, subsampling=0)
         if path.stat().st_size <= 400000:

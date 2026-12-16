@@ -1,0 +1,100 @@
+"""§11.0 in Blender NDC. Intersect the evaluated render geometry, not hidden LODs."""
+
+from math import dist
+
+import bpy
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Vector
+
+from gzw_bl.scene import pose
+
+
+def sample(scene, shot):
+    pose(scene, shot, shot["duration_s"] * scene.render.fps - 1)
+    cam = scene.camera
+
+    def ndc(target):
+        x, y, z = world_to_camera_view(scene, cam, Vector(target))
+        assert z > 0
+        return round(x, 7), round(y, 7)
+
+    def tip(name):
+        mesh = scene.objects[name]
+        assert not mesh.hide_render
+        verts = [mesh.matrix_world @ v.co for v in mesh.data.vertices]
+        z = max(v.z for v in verts)
+        top = [v for v in verts if abs(v.z - z) < 0.0001]
+        return sum(top, Vector()) / len(top)
+
+    hidden = [obj for obj in scene.objects if obj.hide_render and not obj.hide_get()]
+    for obj in hidden:
+        obj.hide_set(True)
+    try:
+        bpy.context.view_layer.update()
+        graph = bpy.context.evaluated_depsgraph_get()
+
+        def first(target):
+            d = Vector(target) - cam.location
+            hit = scene.ray_cast(graph, cam.location, d.normalized(), distance=d.length + 0.015)
+            return hit[4].name if hit[0] else "MISS"
+
+        if shot["id"] == "S03c":
+            pts = [tip(f"B05.spire{i}.E") for i in (-1, 1)]
+            return {"spires": [ndc(v) for v in pts], "hits": [first(v) for v in pts]}
+        tower = tip("B01.tower")
+        # Use actual tread top polygons. Sample alternating columns across every riser.
+        stair = scene.objects["B01.stairs"]
+        treads = [p for p in stair.data.polygons if p.normal.z > 0.99]
+        assert len(treads) == 401
+        targets = [stair.matrix_world @ p.center for p in treads[:-1:2]]
+        assert len(targets) == 200
+        hits = [first(pt) for pt in targets]
+        dial = scene.objects["B01.dial"]
+        center = Vector([(min(a) + max(a)) / 2 for a in zip(*dial.bound_box)])
+        center.y = min(v[1] for v in dial.bound_box)
+        return {
+            "front": ndc((-31, 15, 8.75)),
+            "corner": ndc((-13, -12, 7.64)),
+            "tip": ndc(tower),
+            "tip_hit": first(tower),
+            "clock_hits": [
+                first(center + Vector((x, 0, z)))
+                for x, z in [(0, 0), (-0.43, 0), (0.43, 0), (0, 0.43), (0, -0.43)]
+            ],
+            "blocked": sum(not h.startswith("B01.stairs") for h in hits),
+            "rays": len(targets),
+            "first_hits": {k: hits.count(k) for k in sorted(set(hits))},
+        }
+    finally:
+        for obj in hidden:
+            obj.hide_set(False)
+
+
+def verify(result):
+    def inside(pt):
+        return all(0.03 <= v <= 0.97 for v in pt)
+
+    if "spires" in result:
+        assert all(inside(t) for t in result["spires"])
+        assert result["hits"] == ["B05.spire-1.E", "B05.spire1.E"]
+    else:
+        assert 0.55 <= result["front"][0] <= 0.80
+        assert 0.03 <= result["corner"][0] <= 0.30
+        assert inside(result["tip"]) and result["tip_hit"] == "B01.tower"
+        assert result["rays"] == 200 and result["blocked"] <= 60
+        assert all(h in ("B01.ticks", "B01.dial") for h in result["clock_hits"])
+
+
+def check(scene, project):
+    for shot in project.film["shots"]:
+        key = shot["id"]
+        if key not in ("S02", "S03c"):
+            continue
+        cam = shot["camera"]
+        assert 28 <= cam["lens_mm"] <= 40
+        original = ([7, -13, 1.6], 295) if key == "S02" else ([-500, 0, 1.6], 270)
+        for k in cam["keys"][-(2 if key == "S02" else 1) :]:
+            assert dist(k["loc"], original[0]) <= 3 and abs(k["heading_deg"] - original[1]) <= 8
+        result = sample(scene, shot)
+        print("NDC", key, result, flush=True)
+        verify(result)

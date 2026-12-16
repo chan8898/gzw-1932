@@ -82,14 +82,14 @@ shots:
   duration_s: 24
   transition: 溶接 18 帧
   overlap_frames: 18
-  action: 从 (5, −30) 沿东侧人行带向北走到 (7, −13)，用时 14 s（1.2 m/s；前段 B03 的券廊出现在左前方），然后 3 s 内逆时针转向 heading 295，再停 7 s
-  optics: 35 mm f/5.6，对焦 B01 正立面（约 45 m），lens shift_y 0.08 保持竖线不倾斜
+  action: 从 (5, −30) 沿东侧人行带向北走到 (7, −15.6)，用时 14 s（约 1.04 m/s；前段 B03 的券廊出现在左前方），然后 3 s 内逆时针转向 heading 301，再停 7 s
+  optics: 32 mm f/5.6，对焦 B01 正立面（约 45 m），lens shift_y 0.08 保持竖线不倾斜
   content: 定格构图按报告 V04：右半边是 B01 的南立面、弧形大台阶和钟楼，右缘是院角古榕；左缘是隔街的 B02 外廊东北转角；中间是比利时路向西延伸的树荫；有 1 辆黄包车穿过画面，几个行人，1 名巡警。B03 在定格画面里可以不出现（报告的"右缘微露"在此机位下做不到，写进
     NOTES）
   sources: [V04, E08, E09, E10]
   daylight: true
   camera:
-    lens_mm: 35
+    lens_mm: 32
     f_stop: 5.6
     shift_y: 0.08
     keys:
@@ -98,16 +98,16 @@ shots:
       heading_deg: 0
       pitch_deg: 0
     - t: 14
-      loc: [7, -13, 1.6]
+      loc: [7, -15.6, 2.85]
       heading_deg: 0
       pitch_deg: 0
     - t: 17
-      loc: [7, -13, 1.6]
-      heading_deg: 295
+      loc: [7, -15.6, 2.85]
+      heading_deg: 301
       pitch_deg: 0
     - t: 24
-      loc: [7, -13, 1.6]
-      heading_deg: 295
+      loc: [7, -15.6, 2.85]
+      heading_deg: 301
       pitch_deg: 0
     focus_m: 45
 - id: S03a

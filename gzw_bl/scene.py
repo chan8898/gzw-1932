@@ -14,7 +14,16 @@ from mathutils import Vector
 from gzw.model import load_project
 from gzw.validate import validate
 
-from . import evidence_view, lod1_block, materials, roads, sky, terrain, water
+from . import (
+    evidence_view,
+    instancing,
+    lod1_block,
+    materials,
+    roads,
+    sky,
+    terrain,
+    water,
+)
 from .units import Site
 
 VIEWS = {"xiying": "S02", "xichi_road": "S04a", "chikan": "S05"}
@@ -38,12 +47,18 @@ def object_record(obj):
         "type": obj.type,
         "matrix": [list(r) for r in obj.matrix_world],
         "triangles": 0,
-        "properties": dict(obj.items()),
+        "properties": {
+            k: value.to_list() if hasattr(value, "to_list") else value for k, value in obj.items()
+        },
     }
     if obj.type == "MESH":
         mesh = obj.data
         mesh.calc_loop_triangles()
         row["triangles"] = len(mesh.loop_triangles)
+        for m in obj.modifiers:
+            assert m.type == "ARRAY"
+            row["repeat"] = [m.count, list(m.constant_offset_displace)]
+            row["triangles"] *= m.count
         a = np.empty(len(mesh.vertices) * 3, dtype="<f4")
         b = np.empty(len(mesh.loop_triangles) * 3, dtype="<i4")
         mesh.vertices.foreach_get("co", a)
@@ -105,12 +120,6 @@ def pose(scene, shot, frame):
         cam.data.dof.aperture_fstop = spec["f_stop"]
         cam.data.dof.focus_distance = spec.get("focus_m", 15)
         cam.data.dof.use_dof = True
-        if shot["id"] == "S02":
-            # Temporary T1 survey pose. Production keys are unchanged.
-            x += 2
-            y -= 2
-            yaw += 2
-            cam.data.lens = 29
         if region == "xiying":
             if x < 16:
                 z += 3 + min(1, max(0, -x / 600))
@@ -124,11 +133,18 @@ def pose(scene, shot, frame):
         cam.location = (x, y, z)
         cam.rotation_euler = (radians(90 + pitch), 0, radians(-yaw))
     bpy.context.view_layer.update()
+    cull(scene)
+
+
+def cull(scene):
+    cam = scene.camera
+    instancing.select(scene)
     # Conservative AABB/frustum rejection. Never discard intersecting or near geometry.
     for obj in scene.objects:
         if obj.type != "MESH":
             continue
-        obj.hide_render = False
+        if obj.hide_render:
+            continue
         corners = [obj.matrix_world @ Vector(v) for v in obj.bound_box]
         nearest = Vector(
             [max(min(axis) - c, 0, c - max(axis)) for axis, c in zip(zip(*corners), cam.location)]
