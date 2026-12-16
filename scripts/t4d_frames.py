@@ -53,24 +53,28 @@ def frame(name, shot="QA", n=0, mode="gray", preset="preview"):
     )
 
 
-for name, (target, look, width, mode) in {
-    "Pair": SURVEY["Pair"],
-    "District": ((7, -18, 6), (1, -0.5, 1.36), 320, "trial"),
-    "Plan": ((-42.25, 8.24, 5), (0, 0, 1), 32, "trial"),
-    "Network": ((-27, -20, 5), (0.001, 0, 1), 218, "gray"),
-    "Section": ((-42.25, 8.24, 6.2), (0, -1, 0), 32, "gray"),
-}.items():
-    OVERVIEWS["chikan"] = (target, Vector(look).normalized(), width)
-    s.camera.data.clip_start, s.camera.data.clip_end = (
-        (949.8, 952.8) if name == "Section" else (0.1, 5000)
-    )
-    frame(name, mode=mode)
-s.camera.data.clip_start, s.camera.data.clip_end = 0.1, 5000
-frame("Street", "S05", 192, "trial")
-frame("Entry", "S05", 575)
-frame("Down", "S06", 624)
-frame("Hold", "S07", 623)
-frame("Grade", "S07", 623, "evidence")
-for shot, start in [("S05", 480), ("S06", 672), ("S07", 240)]:
-    for n in range(start, start + 72, 3):
-        frame("Motion", shot, n, preset="smoke")
+if sys.argv[-1] == "evidence":
+    frame("StreetGrade", "S05", 192, "evidence")
+    frame("DownGrade", "S06", 624, "evidence")
+else:
+    for name, (target, look, width, mode) in {
+        "Pair": SURVEY["Pair"],
+        "District": ((7, -18, 6), (1, -0.5, 1.36), 320, "trial"),
+        "Plan": ((-42.25, 8.24, 5), (0, 0, 1), 32, "trial"),
+        "Network": ((-27, -20, 5), (0.001, 0, 1), 218, "gray"),
+        "Section": ((-42.25, 8.24, 6.2), (0, -1, 0), 32, "gray"),
+    }.items():
+        OVERVIEWS["chikan"] = (target, Vector(look).normalized(), width)
+        s.camera.data.clip_start, s.camera.data.clip_end = (
+            (949.8, 952.8) if name == "Section" else (0.1, 5000)
+        )
+        frame(name, mode=mode)
+    s.camera.data.clip_start, s.camera.data.clip_end = 0.1, 5000
+    frame("Street", "S05", 192, "trial")
+    frame("Entry", "S05", 575)
+    frame("Down", "S06", 624)
+    frame("Hold", "S07", 623)
+    frame("Grade", "S07", 623, "evidence")
+    for shot, start in [("S05", 480), ("S06", 672), ("S07", 240)]:
+        for n in range(start, start + 72, 3):
+            frame("Motion", shot, n, preset="smoke")
