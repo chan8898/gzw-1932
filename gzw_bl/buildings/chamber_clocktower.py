@@ -11,7 +11,11 @@ def clock(b):
     h = p["height"]
     f = b.face()
     f.part("shaft").box(-w / 2, w / 2, -d / 2, d / 2, p["eaves"], h - 1.55)
-    for z, r, t in [(h - 3.85, 0.13, 0.18), (h - 1.8, 0.12, 0.11), (h - 1.69, 0.23, 0.15)]:
+    for z, r, t in [
+        (h - 3.85, 0.13, 0.18),
+        (h - 1.8, 0.12, 0.11),
+        (h - 1.69, 0.23, 0.15),
+    ]:
         f.part("crown").box(-w / 2 - r, w / 2 + r, -d / 2 - r, d / 2 + r, z, z + t)
     for side in "SENW":
         face = b.face(side)
@@ -38,7 +42,12 @@ def clock(b):
                 ink,
                 [
                     (x * cos(a) - y * sin(a), z + x * sin(a) + y * cos(a))
-                    for x, y in ((0.62, -0.032), (0.77, -0.032), (0.77, 0.032), (0.62, 0.032))
+                    for x, y in (
+                        (0.62, -0.032),
+                        (0.77, -0.032),
+                        (0.77, 0.032),
+                        (0.62, 0.032),
+                    )
                 ],
                 v - 0.15,
                 v - 0.13,
@@ -98,7 +107,17 @@ def build(params, rng):
         facade.windows(-half, half, v + 2.24, z, top, n, door=n // 2 if level == 0 else -1)
         for j in range(n):
             x = -half + bay * (j + 0.5)
-            facade.arch("arcade", x, v + 0.20, z, bay - 0.68, top - z, 0.37, ring=0.16, blocks=19)
+            facade.arch(
+                "arcade",
+                x,
+                v + 0.20,
+                z,
+                bay - 0.68,
+                top - z,
+                0.37,
+                ring=0.16,
+                blocks=19,
+            )
             if level:
                 facade.balustrade(x - bay / 2 + 0.3, x + bay / 2 - 0.3, v + 0.35, z)
         for j in range(n + 1):
@@ -120,12 +139,23 @@ def build(params, rng):
             )
             facade.part("piers").box(x - 0.155, x + 0.155, v + 0.23, v + 0.57, z, top)
         for side in ("N", "S"):
-            lo, hi = (v + 2.76, -v - 0.52) if side == "S" else (v + 0.52, -v - 2.76)
+            lo, hi = (v + 2.76, -v - 0.52) if side == "N" else (v + 0.52, -v - 2.76)
             b.face(side).windows(lo, hi, -half, z, top, 3)
         b.face("W").windows(-half, half, v, z, top, n)
-        facade.part("belt").box(-half, half, v - 0.11, -v, top - 0.06, top + 0.06)
-    for z, offset in ((e - 0.43, 0.06), (e - 0.26, 0.15), (e - 0.1, 0.23), (4.53, 0.10)):
-        main.part("moulding").box(v - offset, -v + offset, -half, half, z, z + 0.10)
+        facade.part("belt").box(-half, half, v - 0.11, v, top - 0.06, top + 0.06)
+    # The side windows border a narrow stairway and the adjoining arcade.
+    # Keep trim inside the reveals, outside the 2.35 m clear walking width.
+    for side in ("S", "N"):
+        trim = b.face(side).part("trim")
+        trim.verts = [(x, max(y, -half - 0.012), z) for x, y, z in trim.verts]
+    for z, offset in (
+        (e - 0.43, 0.06),
+        (e - 0.26, 0.15),
+        (e - 0.1, 0.23),
+        (4.53, 0.10),
+    ):
+        for lo, hi in ((v - offset, v), (-v, -v + offset)):
+            main.part("moulding").box(lo, hi, -half, half, z, z + 0.10)
     main.part("gardenWall", "lime", True).box(back - b.x, v, -half, -half + 0.26, 0, 5.6)
     main.part("garden", "soil", True).box(back - b.x, v, -half + 0.26, half, 0, 0.035)
     for j in range(4):
@@ -139,6 +169,12 @@ def build(params, rng):
         [(0.035, 0.64), (0.7, 0.64), (0.79, 0.74)],
         20,
     )
-    turn(main.part("wellDark", "shadow", True), back - b.x + 4, 0, [(0.79, 0.52), (0.8, 0.52)], 20)
+    turn(
+        main.part("wellDark", "shadow", True),
+        back - b.x + 4,
+        0,
+        [(0.79, 0.52), (0.8, 0.52)],
+        20,
+    )
     clock(b)
     return b.finish()

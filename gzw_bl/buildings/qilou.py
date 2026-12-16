@@ -132,7 +132,16 @@ def unit(site, key, name, side, a, b, rng, cache):
         ret = Model(site, key, name + ".return")
         for start, z, top in ((7.66, 0, g - 0.26), (4.62, g, h)):
             return_wall(
-                ret("lime"), ret("wood"), ret("shadow"), sign * 3.5, start, 20, 4, z, top, sign
+                ret("lime"),
+                ret("wood"),
+                ret("shadow"),
+                sign * 3.5,
+                start,
+                20,
+                4,
+                z,
+                top,
+                sign,
             )
         ret("lime").box(4.27, 20, *sorted((sign * 3.5, sign * 3.76)), h, h + p["parapet"])
         for obj in ret.emit():
@@ -147,8 +156,13 @@ def unit(site, key, name, side, a, b, rng, cache):
     lime.box(lo, hi, 0.62, 16, g, h)
     lime.box(-r, r, 0, 16, g - 0.26, g)
     lime.box(-r, r, 0, 0.28, h, h + p["parapet"])
-    for z, offset in ((g - 0.33, 0.14), (g - 0.12, 0.22), (h - 0.18, 0.17), (h + 0.99, 0.16)):
-        lime.box(-r, r, -offset, 0.45, z, z + 0.115)
+    for z, offset in (
+        (g - 0.33, 0.14),
+        (g - 0.12, 0.22),
+        (h - 0.18, 0.17),
+        (h + 0.99, 0.16),
+    ):
+        lime.box(-r, r, -offset, 0, z, z + 0.115)
     for sign in (-1, 1):
         x = sign * (r - 0.122)
         lime.box(x - 0.12, x + 0.12, 0, 0.43, 0.23, g - 0.26)
@@ -169,7 +183,7 @@ def unit(site, key, name, side, a, b, rng, cache):
             prism(lime, [(x, z), (xx, zz), (xx, g - 0.26), (x, g - 0.26)], 0, 0.43)
             prism(lime, [(x, z), (xx, zz), (xx, zz + 0.14), (x, z + 0.14)], -0.08, 0)
     else:
-        lime.box(-r, r, 0, 0.43, g - 0.56, g - 0.26)
+        lime.box(-r + 0.242, r - 0.242, 0, 0.43, g - 0.56, g - 0.26)
     lime.box(-1.04, 1.04, 0, 0.62, g, g + 0.75)
     lime.box(-1.04, 1.04, 0, 0.62, h - 0.63, h)
     for z in (g + 0.67, h - 0.63):
@@ -210,14 +224,30 @@ def unit(site, key, name, side, a, b, rng, cache):
     if (key, motif) not in cache:
         scroll(relief, motif)
     ornament = repeated(
-        site, key, name + ".scroll", relief, "lime", (side * 4, y, h), angle, cache, motif
+        site,
+        key,
+        name + ".scroll",
+        relief,
+        "lime",
+        (side * 4, y, h),
+        angle,
+        cache,
+        motif,
     )
     blade = Shape()
     for x in (-0.95, 0.045):
         blade.box(x, x + 0.9, -0.045, 0.045, -0.025, 0.025)
     blade.verts = [(x, v, z + 0.6 * v) for x, v, z in blade.verts]
     slat = repeated(
-        site, key, name + ".slats", blade, "wood", (side * 4.35, y, g + 0.91), angle, cache, "slats"
+        site,
+        key,
+        name + ".slats",
+        blade,
+        "wood",
+        (side * 4.35, y, g + 0.91),
+        angle,
+        cache,
+        "slats",
     )
     arr = slat.modifiers.new("Slats", "ARRAY")
     arr.count = int((u - 1.62) / 0.082)
