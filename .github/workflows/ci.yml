@@ -1,0 +1,30 @@
+name: T6 review
+on: pull_request
+permissions:
+  contents: read
+concurrency:
+  group: review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/farm
+      - run: bash scripts/farm_ci.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smoke-and-evidence
+          path: |
+            out/ci
+            out/validation_report.md
+          if-no-files-found: error
+          retention-days: 7

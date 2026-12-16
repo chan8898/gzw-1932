@@ -1,0 +1,16 @@
+name: Pinned Blender and OIDN
+description: Install signed Blender packages and hash-locked dependencies
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@v4
+      with:
+        path: |
+          cache/deb/blender*.deb
+          cache/oidn-*.tar.gz
+        key: linux-amd64-blender-4.3.2-${{ hashFiles('tools/toolchain.env') }}
+    - shell: bash
+      run: |
+        git config --global --add safe.directory "$GITHUB_WORKSPACE"
+        bash scripts/install_deps.sh --farm
+        echo "$GITHUB_WORKSPACE/cache/dev/bin" >> "$GITHUB_PATH"
