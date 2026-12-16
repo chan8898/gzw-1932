@@ -1,4 +1,4 @@
-name: T7A finite CPU samples
+name: T7A Chikan wardrobe retake
 on:
   pull_request:
     types: [synchronize]
@@ -9,7 +9,7 @@ defaults:
     shell: bash
 jobs:
   frames:
-    if: github.event.before == '1e4da42c2e1316ff1621b2da03ef4a45b7a7d084' && github.event.number == 8 && github.head_ref == 'codex/t7a-documentary' && !github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event.before == 'dbec2be875115e15fc341272d8e4cb0de862ad81' && github.event.number == 8 && github.head_ref == 'codex/t7a-documentary' && !github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 260
     container: python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        block: ["S01a_72", "S01a_96", "S01a_120", "S02_330", "S02_354", "S02_378", "S05_240", "S05_264", "S05_288", "S07_192", "S07_216", "S07_240", "S01a-HD_84", "S01a-HD_92", "S01a-HD_100", "S02-HD_350", "S02-HD_354", "S02-HD_358", "S02-HD_362", "S02-HD_366", "S02-HD_370"]
+        block: ["S05_240", "S05_264", "S05_288", "S07_192", "S07_216", "S07_240"]
     env:
       LABEL: ${{ matrix.block }}
     steps:
@@ -30,7 +30,6 @@ jobs:
       - run: |
           source scripts/runtime.sh
           case "$LABEL" in
-            S01a*|S02*) region=xiying ;;
             S05*|S07*) region=chikan ;;
             *) exit 1 ;;
           esac
@@ -64,19 +63,20 @@ jobs:
           path: out/T7A/takes
       - run: |
           source scripts/runtime.sh
-          python scripts/t7a_samples.py assemble
+          python scripts/t7a_samples.py replace-chikan
       - uses: actions/upload-artifact@v4
         with:
           name: t7a-video-review
           path: |
-            previews/T7A/*.mp4
+            previews/T7A/S05.mp4
+            previews/T7A/S07.mp4
             docs/T7A_MOTION.json
           if-no-files-found: error
           overwrite: true
           retention-days: 14
   attach:
     needs: verify
-    if: github.event.before == '1e4da42c2e1316ff1621b2da03ef4a45b7a7d084' && github.event.number == 8 && github.head_ref == 'codex/t7a-documentary' && !github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event.before == 'dbec2be875115e15fc341272d8e4cb0de862ad81' && github.event.number == 8 && github.head_ref == 'codex/t7a-documentary' && !github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -91,5 +91,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- docs/T7A_MOTION.json previews/T7A/*.mp4
-          git commit -m "Attach six decoded T7A review clips and frame records"
+          git commit -m "Replace both old-town clips following the three-cycle seam check"
           git push origin HEAD:refs/heads/codex/t7a-documentary
