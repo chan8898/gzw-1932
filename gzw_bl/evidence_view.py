@@ -31,4 +31,7 @@ def apply(scene, mode):
     for obj in scene.objects:
         if obj.type == "MESH":
             key = "form." + obj["form"] if mode == "evidence" else mode + "." + obj["surface"]
-            obj.data.materials[0] = bpy.data.materials[key]
+            if mode == "evidence" and "tree" in obj and obj["surface"] != "bark":
+                key += "." + obj["surface"]
+            if obj.data.materials[0].name != key:
+                obj.data.materials[0] = bpy.data.materials[key]

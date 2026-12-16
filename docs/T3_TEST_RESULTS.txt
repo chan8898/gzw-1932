@@ -1,0 +1,383 @@
+T3 Codex Cloud 复验 · 仅静帧与短时动作抽样
+
+基线 f7836d2541ee12d99a4a93dc0fe81fa75aaae4fd
+
+场景和测试源码 60a54b229d19bee85154a4f24e327e89e372f6ee
+
+开发和 CPU 预览基线 Blender 4.3.2 已获批准，正式生产基线未获批准
+Blender 4.3.2
+blender 4.3.2+dfsg-2
+blender-data 4.3.2+dfsg-2
+/usr/bin/blender: OK
+/workspace/gzw-1932/cache/oidn-2.5.1.x86_64.linux/bin/oidnDenoise: OK
+No broken requirements found.
+bpy 4.3.2
+Cycles CPU /usr/bin/blender 4.3.2 3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+Blender 4.3.2
+
+Blender quit
+External OIDN 2.5.1
+  Type: CPU
+ ... ass               V->V       Render ASS subtitles onto input video using the libass library.
+ ... subtitles         V->V       Render text subtitles onto input video using the libass library.
+ V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)
+ V....D libx264rgb           libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB (codec h264)
+Noto Sans CJK SC
+Noto Serif CJK SC
+可选对照图缺失 S-P01_wharf.jpg
+可选对照图缺失 S-P02_government_house.jpg
+可选对照图缺失 S-P03_chinese_area.jpg
+可选对照图缺失 S-P04_chamber.jpg
+可选对照图缺失 S-M05_map_1931.png
+
+1932 数据校验通过 · H01–H20 · 110 条来源 · 61 条对象/组 · 13 镜头 · 17 字幕 · 4524 帧 / 188.5 s
+几何、构图与渲染未执行。
+
+........................................................................ [ 20%]
+........................................................................ [ 41%]
+........................................................................ [ 61%]
+........................................................................ [ 82%]
+..............................................................           [100%]
+350 passed in 19.05s
+
+{'tests': '350', 'failures': '0', 'errors': '0', 'skipped': '0'}
+
+All checks passed!
+
+PASS test_one_turn_and_reverse[1.1]
+
+PASS test_one_turn_and_reverse[1.6]
+
+PASS test_one_turn_and_reverse[0.96]
+
+PASS test_one_turn_and_reverse[0.9]
+
+PASS test_nonphysical_roll[1-0]
+
+PASS test_nonphysical_roll[1--1]
+
+PASS test_nonphysical_roll[1-nan]
+
+PASS test_nonphysical_roll[inf-1]
+
+PASS test_avoid_continuous_crossing
+
+PASS test_overlap_rejected
+
+PASS test_clear_lanes[limits0]
+
+PASS test_clear_lanes[limits1]
+
+PASS test_clear_lanes[limits2]
+
+PASS test_clear_lanes[limits3]
+
+PASS test_density_error[limits0]
+
+PASS test_density_error[limits1]
+
+PASS test_short_frontage
+
+Blender 全量几何、构图与反例
+
+PASS widths xiying {'R01': 12, 'R02': 9, 'R02x': 8, 'R02y': 8}
+PASS elevations 3/3.5/4 m, shore 3, mud 0.5..0, sea 0, open drains and landmark envelopes
+PASS B01 E08 footprint 30 21 eave 11.4 tower/roof 15.75
+PASS B02 E09 footprint 22 16 eave 9.2 tower/roof 11
+PASS B03 E10 footprint 12 42 eave 5.5 tower/roof 7
+PASS B05 E12 footprint 38 16 eave 10 tower/roof 16
+PASS B06 E12 footprint 18 14 eave 13.5 tower/roof 14
+PASS walls, B05f fence, 50% verandas, LOD boundaries
+JOINT B01 80 samples 0 duplicate 0 missing
+JOINT B02 96 samples 0 duplicate 0 missing
+JOINT B06 96 samples 0 duplicate 0 missing
+PASS joint inspection single exterior surfaces
+PASS rejected missing source and 2% footprint drift on each of five landmarks
+NDC S02 {'front': (0.6224459, 0.4525941), 'corner': (0.1624135, 0.5066733), 'tip': (0.7589921, 0.7386238), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'first_hits': {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 111, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28, 'S02.actor0.head.cane': 2, 'S02.actor0.head.skin': 1}, 'rays': 200, 'treads': 111, 'risers': 21, 'rail': 30, 'blocked': 38, 'external_fraction': 0.19, 'non_step_fraction': 0.34, 'non_tread_fraction': 0.445}
+HOLD 17 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 18 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 19 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 20 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 21 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 22 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 23 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+NDC S03c {'spires': [(0.4197099, 0.598123), (0.5802901, 0.598123)], 'hits': ['B05.spire-1.E', 'B05.spire1.E']}
+PASS composition limits, 23 rejection cases including original S02 clock occlusion
+PASS trees 194 tallest 13.958077265421549 linked terminalia 5 old leaves 0.05035999486261267 wood poles 29
+PASS swept paths S02 4 minimum camera clearance 25.451 m
+PASS swept paths S03a 2 minimum camera clearance 22.602 m
+PASS swept paths S03b 2 minimum camera clearance 22.417 m
+PASS swept paths S03c 4 minimum camera clearance 17.344 m
+PASS puller 28 poses, max grip error m 0.013881556784960562
+PASS synchronized wheel intervals 1152 rejected wall penetration, wrong diameter and 5% wheel slip
+PASS sky, mist, material modes, evidence, perspective key heights and QA xiying
+PASS repeat + reload xiying a6e685c22d9c90de911dc00bcda6157b8064e92f5142f159dff72fb770cc5da8 1685 6044982 11.203
+PASS widths xichi_road {'R09': 6}
+PASS field 0 m, pond -0.18 m, road centreline 600.0000146089621
+PASS sky, mist, material modes, evidence, perspective key heights and QA xichi_road
+PASS repeat + reload xichi_road 40cb0e10712419e10a14d2f1c7d2bd513724fd88af56a606b0c4aea1386a7cbb 20 7646 1.112
+PASS widths chikan {'R06': 8, 'R_dz': 7, 'R08.ns.0': 8, 'R08.ns.1': 8, 'R08.ns.2': 8, 'R08.ns.3': 8, 'R08.ns.4': 8, 'R08.ew.0': 8, 'R08.ew.1': 8, 'R08.ew.2': 8, 'R08.ew.3': 8, 'R08.ew.5': 8, 'R08.ew.6': 8, 'R08.ew.7': 8, 'R08.ew.8': 8}
+PASS terrace 5/0 m, P04/P05 36 steps, B08, R05 401 sections 3.3934364318847656 4.599613189697266
+PASS sky, mist, material modes, evidence, perspective key heights and QA chikan
+PASS repeat + reload chikan e1e6f3fb8480811ea0418013b1191a134d3abcbd189274c860904fbfb624ef2e 385 31978 1.048
+PASS tide changes physical mesh and digest
+VARIANT B01 {'bays_front': 3, 'veranda_support': '券'} 94 113964 d4863a0a590e7ab6d7c9e9ee42273c29694d3abece9fee9573b38747ae94aec2
+VARIANT B01 {'bays_front': 3, 'veranda_support': '方柱'} 94 108012 c342f1cc28d33bcd082832cced8a5d37fae33c2db027f8c2b40c4efbf95847d9
+VARIANT B01 {'bays_front': 5, 'veranda_support': '券'} 105 125236 7895b1459f89d6a27ae8ec1092de7c7d4211a6acc5130d2ec27a349eb654f3e1
+VARIANT B01 {'bays_front': 5, 'veranda_support': '方柱'} 105 117796 b8111b8110489d0086eb9da3a41b65e3d8dbee820d91038d3a2cda5a388b96f7
+VARIANT B01 {'bays_front': 7, 'veranda_support': '券'} 115 135404 712de51473abdae4b359aea28cd3e8a3cf4569ddfaee589d8353ebcaa4ceabfb
+VARIANT B01 {'bays_front': 7, 'veranda_support': '方柱'} 115 126476 b45eaf5061d37c45ee0d7dd30ac6b9150b12b2dea1b4cf18faec30d4acc7c53e
+VARIANT B01 {'bays_front': 9, 'veranda_support': '券'} 125 144692 ac7cff906a9549c9fd3730fd91688a2a6f71d5fdf5676b55c0d3c2af477c67d4
+VARIANT B01 {'bays_front': 9, 'veranda_support': '方柱'} 125 134276 125119ab751aad7ef812f68702a511288172bab5d2bfb67bc1871e9dea41a5e4
+VARIANT B01 {'bays_front': 11, 'veranda_support': '券'} 135 152044 db16c32a5a2b2770b5327ce864cd8c3633f61404746821dea91dba60d2c4bda8
+VARIANT B01 {'bays_front': 11, 'veranda_support': '方柱'} 135 140140 09c073b23fe2ce018dd8461f2405b4532fa298f261ff80142b741ec4eee69c95
+VARIANT B03 {'floors': 1} 60 54512 04d6ffec65aa7c2840fc397e30c3f3ca27ff49d93cc7f6cd8aac7a90cf742db4
+VARIANT B03 {'floors': 2} 89 94532 1a504511f9917eb9297905cfbde749110e7c475517238c4cee5c1fa1f4e9aa16
+PASS 12 distinct geometry variants, 4 invalid specimens rejected; original project unchanged
+PASS wheel Pull 1.1 144
+PASS specimen Pull 3716c528b18ea4c827277fec2b594533c6e2a2b3754b47b76af079192696a5e4
+PASS specimen Walk 41f7e12d13dd14b5a066a3edbb727ad9f707804478cdb37f70f198818e568834
+PASS specimen Carry c7c5489051af4aad243db183c1cb7b7f79e851d69ac1aeb8ba36255f2f0dcfd5
+PASS specimen Uniform ad832aceb8a711454ce32ee0aa2c774d01d36e03decc1531d597ab3a5d9677b9
+PASS wheel Handcart 0.9 144
+PASS specimen Handcart 718500dbbd32f83ecb168d8edbbca7c9e2cfdbb7cb35e3e25b15d057c642d34b
+PASS wheel Ox 1.6 144
+PASS specimen Ox c83ed05051eb5e49fbbbacb49ffa54c13cb00313f2d81aebd87e14f713a155e1
+PASS wheel S04a 0.96 288
+PASS specimen S04a f689f333ccdc429b4d2c8ee90aa495baf3c2b9a4311a99a2389863176760fce7
+PASS specimen Sampan 82f1a4e0e4e3330755f1b2792e581bf1d4de1270d5c98de6cfb58c80a29e8dda
+PASS specimen Junk f07dde5cca22686601ebb091b399c43d702938510953d47befb3e24a26a5178a
+PASS specimen Steamer 270dda613f38e3041a58c0458770affb7e0dbff0571a62bc63fcb4c9bc34becc
+PASS specimen Terminalia 4a567c773b0fe81e0d8a008f79503ae7cba806f5a6fce8785c3b8d46cb5c6cfa
+PASS specimen Banyan 370e0405f7498b2186688d4946e43d217e2b6351ed2cd5286b2c837be86ee94f
+PASS specimen Garden 3985975899c18f3b545af97046b765d7a83f88eac81e3933402253468bd25f19
+PASS isolated crowd plan S05 8
+PASS isolated crowd plan S07 12
+PASS rejected extra bus, wrong region, long skiff, extra sail, role, action and nearshore steamer
+
+独立重建与文件校验
+
+BUILT xiying 1685 6044982 a6e685c22d9c90de911dc00bcda6157b8064e92f5142f159dff72fb770cc5da8 17.763
+BUILD_PEAK_KIB xiying 398348
+BUILT xichi_road 20 7646 40cb0e10712419e10a14d2f1c7d2bd513724fd88af56a606b0c4aea1386a7cbb 1.669
+BUILD_PEAK_KIB xichi_road 259780
+BUILT chikan 385 31978 e1e6f3fb8480811ea0418013b1191a134d3abcbd189274c860904fbfb624ef2e 2.691
+BUILD_PEAK_KIB chikan 282648
+ddc9f99e2f45a37a365dd9ca47b14938af1f8f1d2a57026ca368aca800195e17  build/chikan_manifest.json
+9ced716beca44fd90fe189beabdc4c6806c4cbdaa05845c8f3f76374d8c792c2  build/xichi_road_manifest.json
+467e065be483f26ae72813838e915fa4a30bf407cd6ae3e24814b3c721f1d754  build/xiying_manifest.json
+ddc9f99e2f45a37a365dd9ca47b14938af1f8f1d2a57026ca368aca800195e17  build/t3-repeat/chikan_manifest.json
+9ced716beca44fd90fe189beabdc4c6806c4cbdaa05845c8f3f76374d8c792c2  build/t3-repeat/xichi_road_manifest.json
+467e065be483f26ae72813838e915fa4a30bf407cd6ae3e24814b3c721f1d754  build/t3-repeat/xiying_manifest.json
+
+BUILT xiying 1685 6044982 a6e685c22d9c90de911dc00bcda6157b8064e92f5142f159dff72fb770cc5da8 10.229
+BUILD_PEAK_KIB xiying 404244
+
+467e065be483f26ae72813838e915fa4a30bf407cd6ae3e24814b3c721f1d754  build/stock1/xiying_manifest.json
+
+BUILT xiying 1685 6044982 a6e685c22d9c90de911dc00bcda6157b8064e92f5142f159dff72fb770cc5da8 10.049
+BUILD_PEAK_KIB xiying 399208
+
+467e065be483f26ae72813838e915fa4a30bf407cd6ae3e24814b3c721f1d754  build/stock2/xiying_manifest.json
+
+实景、T2 同机位及独立资源探针
+
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+BUILT xiying 1685 6044982 a6e685c22d9c90de911dc00bcda6157b8064e92f5142f159dff72fb770cc5da8 9.238
+BUILD_PEAK_KIB xiying 401984
+BUILT xichi_road 20 7646 40cb0e10712419e10a14d2f1c7d2bd513724fd88af56a606b0c4aea1386a7cbb 0.817
+BUILD_PEAK_KIB xichi_road 269932
+BUILT chikan 385 31978 e1e6f3fb8480811ea0418013b1191a134d3abcbd189274c860904fbfb624ef2e 1.066
+BUILD_PEAK_KIB chikan 294952
+RENDERED S02_gray_preview_0575 42.312
+RSS_KIB S02 gray 575 955888
+RENDERED S02_gray_preview_0000 37.609
+RSS_KIB S02 gray 0 979796
+RENDERED S02_gray_preview_0288 44.751
+RSS_KIB S02 gray 288 980228
+RENDERED S02_evidence_preview_0575 48.404
+RSS_KIB S02 evidence 575 980228
+RENDERED S03c_gray_preview_0287 51.644
+RSS_KIB S03c gray 287 980228
+RENDERED S03c_gray_preview_0000 79.741
+RSS_KIB S03c gray 0 980228
+RENDERED S03c_gray_preview_0144 43.452
+RSS_KIB S03c gray 144 980228
+RENDERED S03c_evidence_preview_0287 27.379
+RSS_KIB S03c evidence 287 980228
+RENDERED S03a_gray_preview_0287 39.23
+RSS_KIB S03a gray 287 982836
+RENDERED S03a_gray_preview_0000 55.491
+RSS_KIB S03a gray 0 982836
+RENDERED S03a_gray_preview_0144 33.863
+RSS_KIB S03a gray 144 987368
+RENDERED S03a_evidence_preview_0287 24.227
+RSS_KIB S03a evidence 287 987368
+RENDERED S03b_gray_preview_0287 27.349
+RSS_KIB S03b gray 287 987368
+RENDERED S03b_gray_preview_0000 23.452
+RSS_KIB S03b gray 0 987368
+RENDERED S03b_gray_preview_0144 21.355
+RSS_KIB S03b gray 144 987368
+RENDERED S03b_evidence_preview_0287 20.829
+RSS_KIB S03b evidence 287 987368
+BUILT xiying 546 325142 31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e 1.479
+RENDERED T2_S02_gray_preview_0575 14.86
+RSS_KIB S02 gray 575 759404
+
+RENDERED S04a_gray_preview_0096 25.497
+PROBE_PEAK_KIB xichi_road 633208
+
+RENDERED S05_gray_preview_0288 81.271
+PROBE_PEAK_KIB chikan 675896
+
+隔离试件与动作抽样
+
+SPECIMEN Pull 3716c528b18ea4c827277fec2b594533c6e2a2b3754b47b76af079192696a5e4
+RENDERED Pull_gray_preview_0000 16.89
+RSS_KIB Pull preview 0 653952
+RENDERED Pull_gray_preview_0006 15.563
+RSS_KIB Pull preview 6 688880
+RENDERED Pull_gray_preview_0012 11.359
+RSS_KIB Pull preview 12 688880
+RENDERED Tracking_gray_smoke_0000 1.402
+RSS_KIB Pull smoke 0 688880
+RENDERED Tracking_gray_smoke_0003 1.343
+RSS_KIB Pull smoke 3 688880
+RENDERED Tracking_gray_smoke_0006 1.521
+RSS_KIB Pull smoke 6 688880
+RENDERED Tracking_gray_smoke_0009 1.364
+RSS_KIB Pull smoke 9 688880
+RENDERED Tracking_gray_smoke_0012 1.28
+RSS_KIB Pull smoke 12 688880
+RENDERED Tracking_gray_smoke_0015 1.326
+RSS_KIB Pull smoke 15 688880
+RENDERED Tracking_gray_smoke_0018 1.374
+RSS_KIB Pull smoke 18 688880
+RENDERED Tracking_gray_smoke_0021 1.425
+RSS_KIB Pull smoke 21 688880
+RENDERED Tracking_gray_smoke_0024 1.308
+RSS_KIB Pull smoke 24 688880
+RENDERED Tracking_gray_smoke_0027 1.403
+RSS_KIB Pull smoke 27 688880
+RENDERED Tracking_gray_smoke_0030 1.44
+RSS_KIB Pull smoke 30 688880
+RENDERED Tracking_gray_smoke_0033 1.339
+RSS_KIB Pull smoke 33 688880
+RENDERED Tracking_gray_smoke_0036 1.428
+RSS_KIB Pull smoke 36 688880
+RENDERED Tracking_gray_smoke_0039 1.354
+RSS_KIB Pull smoke 39 688880
+RENDERED Tracking_gray_smoke_0042 1.524
+RSS_KIB Pull smoke 42 688880
+RENDERED Tracking_gray_smoke_0045 2.251
+RSS_KIB Pull smoke 45 688880
+RENDERED Tracking_gray_smoke_0048 2.521
+RSS_KIB Pull smoke 48 688880
+RENDERED Tracking_gray_smoke_0051 2.508
+RSS_KIB Pull smoke 51 688880
+RENDERED Tracking_gray_smoke_0054 2.254
+RSS_KIB Pull smoke 54 688880
+RENDERED Tracking_gray_smoke_0057 2.514
+RSS_KIB Pull smoke 57 688880
+RENDERED Tracking_gray_smoke_0060 2.598
+RSS_KIB Pull smoke 60 688880
+RENDERED Tracking_gray_smoke_0063 2.451
+RSS_KIB Pull smoke 63 688880
+RENDERED Tracking_gray_smoke_0066 2.482
+RSS_KIB Pull smoke 66 688880
+RENDERED Tracking_gray_smoke_0069 2.262
+RSS_KIB Pull smoke 69 688880
+SPECIMEN Walk 41f7e12d13dd14b5a066a3edbb727ad9f707804478cdb37f70f198818e568834
+RENDERED Walk_gray_preview_0000 14.281
+RSS_KIB Walk preview 0 688880
+RENDERED Walk_gray_preview_0006 11.928
+RSS_KIB Walk preview 6 688880
+RENDERED Walk_gray_preview_0012 17.127
+RSS_KIB Walk preview 12 688880
+SPECIMEN Carry c7c5489051af4aad243db183c1cb7b7f79e851d69ac1aeb8ba36255f2f0dcfd5
+RENDERED Carry_gray_preview_0000 14.84
+RSS_KIB Carry preview 0 688880
+RENDERED Carry_gray_preview_0006 14.082
+RSS_KIB Carry preview 6 688880
+RENDERED Carry_gray_preview_0012 16.11
+RSS_KIB Carry preview 12 689448
+SPECIMEN Uniform ad832aceb8a711454ce32ee0aa2c774d01d36e03decc1531d597ab3a5d9677b9
+RENDERED Uniform_gray_preview_0000 19.663
+RSS_KIB Uniform preview 0 694228
+SPECIMEN Handcart 718500dbbd32f83ecb168d8edbbca7c9e2cfdbb7cb35e3e25b15d057c642d34b
+RENDERED Handcart_gray_preview_0000 18.996
+RSS_KIB Handcart preview 0 694228
+SPECIMEN Ox c83ed05051eb5e49fbbbacb49ffa54c13cb00313f2d81aebd87e14f713a155e1
+RENDERED Ox_gray_preview_0000 18.462
+RSS_KIB Ox preview 0 694228
+SPECIMEN S04a f689f333ccdc429b4d2c8ee90aa495baf3c2b9a4311a99a2389863176760fce7
+RENDERED S04a_gray_preview_0000 16.902
+RSS_KIB S04a preview 0 694228
+SPECIMEN Sampan 82f1a4e0e4e3330755f1b2792e581bf1d4de1270d5c98de6cfb58c80a29e8dda
+RENDERED Sampan_gray_preview_0000 22.215
+RSS_KIB Sampan preview 0 694228
+SPECIMEN Junk f07dde5cca22686601ebb091b399c43d702938510953d47befb3e24a26a5178a
+RENDERED Junk_gray_preview_0000 18.5
+RSS_KIB Junk preview 0 694228
+SPECIMEN Steamer 270dda613f38e3041a58c0458770affb7e0dbff0571a62bc63fcb4c9bc34becc
+RENDERED Steamer_gray_preview_0000 17.865
+RSS_KIB Steamer preview 0 694228
+SPECIMEN Terminalia 4a567c773b0fe81e0d8a008f79503ae7cba806f5a6fce8785c3b8d46cb5c6cfa
+RENDERED Terminalia_trial_preview_0000 23.219
+RSS_KIB Terminalia preview 0 694228
+SPECIMEN Banyan 370e0405f7498b2186688d4946e43d217e2b6351ed2cd5286b2c837be86ee94f
+RENDERED Banyan_trial_preview_0000 33.097
+RSS_KIB Banyan preview 0 710172
+SPECIMEN Garden 3985975899c18f3b545af97046b765d7a83f88eac81e3933402253468bd25f19
+RENDERED Garden_trial_preview_0000 18.283
+RSS_KIB Garden preview 0 710172
+
+追加独立 S02 末帧重渲，PNG 校验和相同
+
+{
+  "params": {
+    "commit": "60a54b229d19bee85154a4f24e327e89e372f6ee",
+    "manifest": "a6e685c22d9c90de911dc00bcda6157b8064e92f5142f159dff72fb770cc5da8",
+    "region": "xiying",
+    "blender": "4.3.2",
+    "shot": "S02",
+    "frame": 575,
+    "mode": "gray",
+    "preset": "preview",
+    "spp": 16,
+    "engine": "Cycles CPU",
+    "display": "AgX/sRGB",
+    "size": [
+      960,
+      540
+    ],
+    "exposure": -0.4000000059604645,
+    "mist": 0.22,
+    "denoise": "OIDN 2.5.1 RT high CPU",
+    "camera": [
+      7.0,
+      -15.600000381469727,
+      5.849999904632568
+    ],
+    "rotation_xyz_rad": [
+      1.5707963705062866,
+      0.0,
+      -5.253440856933594
+    ],
+    "lens_mm": 32.0,
+    "ortho_width_m": null,
+    "shift_y": 0.07999999821186066,
+    "look": "AgX - Medium High Contrast",
+    "seed": 1932,
+    "projection": "PERSP"
+  },
+  "seconds": 54.901,
+  "sha256": "8fa1beac01fe46dfc2549a87a0b11824347e25ac9df8829d132a2bdd214dec71"
+}
+
+PASS 相对 main 基线无 data、SPEC、CODEX_TASKS、research、T4_REQUIRED、T1/T2 图片变更

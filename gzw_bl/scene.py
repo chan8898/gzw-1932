@@ -51,6 +51,25 @@ def object_record(obj):
             k: value.to_list() if hasattr(value, "to_list") else value for k, value in obj.items()
         },
     }
+    if obj.parent:
+        row["parent"] = [obj.parent.name, obj.parent_bone]
+    if obj.animation_data and obj.animation_data.action:
+        row["animation"] = digest(
+            [
+                [
+                    f.data_path,
+                    f.array_index,
+                    [[*p.co, p.interpolation] for p in f.keyframe_points],
+                    [m.type for m in f.modifiers],
+                ]
+                for f in obj.animation_data.action.fcurves
+            ]
+        )
+    if obj.type == "ARMATURE":
+        row["skeleton"] = [
+            [b.name, list(b.head_local), list(b.tail_local), b.parent.name if b.parent else None]
+            for b in obj.data.bones
+        ]
     if obj.type == "MESH":
         mesh = obj.data
         mesh.calc_loop_triangles()
@@ -95,6 +114,8 @@ def manifest(scene):
 
 
 def pose(scene, shot, frame):
+    scene.frame_set(frame)
+    scene["active_shot"] = shot["id"] if shot != "QA" else "QA"
     cam = scene.camera
     region = scene["region"]
     if shot == "QA":
@@ -194,6 +215,18 @@ def build(region, year=1932, tide=None):
     terrain.build(site, trenches)
     water.build(site, tide)
     lod1_block.build(site)
+    if region == "xiying":
+        from . import craft, vegetation
+        from .props import pole
+
+        craft.library()
+        vegetation.build(site)
+        pole.build(site)
+        from . import crowd
+
+        crowd.build(site, project)
+        s.frame_start = 0
+        s.frame_end = 575
     data = bpy.data.cameras.new("Survey")
     data.clip_end = 5000
     s.camera = bpy.data.objects.new("Survey", data)

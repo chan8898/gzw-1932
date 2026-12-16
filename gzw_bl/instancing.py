@@ -8,6 +8,9 @@ def select(scene):
     for obj in scene.objects:
         if obj.type != "MESH":
             continue
+        if "shot" in obj:
+            obj.hide_render = obj["shot"] != scene.get("active_shot")
+            continue
         if "lod_center" not in obj:
             obj.hide_render = False
             continue

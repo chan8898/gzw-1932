@@ -1,5 +1,7 @@
 # 广州湾 1932 · 证据分级历史城市风貌复原
 
+[打开 T3 西营街景手机验收与三秒跟拍](docs/T3_ACCEPTANCE.md) · [逐帧记录](docs/T3_RENDER_RECORD.json)
+
 [打开 T2 西营地标手机图集与验收报告](docs/T2_ACCEPTANCE.md) · [逐帧记录](docs/T2_RENDER_RECORD.json) · [T4 强制解决清单](docs/T4_REQUIRED.md)
 
 [打开 T1 手机图集与验收报告](docs/T1_ACCEPTANCE.md) · [查看逐帧记录](docs/T1_RENDER_RECORD.json)
@@ -20,6 +22,18 @@ python -m gzw.validate --year 1932
 - 环境自检会核对 CLI、内嵌 bpy、Cycles、独立 OIDN、外部 Python、libass、x264、中文字体及可选参考图。开发和 CPU 预览配置与原 4.2 LTS 安装路径分开，4.2 安装保持暂停，详见[版本审议](docs/BLENDER_REVIEW.md)。
 - 校验失败返回非零，诊断写入 `out/validation_report.md`。仅成功时生成 `out/timeline.json`，用从 0 开始、左闭右开的帧区间。可用 `--data 目录 --out 目录` 隔离测试数据与结果。
 - 纯 Python 代码在 `gzw/`，无需导入 bpy。Blender 代码在 `gzw_bl/` 和 `scripts/`，几何测试在 `tests_blender/`。构建、输出和依赖缓存分别使用忽略目录 `build/`、`out/`、`cache/`。
+
+## T3 西营街景复验
+
+[手机图集与验收报告](docs/T3_ACCEPTANCE.md) · [逐帧记录](docs/T3_RENDER_RECORD.json) · [测试记录](docs/T3_TEST_RESULTS.txt)
+
+在包含 PR #3 历史的完整云端检出中运行。第一步独立重建 T2，并渲染西营四个镜头的首中尾帧与证据图。第二步进行三区复建、保存重载和全量测试，制作独立试件、动作图版与三秒跟拍。所有原帧均为 Cycles CPU 静帧。道具试件与区域成本探针单独存储，避免把后续阶段物件写入实景。
+
+```bash
+source scripts/runtime.sh
+bash scripts/t3_street.sh
+bash scripts/t3_verify.sh
+```
 
 ## T2 西营地标复验
 
