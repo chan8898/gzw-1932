@@ -1,7 +1,5 @@
 name: Measured frame farm
 on:
-  pull_request:
-    types: [synchronize]
   workflow_dispatch:
     inputs:
       preset:
@@ -39,15 +37,14 @@ defaults:
   run:
     shell: bash
 env:
-  SHOTS: ${{ inputs.shots || 'S07' }}
-  PRESET: ${{ inputs.preset || 'test' }}
-  HOURS: ${{ inputs.max_wall_hours || 1 }}
+  SHOTS: ${{ inputs.shots }}
+  PRESET: ${{ inputs.preset }}
+  HOURS: ${{ inputs.max_wall_hours }}
   REDUCE: ${{ inputs.allow_reduce }}
-  GPU: ${{ (inputs.runner || 'ubuntu-latest') != 'ubuntu-latest' }}
+  GPU: ${{ inputs.runner != 'ubuntu-latest' }}
   GPU_ARCHIVE_SHA: ${{ vars.GPU_ARCHIVE_SHA }}
 jobs:
   prepare:
-    if: github.event_name == 'workflow_dispatch' || (github.event.before == '8f95ccb68daa818e923971d68dd9d17491360f9c' && github.head_ref == 'codex/t6-farm' && github.event.number == 7)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     container: python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
@@ -59,9 +56,10 @@ jobs:
           FINAL_SHA: ${{ vars.APPROVED_RENDER_SHA }}
           RELEASE_SHA: ${{ vars.APPROVED_RELEASE_SHA }}
           GPU_LABEL: ${{ vars.APPROVED_GPU_RUNNER }}
-          LABEL: ${{ inputs.runner || 'ubuntu-latest' }}
-          APPENDIX: ${{ inputs.include_1941 || false }}
-          PUBLISH: ${{ inputs.publish || false }}
+          LABEL: ${{ inputs.runner }}
+          APPENDIX: ${{ inputs.include_1941 }}
+          VARIANT: ${{ inputs.variant }}
+          PUBLISH: ${{ inputs.publish }}
         run: |
           [[ "$APPENDIX" == false ]] || { echo 'T8 is not implemented. Never mix 1941 into 1932.'; exit 1; }
           if [[ "$PRESET" == final ]]; then
@@ -71,7 +69,7 @@ jobs:
             [[ -n "$GPU_LABEL" && "$GPU_LABEL" == "$LABEL" && "$GPU_ARCHIVE_SHA" =~ ^[0-9a-f]{64}$ ]] || exit 1
           fi
           if [[ "$PUBLISH" == true ]]; then
-            [[ "$RELEASE_SHA" == "$GITHUB_SHA" && "$PRESET" == final && "$SHOTS" == all ]] || exit 1
+            [[ "$RELEASE_SHA" == "$GITHUB_SHA" && "$PRESET" == final && "$SHOTS" == all && "$VARIANT" == both ]] || exit 1
           fi
       - run: apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates
       - uses: actions/checkout@v4
@@ -95,11 +93,11 @@ jobs:
           overwrite: true
   measure:
     needs: prepare
-    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 340
     container:
       image: python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
-      options: ${{ (inputs.runner || 'ubuntu-latest') != 'ubuntu-latest' && '--gpus all' || '' }}
+      options: ${{ inputs.runner != 'ubuntu-latest' && '--gpus all' || '' }}
     strategy:
       max-parallel: 20
       fail-fast: false
@@ -166,11 +164,11 @@ jobs:
           retention-days: 7
   render:
     needs: plan
-    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 340
     container:
       image: python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
-      options: ${{ (inputs.runner || 'ubuntu-latest') != 'ubuntu-latest' && '--gpus all' || '' }}
+      options: ${{ inputs.runner != 'ubuntu-latest' && '--gpus all' || '' }}
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -236,7 +234,7 @@ jobs:
           pattern: chunk-*
           path: out/farm/chunks
       - env:
-          VARIANT: ${{ inputs.variant || 'both' }}
+          VARIANT: ${{ inputs.variant }}
         run: |
           source scripts/runtime.sh
           python scripts/farm_assemble.py --variant "$VARIANT"
@@ -249,7 +247,7 @@ jobs:
           retention-days: 7
   release:
     needs: assemble
-    if: inputs.publish && inputs.preset == 'final' && inputs.shots == 'all' && github.ref == 'refs/heads/main' && vars.APPROVED_RELEASE_SHA == github.sha
+    if: inputs.publish && inputs.preset == 'final' && inputs.shots == 'all' && inputs.variant == 'both' && github.ref == 'refs/heads/main' && vars.APPROVED_RELEASE_SHA == github.sha
     runs-on: ubuntu-latest
     permissions:
       contents: write
