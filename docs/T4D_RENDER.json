@@ -1,0 +1,3647 @@
+{
+  "D_manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+  "objects": 2520,
+  "triangles": 1475840,
+  "peak_blender_kib": 1275788,
+  "bounces": [
+    4,
+    2,
+    2,
+    4
+  ],
+  "frames": {
+    "T4A/CPair/chikan/QA_trial_preview_0000.png": {
+      "params": {
+        "commit": "d3b5d3d1b2a32905d0740e6174b1a54c72c34cf4",
+        "manifest": "526b1027e6f6e1b12096ed14798920581602c7a0ca0dfe7b120f628c035f5dd1",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "QA",
+        "frame": 0,
+        "mode": "trial",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          138.49688720703125,
+          -124.23104858398438,
+          931.3167114257812
+        ],
+        "rotation_xyz_rad": [
+          0.22845426201820374,
+          4.046533774726413e-08,
+          0.9380475878715515
+        ],
+        "lens_mm": null,
+        "ortho_width_m": 48.0,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "ORTHO"
+      },
+      "seconds": 23.364,
+      "sha256": "d0013af13d76e0627f984a8e1a4547de1d18e634988bb6d6759c86170f28e905"
+    },
+    "T4A/APair/chikan/QA_trial_preview_0000.png": {
+      "params": {
+        "commit": "d3b5d3d1b2a32905d0740e6174b1a54c72c34cf4",
+        "manifest": "585858ad41d7ed41feaae273067721168799459209815fc9f0f49a706fb8d2e9",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "QA",
+        "frame": 0,
+        "mode": "trial",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          138.49688720703125,
+          -124.23104858398438,
+          931.3167114257812
+        ],
+        "rotation_xyz_rad": [
+          0.22845426201820374,
+          4.046533774726413e-08,
+          0.9380475878715515
+        ],
+        "lens_mm": null,
+        "ortho_width_m": 48.0,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "ORTHO"
+      },
+      "seconds": 25.735,
+      "sha256": "2fedd8df2be86fac84bd584086f8c0ffc4aa3ab0b49a6888559c18841f33ad9a"
+    },
+    "T4D/Pair/chikan/QA_trial_preview_0000.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "QA",
+        "frame": 0,
+        "mode": "trial",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          138.49688720703125,
+          -124.23104858398438,
+          931.3167114257812
+        ],
+        "rotation_xyz_rad": [
+          0.22845426201820374,
+          4.046533774726413e-08,
+          0.9380475878715515
+        ],
+        "lens_mm": null,
+        "ortho_width_m": 48.0,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "ORTHO"
+      },
+      "seconds": 29.614,
+      "sha256": "2434e8dc9e83c350217f6d2dd823094fa4f8366e5f7861a0c5652db462bce09f"
+    },
+    "T4D/Plan/chikan/QA_trial_preview_0000.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "QA",
+        "frame": 0,
+        "mode": "trial",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -42.25,
+          8.239999771118164,
+          955.0
+        ],
+        "rotation_xyz_rad": [
+          0.0,
+          -0.0,
+          -3.141592502593994
+        ],
+        "lens_mm": null,
+        "ortho_width_m": 32.0,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "ORTHO"
+      },
+      "seconds": 20.446,
+      "sha256": "0d5dabedbe03454ccaae3f2d05c59f83728cc7bbe325e89123bdb31994499ea3"
+    },
+    "T4D/Cut/chikan/QA_gray_preview_0000.png": {
+      "params": {
+        "commit": "9ed513565f044ee1300ab7cb6923894859b96f45",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "QA",
+        "frame": 0,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -42.25,
+          -941.760009765625,
+          6.199999809265137
+        ],
+        "rotation_xyz_rad": [
+          1.5707964897155762,
+          -0.0,
+          0.0
+        ],
+        "lens_mm": null,
+        "ortho_width_m": 32.0,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "ORTHO"
+      },
+      "seconds": 33.008,
+      "sha256": "baa40deb4048b545e391b948f3d68b27b302cb0072c4def1641ff929a5670e6b"
+    },
+    "T4D/Network/chikan/QA_gray_preview_0000.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "QA",
+        "frame": 0,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -26.05000114440918,
+          -20.0,
+          954.9995727539062
+        ],
+        "rotation_xyz_rad": [
+          0.0009999998146668077,
+          -2.343734922760632e-05,
+          1.5707963705062866
+        ],
+        "lens_mm": null,
+        "ortho_width_m": 218.0,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "ORTHO"
+      },
+      "seconds": 28.254,
+      "sha256": "d23f93870caa3c2bc4f324afbd55673581ebfa66b3a8b74fe148eb7c2ea2303a"
+    },
+    "T4D/District/chikan/QA_trial_preview_0000.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "QA",
+        "frame": 0,
+        "mode": "trial",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          546.5985717773438,
+          -287.7992858886719,
+          739.85400390625
+        ],
+        "rotation_xyz_rad": [
+          0.6880623698234558,
+          -2.3006574423334314e-08,
+          1.1071487665176392
+        ],
+        "lens_mm": null,
+        "ortho_width_m": 320.0,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "ORTHO"
+      },
+      "seconds": 23.031,
+      "sha256": "e79860263499cd19157f6bb744cde911630ec3f615714c87faeafad4cd45c689"
+    },
+    "T4D/Street/chikan/S05_trial_preview_0192.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 192,
+        "mode": "trial",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -42.25,
+          19.09090805053711,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 42.517,
+      "sha256": "570bf2c46f1d24a783be33926bea9f7ebb785dbd51cd29ca709af1f1862a4a53"
+    },
+    "T4D/StreetGrade/chikan/S05_evidence_preview_0192.png": {
+      "params": {
+        "commit": "0c401a39b2a76971290ae974cd51e9440f5aa04c",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 192,
+        "mode": "evidence",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -42.25,
+          19.09090805053711,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 47.098,
+      "sha256": "ffa91214267f98beea989893a1020e476e695f30fa02675bd2ebd8bfb4407e21"
+    },
+    "T4D/Entry/chikan/S05_gray_preview_0575.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 575,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -42.25,
+          0.0,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 36.554,
+      "sha256": "2b52595cc038595af0896f53fc713fc9c3c7532a326303c48668fdb9a3e93baf"
+    },
+    "T4D/Down/chikan/S06_gray_preview_0624.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 624,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -13.75,
+          0.0,
+          4.099999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 37.5,
+      "sha256": "20450b7a2d542c743da2b98c3a2587452cf8da3a26994e81fec7143c297ece37"
+    },
+    "T4D/DownGrade/chikan/S06_evidence_preview_0624.png": {
+      "params": {
+        "commit": "0c401a39b2a76971290ae974cd51e9440f5aa04c",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 624,
+        "mode": "evidence",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -13.75,
+          0.0,
+          4.099999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 49.016,
+      "sha256": "d0d971d3eb3de4f80f5e39ce2111acf229d56a81f35044e46024341fec6ac5fe"
+    },
+    "T4D/Hold/chikan/S07_gray_preview_0623.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 623,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -5.235987663269043
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 28.097,
+      "sha256": "795de9de391bf90e63b78096d3bd7677f6d35c92d8e8e26ac0b002571ed8b6b3"
+    },
+    "T4D/Grade/chikan/S07_evidence_preview_0623.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 623,
+        "mode": "evidence",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -5.235987663269043
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 17.22,
+      "sha256": "ad287f952eb72cf00cffd85151f5f96a6a16268553d19e38afe4acf24a9415bb"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0480.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 480,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          2.7272720336914062,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.933,
+      "sha256": "f2fd1cebe5dc15cf800ba81c41f95c6be1adfcc96d8e93fe7c748d52b27cc385"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0483.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 483,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          2.5568175315856934,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.695,
+      "sha256": "cbcaa3753a0ccc2eabaf1f9e73eca6d9dc146e5a0ce1618b5bc3cba8e6fd8098"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0486.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 486,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          2.3863630294799805,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.736,
+      "sha256": "e7e6174a0f20522263eae04340aadaf0023b014ad5cf65f11ff31b1bad013d6e"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0489.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 489,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          2.2159087657928467,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.692,
+      "sha256": "ed6084088f4494bfcb655b1e6083e8c0dbf6966002f8ec1ed2eff54a891d3b98"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0492.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 492,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          2.045454502105713,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.046,
+      "sha256": "12d41272090fe17093654082528c0d8e8653eec690222d09ab5ea1609a0cb99f"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0495.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 495,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          1.875,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.26,
+      "sha256": "cccd06d9100efa9da30faa1d4b41c98b6cbff0527273947d4e8ccdcecdb8df7c"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0498.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 498,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          1.7045456171035767,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.197,
+      "sha256": "f2de149964db3abc1455b811ae5e5b26136adf9efb0724ddfc9124dc59aad30a"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0501.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 501,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          1.5340912342071533,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.939,
+      "sha256": "fd5128822a9425c57efe1ae4b1555aef68bbcbb52928a2c5786b602ef78ecec0"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0504.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 504,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          1.36363685131073,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.975,
+      "sha256": "b284c8cde9c44dd694482df385d84accb18644085159dab6221ce937a5c3c3fd"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0507.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 507,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          1.1931824684143066,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.713,
+      "sha256": "690f2c2fc138548137b786b294e4bab06e738d04b0a83c8734a5073a4853aa01"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0510.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 510,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          1.0227280855178833,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.835,
+      "sha256": "cbe373a0cb9c2dda8fa3ad202ca9cfaac6942bcdc1ae6b1014bd5faac6406c40"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0513.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 513,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          0.8522719144821167,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.292,
+      "sha256": "1d4003356db146913aa46ecefe6aa560573909b6fa3cc7ec63521862bc603fb5"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0516.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 516,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          0.6818175315856934,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.294,
+      "sha256": "b03f8bd5436c8e108885aade57c2358207f8c2fecb62ae875103c774d68c95e4"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0519.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 519,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          0.51136314868927,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.08,
+      "sha256": "db78f1399cac852d80756b2dcc7a703f1f2cbdd66a5c0fa0a2cb0ca4cca0f826"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0522.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 522,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          0.3409087657928467,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.83,
+      "sha256": "2e7a13d1223195c5ee9c0c2c452c1f07666595dba4c71be1e5196cd5a2a596e5"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0525.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 525,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          0.17045438289642334,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.277,
+      "sha256": "02a1e6ce88791349b87924455b53b23717c523eeec35f9e62b63ff1f98067806"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0528.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 528,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          0.0,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.1415927410125732
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.761,
+      "sha256": "a5f771825d0db68f8f6b0ac4452c94fd23006b1d5922ad15f4a4ac3d71c4d7ed"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0531.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 531,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          0.0,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -2.9845130443573
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.996,
+      "sha256": "5b3b73a7d4475425d9d9e0c4c7ef2b97e4971a3512d2d347f3d5651658adebaf"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0534.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 534,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          0.0,
+          6.600000381469727
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -2.8274333477020264
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.673,
+      "sha256": "03d10c25e24d214d79b4441523d335c7d7d629f169baaa6757d94f87055fdd17"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0537.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 537,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          0.0,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -2.670353651046753
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.77,
+      "sha256": "7c80ca7fa88925a00e1e7ad16100073b26a695a3a13d3268f848f0341220b4d1"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0540.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 540,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          0.0,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -2.5132741928100586
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.023,
+      "sha256": "fc21316bc0bb6b86e0665116ba610900706bfd189dc7a61335e7d10df3387d92"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0543.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 543,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          0.0,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -2.356194496154785
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.781,
+      "sha256": "6576d37638062377e34c82678617d1317d5fefd553e94f51d0e1e56a16a42287"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0546.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 546,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          0.0,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -2.1991147994995117
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.872,
+      "sha256": "6955b76ce01669a4af268a52385f49d2ce8514dd51d54e1ea95878d09a7f2b6d"
+    },
+    "T4D/Motion/chikan/S05_gray_smoke_0549.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S05",
+        "frame": 549,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.25,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -42.25,
+          0.0,
+          6.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -2.0420353412628174
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.987,
+      "sha256": "68c8ef78123fc5160d8b2f10be8b36cb5eb9d5b4473ee506ebe2a572fb502aca"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0672.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 672,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -12.0,
+          0.0,
+          3.683333396911621
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.149,
+      "sha256": "09919afffa29dbda8df43c9aa9625c1b438f7fb7246510e720015e279c4f68f8"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0675.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 675,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -11.890625,
+          0.0,
+          3.683333396911621
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.51,
+      "sha256": "39c6e1d647418aa6450250e7c99767264615e4abef6ae73437da521980087c45"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0678.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 678,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -11.78125,
+          0.0,
+          3.683333396911621
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.078,
+      "sha256": "183dde2aefdce6f19dee2cdb19726ce4fde9ede5908067546dc30a38d670a6e2"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0681.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 681,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -11.671875,
+          0.0,
+          3.5444445610046387
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.0,
+      "sha256": "efa99d9142529254d7dd2ac09da5086a6e601d15053056df034147a5b08e1c06"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0684.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 684,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -11.5625,
+          0.0,
+          3.5444445610046387
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.981,
+      "sha256": "c146d50a7e3289cad1a8eebe48e286f0e2a44933b070c27c5bb6e5640da57ed6"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0687.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 687,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -11.453125,
+          0.0,
+          3.5444445610046387
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.719,
+      "sha256": "25dcb95fa51c13ead96e49020f5c824b1c0fdb727f482cdf4a9f49fbf57ba0fa"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0690.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 690,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -11.34375,
+          0.0,
+          3.5444445610046387
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.744,
+      "sha256": "0109aec4d34281ccd429a316d513f16f9bbdd6448d46ff833e7fc576c5045490"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0693.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 693,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -11.234375,
+          0.0,
+          3.5444445610046387
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.236,
+      "sha256": "069f7e25ef6e60fe8013a0e4113a91c999cb567ded12632b9fac810c5f347c2e"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0696.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 696,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -11.125,
+          0.0,
+          3.405555486679077
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.783,
+      "sha256": "d0525c4f4030bd333236699d9b3c4a8e03642fe0a1fb0bd3ac404929b9a5abdd"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0699.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 699,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -11.015625,
+          0.0,
+          3.4055557250976562
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.786,
+      "sha256": "95858f020507ccf619eabaf35a1bd2de3173f3b795ac07781ec1be40d491fbc4"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0702.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 702,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -10.90625,
+          0.0,
+          3.405555486679077
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.877,
+      "sha256": "dd57fa9c6d3e4a59dccb125f2c6694a173805807412ead95358684949686b73b"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0705.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 705,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -10.796875,
+          0.0,
+          3.405555486679077
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.813,
+      "sha256": "6dbc4b30eb327281ca8fc42acfe29612d03cd941e2d0f7ee2faf747325b23753"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0708.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 708,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -10.6875,
+          0.0,
+          3.405555486679077
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.808,
+      "sha256": "868adf4cd70b9488404524ee3434a6c815127faa9f93c9b393543c63caec793a"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0711.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 711,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -10.578125,
+          0.0,
+          3.266666889190674
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.082,
+      "sha256": "fd8d2917e0f5dcbd1bf918174238560805afee008a199ddd3e1c9ffbd54a3815"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0714.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 714,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -10.46875,
+          0.0,
+          3.2666666507720947
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.057,
+      "sha256": "8634c16c0d6b57968a2ce323b395e5900d0890cf489f1bd0dd7c2e7664610740"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0717.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 717,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -10.359375,
+          0.0,
+          3.2666666507720947
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.914,
+      "sha256": "609f0233dacf2da6c9e34b8aeb48d1314a3ee0cfb68e8b87ed23e6b648269b82"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0720.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 720,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -10.25,
+          0.0,
+          3.2666666507720947
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.763,
+      "sha256": "3267722f270cbfabf2427ca7741cde72b043f2c3a2ca964c40905ec96b1a8a01"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0723.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 723,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -10.140625,
+          0.0,
+          3.266666889190674
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.863,
+      "sha256": "386d086ba6902856808af779361bcbe0775a9ddebb41e6b913816cf12ba05a20"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0726.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 726,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -10.03125,
+          0.0,
+          3.1277778148651123
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.761,
+      "sha256": "cd9067928f1b8a0242fa5e77dff241580ca86804a425801704ddb9ea41a1d058"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0729.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 729,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -9.921875,
+          0.0,
+          3.1277778148651123
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.928,
+      "sha256": "17b360402dc55aad95b3defb12a9d9157ee8cc59ea914e38ad4d1cee8271c7fc"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0732.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 732,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -9.8125,
+          0.0,
+          3.1277778148651123
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.075,
+      "sha256": "1f45dbfa968ed1a71ba27998eaf9047a37855c69bf1c2c4bd67b725e7d7ee485"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0735.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 735,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -9.703125,
+          0.0,
+          3.1277778148651123
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.784,
+      "sha256": "b39fdc2aab1c976993c727d855f7792fd702919a772747c240f6b6153dc5477b"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0738.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 738,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -9.59375,
+          0.0,
+          3.1277778148651123
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.015,
+      "sha256": "8c1ae383ab37c06c7f55718bc2b08669b3120ff94db6583ee858ddccd24b9380"
+    },
+    "T4D/Motion/chikan/S06_gray_smoke_0741.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S06",
+        "frame": 741,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          -9.484375,
+          0.0,
+          2.98888897895813
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -1.5707963705062866
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.902,
+      "sha256": "1a42957d5ea1b535a7336978c5e934679ed5c430681d265b8c95b31cf6bb5bea"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0240.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 240,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -0.5235987901687622
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.091,
+      "sha256": "210650f1e77d4a13505645a970d8bce02f8f52c54218a7ae385a7cf6ba4bb5f2"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0243.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 243,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -0.45814892649650574
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.306,
+      "sha256": "34c81dbca3a1929e9f28025fbad6a6c3408dc92839cca275bbb2f72badbd579a"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0246.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 246,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -0.39269909262657166
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.718,
+      "sha256": "120cd2dfafe7383a1de30901c4b2236a000da414cf44dc85c50ae3e52738fc17"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0249.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 249,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -0.3272492289543152
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.957,
+      "sha256": "c95af92998296c259cc77e3093f586cc5e5090f0aeab05f19a9ba93181f59fac"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0252.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 252,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -0.2617993950843811
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.835,
+      "sha256": "07d141b2ef138d03d7aab519971ce11418e1e23efed10708cb1df3532baeefda"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0255.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 255,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -0.19634954631328583
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 3.001,
+      "sha256": "d31d8fb15667e6622da8dbe09efed06c532bc7e22c7d0d3f7ac6d762e03837c7"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0258.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 258,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -0.13089969754219055
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.729,
+      "sha256": "b56cd83ecd3ef9abf34fb45265b1ae92432ce77e64476d6d302df87b47e0f9d8"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0261.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 261,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -0.06544984877109528
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.69,
+      "sha256": "0edb35d6d68479f3c8188a9fb1c3a6d42cd298cac4280a19e4badb308b5845d3"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0264.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 264,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -0.0
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.767,
+      "sha256": "ad703ba055cb1426abc1742c9cba788760cda106f8db004ff19a7fed748f34bf"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0267.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 267,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          0.06544984877109528
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.632,
+      "sha256": "b518a471c7f3c7f37c88b2ffca980393c717183682630ff45ad881d82bc6dbc9"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0270.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 270,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          0.13089969754219055
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.558,
+      "sha256": "e23273f3c107308bc9da221eb9a2306256ac14b6a0e842e5af512b58d45aaa05"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0273.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 273,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          0.19634954631328583
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.628,
+      "sha256": "737926e09d1dfa5c1b8853741733bc80e8054c5ce5719ad3d685d8ddf631f71c"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0276.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 276,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          0.2617993950843811
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.879,
+      "sha256": "e9f2c3e6c5f29be1627a835081d449aa75a52f507c2d1c8f59634da9979f9b21"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0279.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 279,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          0.3272492289543152
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.856,
+      "sha256": "5f8fabde5a34905f11efa49c5ada39f1d722865be0412ac5bcddaf7918b33da1"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0282.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 282,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          0.39269909262657166
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.709,
+      "sha256": "8cdb91913adc6022af341a9212664319f2cad1bc31faf387208ec5f75a7f6223"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0285.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 285,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          0.45814892649650574
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.847,
+      "sha256": "57b7f4d6dacb5542fde1bf18cba1e34470acd3d3652bca6cda1f6694cc5ce22e"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0288.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 288,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.6000001430511475
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          0.5235987901687622
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.953,
+      "sha256": "8873e5742db733f7c845e5b157e4bd22fe141ed7c38a2b485c7ebfbfeffc86e5"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0291.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 291,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.6000001430511475
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          0.5890486240386963
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.715,
+      "sha256": "917c0de6afd0860ddfc6b252a02bd8bc48f028e6d94a3c603980ec9699ee26ef"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0294.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 294,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          0.6544984579086304
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.695,
+      "sha256": "b38c802d1c1c3ddc0c3fa73c4c2959797f251ff8059d55704e33b062e345dde6"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0297.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 297,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          0.7199482917785645
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.832,
+      "sha256": "843ce337ddc6c6276abd1c3aaeb0844c34922476794ef85260693f062d2bcd67"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0300.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 300,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          0.7853981852531433
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.881,
+      "sha256": "e2d0b320ae45919a565990e66df171296dd45cb1431f2696591c0969319e625b"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0303.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 303,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.200000762939453,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          0.8508480191230774
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.646,
+      "sha256": "5d6feb3b4af6840a10a8f928589362c38f4a86b20b022b4da65a3a74be17c8d5"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0306.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 306,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          0.9162978529930115
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.778,
+      "sha256": "73f859541413210cbdac8687f7e9a206d6077301f7bdcfe5759c11055817e03d"
+    },
+    "T4D/Motion/chikan/S07_gray_smoke_0309.png": {
+      "params": {
+        "commit": "e2c6dcc22e2c43269bc15a47b688ef57d28a88be",
+        "manifest": "14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e",
+        "region": "chikan",
+        "blender": "4.3.2",
+        "shot": "S07",
+        "frame": 309,
+        "mode": "gray",
+        "preset": "smoke",
+        "spp": 4,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          320,
+          180
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": null,
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          0.9817476868629456
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 2.829,
+      "sha256": "731d34d3c6d94004bc78bb94e441a885c3a461c7edb4a34054e32e5faeb23e31"
+    }
+  },
+  "gallery": {
+    "D_Compare.jpg": {
+      "frames": [
+        "T4A/CPair/chikan/QA_trial_preview_0000.png",
+        "T4A/APair/chikan/QA_trial_preview_0000.png",
+        "T4D/Pair/chikan/QA_trial_preview_0000.png"
+      ],
+      "bytes": 397732,
+      "sha256": "21aea6cab764ee61ea54e0c88077f7af9468b2bda7e7a816d13c8f3fb13ce090",
+      "post": "C / A / D same view, exterior captions"
+    },
+    "D_Plan.jpg": {
+      "frames": [
+        "T4D/Plan/chikan/QA_trial_preview_0000.png"
+      ],
+      "bytes": 214511,
+      "sha256": "89504a8547c49073d41cca032ad8d2a6da8d4f55a2762a8ed0a31f0cddf11fe4",
+      "post": "30 px/m, rotate plan 180"
+    },
+    "D_Cut.jpg": {
+      "frames": [
+        "T4D/Cut/chikan/QA_gray_preview_0000.png"
+      ],
+      "bytes": 51371,
+      "sha256": "2ef0ff64dcef197d0250c6d09cc818065ad16478b5662f227b3881b44b5f72bc",
+      "post": "30 px/m, clip 949.85 to 953.55"
+    },
+    "D_Network.jpg": {
+      "frames": [
+        "T4D/Network/chikan/QA_gray_preview_0000.png"
+      ],
+      "bytes": 181562,
+      "sha256": "98fd3600164152c8e0f31a6b8ac2c5c57aeca1cb882fcc541286da57014d87ba",
+      "post": "rotate 90 CCW, route centerlines and landing endpoints"
+    },
+    "D_District.jpg": {
+      "frames": [
+        "T4D/District/chikan/QA_trial_preview_0000.png"
+      ],
+      "bytes": 181621,
+      "sha256": "7768e82d4e41f283a65dff39f49fc8ed1bbf976e21e1b11ec6a72c40c04b6066",
+      "post": ""
+    },
+    "D_Street.jpg": {
+      "frames": [
+        "T4D/Street/chikan/S05_trial_preview_0192.png"
+      ],
+      "bytes": 118010,
+      "sha256": "29858e36b9c0ec4cf97a31887e9092aa119091133f57082dc19d135cc96cbd35",
+      "post": ""
+    },
+    "D_StreetGrade.jpg": {
+      "frames": [
+        "T4D/StreetGrade/chikan/S05_evidence_preview_0192.png"
+      ],
+      "bytes": 191160,
+      "sha256": "4cea7929d368e75740f014548910d9ad0646ab1f8ac5a6efb1ca28ecafb27c43",
+      "post": ""
+    },
+    "D_Entry.jpg": {
+      "frames": [
+        "T4D/Entry/chikan/S05_gray_preview_0575.png"
+      ],
+      "bytes": 43755,
+      "sha256": "8d69e84d2b3e2a81f22b0faa25228bcc502c885c614fa887872cd2d5cbbadf8f",
+      "post": ""
+    },
+    "D_Down.jpg": {
+      "frames": [
+        "T4D/Down/chikan/S06_gray_preview_0624.png"
+      ],
+      "bytes": 65415,
+      "sha256": "852f618bb92840a7f5e2a20c7b5365ab7870288b50a33c59671d3df8068c49df",
+      "post": ""
+    },
+    "D_DownGrade.jpg": {
+      "frames": [
+        "T4D/DownGrade/chikan/S06_evidence_preview_0624.png"
+      ],
+      "bytes": 105205,
+      "sha256": "a4497faacd9fea6a83553fad0f0be17e3ec74e5301b5b6e4196fb3ab1a134cf4",
+      "post": ""
+    },
+    "D_Hold.jpg": {
+      "frames": [
+        "T4D/Hold/chikan/S07_gray_preview_0623.png"
+      ],
+      "bytes": 124078,
+      "sha256": "3222ab33bd880232c46f54d03877d260c3695d93e12f7eead491c560ba0b43d6",
+      "post": ""
+    },
+    "D_Grade.jpg": {
+      "frames": [
+        "T4D/Grade/chikan/S07_evidence_preview_0623.png"
+      ],
+      "bytes": 221399,
+      "sha256": "76e556ff5de29df5af7cf3218318a607bc9eeb5617dbc4ad57ff2c46a70226fc",
+      "post": ""
+    },
+    "D_S05.gif": {
+      "frames": [
+        "T4D/Motion/chikan/S05_gray_smoke_0480.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0483.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0486.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0489.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0492.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0495.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0498.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0501.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0504.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0507.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0510.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0513.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0516.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0519.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0522.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0525.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0528.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0531.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0534.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0537.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0540.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0543.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0546.png",
+        "T4D/Motion/chikan/S05_gray_smoke_0549.png"
+      ],
+      "bytes": 280234,
+      "sha256": "89813169ead749ea0e76a4b8493eade003a067f220aa9dd9862971309577524e",
+      "post": "256x144 Lanczos, 8 fps, gray palette, 3000 ms"
+    },
+    "D_S06.gif": {
+      "frames": [
+        "T4D/Motion/chikan/S06_gray_smoke_0672.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0675.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0678.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0681.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0684.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0687.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0690.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0693.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0696.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0699.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0702.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0705.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0708.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0711.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0714.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0717.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0720.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0723.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0726.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0729.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0732.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0735.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0738.png",
+        "T4D/Motion/chikan/S06_gray_smoke_0741.png"
+      ],
+      "bytes": 392004,
+      "sha256": "8bbabbca099ecd94b5490f0df43cd31bc64f4998af86c808f587052cbbbcf3f6",
+      "post": "256x144 Lanczos, 8 fps, gray palette, 3000 ms"
+    },
+    "D_S07.gif": {
+      "frames": [
+        "T4D/Motion/chikan/S07_gray_smoke_0240.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0243.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0246.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0249.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0252.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0255.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0258.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0261.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0264.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0267.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0270.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0273.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0276.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0279.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0282.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0285.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0288.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0291.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0294.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0297.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0300.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0303.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0306.png",
+        "T4D/Motion/chikan/S07_gray_smoke_0309.png"
+      ],
+      "bytes": 322026,
+      "sha256": "d2288e2bb7f1e21f4fe04655b766d88e840fb9af7865c1ce5fdc8feca1b5891c",
+      "post": "256x144 Lanczos, 8 fps, gray palette, 3000 ms"
+    }
+  }
+}

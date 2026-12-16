@@ -97,3 +97,27 @@ def test_transitions_and_cues(plans):
         key = cue["shot"]
         if key in seq:
             assert cue["end_s"] + (12 if key == "S06" else 0) <= seq[key]["duration_s"]
+
+
+@pytest.mark.parametrize("gap", [0.001, 0.15, 0.2, 0.25, 0.30])
+def test_ten_projection_capacity(gap):
+    from scripts.t4d_screen import capacity
+
+    assert capacity(4, gap) == [2, 3, 3, 2, 2, 4, 5, 6, 3, 3, 3]
+    assert sum(capacity(4, gap)) == 36
+    assert sum(capacity(4, 0)) == 41
+    with pytest.raises(ValueError):
+        capacity(4, -gap)
+
+
+def test_subtitle_text_and_placement(plans):
+    from scripts.t4d_screen import transitions
+
+    p = load_project()
+    r = transitions(p, plans[0])
+    assert len(r["D"]["S06_S07_dissolve_xy_gap_m"]) == 18
+    assert len(r["D"]["cues"]) == 17
+    for a, b in zip(r["C"]["cues"], r["D"]["cues"], strict=True):
+        assert a["text"] == b["text"] and a["shot"] == b["shot"]
+        delta = 12 if a["shot"] in ("S06", "S07", "S99") else 0
+        assert b["global_s"] == [v + delta for v in a["global_s"]]

@@ -1,0 +1,888 @@
+{
+  "C": {
+    "timeline": {
+      "fps": 24,
+      "total_frames": 4524,
+      "duration_s": 188.5,
+      "shots": [
+        {
+          "id": "S00",
+          "start_frame": 0,
+          "end_frame": 240,
+          "overlap_frames": 0
+        },
+        {
+          "id": "S01a",
+          "start_frame": 228,
+          "end_frame": 468,
+          "overlap_frames": 12
+        },
+        {
+          "id": "S01b",
+          "start_frame": 450,
+          "end_frame": 690,
+          "overlap_frames": 18
+        },
+        {
+          "id": "S02",
+          "start_frame": 672,
+          "end_frame": 1248,
+          "overlap_frames": 18
+        },
+        {
+          "id": "S03a",
+          "start_frame": 1230,
+          "end_frame": 1518,
+          "overlap_frames": 18
+        },
+        {
+          "id": "S03b",
+          "start_frame": 1500,
+          "end_frame": 1788,
+          "overlap_frames": 18
+        },
+        {
+          "id": "S03c",
+          "start_frame": 1764,
+          "end_frame": 2052,
+          "overlap_frames": 24
+        },
+        {
+          "id": "S04a",
+          "start_frame": 2040,
+          "end_frame": 2232,
+          "overlap_frames": 12
+        },
+        {
+          "id": "S04b",
+          "start_frame": 2208,
+          "end_frame": 2400,
+          "overlap_frames": 24
+        },
+        {
+          "id": "S05",
+          "start_frame": 2382,
+          "end_frame": 2958,
+          "overlap_frames": 18
+        },
+        {
+          "id": "S06",
+          "start_frame": 2958,
+          "end_frame": 3630,
+          "overlap_frames": 0
+        },
+        {
+          "id": "S07",
+          "start_frame": 3612,
+          "end_frame": 4236,
+          "overlap_frames": 18
+        },
+        {
+          "id": "S99",
+          "start_frame": 4236,
+          "end_frame": 4524,
+          "overlap_frames": 0
+        }
+      ]
+    },
+    "cues": [
+      {
+        "shot": "S00",
+        "relative_s": [
+          1,
+          9
+        ],
+        "global_s": [
+          1.0,
+          9.0
+        ],
+        "text": "1932 年 · 法国租借地广州湾（今广东湛江） ／ 行政首府西营（白雅特城）与商埠赤坎相距 12 公里"
+      },
+      {
+        "shot": "S01a",
+        "relative_s": [
+          1,
+          9
+        ],
+        "global_s": [
+          10.5,
+          18.5
+        ],
+        "text": "西营外海锚地 ／ 近岸水浅，轮船在外海锚泊，旅客换乘划子上岸"
+      },
+      {
+        "shot": "S01b",
+        "relative_s": [
+          1,
+          9
+        ],
+        "global_s": [
+          19.75,
+          27.75
+        ],
+        "text": "岸线与码头形态尚待原照核对，此处作虚化处理"
+      },
+      {
+        "shot": "S02",
+        "relative_s": [
+          2,
+          10
+        ],
+        "global_s": [
+          30.0,
+          38.0
+        ],
+        "text": "霞飞大马路 × 比利时路（今海滨大道南 × 延安路）"
+      },
+      {
+        "shot": "S02",
+        "relative_s": [
+          14,
+          23
+        ],
+        "global_s": [
+          42.0,
+          51.0
+        ],
+        "text": "右：公使署旧址　左：延安路 1 号 ／ 两楼的始建年代学界有两说，1932 年均已存在"
+      },
+      {
+        "shot": "S03a",
+        "relative_s": [
+          1,
+          11
+        ],
+        "global_s": [
+          52.25,
+          62.25
+        ],
+        "text": "比利时路西行"
+      },
+      {
+        "shot": "S03b",
+        "relative_s": [
+          2,
+          11
+        ],
+        "global_s": [
+          64.5,
+          73.5
+        ],
+        "text": "东方汇理银行广州湾分行（1926 年开业）"
+      },
+      {
+        "shot": "S03c",
+        "relative_s": [
+          2,
+          11
+        ],
+        "global_s": [
+          75.5,
+          84.5
+        ],
+        "text": "维多尔天主教堂（1903 年落成）／ 街段之间缺 1932 年实拍，以简化体块过渡"
+      },
+      {
+        "shot": "S04a",
+        "relative_s": [
+          1,
+          7
+        ],
+        "global_s": [
+          86.0,
+          92.0
+        ],
+        "text": "西赤路 · 12 公里 ／ 碎石为基，铺黄泥，再铺河沙"
+      },
+      {
+        "shot": "S04b",
+        "relative_s": [
+          1,
+          7
+        ],
+        "global_s": [
+          93.0,
+          99.0
+        ],
+        "text": "西营与赤坎之间是农田、荒坡与村落"
+      },
+      {
+        "shot": "S05",
+        "relative_s": [
+          2,
+          12
+        ],
+        "global_s": [
+          101.25,
+          111.25
+        ],
+        "text": "赤坎大通街 ／ 宽约 3–5 米的青石板老街"
+      },
+      {
+        "shot": "S05",
+        "relative_s": [
+          13,
+          23
+        ],
+        "global_s": [
+          112.25,
+          122.25
+        ],
+        "text": "铺屋下层砖石、上层木构，门窗上方留通风孔"
+      },
+      {
+        "shot": "S06",
+        "relative_s": [
+          2,
+          12
+        ],
+        "global_s": [
+          125.25,
+          135.25
+        ],
+        "text": "四号古码头 ／ 1925—1931 年填海后，古码头不再临水"
+      },
+      {
+        "shot": "S06",
+        "relative_s": [
+          14,
+          26
+        ],
+        "global_s": [
+          137.25,
+          149.25
+        ],
+        "text": "台阶尺寸参照五号码头实测：高差 5 米、36 级"
+      },
+      {
+        "shot": "S07",
+        "relative_s": [
+          2,
+          12
+        ],
+        "global_s": [
+          152.5,
+          162.5
+        ],
+        "text": "海边街（克兰满索路，今民主路）"
+      },
+      {
+        "shot": "S07",
+        "relative_s": [
+          14,
+          25
+        ],
+        "global_s": [
+          164.5,
+          175.5
+        ],
+        "text": "广州湾商会会馆（1925 年落成）——1932 年赤坎的制高点"
+      },
+      {
+        "shot": "S99",
+        "relative_s": [
+          0,
+          12
+        ],
+        "global_s": [
+          176.5,
+          188.5
+        ],
+        "text": "本片为证据分级的复原推测 ／ 建筑主体依据文保本体与同期文献；外墙色彩、街宽、开间数等为估算 ／ 主要来源：BnF 广州湾地形图、Bonningue《La France à Kouang-Tchéou-Wan》(1931)、今湛江地方城建志、蔡为哲与冯江的白雅特城建筑研究、今湛江文保资料"
+      }
+    ],
+    "camera": {
+      "S05": {
+        "lens_mm": 28,
+        "f_stop": 5.6,
+        "shift_y": 0,
+        "keys": [
+          {
+            "t": 0,
+            "loc": [
+              -29,
+              30,
+              1.6
+            ],
+            "heading_deg": 180,
+            "pitch_deg": 0
+          },
+          {
+            "t": 22,
+            "loc": [
+              -29,
+              3,
+              1.6
+            ],
+            "heading_deg": 180,
+            "pitch_deg": 0
+          },
+          {
+            "t": 24,
+            "loc": [
+              -29,
+              3,
+              1.6
+            ],
+            "heading_deg": 90,
+            "pitch_deg": 0
+          }
+        ]
+      },
+      "S06": {
+        "lens_mm": 28,
+        "f_stop": 4,
+        "shift_y": 0,
+        "keys": [
+          {
+            "t": 0,
+            "loc": [
+              -26,
+              0,
+              1.6
+            ],
+            "heading_deg": 90,
+            "pitch_deg": 0
+          },
+          {
+            "t": 24,
+            "loc": [
+              -5,
+              0,
+              1.6
+            ],
+            "heading_deg": 90,
+            "pitch_deg": 0
+          },
+          {
+            "t": 28,
+            "loc": [
+              -2,
+              0,
+              1.6
+            ],
+            "heading_deg": 90,
+            "pitch_deg": 0
+          }
+        ],
+        "focus_m": 6
+      },
+      "S07": {
+        "lens_mm": 28,
+        "f_stop": 5.6,
+        "shift_y": 0.2,
+        "keys": [
+          {
+            "t": 0,
+            "loc": [
+              -2,
+              0,
+              1.6
+            ],
+            "heading_deg": 90,
+            "pitch_deg": 0
+          },
+          {
+            "t": 8,
+            "loc": [
+              10.2,
+              -2.65,
+              1.6
+            ],
+            "heading_deg": 90,
+            "pitch_deg": 0
+          },
+          {
+            "t": 13,
+            "loc": [
+              10.2,
+              -2.65,
+              1.6
+            ],
+            "heading_deg": 300,
+            "pitch_deg": 0
+          },
+          {
+            "t": 26,
+            "loc": [
+              10.2,
+              -2.65,
+              1.6
+            ],
+            "heading_deg": 300,
+            "pitch_deg": 0
+          }
+        ],
+        "focus_m": 18
+      }
+    }
+  },
+  "D": {
+    "timeline": {
+      "fps": 24,
+      "total_frames": 4812,
+      "duration_s": 200.5,
+      "shots": [
+        {
+          "id": "S00",
+          "start_frame": 0,
+          "end_frame": 240,
+          "overlap_frames": 0
+        },
+        {
+          "id": "S01a",
+          "start_frame": 228,
+          "end_frame": 468,
+          "overlap_frames": 12
+        },
+        {
+          "id": "S01b",
+          "start_frame": 450,
+          "end_frame": 690,
+          "overlap_frames": 18
+        },
+        {
+          "id": "S02",
+          "start_frame": 672,
+          "end_frame": 1248,
+          "overlap_frames": 18
+        },
+        {
+          "id": "S03a",
+          "start_frame": 1230,
+          "end_frame": 1518,
+          "overlap_frames": 18
+        },
+        {
+          "id": "S03b",
+          "start_frame": 1500,
+          "end_frame": 1788,
+          "overlap_frames": 18
+        },
+        {
+          "id": "S03c",
+          "start_frame": 1764,
+          "end_frame": 2052,
+          "overlap_frames": 24
+        },
+        {
+          "id": "S04a",
+          "start_frame": 2040,
+          "end_frame": 2232,
+          "overlap_frames": 12
+        },
+        {
+          "id": "S04b",
+          "start_frame": 2208,
+          "end_frame": 2400,
+          "overlap_frames": 24
+        },
+        {
+          "id": "S05",
+          "start_frame": 2382,
+          "end_frame": 2958,
+          "overlap_frames": 18
+        },
+        {
+          "id": "S06",
+          "start_frame": 2958,
+          "end_frame": 3918,
+          "overlap_frames": 0
+        },
+        {
+          "id": "S07",
+          "start_frame": 3900,
+          "end_frame": 4524,
+          "overlap_frames": 18
+        },
+        {
+          "id": "S99",
+          "start_frame": 4524,
+          "end_frame": 4812,
+          "overlap_frames": 0
+        }
+      ]
+    },
+    "cues": [
+      {
+        "shot": "S00",
+        "relative_s": [
+          1,
+          9
+        ],
+        "global_s": [
+          1.0,
+          9.0
+        ],
+        "text": "1932 年 · 法国租借地广州湾（今广东湛江） ／ 行政首府西营（白雅特城）与商埠赤坎相距 12 公里"
+      },
+      {
+        "shot": "S01a",
+        "relative_s": [
+          1,
+          9
+        ],
+        "global_s": [
+          10.5,
+          18.5
+        ],
+        "text": "西营外海锚地 ／ 近岸水浅，轮船在外海锚泊，旅客换乘划子上岸"
+      },
+      {
+        "shot": "S01b",
+        "relative_s": [
+          1,
+          9
+        ],
+        "global_s": [
+          19.75,
+          27.75
+        ],
+        "text": "岸线与码头形态尚待原照核对，此处作虚化处理"
+      },
+      {
+        "shot": "S02",
+        "relative_s": [
+          2,
+          10
+        ],
+        "global_s": [
+          30.0,
+          38.0
+        ],
+        "text": "霞飞大马路 × 比利时路（今海滨大道南 × 延安路）"
+      },
+      {
+        "shot": "S02",
+        "relative_s": [
+          14,
+          23
+        ],
+        "global_s": [
+          42.0,
+          51.0
+        ],
+        "text": "右：公使署旧址　左：延安路 1 号 ／ 两楼的始建年代学界有两说，1932 年均已存在"
+      },
+      {
+        "shot": "S03a",
+        "relative_s": [
+          1,
+          11
+        ],
+        "global_s": [
+          52.25,
+          62.25
+        ],
+        "text": "比利时路西行"
+      },
+      {
+        "shot": "S03b",
+        "relative_s": [
+          2,
+          11
+        ],
+        "global_s": [
+          64.5,
+          73.5
+        ],
+        "text": "东方汇理银行广州湾分行（1926 年开业）"
+      },
+      {
+        "shot": "S03c",
+        "relative_s": [
+          2,
+          11
+        ],
+        "global_s": [
+          75.5,
+          84.5
+        ],
+        "text": "维多尔天主教堂（1903 年落成）／ 街段之间缺 1932 年实拍，以简化体块过渡"
+      },
+      {
+        "shot": "S04a",
+        "relative_s": [
+          1,
+          7
+        ],
+        "global_s": [
+          86.0,
+          92.0
+        ],
+        "text": "西赤路 · 12 公里 ／ 碎石为基，铺黄泥，再铺河沙"
+      },
+      {
+        "shot": "S04b",
+        "relative_s": [
+          1,
+          7
+        ],
+        "global_s": [
+          93.0,
+          99.0
+        ],
+        "text": "西营与赤坎之间是农田、荒坡与村落"
+      },
+      {
+        "shot": "S05",
+        "relative_s": [
+          2,
+          12
+        ],
+        "global_s": [
+          101.25,
+          111.25
+        ],
+        "text": "赤坎大通街 ／ 宽约 3–5 米的青石板老街"
+      },
+      {
+        "shot": "S05",
+        "relative_s": [
+          13,
+          23
+        ],
+        "global_s": [
+          112.25,
+          122.25
+        ],
+        "text": "铺屋下层砖石、上层木构，门窗上方留通风孔"
+      },
+      {
+        "shot": "S06",
+        "relative_s": [
+          14,
+          24
+        ],
+        "global_s": [
+          137.25,
+          147.25
+        ],
+        "text": "四号古码头 ／ 1925—1931 年填海后，古码头不再临水"
+      },
+      {
+        "shot": "S06",
+        "relative_s": [
+          26,
+          38
+        ],
+        "global_s": [
+          149.25,
+          161.25
+        ],
+        "text": "台阶尺寸参照五号码头实测：高差 5 米、36 级"
+      },
+      {
+        "shot": "S07",
+        "relative_s": [
+          2,
+          12
+        ],
+        "global_s": [
+          164.5,
+          174.5
+        ],
+        "text": "海边街（克兰满索路，今民主路）"
+      },
+      {
+        "shot": "S07",
+        "relative_s": [
+          14,
+          25
+        ],
+        "global_s": [
+          176.5,
+          187.5
+        ],
+        "text": "广州湾商会会馆（1925 年落成）——1932 年赤坎的制高点"
+      },
+      {
+        "shot": "S99",
+        "relative_s": [
+          0,
+          12
+        ],
+        "global_s": [
+          188.5,
+          200.5
+        ],
+        "text": "本片为证据分级的复原推测 ／ 建筑主体依据文保本体与同期文献；外墙色彩、街宽、开间数等为估算 ／ 主要来源：BnF 广州湾地形图、Bonningue《La France à Kouang-Tchéou-Wan》(1931)、今湛江地方城建志、蔡为哲与冯江的白雅特城建筑研究、今湛江文保资料"
+      }
+    ],
+    "camera": {
+      "S05": {
+        "lens_mm": 28,
+        "f_stop": 5.6,
+        "shift_y": 0,
+        "keys": [
+          {
+            "t": 0,
+            "loc": [
+              -42.25,
+              30,
+              1.6
+            ],
+            "heading_deg": 180,
+            "pitch_deg": 0
+          },
+          {
+            "t": 22,
+            "loc": [
+              -42.25,
+              0,
+              1.6
+            ],
+            "heading_deg": 180,
+            "pitch_deg": 0
+          },
+          {
+            "t": 23.25,
+            "loc": [
+              -42.25,
+              0,
+              1.6
+            ],
+            "heading_deg": 90,
+            "pitch_deg": 0
+          },
+          {
+            "t": 24,
+            "loc": [
+              -42.25,
+              0,
+              1.6
+            ],
+            "heading_deg": 90,
+            "pitch_deg": 0
+          }
+        ]
+      },
+      "S06": {
+        "lens_mm": 28,
+        "f_stop": 4,
+        "shift_y": 0,
+        "keys": [
+          {
+            "t": 0,
+            "loc": [
+              -42.25,
+              0,
+              1.6
+            ],
+            "heading_deg": 90,
+            "pitch_deg": 0
+          },
+          {
+            "t": 0.75,
+            "loc": [
+              -42.25,
+              0,
+              1.6
+            ],
+            "heading_deg": 90,
+            "pitch_deg": 0
+          },
+          {
+            "t": 12,
+            "loc": [
+              -26,
+              0,
+              1.6
+            ],
+            "heading_deg": 90,
+            "pitch_deg": 0
+          },
+          {
+            "t": 36,
+            "loc": [
+              -5,
+              0,
+              1.6
+            ],
+            "heading_deg": 90,
+            "pitch_deg": 0
+          },
+          {
+            "t": 40,
+            "loc": [
+              -2,
+              0,
+              1.6
+            ],
+            "heading_deg": 90,
+            "pitch_deg": 0
+          }
+        ],
+        "focus_m": 6
+      },
+      "S07": {
+        "lens_mm": 28,
+        "f_stop": 5.6,
+        "shift_y": 0.2,
+        "keys": [
+          {
+            "t": 0,
+            "loc": [
+              -2,
+              0,
+              1.6
+            ],
+            "heading_deg": 90,
+            "pitch_deg": 0
+          },
+          {
+            "t": 8,
+            "loc": [
+              10.2,
+              -2.65,
+              1.6
+            ],
+            "heading_deg": 90,
+            "pitch_deg": 0
+          },
+          {
+            "t": 13,
+            "loc": [
+              10.2,
+              -2.65,
+              1.6
+            ],
+            "heading_deg": 300,
+            "pitch_deg": 0
+          },
+          {
+            "t": 26,
+            "loc": [
+              10.2,
+              -2.65,
+              1.6
+            ],
+            "heading_deg": 300,
+            "pitch_deg": 0
+          }
+        ],
+        "focus_m": 18
+      }
+    },
+    "S06_S07_dissolve_xy_gap_m": [
+      0.5625,
+      0.59495,
+      0.62769,
+      0.66067,
+      0.69387,
+      0.72724,
+      0.76077,
+      0.79444,
+      0.82823,
+      0.86212,
+      0.89611,
+      0.93018,
+      0.96433,
+      0.99854,
+      1.03282,
+      1.06715,
+      1.10153,
+      1.13595
+    ]
+  }
+}
