@@ -53,7 +53,12 @@ def frame(name, shot="QA", n=0, mode="gray", preset="preview"):
     )
 
 
-if sys.argv[-1] == "evidence":
+if sys.argv[-1] == "section":
+    # Clip just south of the target line and retain both north wall returns.
+    OVERVIEWS["chikan"] = ((-42.25, 8.24, 6.2), Vector((0, -1, 0)), 32)
+    s.camera.data.clip_start, s.camera.data.clip_end = 949.85, 953.55
+    frame("Cut")
+elif sys.argv[-1] == "evidence":
     frame("StreetGrade", "S05", 192, "evidence")
     frame("DownGrade", "S06", 624, "evidence")
 else:
