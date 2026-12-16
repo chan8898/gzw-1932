@@ -1,0 +1,95 @@
+name: T7A finite CPU samples
+on:
+  pull_request:
+    types: [opened]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  frames:
+    if: github.event.number == 8 && github.head_ref == 'codex/t7a-documentary' && !github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 260
+    container: python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        block: ["S01a_72", "S01a_96", "S01a_120", "S02_330", "S02_354", "S02_378", "S05_240", "S05_264", "S05_288", "S07_192", "S07_216", "S07_240", "S01a-HD_84", "S01a-HD_92", "S01a-HD_100", "S02-HD_350", "S02-HD_354", "S02-HD_358", "S02-HD_362", "S02-HD_366", "S02-HD_370"]
+    env:
+      LABEL: ${{ matrix.block }}
+    steps:
+      - run: apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/farm
+      - run: |
+          source scripts/runtime.sh
+          case "$LABEL" in
+            S01a*|S02*) region=xiying ;;
+            S05*|S07*) region=chikan ;;
+            *) exit 1 ;;
+          esac
+          mkdir -p out/T7A
+          blender -b --factory-startup -t 4 --python-exit-code 1 -P scripts/build_scene.py -- --region "$region" --year 1932 --out "build/${region}_1932.blend" | tee out/T7A/build.log
+          python scripts/t7a_samples.py "$LABEL" 2>&1 | tee out/T7A/profile.log
+          cp out/T7A/*.log "out/T7A/takes/$LABEL/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-${{ matrix.block }}
+          path: out/T7A/takes
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+  verify:
+    needs: frames
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    container: python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+    steps:
+      - run: apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/farm
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: source-*
+          merge-multiple: true
+          path: out/T7A/takes
+      - run: |
+          source scripts/runtime.sh
+          python scripts/t7a_samples.py assemble
+      - uses: actions/upload-artifact@v4
+        with:
+          name: t7a-video-review
+          path: |
+            previews/T7A/*.mp4
+            docs/T7A_MOTION.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+  attach:
+    needs: verify
+    if: github.event.number == 8 && github.head_ref == 'codex/t7a-documentary' && !github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: t7a-video-review
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- docs/T7A_MOTION.json previews/T7A/*.mp4
+          git commit -m "Attach six decoded T7A review clips and frame records"
+          git push origin HEAD:refs/heads/codex/t7a-documentary
