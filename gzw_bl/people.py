@@ -51,15 +51,33 @@ def clothes(site, key, name, role, tone, hat, mode):
     cut = site.rng(name + "/cut")
     phase = cut.uniform(0, tau)
     width = cut.uniform(0.94, 1.026)
+    # Short cotton overshirt for old-town residents. Keep a clear overlapping
+    # waistband as the thigh swings; the trouser seam ends under the hem.
+    short = key == "people_ck" and role == "resident"
+    hem = cut.uniform(-0.035, -0.022)
+    lower = (
+        [
+            (hem, 0.210, 0.179),
+            (hem + 0.012, 0.212, 0.177),
+            (0.006, 0.204, 0.158),
+            (0.038, 0.198, 0.149),
+            (0.065, 0.189, 0.132),
+            (0.084, 0.180, 0.121),
+        ]
+        if short
+        else [
+            (-0.104, 0.19, 0.13),
+            (-0.096, 0.19, 0.132),
+            (-0.044, 0.182, 0.127),
+            (0.042, 0.177, 0.117),
+            (0.071, 0.174, 0.117),
+        ]
+    )
     torso(tone).fabric(
         [
-            (z, x * width, y)
+            (z, x * (max(width, 1) if short and z < 0.09 else width), y)
             for z, x, y in [
-                (-0.104, 0.19, 0.13),
-                (-0.096, 0.19, 0.132),
-                (-0.044, 0.182, 0.127),
-                (0.042, 0.177, 0.117),
-                (0.071, 0.174, 0.117),
+                *lower,
                 (0.105, 0.166, 0.109),
                 (0.118, 0.173, 0.122),
                 (0.148, 0.157, 0.11),
@@ -78,6 +96,19 @@ def clothes(site, key, name, role, tone, hat, mode):
         0.041,
         phase,
     )
+    if short:
+        # Set a softly rounded rectangular cross-section below the natural waist.
+        panel = torso(tone)
+        from math import copysign
+
+        for j, (x, y, z) in enumerate(panel.verts[: len(lower) * 40]):
+            _, rx, ry = lower[j // 40]
+            power = 0.47 + 0.5 * (j // 40) / len(lower)
+            panel.verts[j] = (
+                copysign((abs(x) / rx) ** power * rx, x),
+                copysign((abs(y) / ry) ** power * ry, y),
+                z,
+            )
     torso(tone).fabric(
         [(0.507, 0.093, 0.085), (0.554, 0.088, 0.078), (0.57, 0.088, 0.078)],
         24,
@@ -90,7 +121,7 @@ def clothes(site, key, name, role, tone, hat, mode):
         )
     torso("skin").tube((0, 0, 0.54), (0, 0, 0.63), 0.064)
     trim = torso("iron")
-    trim.tube((0, 0.13, -0.09), (0, 0.12, 0.51), 0.006)
+    trim.tube((0, 0.12, 0.11) if short else (0, 0.13, -0.09), (0, 0.12, 0.51), 0.006)
     for i in range(4):
         z = 0.18 + 0.083 * i
         trim.box(-0.031, 0.031, 0.118, 0.134, z, z + 0.011)
@@ -182,8 +213,16 @@ def clothes(site, key, name, role, tone, hat, mode):
                 (-0.312, 0.087, 0.093),
                 (-0.249, 0.085, 0.101),
                 (-0.179, 0.087, 0.106),
-                (-0.075, 0.089, 0.113),
-                (0.032, 0.09, 0.116),
+                *(
+                    [
+                        (-0.114, 0.081, 0.081),
+                        (-0.079, 0.069, 0.065),
+                        (-0.041, 0.058, 0.049),
+                        (0.017, 0.041, 0.036),
+                    ]
+                    if short
+                    else [(-0.075, 0.089, 0.113), (0.032, 0.09, 0.116)]
+                ),
             ],
             28,
             6,
@@ -225,9 +264,26 @@ def clothes(site, key, name, role, tone, hat, mode):
         for j in (-1, 1):
             sole.tube((j * 0.05, 0.083, -0.037), (0, 0.036, 0.032), 0.008, n=8)
         arm = part("arm" + k)
-        arm(tone).oval(0, 0, -0.02, 0.077, 0.09, 0.094)
+        if not short:
+            arm(tone).oval(0, 0, -0.02, 0.077, 0.09, 0.094)
+        cuff = cut.uniform(0.165, 0.24)
         arm(tone).fabric(
             [
+                (-cuff, 0.068, 0.075),
+                (-cuff + 0.012, 0.071, 0.074),
+                (-cuff + 0.019, 0.069, 0.071),
+                (-0.139, 0.061, 0.067),
+                (-0.118, 0.068, 0.077),
+                (-0.103, 0.065, 0.069),
+                (-0.064, 0.071, 0.075),
+                (-0.03, 0.070, 0.08),
+                (0.004, 0.065, 0.075),
+                (0.029, 0.054, 0.064),
+                (0.044, 0.033, 0.045),
+                (0.052, 0.018, 0.027),
+            ]
+            if short
+            else [
                 (-0.246, 0.073, 0.073),
                 (-0.222, 0.081, 0.082),
                 (-0.201, 0.072, 0.077),
@@ -243,8 +299,42 @@ def clothes(site, key, name, role, tone, hat, mode):
             0.04,
             phase,
         )
-        arm("skin").tube((0, 0, -0.226), (0, 0, -0.303), 0.056, 0.047)
+        if short:
+            sleeve = arm(tone)
+            sleeve.verts[:] = [
+                (x - sign * max(0, z + 0.04) * 0.76, y, z) for x, y, z in sleeve.verts
+            ]
+            arm("skin").tube((0, 0, -0.152), (0, 0, -0.303), 0.046, 0.036, n=14)
+        else:
+            arm("skin").tube((0, 0, -0.226), (0, 0, -0.303), 0.056, 0.047)
         low = part("elbow" + k)
+        if short:
+            low("skin").profile(
+                0,
+                0,
+                [
+                    (-0.253, 0.027, 0.031),
+                    (-0.204, 0.031, 0.033),
+                    (-0.096, 0.043, 0.046),
+                    (-0.044, 0.042, 0.047),
+                    (0.01, 0.037, 0.039),
+                ],
+                16,
+            )
+            low("skin").oval(0, 0, -0.273, 0.024, 0.042, 0.052, 14)
+            for j in range(4):
+                y = (j - 1.5) * 0.018
+                low("skin").tube(
+                    (0, y, -0.29),
+                    (-sign * 0.015, y, -0.356 + abs(j - 1) * 0.009),
+                    0.010,
+                    0.007,
+                    n=9,
+                )
+            low("skin").tube(
+                (0, 0.031, -0.265), (-sign * 0.026, 0.044, -0.302), 0.014, 0.011, n=10
+            )
+            continue
         low("skin").tube(
             (0, 0, 0.019), (0, 0, -0.226 if mode == "row" else -0.271), 0.05, 0.036
         )
@@ -346,7 +436,15 @@ def build(site, key, name, role, mode, shot, speed=0, variant=0):
         role, ("linen", "indigo")[variant % 2]
     )
     hat = role in ("porter", "puller") or (role == "resident" and variant % 3 != 0)
-    token = (role, tone, hat, mode == "carry", mode == "row", key)
+    token = (
+        role,
+        tone,
+        hat,
+        mode == "carry",
+        mode == "row",
+        key,
+        variant // 2 % 2 if key == "people_ck" and role == "resident" else 0,
+    )
     if not hasattr(site, "wardrobe"):
         site.wardrobe = {}
     if token not in site.wardrobe:

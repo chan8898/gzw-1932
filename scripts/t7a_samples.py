@@ -16,6 +16,7 @@ from plan_render import execute, fields, head, request
 
 from gzw.farm import PREVIEW, TIERS, read, select, write
 from gzw.model import load_project
+from gzw.t7a_review import scope
 
 OUT = Path("out/T7A")
 # 24-frame pieces for preview, four-frame pieces for walking, eight at sea.
@@ -43,6 +44,8 @@ def spans():
 
 
 def render(label):
+    if label not in PLATES and label not in spans():
+        raise ValueError("unapproved block")
     if os.getenv("GPU", "false") != "false":
         raise ValueError("CPU only")
     p = load_project()
@@ -67,6 +70,7 @@ def render(label):
         preset, tier = spec(key)
         target = OUT / "takes" / label
         requests = [request(q, preset, tier, indices, target, "T7A-motion")]
+    scope(tag, "CPU", "plates" if label in PLATES else "motion")
     execute(q["region"], requests, p, 14400)
 
 
@@ -230,6 +234,27 @@ def submit():
             raise ValueError(key + " exceeds repository limit")
 
 
+def replace_chikan():
+    """Refresh only the failed Chikan civilian costume takes. Leave the T6 and Xiying evidence intact."""
+    dest = Path("previews/T7A")
+    previous = read("docs/T7A_MOTION.json")
+    if set(previous["takes"]) != set(TAKES) or "retake" in previous:
+        raise ValueError("unexpected motion index")
+    for key, item in previous["takes"].items():
+        if checksum(dest / (key + ".mp4")) != item["sha256"]:
+            raise ValueError("original review media changed")
+    for key in ("S05", "S07"):
+        corrected = OUT / "verified"
+        corrected.mkdir(exist_ok=True)
+        previous["takes"][key] = encode(key, corrected)
+        if previous["takes"][key]["bytes"] > 5000000:
+            raise ValueError(key + " exceeds repository limit")
+    for key in ("S05", "S07"):
+        (corrected / (key + ".mp4")).replace(dest / (key + ".mp4"))
+    previous["retake"] = os.environ["GITHUB_RUN_ID"]
+    write("docs/T7A_MOTION.json", previous)
+
+
 def profile(log):
     s = Path(log).read_text()
     # Cycles' Time field is cumulative within one frame, not an isolated BVH timer.
@@ -263,6 +288,8 @@ if __name__ == "__main__":
     label = sys.argv[1]
     if label == "matrix":
         print(json.dumps(list(spans())))
+    elif label == "replace-chikan":
+        replace_chikan()
     elif label == "assemble":
         submit()
     else:
