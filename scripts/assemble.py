@@ -1,11 +1,14 @@
 """T5 sparse preview edit. All output media stay under out/."""
 
 import json
+import os
 import subprocess
 import sys
+import tempfile
 from functools import lru_cache
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,6 +28,48 @@ from gzw.timing import timeline
 OUT = ROOT / "out"
 
 
+def soften(im):
+    """Denoise low-sample review plates before scaling. Keep a fraction of fine detail."""
+    width, height = im.size
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "display.pfm"
+        with path.open("wb") as stream:
+            stream.write(f"PF\n{width} {height}\n-1.0\n".encode())
+            np.flipud(np.asarray(im, dtype="<f4") / 255).tofile(stream)
+        result = Path(tmp) / "clean.pfm"
+        subprocess.run(
+            [
+                os.environ["OIDN"],
+                "-d",
+                "cpu",
+                "-f",
+                "RT",
+                "--ldr",
+                str(path),
+                "--srgb",
+                "--threads",
+                "3",
+                "-q",
+                "high",
+                "-o",
+                str(result),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
+        with result.open("rb") as stream:
+            if (
+                stream.readline() != b"PF\n"
+                or stream.readline().strip() != f"{width} {height}".encode()
+                or float(stream.readline()) != -1.0
+            ):
+                raise ValueError("Invalid OIDN PFM output")
+            a = np.flipud(np.fromfile(stream, dtype="<f4").reshape(height, width, 3))
+            assert np.isfinite(a).all()
+            denoised = Image.fromarray((a.clip(0, 1) * 255).round().astype("uint8"))
+            return Image.blend(im, denoised, 0.9)
+
+
 def still(tag, n, region, digest, size, preset="preview", mode="trial"):
     path = OUT / "T5" / region / f"{tag}_{mode}_{preset}_{n:04}.png"
     meta = json.loads(path.with_suffix(".json").read_text())
@@ -39,7 +84,10 @@ def still(tag, n, region, digest, size, preset="preview", mode="trial"):
         meta["sha256"],
     ) != (tag, n, digest, mode, "Cycles CPU", preset, sha(path)):
         raise ValueError(f"stale plate {path}")
-    return Image.open(path).convert("RGB").resize(size, Image.Resampling.LANCZOS)
+    image = Image.open(path).convert("RGB")
+    if preset == "smoke" and mode == "trial":
+        image = soften(image)
+    return image.resize(size, Image.Resampling.LANCZOS)
 
 
 class Edit:
