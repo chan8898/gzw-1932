@@ -4,7 +4,36 @@ import json
 
 from contact_sheet import save
 from PIL import Image
-from t3_gallery import OUT, ROOT, motion, sha
+from t3_gallery import OUT, ROOT, sha
+
+
+def motion(images, dest):
+    # Fixed palette and retained background let GIF encode only the changed regions.
+    for levels in (64, 32, 16):
+        frames = [
+            im.convert("L").point(
+                lambda v, levels=levels: round(v * (levels - 1) / 255) * 255 / (levels - 1)
+            )
+            for im in images
+        ]
+        frames[0].save(
+            dest,
+            save_all=True,
+            append_images=frames[1:],
+            duration=[120, 130] * 12,
+            loop=0,
+            disposal=1,
+        )
+        if dest.stat().st_size <= 400000:
+            break
+    with Image.open(dest) as gif:
+        assert gif.n_frames == 24 and dest.stat().st_size <= 400000
+        elapsed = 0
+        for i in range(24):
+            gif.seek(i)
+            assert gif.convert("L").tobytes() == frames[i].tobytes()
+            elapsed += gif.info["duration"]
+        assert elapsed == 3000
 
 
 def main():

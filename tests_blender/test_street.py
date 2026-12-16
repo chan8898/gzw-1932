@@ -83,13 +83,15 @@ def trees(s):
 
 def check_loop(rig):
     assert len(rig.data.bones) == 13 and 1.55 <= rig["person_h"] <= 1.72
-    assert rig["hz"] == 1.8
+    rowing = rig["mode"] == "row"
+    end = 36 if rowing else 48 / 1.8
+    assert rig["hz"] == (24 / end if rowing else 1.8)
     curves = [f for f in rig.animation_data.action.fcurves if f.data_path.startswith("pose.")]
-    assert len(curves) == 13
+    assert len(curves) == (24 if rowing else 13)
     for f in curves:
         assert f.modifiers[0].type == "CYCLES"
-        assert abs(f.range()[1] - 48 / 1.8) < 1e-4
-        assert abs(f.evaluate(0) - f.evaluate(48 / 1.8)) < 1e-4
+        assert abs(f.range()[1] - end) < 1e-4
+        assert abs(f.evaluate(0) - f.evaluate(end)) < 1e-4
     if rig["mode"] in ("pull", "walk", "carry"):
         assert any(
             "hip1" in f.data_path and abs(f.evaluate(0) - f.evaluate(7)) > 0.01 for f in curves

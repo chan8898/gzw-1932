@@ -18,6 +18,7 @@ import itertools
 import test_composition
 import test_joints
 import test_landmarks
+import test_sampan
 import test_street
 import test_variants
 
@@ -236,6 +237,7 @@ def main():
         print("PASS tide changes physical mesh and digest")
     test_variants.check(project)
     test_street.check_library(project)
+    test_sampan.check(project)
 
 
 if __name__ == "__main__":
