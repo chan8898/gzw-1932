@@ -1,4 +1,4 @@
-"""Static T1 and T2 review frames only. No final preset, animation render or video encoding."""
+"""Render a single verified source frame. The standalone CLI is preview-only."""
 
 import argparse
 import json
@@ -21,11 +21,12 @@ from gzw_bl.scene import input_hash, manifest, pose
 def render(scene, args, shot, frame, sha):
     tag = f"{args.shot}_{args.mode}_{args.preset}_{frame:04d}"
     output = ROOT / "out" / getattr(args, "stage", "T1") / scene["region"]
+    output = getattr(args, "directory", output)
     output.mkdir(exist_ok=True, parents=True)
     png = output / (tag + ".png")
     meta = output / (tag + ".json")
     start = time.monotonic()
-    if args.shot != "QA" and getattr(args, "stage", "T5") == "T5":
+    if args.shot != "QA" and getattr(args, "stage", "T5") in ("T5", "T6"):
         from gzw_bl.take import take
 
         take(scene, shot, frame)
@@ -55,7 +56,9 @@ def render(scene, args, shot, frame, sha):
         "size": [scene.render.resolution_x, scene.render.resolution_y],
         "exposure": scene.view_settings.exposure,
         "mist": mist,
-        "denoise": "OIDN 2.5.1 RT high CPU" if args.preset == "preview" else None,
+        "denoise": "OIDN 2.5.1 RT high CPU"
+        if args.preset in ("preview", "final")
+        else None,
         "camera": list(scene.camera.location),
         "rotation_xyz_rad": list(scene.camera.rotation_euler),
         "lens_mm": scene.camera.data.lens if args.shot != "QA" else None,
@@ -68,6 +71,9 @@ def render(scene, args, shot, frame, sha):
         "seed": scene.cycles.seed,
         "projection": scene.camera.data.type,
     }
+    if getattr(args, "stage", None) == "T6":
+        params["farm"] = args.farm
+        params["engine"] = "Cycles " + args.device
     if meta.exists() and png.is_file() and not args.force:
         prior = json.loads(meta.read_text())
         if prior["params"] == params and prior["sha256"] == checksum(png):
@@ -89,7 +95,7 @@ def render(scene, args, shot, frame, sha):
                 tmp,
                 *map(str, params["size"]),
                 str(mist),
-                args.preset,
+                "preview" if args.preset == "final" else args.preset,
                 args.mode,
             ],
             check=True,
