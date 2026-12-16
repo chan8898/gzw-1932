@@ -1,0 +1,156 @@
+广州湾 1932 · T2 Codex Cloud 实测输出
+场景源码 3406e5ec79d5254c664b0522997edaf34f1f7362
+追加反例测试随本记录提交。以下按环节摘录标准输出，省略逐采样进度。
+
+环境自检
+开发和 CPU 预览基线 Blender 4.3.2 已获批准，正式生产基线未获批准
+Blender 4.3.2
+blender 4.3.2+dfsg-2
+blender-data 4.3.2+dfsg-2
+/usr/bin/blender: OK
+/workspace/gzw-1932/cache/oidn-2.5.1.x86_64.linux/bin/oidnDenoise: OK
+No broken requirements found.
+bpy 4.3.2
+Cycles CPU /usr/bin/blender 4.3.2 3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+Blender 4.3.2
+
+Blender quit
+External OIDN 2.5.1
+  Type: CPU
+ ... ass               V->V       Render ASS subtitles onto input video using the libass library.
+ ... subtitles         V->V       Render text subtitles onto input video using the libass library.
+ V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)
+ V....D libx264rgb           libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB (codec h264)
+Noto Sans CJK SC
+Noto Serif CJK SC
+可选对照图缺失 S-P01_wharf.jpg
+可选对照图缺失 S-P02_government_house.jpg
+可选对照图缺失 S-P03_chinese_area.jpg
+可选对照图缺失 S-P04_chamber.jpg
+可选对照图缺失 S-M05_map_1931.png
+
+数据校验（此命令只运行数据层）
+1932 数据校验通过 · H01–H20 · 110 条来源 · 61 条对象/组 · 13 镜头 · 17 字幕 · 4524 帧 / 188.5 s
+几何、构图与渲染未执行。
+
+pytest
+........................................................................ [ 23%]
+........................................................................ [ 46%]
+........................................................................ [ 69%]
+........................................................................ [ 92%]
+.......................                                                  [100%]
+311 passed in 7.70s
+
+Ruff
+All checks passed!
+
+按 T1 西营、T2 三区顺序构建
+BUILT xiying 112 1934 c86edcfd770645d5d4069400efe36164bb84539640c0998b9be5cae0af0ab837 0.669
+BUILT xiying 546 326974 58dc4db293cc0334dc382dfcd920107fa2cb2801ae4a18549abd46918ac51e2c 1.236
+BUILT xichi_road 20 7646 40cb0e10712419e10a14d2f1c7d2bd513724fd88af56a606b0c4aea1386a7cbb 0.535
+BUILT chikan 385 31978 e1e6f3fb8480811ea0418013b1191a134d3abcbd189274c860904fbfb624ef2e 0.734
+
+T2 三区独立进程重建及 JSON 文件校验和
+BUILT xiying 546 326974 58dc4db293cc0334dc382dfcd920107fa2cb2801ae4a18549abd46918ac51e2c 1.923
+BUILT xichi_road 20 7646 40cb0e10712419e10a14d2f1c7d2bd513724fd88af56a606b0c4aea1386a7cbb 1.043
+BUILT chikan 385 31978 e1e6f3fb8480811ea0418013b1191a134d3abcbd189274c860904fbfb624ef2e 1.239
+ddc9f99e2f45a37a365dd9ca47b14938af1f8f1d2a57026ca368aca800195e17  build/chikan_manifest.json
+9ced716beca44fd90fe189beabdc4c6806c4cbdaa05845c8f3f76374d8c792c2  build/xichi_road_manifest.json
+73e9f75a04b53f37b46877302d1bfe0edfa90bc4950682ad762dc368c8732726  build/xiying_manifest.json
+ddc9f99e2f45a37a365dd9ca47b14938af1f8f1d2a57026ca368aca800195e17  build/repeat/chikan_manifest.json
+9ced716beca44fd90fe189beabdc4c6806c4cbdaa05845c8f3f76374d8c792c2  build/repeat/xichi_road_manifest.json
+73e9f75a04b53f37b46877302d1bfe0edfa90bc4950682ad762dc368c8732726  build/repeat/xiying_manifest.json
+
+Blender 加载、几何、构图、反例及重建检查
+PASS widths xiying {'R01': 12, 'R02': 9, 'R02x': 8, 'R02y': 8}
+PASS elevations 3/3.5/4 m, shore 3, mud 0.5..0, sea 0, open drains and landmark envelopes
+PASS B01 E08 footprint 30 21 eave 11.4 tower/roof 15.75
+PASS B02 E09 footprint 22 16 eave 9.2 tower/roof 11
+PASS B03 E10 footprint 12 42 eave 5.5 tower/roof 7
+PASS B05 E12 footprint 38 16 eave 10 tower/roof 16
+PASS B06 E12 footprint 18 14 eave 13.5 tower/roof 14
+PASS walls, B05f fence, 50% verandas, LOD boundaries
+PASS rejected missing source and 2% footprint drift on each of five landmarks
+NDC S02 {'front': (0.6224459, 0.4525941), 'corner': (0.1624135, 0.5066733), 'tip': (0.7589921, 0.7386238), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'blocked': 35, 'rays': 200, 'first_hits': {'B01.stairs': 135, 'B01.stairs.rail': 30, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28}}
+NDC S03c {'spires': [(0.4197099, 0.598123), (0.5802901, 0.598123)], 'hits': ['B05.spire-1.E', 'B05.spire1.E']}
+PASS composition limits, 14 rejection cases including original S02 clock occlusion
+PASS sky, mist, material modes, evidence, perspective key heights and QA xiying
+PASS repeat + reload xiying 58dc4db293cc0334dc382dfcd920107fa2cb2801ae4a18549abd46918ac51e2c 546 326974 2.207
+PASS widths xichi_road {'R09': 6}
+PASS field 0 m, pond -0.18 m, road centreline 600.0000146089621
+PASS sky, mist, material modes, evidence, perspective key heights and QA xichi_road
+PASS repeat + reload xichi_road 40cb0e10712419e10a14d2f1c7d2bd513724fd88af56a606b0c4aea1386a7cbb 20 7646 0.74
+PASS widths chikan {'R06': 8, 'R_dz': 7, 'R08.ns.0': 8, 'R08.ns.1': 8, 'R08.ns.2': 8, 'R08.ns.3': 8, 'R08.ns.4': 8, 'R08.ew.0': 8, 'R08.ew.1': 8, 'R08.ew.2': 8, 'R08.ew.3': 8, 'R08.ew.5': 8, 'R08.ew.6': 8, 'R08.ew.7': 8, 'R08.ew.8': 8}
+PASS terrace 5/0 m, P04/P05 36 steps, B08, R05 401 sections 3.3934364318847656 4.599613189697266
+PASS sky, mist, material modes, evidence, perspective key heights and QA chikan
+PASS repeat + reload chikan e1e6f3fb8480811ea0418013b1191a134d3abcbd189274c860904fbfb624ef2e 385 31978 1.039
+PASS tide changes physical mesh and digest
+
+S02 机位搜索
+TRY [7, -13, 1.6] 55 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.cornice']
+TRY [7, -15.6, 1.6] 47 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.cornice']
+TRY [7, -15.4, 1.6] 49 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.cornice']
+TRY [7, -15.8, 1.6] 47 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.cornice']
+TRY [7, -15.6, 2.2] 40 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.roof']
+TRY [7, -15.4, 2.2] 41 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.cornice']
+TRY [7, -15.8, 2.2] 40 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.roof']
+TRY [7, -15.6, 2.6] 40 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.roof']
+TRY [7, -15.4, 2.6] 41 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.roof']
+TRY [7, -15.8, 2.6] 40 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.roof']
+TRY [7, -15.6, 2.85] 35 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks']
+SELECT {'lens_mm': 32, 'f_stop': 5.6, 'shift_y': 0.08, 'keys': [{'t': 0, 'loc': [5, -30, 1.6], 'heading_deg': 0, 'pitch_deg': 0}, {'t': 14, 'loc': [7, -15.6, 2.85], 'heading_deg': 0, 'pitch_deg': 0}, {'t': 17, 'loc': [7, -15.6, 2.85], 'heading_deg': 301, 'pitch_deg': 0}, {'t': 24, 'loc': [7, -15.6, 2.85], 'heading_deg': 301, 'pitch_deg': 0}], 'focus_m': 45} {'front': (0.6224459, 0.4525941), 'corner': (0.1624135, 0.5066733), 'tip': (0.7589921, 0.7386238), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'blocked': 35, 'rays': 200, 'first_hits': {'B01.stairs': 135, 'B01.stairs.rail': 30, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28}}
+
+预览静帧耗时（秒）
+RENDERED S02_gray_preview_0000 8.653
+RENDERED S02_gray_preview_0288 9.798
+RENDERED S02_gray_preview_0575 19.121
+RENDERED S02_evidence_preview_0575 11.514
+RENDERED S03b_gray_preview_0000 14.527
+RENDERED S03b_gray_preview_0144 16.022
+RENDERED S03b_gray_preview_0287 18.077
+RENDERED S03b_evidence_preview_0287 10.197
+RENDERED S03c_gray_preview_0000 9.803
+RENDERED S03c_gray_preview_0144 8.95
+RENDERED S03c_gray_preview_0287 5.501
+RENDERED S03c_evidence_preview_0287 3.964
+RENDERED B01_gray_preview_0000 16.599
+RENDERED B01_evidence_preview_0000 9.61
+RENDERED B02_gray_preview_0000 16.382
+RENDERED B02_evidence_preview_0000 9.633
+RENDERED B03_gray_preview_0000 12.633
+RENDERED B03_evidence_preview_0000 7.748
+RENDERED B06_gray_preview_0000 12.741
+RENDERED B06_evidence_preview_0000 8.426
+RENDERED B05_gray_preview_0000 7.511
+RENDERED B05_evidence_preview_0000 4.83
+RENDERED B01_white_preview_0000 7.959
+RENDERED B02_white_preview_0000 7.989
+RENDERED B03_white_preview_0000 6.819
+RENDERED B06_white_preview_0000 6.732
+RENDERED B05_white_preview_0000 5.872
+
+手机图集字节数
+S02.jpg 81061
+S02_evidence.jpg 134493
+S02_sheet.jpg 84525
+S03b.jpg 80095
+S03b_evidence.jpg 119244
+S03b_sheet.jpg 95441
+S03c.jpg 42685
+S03c_evidence.jpg 64381
+S03c_sheet.jpg 71160
+B01.jpg 95599
+B01_evidence.jpg 158118
+B01_compare.jpg 130620
+B02.jpg 69669
+B02_evidence.jpg 118790
+B02_compare.jpg 105961
+B03.jpg 69337
+B03_evidence.jpg 101081
+B03_compare.jpg 99930
+B06.jpg 85060
+B06_evidence.jpg 135303
+B06_compare.jpg 114428
+B05.jpg 58031
+B05_evidence.jpg 89873
+B05_compare.jpg 92061

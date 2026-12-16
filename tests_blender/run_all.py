@@ -193,7 +193,9 @@ def main():
             check_geometry(s, region, rows)
             if region == "xiying":
                 test_landmarks.check(s, rows)
+                test_landmarks.check_rejections(s, rows)
                 test_composition.check(s, project)
+                test_composition.check_limits(s, project)
             check_views(s, project, region)
             repeat = manifest(build(region, args.year))
             assert repeat == info

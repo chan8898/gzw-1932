@@ -98,3 +98,50 @@ def check(scene, project):
         result = sample(scene, shot)
         print("NDC", key, result, flush=True)
         verify(result)
+
+
+def check_limits(scene, project):
+    """Prove that the acceptance predicates actually reject misses and obstructions."""
+    from copy import deepcopy
+
+    def rejected(result):
+        try:
+            verify(result)
+        except AssertionError:
+            return
+        raise AssertionError("Composition false positive: " + repr(result))
+
+    shots = {s["id"]: s for s in project.film["shots"]}
+    shot = deepcopy(shots["S02"])
+    result = sample(scene, shot)
+    verify(
+        {**result, "blocked": 60, "front": (0.55, 0.5), "corner": (0.30, 0.5), "tip": (0.97, 0.03)}
+    )
+    for bad in [
+        {"blocked": 61},
+        {"rays": 199},
+        {"front": (0.5499, 0.5)},
+        {"front": (0.8001, 0.5)},
+        {"corner": (0.0299, 0.5)},
+        {"corner": (0.3001, 0.5)},
+        {"tip": (0.5, 0.9701)},
+        {"tip_hit": "B01.roof"},
+        {"clock_hits": ["B01.cornice"]},
+    ]:
+        rejected({**result, **bad})
+    # Historical test fixture: the uncorrected pose clips the lower part of the clock.
+    shot["camera"]["lens_mm"] = 35
+    for k in shot["camera"]["keys"][-2:]:
+        k.update(loc=[7, -13, 1.6], heading_deg=295)
+    original = sample(scene, shot)
+    assert "B01.cornice" in original["clock_hits"]
+    rejected(original)
+    spires = sample(scene, shots["S03c"])
+    for side in (0, 1):
+        clipped = deepcopy(spires)
+        clipped["spires"][side] = (0.5, 0.97001)
+        rejected(clipped)
+        blocked = deepcopy(spires)
+        blocked["hits"][side] = "MISS"
+        rejected(blocked)
+    print("PASS composition limits, 14 rejection cases including original S02 clock occlusion")

@@ -138,3 +138,29 @@ def check(scene, rows):
             {1} if level == 1 else set(range(2, level + 1))
         )
     print("PASS walls, B05f fence, 50% verandas, LOD boundaries")
+
+
+def check_rejections(scene, rows):
+    """Perturb each real loaded landmark in isolation, then restore before the next test."""
+    from copy import deepcopy
+
+    def reject(key, row):
+        try:
+            check_landmark(scene, key, row)
+        except AssertionError:
+            return
+        raise AssertionError("Unexpected landmark acceptance: " + key)
+
+    for key in EXPECTED:
+        altered = deepcopy(rows[key])
+        altered["sources"].remove(EXPECTED[key][0])
+        reject(key, altered)
+        obj = scene.objects[key + (".podium" if key == "B03" else ".plinth")]
+        try:
+            obj.scale.x = 1.02
+            bpy.context.view_layer.update()
+            reject(key, rows[key])
+        finally:
+            obj.scale.x = 1
+            bpy.context.view_layer.update()
+    print("PASS rejected missing source and 2% footprint drift on each of five landmarks")
