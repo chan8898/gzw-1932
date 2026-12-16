@@ -16,7 +16,9 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tests_blender")]
 import itertools
 
 import test_composition
+import test_joints
 import test_landmarks
+import test_variants
 
 from gzw.model import REGIONS, load_project
 from gzw_bl import evidence_view
@@ -193,6 +195,7 @@ def main():
             check_geometry(s, region, rows)
             if region == "xiying":
                 test_landmarks.check(s, rows)
+                test_joints.check(s)
                 test_landmarks.check_rejections(s, rows)
                 test_composition.check(s, project)
                 test_composition.check_limits(s, project)
@@ -217,6 +220,7 @@ def main():
             != json.loads((Path(tmp) / "xiying_manifest.json").read_text())["hash"]
         )
         print("PASS tide changes physical mesh and digest")
+    test_variants.check(project)
 
 
 if __name__ == "__main__":

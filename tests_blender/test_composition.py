@@ -6,6 +6,7 @@ import bpy
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 
+from gzw.visibility import RAIL, RISER, TREAD, check_visibility, summarize
 from gzw_bl.scene import pose
 
 
@@ -36,7 +37,15 @@ def sample(scene, shot):
         def first(target):
             d = Vector(target) - cam.location
             hit = scene.ray_cast(graph, cam.location, d.normalized(), distance=d.length + 0.015)
-            return hit[4].name if hit[0] else "MISS"
+            if not hit[0]:
+                return "MISS"
+            if hit[4].name == "B01.stairs":
+                # Face normal of the first intersection in world coordinates.
+                if hit[2].z > 0.99:
+                    return TREAD
+                assert abs(hit[2].z) < 0.001, "Unexpected stair surface"
+                return RISER
+            return hit[4].name
 
         if shot["id"] == "S03c":
             pts = [tip(f"B05.spire{i}.E") for i in (-1, 1)]
@@ -61,9 +70,7 @@ def sample(scene, shot):
                 first(center + Vector((x, 0, z)))
                 for x, z in [(0, 0), (-0.43, 0), (0.43, 0), (0, 0.43), (0, -0.43)]
             ],
-            "blocked": sum(not h.startswith("B01.stairs") for h in hits),
-            "rays": len(targets),
-            "first_hits": {k: hits.count(k) for k in sorted(set(hits))},
+            **summarize(hits),
         }
     finally:
         for obj in hidden:
@@ -81,8 +88,7 @@ def verify(result):
         assert 0.55 <= result["front"][0] <= 0.80
         assert 0.03 <= result["corner"][0] <= 0.30
         assert inside(result["tip"]) and result["tip_hit"] == "B01.tower"
-        assert result["rays"] == 200 and result["blocked"] <= 60
-        assert all(h in ("B01.ticks", "B01.dial") for h in result["clock_hits"])
+        check_visibility(result)
 
 
 def check(scene, project):
@@ -115,10 +121,20 @@ def check_limits(scene, project):
     shot = deepcopy(shots["S02"])
     result = sample(scene, shot)
     verify(
-        {**result, "blocked": 60, "front": (0.55, 0.5), "corner": (0.30, 0.5), "tip": (0.97, 0.03)}
+        {
+            **result,
+            **summarize([TREAD] * 110 + [RISER] * 10 + [RAIL] * 20 + ["wall"] * 60),
+            "front": (0.55, 0.5),
+            "corner": (0.30, 0.5),
+            "tip": (0.97, 0.03),
+        }
     )
     for bad in [
+        summarize([TREAD] * 139 + ["wall"] * 61),
         {"blocked": 61},
+        summarize([TREAD] * 199),
+        summarize([TREAD] * 201),
+        summarize([TREAD] * 199 + ["MISS"]),
         {"rays": 199},
         {"front": (0.5499, 0.5)},
         {"front": (0.8001, 0.5)},
@@ -127,6 +143,11 @@ def check_limits(scene, project):
         {"tip": (0.5, 0.9701)},
         {"tip_hit": "B01.roof"},
         {"clock_hits": ["B01.cornice"]},
+        {"clock_hits": []},
+        {"clock_hits": ["B01.dial"] * 4},
+        {"clock_hits": ["B01.dial"] * 6},
+        {"clock_hits": ["B01.ticks"] * 4 + ["B01.cornice"]},
+        {"clock_hits": ["B01.ticks"] * 4 + ["MISS"]},
     ]:
         rejected({**result, **bad})
     # Historical test fixture: the uncorrected pose clips the lower part of the clock.
@@ -144,4 +165,4 @@ def check_limits(scene, project):
         blocked = deepcopy(spires)
         blocked["hits"][side] = "MISS"
         rejected(blocked)
-    print("PASS composition limits, 14 rejection cases including original S02 clock occlusion")
+    print("PASS composition limits, 23 rejection cases including original S02 clock occlusion")
