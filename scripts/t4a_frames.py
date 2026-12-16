@@ -37,6 +37,7 @@ def main(which):
     assert s["manifest_hash"] == manifest(s)["hash"]
     region = s.get("trial", "C")
     assert (which == "C") == (region == "C")
+    assert (which == "canopy") == (region in ("AH", "CH"))
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     film = load_project()
     seq = shots(film)
@@ -55,7 +56,7 @@ def main(which):
             shot="QA" if q == "QA" else q["id"],
             mode=mode,
             preset=preset,
-            force=False,
+            force=label == "Section",
         )
         render(s, args, q, n, sha)
         print(
@@ -67,6 +68,9 @@ def main(which):
             flush=True,
         )
 
+    if which == "canopy":
+        frame("Align", alignment(seq["S05"]), 575)
+        return
     if which == "motion":
         for f in range(432, 504, 3):
             frame("Motion", seq["S07"], f, preset="smoke")
@@ -80,11 +84,13 @@ def main(which):
             frame("Hold", seq["S07"], 623, "evidence")
             return
     for label, (target, look, width, mode) in SURVEY.items():
+        if which == "section" and label != "Section":
+            continue
         if which == "C" and label not in ("City", "Pair"):
             continue
         OVERVIEWS["chikan"] = (target, Vector(look).normalized(), width)
         s.camera.data.clip_start, s.camera.data.clip_end = (
-            (949.8, 952.3) if label == "Section" else (0.1, 5000)
+            (949.8, 952.8) if label == "Section" else (0.1, 5000)
         )
         frame(label, "QA", 0, mode)
 
