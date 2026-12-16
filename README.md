@@ -1,10 +1,10 @@
 # 广州湾 1932 · 证据分级历史城市风貌复原
 
-T0 提供纯 Python 数据、史料索引和校验。主片以 1932 年为唯一年份，按西营、西赤路、赤坎分区。没有项目场景或成片。T0 审核合并后才开始 T1。
+T0 补强版提供纯 Python 数据、史料索引和校验。主片以 1932 年为唯一年份，按西营、西赤路、赤坎分区。没有项目场景或成片。T0 审核合并后才开始 T1。
 
 ## 在 Codex Cloud 复验
 
-在仓库根目录使用 Bash。当前云环境已安装试行依赖。首次配置同类云实例时可执行 `bash scripts/install_cpu_trial.sh`，要求 Debian 13 amd64 预装指定 Blender、FFmpeg、Noto CJK 和 Python 3.12。运行期不下载资产。
+在仓库根目录使用 Bash。所有者已批准 Blender 4.3.2 用于开发和 CPU 预览，正式生产基线仍待审。当前云环境已安装相应依赖。首次配置同类云实例时可执行 `bash scripts/install_cpu_trial.sh`，要求 Debian 13 amd64 预装指定 Blender、FFmpeg、Noto CJK 和 Python 3.12。运行期不下载资产。
 
 ```bash
 source scripts/runtime.sh
@@ -13,7 +13,7 @@ pytest -q
 python -m gzw.validate --year 1932
 ```
 
-- 环境自检会核对 CLI、内嵌 bpy、Cycles、独立 OIDN、外部 Python、libass、x264、中文字体及可选参考图。试行配置与仓库原 4.2 LTS 安装路径分开，详见[版本审议](docs/BLENDER_REVIEW.md)。
+- 环境自检会核对 CLI、内嵌 bpy、Cycles、独立 OIDN、外部 Python、libass、x264、中文字体及可选参考图。开发和 CPU 预览配置与原 4.2 LTS 安装路径分开，4.2 安装保持暂停，详见[版本审议](docs/BLENDER_REVIEW.md)。
 - 校验失败返回非零，诊断写入 `out/validation_report.md`。仅成功时生成 `out/timeline.json`，用从 0 开始、左闭右开的帧区间。可用 `--data 目录 --out 目录` 隔离测试数据与结果。
 - 纯 Python 代码在 `gzw/`，无需导入 bpy。Blender 包、几何测试、工作流及预览目录仅预留。构建、输出和依赖缓存分别使用忽略目录 `build/`、`out/`、`cache/`。
 

@@ -1,13 +1,43 @@
-# T0 验收报告
+# T0 补强版验收报告
 
 以 main 的 `5ddc1084b4337dc7f7230d7eec8f32fa756dd371` 为基线。仅在 Codex Cloud 运行。T0 数据层自动验收通过，待所有者审核。未进入 T1。
 
 ## 交付范围
 
-- 建立目录、README、忽略规则、云端自检和试行环境入口。原安装器、研究原件、AGENTS、SPEC 和执行手册保持原样。[版本修订案](BLENDER_REVIEW.md)含此前独立兼容性验证记录、测试差异、安装和 Actions 切换条件。
+- 建立目录、README、忽略规则、云端自检和开发与 CPU 预览环境入口。原安装器、研究原件、AGENTS、SPEC 和执行手册保持原样。[版本修订案](BLENDER_REVIEW.md)含此前独立兼容性验证记录、测试差异、安装和 Actions 切换条件。
 - 八份 YAML 与 JSON Schema 2020-12。西营 30、西赤路 9、赤坎 22 条对象或布置组，包含十处古码头的两处单列与八处成组。另有公共材质、人物、交通、植被、禁用表、镜头与字幕。索引与报告表格对照得到 E 30、S 41、B 12、R 9、V 18，共 110 条。引用可回查行号，未把每个编号计作独立原件。
 - 纯 Python 的结构校验、模型读取、历史规则和报告、坐标与 GeoJSON、时间轴、太阳位置与独立随机流。未执行城市场景生成、Blender 几何、构图、渲染、视频编码或 GitHub Actions。预览目录只有占位文件，无联系表或证据图。
-- [NOTES](../NOTES.md) 列明 U 参数及待审事项。需裁决 S99 地名与正式书名、净片长口径和机位矛盾。还需配准地图、人工核对原图、验证外部降噪对真实场景的适用性。4.3.2 仅作开发和 CPU 试行。
+- [NOTES](../NOTES.md) 列明 U 参数及待审事项。需裁决 S99 地名与正式书名、净片长口径和机位矛盾。还需配准地图、人工核对原图、验证外部降噪对真实场景的适用性。所有者已批准 4.3.2 作为开发和 CPU 预览基线，正式生产尚未获批。
+
+## 本轮修复与对照复验
+
+与 PR #1 初版 `e8ef8d2` 比较，原 173 项测试保留，新增 138 项。将同一份新增用例复制到该提交的独立导出目录，仅执行 `pytest tests/test_t0_review.py -q --tb=no`，得到 104 项失败、34 项通过。失败项包括对新增字段的要求。补强后全部 311 项通过，两轮 pytest 均无跳过。原版的 173 项结果仍可在该提交历史中查阅。
+
+|审核项|补强内容|保留的边界|
+|---|---|---|
+|B01 必要形态|按 §7.1、E08 和 B01 补录 11 个参数，Schema 强制基座、三层、南、东两立面要求、双侧小弧梯、平台、外廊、栏杆、屋面和钟楼等。检查钟楼平面为正方形，错误携带对象 ID|支承允许券或方柱，开间数、屋顶和钟楼收头继续列 U。檐高与总高区间不变|
+|P04 尺寸|与 P05 共用宽 2.35 m、长 20.5 m、36 级、标称踢高、端点范围、平台数量与高差检查|保留 5±0.05 m 及两端点。P04 尺寸 C，P05 尺寸 A，八处占位组不套用实测|
+|数量顺序|检查 count、导线数、帆数、平台数、巡警数、填充楼层区间。正常值、倒置、等端点与错误类型均有用例|允许单个合法 count 或有序闭区间，保留人群上下界和 H20 同框限制|
+|字幕史实|对展示文本应用禁用表，检查错年、今名、门牌、错时段例外与夹带内容。空格、全角数字不能掩盖禁项|17 条字幕及原文归档未改动。仅允许既定 S02、S07 现址注释，保留“今广东湛江”、古码头编号与历史日期|
+
+### 命令行对照
+
+分别复制初版与补强版的 data 目录，每次只改一个字段，运行 `python -m gzw.validate --year 1932 --data <副本> --out <独立目录>`。四组原版均误放行，补强版均退出 1 并写出诊断。另有自动测试验证失败会清除旧时间轴。可用 `pytest -q tests/test_t0_review.py -k review_cli` 重跑四项。
+
+```text
+B01 stairs 删除
+  原版 exit 0 timeline.json 有
+  补强版 exit 1 timeline.json 无 DATA xiying_1932/B01$.objects[12].params: 'stairs' is a required property
+P04 width 2.36
+  原版 exit 0 timeline.json 有
+  补强版 exit 1 timeline.json 无 DIM chikan/P04 石阶宽须为 2.35 m、长须为 20.5 m
+vendors count [5, 3]
+  原版 exit 0 timeline.json 有
+  补强版 exit 1 timeline.json 无 RANGE vendors count 数量区间倒置
+S07 text 南华大酒店
+  原版 exit 0 timeline.json 有
+  补强版 exit 1 timeline.json 无 H02 S07 禁用项 南华大酒店
+```
 
 ## 复验结果
 
@@ -15,7 +45,7 @@
 
 ```text
 $ bash scripts/doctor.sh
-开发试行，正式生产基线待审
+开发和 CPU 预览基线 Blender 4.3.2 已获批准，正式生产基线未获批准
 Blender 4.3.2
 blender 4.3.2+dfsg-2
 blender-data 4.3.2+dfsg-2
@@ -44,10 +74,12 @@ Noto Serif CJK SC
 
 ```text
 $ pytest -q
-........................................................................ [ 41%]
-........................................................................ [ 83%]
-.............................                                            [100%]
-173 passed in 3.84s
+........................................................................ [ 23%]
+........................................................................ [ 46%]
+........................................................................ [ 69%]
+........................................................................ [ 92%]
+.......................                                                  [100%]
+311 passed in 7.46s
 ```
 
 ```text
@@ -78,7 +110,8 @@ ff4baad83a3811920ebb02bbcdc7b70dc6a7afdeb1bf5e196e9d7b00af8ecd51  out/validation
 |tests.test_dataset|26|0|0|0|
 |tests.test_history|123|0|0|0|
 |tests.test_math|24|0|0|0|
-|总计|173|0|0|0|
+|tests.test_t0_review|138|0|0|0|
+|总计|311|0|0|0|
 
 原始数据逐条核对镜头、字幕与史料表编号。覆盖命令行、空缺或损坏文件、重复 YAML 键、引用循环、无效等级、未知来源、跨区重号、非有限坐标、异常 GeoJSON、越界与边界值、字幕重叠、转场、跨进程种子。Ruff 检查也通过。
 
@@ -345,6 +378,152 @@ PASS test_override[Polygon-coords7-False]
 PASS test_invalid_solar_input
 PASS test_invalid_angles
 PASS test_subtitles_cannot_overlap
+```
+
+</details>
+
+<details>
+<summary>tests.test_t0_review · 138 项通过</summary>
+
+```text
+PASS test_b01_missing[size]
+PASS test_b01_missing[floors]
+PASS test_b01_missing[base]
+PASS test_b01_missing[bays_front]
+PASS test_b01_missing[center_bays]
+PASS test_b01_missing[center_projecting]
+PASS test_b01_missing[east_facade]
+PASS test_b01_missing[stairs]
+PASS test_b01_missing[stair_access]
+PASS test_b01_missing[stair_material]
+PASS test_b01_missing[stair_rail]
+PASS test_b01_missing[platform]
+PASS test_b01_missing[veranda]
+PASS test_b01_missing[veranda_floors]
+PASS test_b01_missing[veranda_full_length]
+PASS test_b01_missing[veranda_support]
+PASS test_b01_missing[rail]
+PASS test_b01_missing[roof_form]
+PASS test_b01_missing[slope]
+PASS test_b01_missing[tower]
+PASS test_b01_missing[tower_position]
+PASS test_b01_missing[clock_faces]
+PASS test_b01_missing[tower_cap]
+PASS test_b01_shape[stairs-\u76f4\u68af]
+PASS test_b01_shape[rail-]
+PASS test_b01_shape[clock_faces-1]
+PASS test_b01_shape[floors-bad3]
+PASS test_b01_shape[veranda_floors-bad4]
+PASS test_b01_shape[veranda_full_length-False]
+PASS test_b01_shape[veranda_support-\u73bb\u7483]
+PASS test_b01_shape[tower-bad7]
+PASS test_b01_shape[tower-bad8]
+PASS test_b01_shape[tower_cap- ]
+PASS test_b01_shape[bays_front-2]
+PASS test_b01_shape[center_bays-0]
+PASS test_b01_shape[platform-0]
+PASS test_b01_shape[veranda--1]
+PASS test_b01_shape[east_facade-False]
+PASS test_b01_alternative
+PASS test_pier_dimensions[length-20.51-P04]
+PASS test_pier_dimensions[length-20.51-P05]
+PASS test_pier_dimensions[width-2.34-P04]
+PASS test_pier_dimensions[width-2.34-P05]
+PASS test_pier_dimensions[drop-5.051-P04]
+PASS test_pier_dimensions[drop-5.051-P05]
+PASS test_pier_dimensions[steps-37-P04]
+PASS test_pier_dimensions[steps-37-P05]
+PASS test_pier_dimensions[riser-0.2-P04]
+PASS test_pier_dimensions[riser-0.2-P05]
+PASS test_pier_dimensions[x_range-bad5-P04]
+PASS test_pier_dimensions[x_range-bad5-P05]
+PASS test_pier_dimensions[landings-bad6-P04]
+PASS test_pier_dimensions[landings-bad6-P05]
+PASS test_pier_dimensions[length-None-P04]
+PASS test_pier_dimensions[length-None-P05]
+PASS test_pier_dimensions[width-None-P04]
+PASS test_pier_dimensions[width-None-P05]
+PASS test_pier_dimensions[riser-None-P04]
+PASS test_pier_dimensions[riser-None-P05]
+PASS test_quantity_order[vendors-count-bad0]
+PASS test_quantity_order[skiffs-count-bad1]
+PASS test_quantity_order[palm_B01-count-bad2]
+PASS test_quantity_order[bus-count-bad3]
+PASS test_quantity_order[junk_1-batten_sails-bad4]
+PASS test_quantity_order[pole_xy-wires-bad5]
+PASS test_quantity_order[P04-landings-bad6]
+PASS test_quantity_order[L_xy-floors-bad7]
+PASS test_count_valid[3]
+PASS test_count_valid[value1]
+PASS test_count_valid[value2]
+PASS test_count_type[value0]
+PASS test_count_type[value1]
+PASS test_count_type[value2]
+PASS test_count_type[value3]
+PASS test_count_type[value4]
+PASS test_common_quantities
+PASS test_caption_bans[H01-1941 \u5e74\u7684\u8d64\u574e]
+PASS test_caption_bans[H02-\u5357\u534e\u5927\u9152\u5e97]
+PASS test_caption_bans[H02-\u4eac\u534e\u9152\u5e97]
+PASS test_caption_bans[H02-\u5357\u5929\u9152\u5e97]
+PASS test_caption_bans[H02-\u957f\u6865\u7801\u5934]
+PASS test_caption_bans[H02-NANHUA]
+PASS test_caption_bans[H03-T \u5f62\u6df1\u6c34\u7801\u5934]
+PASS test_caption_bans[H03-\u519b\u6e2f\u6808\u6865]
+PASS test_caption_bans[H08-\u6ca5\u9752\u8def\u9762]
+PASS test_caption_bans[H09-\u95e8\u724c \uff11\uff12 \u53f7]
+PASS test_caption_bans[H09-\u971e\u98de\u5927\u9a6c\u8def\u4e09\u53f7]
+PASS test_caption_bans[H10-\uff08\u4e2d\u5c71\u4e8c\u8def\uff0c\u4eca\u6c11\u4e3b\u8def\uff09]
+PASS test_caption_bans[H10-\uff08\u4eca\u6c11\u4e3b\u8def\u548c\u5ef6\u5b89\u8def\uff09]
+PASS test_caption_bans[H10-\u65e5\u672c\u56fd\u65d7]
+PASS test_caption_bans[H10-\u65e5 \u519b]
+PASS test_caption_bans[H10-\u4eca\u6e5b\u6c5f \u5e02]
+PASS test_caption_bans[H10-japanese_army]
+PASS test_caption_bans[H10-\u6e5b\u6c5f\u5e02\u57ce\u5efa\u5fd7]
+PASS test_caption_bans[H10-\u6c11\u4e3b\u8def]
+PASS test_caption_bans[H11-\u73b0\u4ee3\u516c\u4ea4]
+PASS test_caption_bans[H12-\u5927\u738b\u6930\u5b50]
+PASS test_caption_bans[H13-\u94f6\u884c\u5f39\u5b54]
+PASS test_caption_bans[H16-\u591c\u666f]
+PASS test_caption_bans[H17-\u897f\u8425\u6d77\u8fb9\u8857]
+PASS test_caption_bans[H18-\u6ee1\u6d32\u7a97]
+PASS test_caption_bans[H19-\u5e7f\u573a]
+PASS test_caption_exceptions_are_local[0- \uff0f \u73b0\u5728\u7684\u6e5b\u6c5f-H10]
+PASS test_caption_exceptions_are_local[3- \uff0f \u6939\u5ddd\u5927\u9053-H10]
+PASS test_caption_exceptions_are_local[4- \uff0f \u95e8\u724c 2 \u53f7-H09]
+PASS test_caption_exceptions_are_local[14- \uff0f \u4e1c\u5824\u8def-H17]
+PASS test_caption_exceptions_are_local[-1- \uff0f \u957f\u6865\u7801\u5934-H02]
+PASS test_credit_metadata_only
+PASS test_review_cli[xiying_1932-B01-stairs-None-stairs]
+PASS test_review_cli[chikan_1932-P04-width-2.36-P04]
+PASS test_review_cli[xiying_1932-vendors-count-bad2-RANGE]
+PASS test_review_cli[subtitles_zh-S07-text-\u5357\u534e\u5927\u9152\u5e97-H02]
+PASS test_gov_house_unknowns_remain_declared[bays_front]
+PASS test_gov_house_unknowns_remain_declared[roof_form]
+PASS test_gov_house_unknowns_remain_declared[tower_cap]
+PASS test_pier_boundary[4.95-P04]
+PASS test_pier_boundary[4.95-P05]
+PASS test_pier_boundary[5-P04]
+PASS test_pier_boundary[5-P05]
+PASS test_pier_boundary[5.05-P04]
+PASS test_pier_boundary[5.05-P05]
+PASS test_fill_storey_count[floors-bad0]
+PASS test_fill_storey_count[floors-bad1]
+PASS test_fill_storey_count[floors-bad2]
+PASS test_specific_cues[0-H01-1931 \u5e74\u5e7f\u5dde\u6e7e]
+PASS test_specific_cues[1-H01-\uff11\uff19\uff13\uff19 \u5e74\u9152\u5e97\u5f00\u4e1a]
+PASS test_specific_cues[3-H10-\u53f3\uff1a\u516c\u4f7f\u7f72\u65e7\u5740\u3000\u5de6\uff1a\u5ef6\u5b89\u8def 1 \u53f7 \uff0f \u9519\u7528\u5176\u4ed6\u5b57\u5e55\u7684\u4f8b\u5916]
+PASS test_specific_cues[14-H10-\u6d77\u8fb9\u8857\uff08\u4e2d\u5c71\u4e8c\u8def\uff0c\u4eca\u6c11\u4e3b\u8def\uff09]
+PASS test_specific_cues[15-H10-\u6d77\u8fb9\u8857\uff08\u514b\u5170\u6ee1\u7d22\u8def\uff0c\u4eca\u6c11\u4e3b\u8def\uff09]
+PASS test_specific_cues[16-H10-\u4eca\u5e7f\u4e1c\u6e5b\u6c5f\u5e02\u6587\u4fdd\u8d44\u6599]
+PASS test_specific_cues[14-H02-\u6d77\u8fb9\u8857\uff08\u4eca\u6c11\u4e3b\u8def\uff0c\u5357\u534e\u9152\u5e97\uff09]
+PASS test_specific_cues[1-H09-\u95e8\u724c\u53f7\uff1a\u4e00\u767e\u4e8c\u5341\u53f7]
+PASS test_specific_cues[16-DATA-\u3000 ]
+PASS test_allowed_caption[\u56db\u53f7\u53e4\u7801\u5934]
+PASS test_allowed_caption[\u53c2\u7167\u4e94\u53f7\u7801\u5934\u5b9e\u6d4b]
+PASS test_allowed_caption[\u4eca\u5e7f\u4e1c\u6e5b\u6c5f]
+PASS test_allowed_caption[\u4eca\u6e5b\u6c5f\u5730\u65b9\u57ce\u5efa\u5fd7]
+PASS test_allowed_caption[\u5e7f\u5dde\u6e7e\u5546\u4f1a\u4f1a\u9986\uff081925 \u5e74\u843d\u6210\uff09]
 ```
 
 </details>

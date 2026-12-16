@@ -3,6 +3,7 @@
 import argparse
 import re
 import sys
+import unicodedata
 from collections import Counter
 from datetime import date
 from functools import lru_cache
@@ -11,7 +12,7 @@ from pathlib import Path
 import yaml
 
 from .model import Project, load_project
-from .schema import DATA
+from .schema import DATA, load_schema
 from .sun import solar_position
 from .timing import timeline, write_timeline
 
@@ -123,6 +124,40 @@ def banned(rules, value, scope, errors):
                 errors.append(f"{code} {scope} 禁用项 {word}")
 
 
+@lru_cache(maxsize=1)
+def gov_house_schema():
+    # Reuse the structural constraints for callers editing an already loaded Project.
+    schema = load_schema()
+    return schema.evolve(schema=schema.schema["$defs"]["govHouse"])
+
+
+def check_gov_house(p, fail):
+    for error in gov_house_schema().iter_errors(p):
+        fail("FORM", f"{error.json_path} {error.message}")
+    tower = p.get("tower")
+    if isinstance(tower, list) and len(tower) == 2 and tower[0] != tower[1]:
+        fail("DIM", "钟楼平面须为正方形")
+
+
+def check_pier(p, fail):
+    if (p.get("width"), p.get("length")) != (2.35, 20.5):
+        fail("DIM", "石阶宽须为 2.35 m、长须为 20.5 m")
+    if not 4.95 <= p.get("drop", 0) <= 5.05 or p.get("steps") != 36:
+        fail("DIM", "石阶高差或级数错误")
+    # The nominal rise is printed to millimetres in §6.3. Preserve §14's drop tolerance.
+    if round(p.get("riser", 0), 3) != round(5 / 36, 3):
+        fail("DIM", "石阶标称踢高须约为 0.139 m")
+    if p.get("x_range") != [-24.5, -4]:
+        fail("DIM", "石阶范围须由街侧 −4 m 延伸至坎顶 −24.5 m")
+    if p.get("landings") not in ([1, 1], [1, 2], [2, 2]):
+        fail("DIM", "休息平台须为 1–2 个")
+
+
+def check_quantity(name, value, scope, errors):
+    if isinstance(value, list) and len(value) == 2 and value[0] > value[1]:
+        errors.append(f"RANGE {scope} {name} 数量区间倒置")
+
+
 def check_object(region, o, project, shore_x, shots, cars, errors):
     key = o["id"]
     kind = o["kind"]
@@ -151,6 +186,11 @@ def check_object(region, o, project, shore_x, shots, cars, errors):
         fail("H17", "R06 身份错置")
     category, _, sub = kind.partition(".")
     common = project.common
+    for name in ("count", "landings", "wires", "batten_sails"):
+        check_quantity(name, p.get(name), key, errors)
+    # Other buildings use a list of storey heights, not a quantity interval.
+    if key == "L_xy":
+        check_quantity("floors", p.get("floors"), key, errors)
     if category == "vehicle":
         if sub in ("car", "bus", "auto", "automobile"):
             fail("H20", "汽车只允许已登记的 S04a 公共汽车")
@@ -201,6 +241,8 @@ def check_object(region, o, project, shore_x, shots, cars, errors):
             a, b, c, d = LANDMARKS[key]
             if not (a <= p.get("eaves", -1) <= b and c <= p.get("height", -1) <= d):
                 fail("H07" if key == "B08" else "H06", "声明的檐高或顶高越界")
+        if sub == "gov_house":
+            check_gov_house(p, fail)
         if sub == "kiln" and height > 8:
             fail("DIM", "砖窑含烟囱不超过 8 m")
         if sub == "prison" and (p.get("length"), p.get("arches"), p.get("roof")) != (
@@ -216,10 +258,8 @@ def check_object(region, o, project, shore_x, shots, cars, errors):
         if sub == "pier_steps":
             if p.get("dry") is not True or p.get("water") or p.get("docked"):
                 fail("H05", "古码头必须离水")
-            if key in ("P04", "P05") and (
-                not 4.95 <= p.get("drop", 0) <= 5.05 or p.get("steps") != 36
-            ):
-                fail("DIM", "石阶高差或级数错误")
+            if key in ("P04", "P05"):
+                check_pier(p, fail)
     elif category == "prop":
         if sub not in common["props"]:
             fail("H11", "未登记道具")
@@ -231,8 +271,6 @@ def check_object(region, o, project, shore_x, shots, cars, errors):
         not 3 <= p.get("width", 0) <= 5 or any(not 3 <= w <= 5 for w in p.get("width_range", []))
     ):
         fail("DIM", "大通街宽须为 3–5 m")
-    if key == "P05" and (p.get("width"), p.get("length")) != (2.35, 20.5):
-        fail("DIM", "五号码头宽长不符")
     if kind == "crowd":
         if set(p.get("roles", [])) - common["people"]["wardrobe"].keys():
             fail("H11", "未知人物类别")
@@ -255,6 +293,36 @@ def check_object(region, o, project, shore_x, shots, cars, errors):
     for low, high in p.get("density", {}).values():
         if low > high:
             fail("RANGE", "人群范围倒置")
+
+
+# Only the specified present-day glosses may contain these road names. Never
+# discard an entire parenthesis just because some part of it contains 今.
+ROAD_GLOSSES = {
+    ("S02", 2, 10): "(今海滨大道南×延安路)",
+    ("S02", 14, 23): "右:公使署旧址左:延安路1号/",
+    ("S07", 2, 12): "(克兰满索路,今民主路)",
+}
+ADDRESS = re.compile(
+    r"(?:门牌(?:号)?[:为]?|路|街|巷|大道)第?[0-9零〇一二三四五六七八九十百千两-]+号"
+)
+
+
+def check_caption(cue, rules, errors):
+    shot = cue["shot"]
+    caption = re.sub(r"[\s\u200b\ufeff]+", "", unicodedata.normalize("NFKC", cue["text"]))
+    gloss = ROAD_GLOSSES.get((shot, cue["start_s"], cue["end_s"]))
+    if gloss:
+        caption = caption.replace(gloss, "", 1)
+    if not caption:
+        errors.append(f"DATA {shot} 字幕为空")
+    banned(rules, caption, shot, errors)
+    if "湛江" in re.sub(r"今(?:广东)?湛江(?!市)", "", caption):
+        errors.append(f"H10 {shot} 字幕只可用今地名说明湛江")
+    if ADDRESS.search(caption):
+        errors.append(f"H09 {shot} 字幕含门牌号")
+    for year in re.findall(r"(?<!\d)((?:19|20)\d{2})(?!\d)", caption):
+        if int(year) > 1932 or (shot == "S00" and year != "1932"):
+            errors.append(f"H01 {shot} 字幕年份与主片冲突 {year}")
 
 
 def check_shots(project, errors):
@@ -301,26 +369,7 @@ def check_shots(project, errors):
         k = cue["shot"]
         if k not in by_id or not 0 <= cue["start_s"] < cue["end_s"] <= by_id[k]["duration_s"]:
             errors.append(f"TIME {k} 字幕镜头或时段错误")
-        if any(term in cue["text"] for term in ["日军", "日本旗", "膏药旗"]):
-            errors.append(f"H10 {k} 错年标识")
-        # SPEC §11.1 uses one modern landmark name in the S02 commentary.
-        caption = re.sub(r"（(?:[^（）]*，)?今[^）]*）", "", cue["text"])
-        if k == "S02":
-            caption = caption.replace("左：延安路 1 号 ／", "左： ／", 1)
-        streets = (
-            "中山二路",
-            "九二一路",
-            "逸仙路",
-            "椹川大道",
-            "海滨大道南",
-            "延安路",
-            "民主路",
-            "海滨一路",
-        )
-        if any(term in caption for term in streets):
-            errors.append(f"H10 {k} 字幕含未注明的今路名")
-        if "湛江" in re.sub("今(?:广东)?湛江(?!市)", "", cue["text"]):
-            errors.append(f"H10 {k} 字幕只可用今地名说明湛江")
+        check_caption(cue, project.rules, errors)
     last_end = {}
     for cue in project.subtitles["cues"]:
         k = cue["shot"]
@@ -343,6 +392,13 @@ def validate(project: Project, year=1932):
     banned(project.rules, project.common, "common", errors)
     if any(k in ("text", "house_number") for k, v in items(project.common)):
         errors.append("H09 公共模板出现文字或门牌字段")
+    check_quantity("patrol_count", project.common["people"]["patrol_count"], "people", errors)
+    check_quantity(
+        "batten_sails",
+        project.common["vehicles"]["junk_flatbottom"]["batten_sails"],
+        "junk_flatbottom",
+        errors,
+    )
     check_shots(project, errors)
     shots = {s["id"]: s["region"] for s in project.film["shots"]}
     rows = [*project.sources.items()]

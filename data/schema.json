@@ -363,6 +363,40 @@
           },
           "minItems": 2,
           "maxItems": 2
+        },
+        "batten_sails": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          }
+        },
+        "wires": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 4
+          }
+        },
+        "landings": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          }
+        },
+        "riser": {
+          "type": "number",
+          "exclusiveMinimum": 0
         }
       }
     },
@@ -588,9 +622,25 @@
           "then": {
             "properties": {
               "params": {
-                "required": [
-                  "height",
-                  "eaves"
+                "$ref": "#/$defs/govHouse"
+              },
+              "uncertain_params": {
+                "allOf": [
+                  {
+                    "contains": {
+                      "const": "bays_front"
+                    }
+                  },
+                  {
+                    "contains": {
+                      "const": "roof_form"
+                    }
+                  },
+                  {
+                    "contains": {
+                      "const": "tower_cap"
+                    }
+                  }
                 ]
               }
             }
@@ -670,6 +720,63 @@
                   "bay",
                   "depth"
                 ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "enum": [
+                  "P04",
+                  "P05"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "required": [
+                  "width",
+                  "length",
+                  "drop",
+                  "steps",
+                  "riser",
+                  "landings",
+                  "x_range"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "L_xy"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "required": [
+                  "floors"
+                ],
+                "properties": {
+                  "floors": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2
+                    }
+                  }
+                }
               }
             }
           }
@@ -1735,7 +1842,22 @@
             },
             "junk_flatbottom": {
               "type": "object",
-              "minProperties": 1
+              "minProperties": 1,
+              "required": [
+                "batten_sails"
+              ],
+              "properties": {
+                "batten_sails": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2
+                  }
+                }
+              }
             },
             "steamer_anchored": {
               "type": "object",
@@ -1849,6 +1971,16 @@
             },
             "face_detail": {
               "const": false
+            },
+            "patrol_count": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              }
             }
           }
         },
@@ -1871,6 +2003,130 @@
         }
       },
       "additionalProperties": false
+    },
+    "govHouse": {
+      "type": "object",
+      "required": [
+        "size",
+        "bounds",
+        "height",
+        "eaves",
+        "base",
+        "floors",
+        "bays_front",
+        "center_bays",
+        "center_projecting",
+        "east_facade",
+        "stairs",
+        "stair_access",
+        "stair_material",
+        "stair_rail",
+        "platform",
+        "veranda",
+        "veranda_floors",
+        "veranda_full_length",
+        "veranda_support",
+        "rail",
+        "roof_form",
+        "slope",
+        "tower",
+        "tower_position",
+        "clock_faces",
+        "tower_cap"
+      ],
+      "properties": {
+        "base": {
+          "const": "半地下基座，粗面石抹灰分缝"
+        },
+        "floors": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "bays_front": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "center_bays": {
+          "const": 3
+        },
+        "center_projecting": {
+          "const": true
+        },
+        "east_facade": {
+          "const": true
+        },
+        "stairs": {
+          "const": "弧形大台阶与双侧小弧梯"
+        },
+        "stair_access": {
+          "const": "主梯对称直达二层，双侧小弧梯通基座层侧入口"
+        },
+        "stair_material": {
+          "const": "石材"
+        },
+        "stair_rail": {
+          "const": "实心矮墙加瓶柱"
+        },
+        "platform": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "veranda": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "veranda_floors": {
+          "const": [
+            2,
+            3
+          ]
+        },
+        "veranda_full_length": {
+          "const": true
+        },
+        "veranda_support": {
+          "enum": [
+            "券",
+            "方柱"
+          ]
+        },
+        "rail": {
+          "const": "花瓶栏杆"
+        },
+        "roof_form": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "slope": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 90
+        },
+        "tower": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "tower_position": {
+          "const": "屋顶中央"
+        },
+        "clock_faces": {
+          "const": 4
+        },
+        "tower_cap": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
     }
   }
 }

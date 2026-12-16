@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cloud: use the verified preinstalled packages. Cloud-only trial. See docs/BLENDER_REVIEW.md.
+# Cloud: use the verified preinstalled packages. Development and CPU previews only. See docs/BLENDER_REVIEW.md.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/runtime.sh

@@ -222,18 +222,29 @@ objects:
   params:
     size: [30, 21]
     bounds: [-46, -16, 15, 36]
+    base: 半地下基座，粗面石抹灰分缝
     floors: [3.2, 4.2, 4]
     eaves: 11.4
     height: 15.75
     bays_front: 7
     center_bays: 3
+    center_projecting: true
+    east_facade: true
     stairs: 弧形大台阶与双侧小弧梯
+    stair_access: 主梯对称直达二层，双侧小弧梯通基座层侧入口
+    stair_material: 石材
+    stair_rail: 实心矮墙加瓶柱
     platform: 6
     veranda: 2.8
+    veranda_floors: [2, 3]
+    veranda_full_length: true
+    veranda_support: 券
     rail: 花瓶栏杆
     roof_form: 四坡顶加檐口
     slope: 18
     tower: [4.2, 4.2]
+    tower_position: 屋顶中央
+    clock_faces: 4
     tower_cap: 四坡顶与尖饰
   uncertain_params: [bays_front, center_bays, roof_form, slope, tower, tower_cap, platform, veranda]
   tags: [landmark, lod3]

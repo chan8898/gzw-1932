@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/runtime.sh
-echo "开发试行，正式生产基线待审"
+echo "开发和 CPU 预览基线 Blender $BLENDER_VERSION 已获批准，正式生产基线未获批准"
 /usr/bin/blender --version | grep -Fx "Blender $BLENDER_VERSION"
 test "$(dpkg --print-architecture)" = amd64
 for package in blender blender-data; do

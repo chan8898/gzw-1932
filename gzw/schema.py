@@ -51,4 +51,9 @@ def check_document(validator, doc, expected, label):
     if not isinstance(doc, dict) or doc.get("type") != expected:
         raise ValueError(f"{label}: 需要 {expected}")
     for err in validator.descend(doc, validator.schema["$defs"][expected]):
+        path = list(err.absolute_path)
+        if len(path) >= 2 and path[0] == "objects" and isinstance(path[1], int):
+            obj = doc["objects"][path[1]]
+            if isinstance(obj, dict) and "id" in obj:
+                label += f"/{obj['id']}"
         raise ValueError(f"{label}{err.json_path}: {err.message}")
