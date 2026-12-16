@@ -53,6 +53,14 @@ if batch == "seam":
             plate("S06", 942 + k, "gray", "smoke")
         if k >= 0:
             plate("S07", k, "gray", "smoke")
+elif batch == "animatic":
+    from gzw.edit import indices
+
+    for name, q in seq.items():
+        n = q["duration_s"] * 24
+        for f in indices(name, n):
+            if f not in (0, n // 2, n - 1):
+                plate(name, f, "trial", "smoke")
 elif batch == "sheets":
     for name, q in seq.items():
         n = q["duration_s"] * 24
