@@ -60,6 +60,8 @@ def trial(sources, measurements, quality, base):
         # Reserve startup time, per-frame encoding and up to 4 GiB of raw PNG staging.
         unit = rate + 0.5
         cap = min(int((LIMIT - OVERHEAD) / unit), int(4 * 1024**3 / (w * h * 4)))
+        if quality == SMOKE:
+            cap = min(cap, 60)
         if cap < 1:
             return [], "frame exceeds budget"
         n = ceil((b - a) / cap)
