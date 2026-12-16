@@ -40,6 +40,8 @@ def main():
             raise ValueError("Missing source for " + name)
         with Image.open(path) as image:
             size = (1800, 338) if name.endswith("_sheet") else (960, 540)
+            if name.startswith("ref_"):
+                size = (1920, 540)
             if image.size != size or image.format != "JPEG" or path.stat().st_size > 400000:
                 raise ValueError(path)
             if ImageStat.Stat(image.convert("L")).stddev[0] < 2:
@@ -56,6 +58,8 @@ def main():
         for mode in ("white", "evidence"):
             include(f"{shot}_{mode}", [f"{region}/{shot}_{mode}_preview_{frame:04d}"])
         include(shot + "_sheet", [f"{region}/{shot}_white_preview_{n:04d}" for n in (0, 288, 575)])
+    include("ref_S02_vs_SP02", ["xiying/S02_white_preview_0575"])
+    include("ref_S07_vs_SP04", ["chikan/S07_white_preview_0623"])
     (ROOT / "docs/T1_RENDER_RECORD.json").write_text(json.dumps(record, indent=2) + "\n")
     print("Verified", len(record["gallery"]), "JPEGs", sha)
 

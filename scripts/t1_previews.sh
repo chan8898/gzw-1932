@@ -28,4 +28,7 @@ for region in xiying xichi_road chikan; do
     render_t1_frames "$region" QA white key
 done
 python scripts/contact_sheet.py --shot QA
+render_t1_frames chikan S07 white end
+python scripts/ref_compare.py --shot S02
+python scripts/ref_compare.py --shot S07
 python scripts/t1_record.py
