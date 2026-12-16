@@ -124,7 +124,10 @@ def animate(rig, mode, hz, phase, speed):
     for i in range(25):
         angle = tau * i / 24 + phase
         frame = i * 2 / hz
-        lift = 0.025 * (1 - cos(2 * angle)) if moving else 0.003 * sin(angle)
+        # Pelvis follows the planted leg. Preserve almost-straight knees at midstance.
+        stride = speed / hz if moving else 0
+        support = (0.5 - 2 * ((angle / tau) % 0.5)) * stride
+        drop = (0.794**2 - support**2) ** 0.5 if moving else 0.793 + 0.002 * sin(angle)
         crouch = mode == "squat"
         lean = {"pull": -0.25, "carry": -0.053, "squat": -0.33, "row": 0.28 * sin(angle)}.get(
             mode, -0.04
@@ -137,7 +140,7 @@ def animate(rig, mode, hz, phase, speed):
             bone.keyframe_insert("rotation_euler", index=0, frame=frame)
 
         root = bones["pelvis"]
-        root.location.y = (-0.49 if crouch else -0.52 if mode == "row" else -0.085) + lift
+        root.location.y = -0.49 if crouch else -0.52 if mode == "row" else drop - 0.8
         root.keyframe_insert("location", index=1, frame=frame)
         rotate("trunk", lean + 0.012 * sin(2 * angle))
         rotate("head", -lean * 0.85)
@@ -146,9 +149,8 @@ def animate(rig, mode, hz, phase, speed):
             u = (angle / tau + (0.5 if sign == 1 else 0)) % 1
             swing = sin(tau * u)
             # Stance foot retreats at road speed, recovery rises above the surface.
-            stride = speed / hz if moving else 0
             reach = (0.5 - 2 * u if u < 0.5 else 2 * u - 1.5) * stride
-            down = 0.715 + lift - (max(0, -swing) * 0.117 if moving else 0)
+            down = drop - (max(0, -swing) * 0.117 if moving else 0)
             if crouch:
                 reach, down = 0.09, 0.31
             if mode == "row":
@@ -160,7 +162,11 @@ def animate(rig, mode, hz, phase, speed):
             rotate("foot" + k, 2 * bend - thigh)
             shoulder, elbow = (-0.49 * cos(tau * u) - 0.15 if moving else -0.14, 0.32)
             if mode == "pull":
-                shoulder, elbow = -0.26, 0.36
+                # Two-link reach to the two timber grips in local body space.
+                dy = 0.066 / rig.scale.x + 0.49 * sin(lean)
+                dz = 0.05 + drop + 0.49 * cos(lean) - 0.79 / rig.scale.x
+                elbow = acos(min(1, (dy * dy + dz * dz - 0.29**2 - 0.298**2) / (2 * 0.29 * 0.298)))
+                shoulder = atan2(dy, dz) - atan2(0.298 * sin(elbow), 0.29 + 0.298 * cos(elbow))
             if mode == "carry" and sign == 1:
                 shoulder, elbow = 0.7, 1.93
             if crouch:
@@ -206,7 +212,7 @@ def build(site, key, name, role, mode, shot, speed=0, variant=0):
             obj["shot"] = shot
             obj["actor"] = name
     h = rng.uniform(*spec["height"])
-    rig.scale = (h / 1.65,) * 3
+    rig.scale = (h / 1.665,) * 3
     for k, v in {
         "mode": mode,
         "role": role,

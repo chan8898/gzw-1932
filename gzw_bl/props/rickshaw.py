@@ -34,6 +34,6 @@ def build(site, key, name, speed, seconds, shot):
         wood.tube((x, 0.21, 0.62), (x, 0.21, 0.97), 0.025)
         for y, z in profile[2:5]:
             m("iron").tube((x, -0.24, 1.0), (s * 0.5, y, z), 0.014)
-        wood.tube((x, 0.1, 0.48), (s * 0.25, 1.68, 0.665), 0.033, 0.023)
-        wood.tube((s * 0.25, 1.68, 0.665), (s * 0.218, 2.24, 0.665), 0.024)
+        wood.tube((x, 0.1, 0.48), (s * 0.217, 1.68, 0.79), 0.033, 0.023)
+        wood.tube((s * 0.217, 1.68, 0.79), (s * 0.21, 2.24, 0.79), 0.024)
     return chassis(m, [(0.575, 0, d)], speed, seconds, shot)

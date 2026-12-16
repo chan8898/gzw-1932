@@ -12,10 +12,13 @@ def wheel(site, key, name, x, y, diameter, distance, frames, solid=False):
     r = diameter / 2
     wood = m("teak")
     wood.tube((-0.11, 0, 0), (0.11, 0, 0), 0.074, n=12)
-    if solid:
+    if solid and diameter < 1:
+        m("iron").tube((-0.09, 0, 0), (0.09, 0, 0), r - 0.02, n=36)
+        wood.tube((-0.096, 0, 0), (0.096, 0, 0), r * 0.58, n=18)
+    elif solid:
         wood.tube((-0.068, 0, 0), (0.068, 0, 0), r - 0.021, n=32)
         for i in range(-3, 4):
-            z = i * 0.19
+            z = i * r * 0.23
             span = ((r - 0.025) ** 2 - z * z) ** 0.5
             for side in (-1, 1):
                 m("iron").tube((side * 0.069, -span, z), (side * 0.069, span, z), 0.006)
