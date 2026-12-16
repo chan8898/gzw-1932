@@ -42,6 +42,8 @@ def uncertain(o):
 
 
 def candidate(shift=11.0):
+    if load_project().layout:
+        raise ValueError("A is archived. Reproduce it in a separate worktree at 66fe666.")
     s = build("chikan", 1932)
     project = load_project()
     site = Site(project, "chikan")

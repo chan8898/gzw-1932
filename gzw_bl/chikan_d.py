@@ -96,6 +96,8 @@ def install(site, plan):
     s["layout"] = "D"
     s["layout_hash"] = PLAN_HASH
     s["shift_m"] = shift
+    # Materials live on meshes. Keep instances within a grade, never across grades.
+    actor_meshes = {}
     for o in list(s.objects):
         if o.name.startswith("R05"):
             mark(o).location.x -= shift
@@ -105,6 +107,11 @@ def install(site, plan):
             mark(o)
             for part in o.children_recursive:
                 mark(part)
+                if part.type == "MESH":
+                    mesh = part.data
+                    if mesh not in actor_meshes:
+                        actor_meshes[mesh] = mesh.copy()
+                    part.data = actor_meshes[mesh]
     upper = mark(s.objects["upper"])
     for v in upper.data.vertices:
         if v.co.x in (-34, -25):

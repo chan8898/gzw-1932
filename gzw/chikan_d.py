@@ -126,6 +126,8 @@ def shortlist():
 
 
 def cameras(film, shift):
+    if next(q for q in film["shots"] if q["id"] == "S06")["duration_s"] != 28:
+        raise ValueError("Archived C→D conversion requires original C inputs")
     seq = {s["id"]: deepcopy(s) for s in film["shots"] if s["region"] == "chikan"}
     x = -29 - shift
     for k in seq["S05"]["camera"]["keys"]:
