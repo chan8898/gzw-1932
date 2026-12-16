@@ -68,3 +68,11 @@ def check_data(project, objects, errors):
             errors.append("T4D 正式街线、铺屋或推测位置等级不符")
     except (KeyError, ValueError):
         errors.append("T4D 未经批准的布局或缺失参数")
+
+
+def reviewed_cut(project):
+    """Release must not silently revert a camera, overlap or cue."""
+    if signature([project.film, project.subtitles]) != (
+        "d261a240dc5a5a7ce50e9304418ba9d0754394accefe4948d27ed2629fb78ec4"
+    ):
+        raise ValueError("T4D 未审核的镜头或字幕变动")

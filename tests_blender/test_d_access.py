@@ -73,6 +73,7 @@ def verify(s):
     print("PASS upper headroom all direct/branch faces", count, flush=True)
 
 
-s = bpy.context.scene
-assert s["trial"] == "D" and manifest(s)["hash"] == s["manifest_hash"]
-verify(s)
+if __name__ == "__main__":
+    s = bpy.context.scene
+    assert s["layout"] == "D" and manifest(s)["hash"] == s["manifest_hash"]
+    verify(s)

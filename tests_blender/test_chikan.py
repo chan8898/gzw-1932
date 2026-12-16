@@ -278,7 +278,7 @@ def check(s, project):
     for name, frame, target in [
         ("S05", 575, (-24.5, 0, 5)),
         ("S06", 0, (-4, 0, 0.14)),
-        ("S06", 336, (-4, 0, 0.14)),
+        ("S06", 624, (-4, 0, 0.14)),
     ]:
         pose(s, shots[name], frame)
         print(
@@ -290,7 +290,7 @@ def check(s, project):
     assert test_composition.chamber(s, shots["S07"])
     counts = test_composition.alley_hold(s, shots["S07"])
     assert len(counts) == 312 and min(counts) >= 120
-    return t4_required.record(s)
+    print("PASS Chikan geometry, composition and rejection checks")
 
 
 def specimens(project):

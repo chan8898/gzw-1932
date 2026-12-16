@@ -27,7 +27,8 @@ def test_index(original):
     assert "未目视" in original.sources["S-P02"]["status"]
 
 
-def test_spec_rows(original):
+def test_spec_rows(legacy_story):
+    original = legacy_story
     spec = Path("docs/SPEC.md").read_text().replace("**", "")
     rows = [
         [v.strip() for v in line.strip("|").split("|")]
@@ -216,7 +217,7 @@ def test_cli(tmp_path, case, marker):
     report = (out / "validation_report.md").read_text()
     assert "未运行 Blender" in report
     if case == "valid":
-        assert json.loads((out / "timeline.json").read_text())["total_frames"] == 4524
+        assert json.loads((out / "timeline.json").read_text())["total_frames"] == 4812
     else:
         assert marker in report and "通过" not in report
         assert not (out / "timeline.json").exists()

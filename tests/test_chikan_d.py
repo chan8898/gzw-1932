@@ -7,7 +7,6 @@ import pytest
 
 from gzw.chikan import MOUTHS
 from gzw.chikan_d import cameras, connections, pack, shortlist, stations
-from gzw.model import load_project
 from gzw.timing import timeline
 
 
@@ -66,8 +65,8 @@ def test_clearance_limit(plans):
     assert all(3 <= r - l <= 5 for l, r in stations())
 
 
-def test_only_camera_copies(plans):
-    p = load_project()
+def test_only_camera_copies(plans, legacy_story):
+    p = legacy_story
     src = deepcopy(p.film)
     seq = cameras(p.film, plans[0]["shift"])
     assert p.film == src
@@ -81,8 +80,8 @@ def test_only_camera_copies(plans):
     assert all(a["t"] < b["t"] for path in keys for a, b in pairwise(path))
 
 
-def test_transitions_and_cues(plans):
-    p = load_project()
+def test_transitions_and_cues(plans, legacy_story):
+    p = legacy_story
     seq = cameras(p.film, plans[0]["shift"])
     shots = p.film["shots"]
     old = timeline(shots)
@@ -110,10 +109,10 @@ def test_ten_projection_capacity(gap):
         capacity(4, -gap)
 
 
-def test_subtitle_text_and_placement(plans):
+def test_subtitle_text_and_placement(plans, legacy_story):
     from scripts.t4d_screen import transitions
 
-    p = load_project()
+    p = legacy_story
     r = transitions(p, plans[0])
     assert len(r["D"]["S06_S07_dissolve_xy_gap_m"]) == 18
     assert len(r["D"]["cues"]) == 17

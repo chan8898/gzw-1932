@@ -1,0 +1,22 @@
+type: subtitles
+style: {font: Noto Sans CJK SC, height: 0.042, bottom: 0.08, max_han: 22, color: 白, background: 黑, opacity: 0.6}
+cues:
+- {shot: S00, start_s: 1, end_s: 9, text: 1932 年 · 法国租借地广州湾（今广东湛江） ／ 行政首府西营（白雅特城）与商埠赤坎相距 12 公里}
+- {shot: S01a, start_s: 1, end_s: 9, text: 西营外海锚地 ／ 近岸水浅，轮船在外海锚泊，旅客换乘划子上岸}
+- {shot: S01b, start_s: 1, end_s: 9, text: 岸线与码头形态尚待原照核对，此处作虚化处理}
+- {shot: S02, start_s: 2, end_s: 10, text: 霞飞大马路 × 比利时路（今海滨大道南 × 延安路）}
+- {shot: S02, start_s: 14, end_s: 23, text: 右：公使署旧址　左：延安路 1 号 ／ 两楼的始建年代学界有两说，1932 年均已存在}
+- {shot: S03a, start_s: 1, end_s: 11, text: 比利时路西行}
+- {shot: S03b, start_s: 2, end_s: 11, text: 东方汇理银行广州湾分行（1926 年开业）}
+- {shot: S03c, start_s: 2, end_s: 11, text: 维多尔天主教堂（1903 年落成）／ 街段之间缺 1932 年实拍，以简化体块过渡}
+- {shot: S04a, start_s: 1, end_s: 7, text: 西赤路 · 12 公里 ／ 碎石为基，铺黄泥，再铺河沙}
+- {shot: S04b, start_s: 1, end_s: 7, text: 西营与赤坎之间是农田、荒坡与村落}
+- {shot: S05, start_s: 2, end_s: 12, text: 赤坎大通街 ／ 宽约 3–5 米的青石板老街}
+- {shot: S05, start_s: 13, end_s: 23, text: 铺屋下层砖石、上层木构，门窗上方留通风孔}
+- {shot: S06, start_s: 2, end_s: 12, text: 四号古码头 ／ 1925—1931 年填海后，古码头不再临水}
+- {shot: S06, start_s: 14, end_s: 26, text: 台阶尺寸参照五号码头实测：高差 5 米、36 级}
+- {shot: S07, start_s: 2, end_s: 12, text: 海边街（克兰满索路，今民主路）}
+- {shot: S07, start_s: 14, end_s: 25, text: 广州湾商会会馆（1925 年落成）——1932 年赤坎的制高点}
+- {shot: S99, start_s: 0, end_s: 12, text: 本片为证据分级的复原推测 ／ 建筑主体依据文保本体与同期文献；外墙色彩、街宽、开间数等为估算 ／ 主要来源：BnF 广州湾地形图、Bonningue《La France
+    à Kouang-Tchéou-Wan》(1931)、今湛江地方城建志、蔡为哲与冯江的白雅特城建筑研究、今湛江文保资料}
+credit_original: 本片为证据分级的复原推测 ／ 建筑主体依据文保本体与同期文献；外墙色彩、街宽、开间数等为估算 ／ 主要来源：BnF 广州湾地形图、Bonningue《La France à Kouang-Tchéou-Wan》(1931)、《湛江市城建志》、蔡为哲与冯江的白雅特城建筑研究、湛江市文保资料

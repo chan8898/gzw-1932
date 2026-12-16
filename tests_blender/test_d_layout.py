@@ -1,7 +1,6 @@
 """Measure the actual D meshes after reopening. Never substitute plan dimensions."""
 
 import csv
-import json
 import re
 import sys
 from itertools import combinations, pairwise
@@ -17,10 +16,10 @@ from chikan_paths import tree
 from t4_required import bounds
 from test_trial import MOUTHS, edge, intervals, passage
 
-from gzw.chikan_d import shortlist, stations
+from gzw.chikan_d import stations
 from gzw_bl.scene import manifest
 
-OUT = ROOT / "out/T4D"
+OUT = ROOT / "out/T4M"
 near = ck.near
 
 
@@ -30,7 +29,7 @@ def visible(o):
     )
     if o.name.startswith(("D.", "SH.", "R05", "lookout", "T_ck", "upper")):
         assert (
-            o.get("trial") == "D" and o.get("form") == o.get("location_grade") == "U"
+            o.get("layout") == "D" and o.get("form") == o.get("location_grade") == "U"
         ), "grade"
 
 
@@ -96,6 +95,10 @@ def stairs(s):
 def paved(s, key, lo, hi, left, right):
     obj = s.objects[key]
     visible(obj)
+    assert not obj.modifiers and obj.matrix_world.is_identity, (
+        "changed connector transform"
+    )
+    assert len(obj.data.polygons) > 0, "missing pavement"
     x, (a, b), z = bounds(obj)
     near(a, lo)
     near(b, hi)
@@ -105,7 +108,17 @@ def paved(s, key, lo, hi, left, right):
     # No dropped face or crack along either joint, including the curved road edge.
     ys = sorted({v.co.y for v in obj.data.vertices})
     assert len(obj.data.polygons) == len(ys) - 1
-    for l, r in pairwise(ys):
+    for face, (l, r) in zip(obj.data.polygons, pairwise(ys), strict=True):
+        corners = [
+            (obj.data.vertices[i].co.x, obj.data.vertices[i].co.y)
+            for i in face.vertices
+        ]
+        assert len(corners) == 4 and face.normal.z > 0.999, "broken face"
+        for (px, py), (ex, ey) in zip(
+            corners, [(left(l), l), (right, l), (right, r), (left(r), r)], strict=True
+        ):
+            near(px, ex)
+            near(py, ey)
         pts = [(v.co.x, v.co.y) for v in obj.data.vertices if l <= v.co.y <= r]
         for t in (l, r):
             near(min(x for x, y in pts if y == t), left(t))
@@ -141,7 +154,10 @@ def layout(s, p):
     direct = {1, 4, 5, 6, 7, 9}
     links = {0: 1, 2: 1, 3: 4, 8: 7}
     assert set(p["direct"]) == direct and dict(p["links"]) == links
-    assert len([o for o in obs if o.name.startswith("D.")]) == 14
+    expected = {f"D.link{i}" for i in range(10)} | {f"D.branch{i}" for i in links}
+    assert {o.name for o in obs if o.name.startswith("D.")} == expected, (
+        "missing or extra connector"
+    )
     paths = []
     for i, (key, y) in enumerate(MOUTHS):
         a, b = bounds(obs[key])[1]
@@ -378,12 +394,8 @@ def negative(s):
     reject("deleted pier", lambda: stairs(s), "lost stair")
 
 
-if __name__ == "__main__":
-    s = bpy.context.scene
-    assert s["trial"] == "D" and manifest(s) == json.loads(
-        (ROOT / "build/T4D/chikan_manifest.json").read_text()
-    )
-    rows = layout(s, shortlist()[0])
+def measure(s, plan, classic):
+    rows = layout(s, plan)
     for key, y in [("P04", 0), ("P05", -46)]:
         ck.flight(s, key, y)
     ck.corridors(s)
@@ -391,16 +403,18 @@ if __name__ == "__main__":
     ck.arcade(s)
     assert passage(s, "D") == 0
     trees(s)
-    classic = t4_required.audit(s)
-    holds = {
-        r["id"]: r["upper_access_overlap"] for r in classic if r["status"] != "PASS"
-    }
-    print("Legacy straight projection holds (no waiver)", holds, flush=True)
+    projected = {r["id"]: r["upper_access_overlap"] for r in classic}
     for r in rows:
-        r["legacy_projection"] = holds.get(r["id"], "")
+        r["legacy_projection"] = projected[r["id"]]
+    OUT.mkdir(parents=True, exist_ok=True)
     with (OUT / "lots.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+
+
+if __name__ == "__main__":
+    s = bpy.context.scene
+    assert manifest(s)["hash"] == s["manifest_hash"]
+    t4_required.release(s)
     negative(s)
-    print("PASS D network measurements and mutations")

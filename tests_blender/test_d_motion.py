@@ -15,7 +15,6 @@ import test_composition as comp
 from chikan_paths import extent, tree
 from t4_required import bounds
 
-from gzw.chikan_d import cameras
 from gzw.model import load_project
 from gzw_bl.scene import manifest, pose
 
@@ -168,13 +167,19 @@ def sightlines(s, seq):
     print("PASS S07 hold min", min(hold), hold.index(min(hold)) + 312, "end", hold[-1])
 
 
-s = bpy.context.scene
-assert s["trial"] == "D" and manifest(s)["hash"] == s["manifest_hash"]
-seq = cameras(load_project().film, s["shift_m"])
-for f in range(18):
-    assert eye(seq["S05"], 558 + f) == eye(seq["S06"], f)
-assert eye(seq["S06"], 960) == eye(seq["S07"], 0)
-ck.actors(s, seq)
-sightlines(s, seq)
-for name in ("S05", "S06", "S07"):
-    sweep(s, seq[name])
+def check(s, project):
+    seq = {q["id"]: q for q in project.film["shots"]}
+    for f in range(18):
+        assert eye(seq["S05"], 558 + f) == eye(seq["S06"], f)
+    assert eye(seq["S06"], 960) == eye(seq["S07"], 0)
+    sightlines(s, seq)
+    for name in ("S05", "S06", "S07"):
+        sweep(s, seq[name])
+
+
+if __name__ == "__main__":
+    s = bpy.context.scene
+    assert s["layout"] == "D" and manifest(s)["hash"] == s["manifest_hash"]
+    project = load_project()
+    ck.actors(s, {q["id"]: q for q in project.film["shots"]})
+    check(s, project)

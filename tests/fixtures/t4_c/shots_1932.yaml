@@ -1,0 +1,352 @@
+type: shots
+year: 1932
+fps: 24
+motion: {curve: Bezier ease, bob_m: 0.015, roll_deg: 0.3, hz: 1.8, shutter: 0.5}
+render_presets:
+  smoke:
+    size: [320, 180]
+    spp: 4
+    frames: 1
+  preview:
+    size: [960, 540]
+    spp: 16
+    frames: 3
+    denoise: OIDN
+  final:
+    size: [1920, 1080]
+    spp: 64
+    denoise: OIDN
+    threshold: 0.02
+    bounces: [4, 2, 2, 4]
+    persistent: true
+    motion_blur: true
+shots:
+- id: S00
+  region: 2D
+  duration_s: 10
+  transition: 黑场淡入
+  overlap_frames: 0
+  action: —
+  optics: —
+  content: 程序化"仿 1930 年代法国地形图风格"的示意平面图（`make_map.py`）：岸线、西营、赤坎、西赤路 12 km，地名用法文旧拼加中文；图角注明"示意图，非原图翻拍"。从全图缓慢推近西营
+  sources: [E02, S-M05]
+  daylight: true
+- id: S01a
+  region: xiying
+  duration_s: 10
+  transition: 溶接 12 帧
+  overlap_frames: 12
+  action: 划子上，z = 1.2，从 (775, −95) 向西漂移 0.4 m/s，heading 290
+  optics: 28 mm f/8
+  content: 画面右侧是锚泊轮船 steamer_1 的侧舷（约 57 m 外），周围 3–5 只小贩舢板；正前方远处是低平岸线，薄雾很重
+  sources: [V15, E27]
+  daylight: true
+  camera:
+    lens_mm: 28
+    f_stop: 8
+    shift_y: 0
+    keys:
+    - t: 0
+      loc: [775, -95, 1.2]
+      heading_deg: 290
+      pitch_deg: 0
+    - t: 10
+      loc: [771, -95, 1.2]
+      heading_deg: 290
+      pitch_deg: 0
+- id: S01b
+  region: xiying
+  duration_s: 10
+  transition: 溶接 18 帧
+  overlap_frames: 18
+  action: (150, −110) → (135, −112)，z = 1.2，heading 265，带轻微横摇
+  optics: 35 mm f/8
+  content: 中景有 2 艘平底帆船；岸线是低矮屋顶加榕树轮廓，岸线和码头形态不做细节（V01 待核，U），用薄雾虚化
+  sources: [V01, V15]
+  daylight: true
+  camera:
+    lens_mm: 35
+    f_stop: 8
+    shift_y: 0
+    keys:
+    - t: 0
+      loc: [150, -110, 1.2]
+      heading_deg: 265
+      pitch_deg: 0
+    - t: 10
+      loc: [135, -112, 1.2]
+      heading_deg: 265
+      pitch_deg: 0
+- id: S02
+  region: xiying
+  duration_s: 24
+  transition: 溶接 18 帧
+  overlap_frames: 18
+  action: 从 (5, −30) 沿东侧人行带向北走到 (7, −13)，用时 14 s（1.2 m/s；前段 B03 的券廊出现在左前方），然后 3 s 内逆时针转向 heading 295，再停 7 s
+  optics: 35 mm f/5.6，对焦 B01 正立面（约 45 m），lens shift_y 0.08 保持竖线不倾斜
+  content: 定格构图按报告 V04：右半边是 B01 的南立面、弧形大台阶和钟楼，右缘是院角古榕；左缘是隔街的 B02 外廊东北转角；中间是比利时路向西延伸的树荫；有 1 辆黄包车穿过画面，几个行人，1 名巡警。B03 在定格画面里可以不出现（报告的"右缘微露"在此机位下做不到，写进
+    NOTES）
+  sources: [V04, E08, E09, E10]
+  daylight: true
+  # action 和 optics 逐字保留规格原文。实际机位按 §11.0 搜索，下方 camera 与 NOTES 为准。
+  camera:
+    lens_mm: 32
+    f_stop: 5.6
+    shift_y: 0.08
+    keys:
+    - t: 0
+      loc: [5, -30, 1.6]
+      heading_deg: 0
+      pitch_deg: 0
+    - t: 14
+      loc: [7, -15.6, 2.85]
+      heading_deg: 0
+      pitch_deg: 0
+    - t: 17
+      loc: [7, -15.6, 2.85]
+      heading_deg: 301
+      pitch_deg: 0
+    - t: 24
+      loc: [7, -15.6, 2.85]
+      heading_deg: 301
+      pitch_deg: 0
+    focus_m: 45
+- id: S03a
+  region: xiying
+  duration_s: 12
+  transition: 溶接 18 帧
+  overlap_frames: 18
+  action: (−6, −1) → (−20, −1)，heading 270
+  optics: 35 mm f/5.6
+  content: 右侧是 B01 前庭的院墙和绿荫，左侧掠过 B02 外廊
+  sources: [V04, E08, E09]
+  daylight: true
+  camera:
+    lens_mm: 35
+    f_stop: 5.6
+    shift_y: 0
+    keys:
+    - t: 0
+      loc: [-6, -1, 1.6]
+      heading_deg: 270
+      pitch_deg: 0
+    - t: 12
+      loc: [-20, -1, 1.6]
+      heading_deg: 270
+      pitch_deg: 0
+- id: S03b
+  region: xiying
+  duration_s: 12
+  transition: 溶接 18 帧
+  overlap_frames: 18
+  action: (−228, −1) → (−242, −1)，最后 4 s 向右转到 heading 300
+  optics: 35 mm f/5.6
+  content: B06 的五座花岗岩拱券和圆柱入口进入画面；旁边是 B06n（LOD1）
+  sources: [V06, E12]
+  daylight: true
+  camera:
+    lens_mm: 35
+    f_stop: 5.6
+    shift_y: 0
+    keys:
+    - t: 0
+      loc: [-228, -1, 1.6]
+      heading_deg: 270
+      pitch_deg: 0
+    - t: 8
+      loc: [-237.333, -1, 1.6]
+      heading_deg: 270
+      pitch_deg: 0
+    - t: 12
+      loc: [-242, -1, 1.6]
+      heading_deg: 300
+      pitch_deg: 0
+- id: S03c
+  region: xiying
+  duration_s: 12
+  transition: 溶接 24 帧
+  overlap_frames: 24
+  action: (−486, 0) → (−500, 0)，heading 270，最后 5 s 仰角从 0° 升到 +8°，lens shift_y 0.2
+  optics: 35 mm f/8
+  content: 院墙退尽，双尖塔从绿荫路一带的树冠上方升起（两个尖顶都要完整入画）
+  sources: [V05, E12]
+  daylight: true
+  camera:
+    lens_mm: 35
+    f_stop: 8
+    shift_y: 0.2
+    keys:
+    - t: 0
+      loc: [-486, 0, 1.6]
+      heading_deg: 270
+      pitch_deg: 0
+    - t: 7
+      loc: [-494.167, 0, 1.6]
+      heading_deg: 270
+      pitch_deg: 0
+    - t: 12
+      loc: [-500, 0, 1.6]
+      heading_deg: 270
+      pitch_deg: 8
+- id: S04a
+  region: xichi_road
+  duration_s: 8
+  transition: 溶接 12 帧
+  overlap_frames: 12
+  action: 路边固定机位，z = 1.6，heading 与道路垂直
+  optics: 50 mm f/8
+  content: 公共汽车从左到右驶过（中景，有动态模糊），车后扬起淡尘（粒子插片）；背景是红土田
+  sources: [V14, E27]
+  daylight: true
+  camera:
+    lens_mm: 50
+    f_stop: 8
+    shift_y: 0
+    keys:
+    - t: 0
+      loc: [8, 0, 1.6]
+      heading_deg: 270
+      pitch_deg: 0
+    - t: 8
+      loc: [8, 0, 1.6]
+      heading_deg: 270
+      pitch_deg: 0
+  transport: bus
+- id: S04b
+  region: xichi_road
+  duration_s: 8
+  transition: 溶接 24 帧
+  overlap_frames: 24
+  action: 跟在高脚牛车后方 12 m，同速 0.9 m/s
+  optics: 40 mm f/8
+  content: 牛车沿路渐行渐远；叠加右下角地图插图，显示路线进度从西营到赤坎
+  sources: [V14, E28]
+  daylight: true
+  camera:
+    lens_mm: 40
+    f_stop: 8
+    shift_y: 0
+    keys:
+    - t: 0
+      loc: [0, -12, 1.6]
+      heading_deg: 0
+      pitch_deg: 0
+    - t: 8
+      loc: [0, -4.8, 1.6]
+      heading_deg: 0
+      pitch_deg: 0
+  transport: ox
+- id: S05
+  region: chikan
+  duration_s: 24
+  transition: 溶接 18 帧
+  overlap_frames: 18
+  action: 在大通街上从 (−29, +30, z = 5 + 1.6) 向南走到 (−29, +3)，用时 22 s，最后 2 s 左转到 heading 90，对准 P04 巷口
+  optics: 28 mm f/5.6
+  content: 窄街、青石板、明渠、两层铺屋；8–12 个行人
+  sources: [V09, E17]
+  daylight: true
+  camera:
+    lens_mm: 28
+    f_stop: 5.6
+    shift_y: 0
+    keys:
+    - t: 0
+      loc: [-29, 30, 1.6]
+      heading_deg: 180
+      pitch_deg: 0
+    - t: 22
+      loc: [-29, 3, 1.6]
+      heading_deg: 180
+      pitch_deg: 0
+    - t: 24
+      loc: [-29, 3, 1.6]
+      heading_deg: 90
+      pitch_deg: 0
+- id: S06
+  region: chikan
+  duration_s: 28
+  transition: 直切
+  overlap_frames: 0
+  action: 沿 P04 从 (−26, 0, z = 5 + 1.6) 走到 (−5, 0, z = 0 + 1.6)，用时 24 s（下台阶时竖直颠簸与 36 级踢面同步）；最后 4 s 走出巷口到 (−2, 0)
+  optics: 28 mm f/4，对焦 6 m
+  content: 两侧是商会侧墙和双清庵红墙，墙头探出榕树枝叶；巷口外的海边街渐渐变亮
+  sources: [V08, E14]
+  daylight: true
+  camera:
+    lens_mm: 28
+    f_stop: 4
+    shift_y: 0
+    keys:
+    - t: 0
+      loc: [-26, 0, 1.6]
+      heading_deg: 90
+      pitch_deg: 0
+    - t: 24
+      loc: [-5, 0, 1.6]
+      heading_deg: 90
+      pitch_deg: 0
+    - t: 28
+      loc: [-2, 0, 1.6]
+      heading_deg: 90
+      pitch_deg: 0
+    focus_m: 6
+- id: S07
+  region: chikan
+  duration_s: 26
+  transition: 溶接 18 帧
+  overlap_frames: 18
+  action: 横穿海边街，从 (−2, 0) 走到大众路口内侧 (9, −1)，用时 8 s；用 5 s 从 heading 90 逆时针转到 300；停 13 s
+  optics: 32 mm f/5.6，对焦 B08（约 18 m），lens shift_y 0.20（让钟亭完整入画，竖线不倾斜）
+  content: 定格构图按报告 V10（报告给的朝向是 290°，此机位取 300°，原因写进 NOTES）：中间偏右是 B08 和钟亭，左侧是 P04 巷口和双清庵红墙，近景是两侧骑楼，背景坎上是大通街的青瓦屋脊；有挑担苦力、居民、黄包车和手推车
+  sources: [V10, E13, E14, E15]
+  daylight: true
+  camera:
+    lens_mm: 28
+    f_stop: 5.6
+    shift_y: 0.2
+    keys:
+    - t: 0
+      loc: [-2, 0, 1.6]
+      heading_deg: 90
+      pitch_deg: 0
+    - t: 8
+      loc: [10.2, -2.65, 1.6]
+      heading_deg: 90
+      pitch_deg: 0
+    - t: 13
+      loc: [10.2, -2.65, 1.6]
+      heading_deg: 300
+      pitch_deg: 0
+    - t: 26
+      loc: [10.2, -2.65, 1.6]
+      heading_deg: 300
+      pitch_deg: 0
+    focus_m: 18
+- id: S99
+  region: 2D
+  duration_s: 12
+  transition: 淡出到黑场
+  overlap_frames: 0
+  action: —
+  optics: —
+  content: 片尾的证据说明和来源卡（`make_titles.py`）
+  sources: [E23, S-D01]
+  daylight: true
+composition:
+  S02:
+    B01_center_x: [0.55, 0.8]
+    B02_ne_x: [0.03, 0.3]
+    tower_margin: 0.03
+    rays: 200
+    stairs_occlusion_max: 0.3
+  S03c: {spires: 2, margin: 0.03}
+  S07:
+    B08_center_x: [0.5, 0.78]
+    tower_margin: 0.03
+    P04_center_x: [0.03, 0.35]
+    alley_visible_min: 0.6
+  search:
+    offset_m: 3
+    heading_delta_deg: 8
+    lens_mm: [28, 40]
