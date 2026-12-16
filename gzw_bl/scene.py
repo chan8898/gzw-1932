@@ -261,8 +261,15 @@ def build(region, year=1932, tide=None):
         from . import crowd
 
         crowd.build(site, project)
+        from .journey import harbour
+
+        harbour(site)
         s.frame_start = 0
         s.frame_end = 575
+    if region == "xichi_road":
+        from .journey import rural
+
+        rural(site)
     data = bpy.data.cameras.new("Survey")
     data.clip_end = 5000
     s.camera = bpy.data.objects.new("Survey", data)
