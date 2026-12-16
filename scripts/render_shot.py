@@ -25,12 +25,20 @@ def render(scene, args, shot, frame, sha):
     png = output / (tag + ".png")
     meta = output / (tag + ".json")
     start = time.monotonic()
-    pose(scene, shot, frame)
+    if args.shot != "QA" and getattr(args, "stage", "T5") == "T5":
+        from gzw_bl.take import take
+
+        take(scene, shot, frame)
+    else:
+        pose(scene, shot, frame)
     if args.shot == "QA":
         scene.camera.data.dof.use_dof = False
-    scene.view_settings.exposure = {"T2_S02": -0.4, "S02": -0.4, "S05": -0.25, "B02": 0.45}.get(
-        args.shot, -0.4
-    )
+    scene.view_settings.exposure = {
+        "T2_S02": -0.4,
+        "S02": -0.4,
+        "S05": -0.25,
+        "B02": 0.45,
+    }.get(args.shot, -0.4)
     mist = 0 if args.shot == "QA" else 0.58 if args.shot.startswith("S01") else 0.22
     params = {
         "commit": sha,
@@ -53,6 +61,9 @@ def render(scene, args, shot, frame, sha):
         "lens_mm": scene.camera.data.lens if args.shot != "QA" else None,
         "ortho_width_m": scene.camera.data.ortho_scale if args.shot == "QA" else None,
         "shift_y": scene.camera.data.shift_y,
+        "focus": scene.camera.data.dof.focus_distance,
+        "fstop": scene.camera.data.dof.aperture_fstop,
+        "actor_frame": scene.frame_current,
         "look": scene.view_settings.look,
         "seed": scene.cycles.seed,
         "projection": scene.camera.data.type,
@@ -91,7 +102,10 @@ def render(scene, args, shot, frame, sha):
         bpy.data.images.remove(rendered)
     elapsed = round(time.monotonic() - start, 3)
     meta.write_text(
-        json.dumps({"params": params, "seconds": elapsed, "sha256": checksum(png)}, indent=2) + "\n"
+        json.dumps(
+            {"params": params, "seconds": elapsed, "sha256": checksum(png)}, indent=2
+        )
+        + "\n"
     )
     print("RENDERED", tag, elapsed, flush=True)
 
@@ -106,18 +120,26 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--shot", required=True)
     parser.add_argument("--preset", choices=["smoke", "preview"], required=True)
-    parser.add_argument("--mode", choices=["white", "evidence", "gray", "trial"], default="white")
-    parser.add_argument("--frames", choices=["key", "start", "middle", "end"], default="key")
+    parser.add_argument(
+        "--mode", choices=["white", "evidence", "gray", "trial"], default="white"
+    )
+    parser.add_argument(
+        "--frames", choices=["key", "start", "middle", "end"], default="key"
+    )
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     s = bpy.context.scene
-    if bpy.app.version != (4, 3, 2) or s.render.engine != "CYCLES" or s.cycles.device != "CPU":
+    if (
+        bpy.app.version != (4, 3, 2)
+        or s.render.engine != "CYCLES"
+        or s.cycles.device != "CPU"
+    ):
         raise RuntimeError("Requires Blender 4.3.2 Cycles CPU")
     project = load_project()
     region = s["region"]
     if (
-        (region=="chikan" and (s.get("layout")!="D" or s.get("trial") is not None))
-        or input_hash(project,region) != s["data_hash"]
+        (region == "chikan" and (s.get("layout") != "D" or s.get("trial") is not None))
+        or input_hash(project, region) != s["data_hash"]
         or manifest(s)["hash"] != s["manifest_hash"]
     ):
         raise ValueError("Stale scene or geometry, rebuild first")
@@ -131,7 +153,11 @@ def main():
         shot = "QA"
     else:
         shot = next(
-            (q for q in project.film["shots"] if q["id"] == args.shot and q["region"] == region),
+            (
+                q
+                for q in project.film["shots"]
+                if q["id"] == args.shot and q["region"] == region
+            ),
             None,
         )
         if not shot:
@@ -142,7 +168,9 @@ def main():
             frames = list(keys.values()) if args.preset == "preview" else [n // 2]
         else:
             frames = [keys[args.frames]]
-    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    sha = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+    ).strip()
     for frame in frames:
         render(s, args, shot, frame, sha)
 
