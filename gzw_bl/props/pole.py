@@ -13,7 +13,7 @@ def build(site):
         old = None
         i = 0
         while t < end:
-            x, y = (-7.02, t) if vertical else (t, 6.04)
+            x, y = (-7.02, t) if vertical else (t, 6.93 if t < -55 else 6.04)
             z = elevation(site, x)
             m = Model(site, "pole_xy", f"pole_xy.{int(vertical)}.{i}")
             top = z + p["height"]

@@ -70,7 +70,7 @@ def build(site):
                         continue
                     if side < 0 and pos > -33:
                         continue
-                    x, y = pos, side * 6.22
+                    x, y = pos, side * (6.42 if pos < -55 else 6.22)
                 plant("T_xy", x, y, idx, terminalia, idx % 5, rng.uniform(*p["height_range"]))
                 idx += 1
     plant("T_B01", *site.xy("T_B01"), 0, banyan, 0, site.params("T_B01")["height"])
