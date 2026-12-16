@@ -1,0 +1,1537 @@
+{
+  "review_commit": "05e6b6f83d9fec60ac06b22f661a3bff38336e2f",
+  "review_manifest": "58dc4db293cc0334dc382dfcd920107fa2cb2801ae4a18549abd46918ac51e2c",
+  "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+  "baseline": "744b3d99b16eec83dbf851d067bbdb0bd399a21b",
+  "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+  "before": "c86edcfd770645d5d4069400efe36164bb84539640c0998b9be5cae0af0ab837",
+  "objects": 546,
+  "triangles": 325142,
+  "frames": {
+    "S02_gray_preview_0575": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "S02",
+        "frame": 575,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          7.0,
+          -15.600000381469727,
+          5.849999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -5.253440856933594
+        ],
+        "lens_mm": 32.0,
+        "ortho_width_m": null,
+        "shift_y": 0.07999999821186066,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 17.759,
+      "sha256": "da6573d4c9d2981dbcc043485df716c320fbdf7aeb3635ff8fb425a2c773a6c3"
+    },
+    "S02_evidence_preview_0575": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "S02",
+        "frame": 575,
+        "mode": "evidence",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          7.0,
+          -15.600000381469727,
+          5.849999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -5.253440856933594
+        ],
+        "lens_mm": 32.0,
+        "ortho_width_m": null,
+        "shift_y": 0.07999999821186066,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 9.888,
+      "sha256": "ad5f73099329c4c9f065b315cfd6c91476943d7474f4167ae3571d78bc181701"
+    },
+    "S02_gray_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "S02",
+        "frame": 0,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          5.0,
+          -30.0,
+          4.599999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -0.0
+        ],
+        "lens_mm": 32.0,
+        "ortho_width_m": null,
+        "shift_y": 0.07999999821186066,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 10.492,
+      "sha256": "3aaf450288f22b61cb0136550aad247c1daaca6b04b5888efd55c655e55eb645"
+    },
+    "S02_gray_preview_0288": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "S02",
+        "frame": 288,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          6.714285850524902,
+          -17.657142639160156,
+          5.671428680419922
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -0.0
+        ],
+        "lens_mm": 32.0,
+        "ortho_width_m": null,
+        "shift_y": 0.07999999821186066,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 9.469,
+      "sha256": "459bd3890f1202f5b0daba98d2585591b5a2767881c0802d1cd4fd64244a5b1b"
+    },
+    "S03b_gray_preview_0287": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "S03b",
+        "frame": 287,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -241.95138549804688,
+          -1.0,
+          5.0032525062561035
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -5.230533599853516
+        ],
+        "lens_mm": 35.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 17.272,
+      "sha256": "924e5f3cbf9779dc47db071eeecefd3a795b4fcd552484c853b0fa5571946c10"
+    },
+    "S03b_evidence_preview_0287": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "S03b",
+        "frame": 287,
+        "mode": "evidence",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -241.95138549804688,
+          -1.0,
+          5.0032525062561035
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -5.230533599853516
+        ],
+        "lens_mm": 35.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 12.637,
+      "sha256": "1c2536c089f6aed615ed36726cf135094727de74d3d1118ba4774216af0170ac"
+    },
+    "S03b_gray_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "S03b",
+        "frame": 0,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -228.0,
+          -1.0,
+          4.980000019073486
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -4.71238899230957
+        ],
+        "lens_mm": 35.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 12.349,
+      "sha256": "d4bc3b60e111a57f1b3385df780891132ca6a1e03bb66f416ae08be03e2d9423"
+    },
+    "S03b_gray_preview_0144": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "S03b",
+        "frame": 144,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -234.99974060058594,
+          -1.0,
+          4.991666316986084
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -4.71238899230957
+        ],
+        "lens_mm": 35.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 12.328,
+      "sha256": "ee50e304c4578f0ceae2f722f01657a848dd6b4a59d6bc67d7564cd5a9f965ce"
+    },
+    "S03c_gray_preview_0287": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "S03c",
+        "frame": 287,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -499.9513854980469,
+          0.0,
+          5.433252334594727
+        ],
+        "rotation_xyz_rad": [
+          1.7092591524124146,
+          0.0,
+          -4.71238899230957
+        ],
+        "lens_mm": 35.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 5.262,
+      "sha256": "27a0297cccb127b9a9e29fcfb01cb96b402e64f10b1c6365658f362f518f9d12"
+    },
+    "S03c_evidence_preview_0287": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "S03c",
+        "frame": 287,
+        "mode": "evidence",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -499.9513854980469,
+          0.0,
+          5.433252334594727
+        ],
+        "rotation_xyz_rad": [
+          1.7092591524124146,
+          0.0,
+          -4.71238899230957
+        ],
+        "lens_mm": 35.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 4.57,
+      "sha256": "ab06c87955d27b3dbe5d5a8f97cd183a8e68bb20958a8f42bba94f2eeb6ead43"
+    },
+    "S03c_gray_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "S03c",
+        "frame": 0,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -486.0,
+          0.0,
+          5.409999847412109
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -4.71238899230957
+        ],
+        "lens_mm": 35.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 11.463,
+      "sha256": "78ed2d83e4a6e9f447e1bfc5062ab32abdc455ddf55e88e1da03ae68636fba23"
+    },
+    "S03c_gray_preview_0144": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "S03c",
+        "frame": 144,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -493.0002746582031,
+          0.0,
+          5.421667098999023
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -4.71238899230957
+        ],
+        "lens_mm": 35.0,
+        "ortho_width_m": null,
+        "shift_y": 0.20000000298023224,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 9.351,
+      "sha256": "956500c01bbdd3eb65186cd5604011cd49b8a14562773bd88aaaac5605e6cb42"
+    },
+    "B01_gray_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B01",
+        "frame": 0,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -5.0,
+          -16.0,
+          5.808333396911621
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -5.683135032653809
+        ],
+        "lens_mm": 36.0,
+        "ortho_width_m": null,
+        "shift_y": 0.10499999672174454,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 17.351,
+      "sha256": "75e2c8a864e8cf66dfc04b14f363b367a8709fa46aa620809da41146ec9cdff9"
+    },
+    "B01_evidence_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B01",
+        "frame": 0,
+        "mode": "evidence",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -5.0,
+          -16.0,
+          5.808333396911621
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -5.683135032653809
+        ],
+        "lens_mm": 36.0,
+        "ortho_width_m": null,
+        "shift_y": 0.10499999672174454,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 10.343,
+      "sha256": "65d8c79131254fb59c798cee95fac4c3f7f4bf259bfe82e3189554b748ab62ce"
+    },
+    "B01_white_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "c86edcfd770645d5d4069400efe36164bb84539640c0998b9be5cae0af0ab837",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B01",
+        "frame": 0,
+        "mode": "white",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -5.0,
+          -16.0,
+          5.808333396911621
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -5.683135032653809
+        ],
+        "lens_mm": 36.0,
+        "ortho_width_m": null,
+        "shift_y": 0.10499999672174454,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 9.958,
+      "sha256": "10181411a00e14f4b3bf5c8af7c9063beb269ccd60dfbd57ac6fae86980bf86a"
+    },
+    "B02_gray_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B02",
+        "frame": 0,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": 0.44999998807907104,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -8.0,
+          10.0,
+          4.863333225250244
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.660738706588745
+        ],
+        "lens_mm": 32.0,
+        "ortho_width_m": null,
+        "shift_y": 0.10499999672174454,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 15.678,
+      "sha256": "3bd8dbd8111289a7b09572cecef28c11e96241b625f8c12d49471b41cd653493"
+    },
+    "B02_evidence_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B02",
+        "frame": 0,
+        "mode": "evidence",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": 0.44999998807907104,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -8.0,
+          10.0,
+          4.863333225250244
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.660738706588745
+        ],
+        "lens_mm": 32.0,
+        "ortho_width_m": null,
+        "shift_y": 0.10499999672174454,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 9.626,
+      "sha256": "851386af3ffd8b233e2c516e38cb2148bbd229268b8b36bbcf54f19e557f0964"
+    },
+    "B02_white_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "c86edcfd770645d5d4069400efe36164bb84539640c0998b9be5cae0af0ab837",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B02",
+        "frame": 0,
+        "mode": "white",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": 0.44999998807907104,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -8.0,
+          10.0,
+          4.863333225250244
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -3.660738706588745
+        ],
+        "lens_mm": 32.0,
+        "ortho_width_m": null,
+        "shift_y": 0.10499999672174454,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 7.886,
+      "sha256": "2d4b12ca35d32f3bb663c3ee1f46ced23cfcfc4149caf2ee4095b4ab92b8227b"
+    },
+    "B03_gray_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B03",
+        "frame": 0,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          15.0,
+          60.0,
+          4.849999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -4.71238899230957
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.04800000041723251,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 12.759,
+      "sha256": "90fa8ee6044556c9c11cb75e70e325117c437fef3cb0817a87360b401d901a67"
+    },
+    "B03_evidence_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B03",
+        "frame": 0,
+        "mode": "evidence",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          15.0,
+          60.0,
+          4.849999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -4.71238899230957
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.04800000041723251,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 9.288,
+      "sha256": "4923fb818b7dc1cecb8d92cc56b38583c30107009eb0bce92cff3045037044a0"
+    },
+    "B03_white_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "c86edcfd770645d5d4069400efe36164bb84539640c0998b9be5cae0af0ab837",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B03",
+        "frame": 0,
+        "mode": "white",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          15.0,
+          60.0,
+          4.849999904632568
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -4.71238899230957
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.04800000041723251,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 6.167,
+      "sha256": "7d8bdad11f8efe019572e37d64fc57b5b4b2330b984e27c065d44fc78016735d"
+    },
+    "B06_gray_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B06",
+        "frame": 0,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -254.0,
+          -15.0,
+          5.273333549499512
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -5.9951300621032715
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.17599999904632568,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 16.582,
+      "sha256": "3b7e3fb7a35a3f501a28db6490ae8495853c6e0163682c97f172fa4f67f049ab"
+    },
+    "B06_evidence_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B06",
+        "frame": 0,
+        "mode": "evidence",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -254.0,
+          -15.0,
+          5.273333549499512
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -5.9951300621032715
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.17599999904632568,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 9.636,
+      "sha256": "2a9f35df7e789abb8c299ac6cc8e1812033c5ede26e15a852356dfbaf4919793"
+    },
+    "B06_white_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "c86edcfd770645d5d4069400efe36164bb84539640c0998b9be5cae0af0ab837",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B06",
+        "frame": 0,
+        "mode": "white",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -254.0,
+          -15.0,
+          5.273333549499512
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -5.9951300621032715
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.17599999904632568,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 6.438,
+      "sha256": "f90cd92565644520c64463507095b3f191a6f78db9b865ae700f44bfc0cc0291"
+    },
+    "B05_gray_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B05",
+        "frame": 0,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -518.0,
+          6.0,
+          5.7133331298828125
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -4.590546607971191
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.21299999952316284,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 8.755,
+      "sha256": "8687636f40bc253c56b2f529df9cdffff61f18365233844bd09f8ed27dcafdf5"
+    },
+    "B05_evidence_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B05",
+        "frame": 0,
+        "mode": "evidence",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -518.0,
+          6.0,
+          5.7133331298828125
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -4.590546607971191
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.21299999952316284,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 4.924,
+      "sha256": "b9933a09c65b1c583cff60ee96c11fcceb9778ef08aa9a8fd43d2eca6acec2f3"
+    },
+    "B05_white_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "c86edcfd770645d5d4069400efe36164bb84539640c0998b9be5cae0af0ab837",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B05",
+        "frame": 0,
+        "mode": "white",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -518.0,
+          6.0,
+          5.7133331298828125
+        ],
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.0,
+          -4.590546607971191
+        ],
+        "lens_mm": 28.0,
+        "ortho_width_m": null,
+        "shift_y": 0.21299999952316284,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 5.081,
+      "sha256": "6f2a113b25944a13b0e76caeeab8b089d92d15e9060b7da13c853feba0703850"
+    },
+    "B01_before_gray_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "58dc4db293cc0334dc382dfcd920107fa2cb2801ae4a18549abd46918ac51e2c",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B01_before",
+        "frame": 0,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -9.0,
+          9.0,
+          5.014999866485596
+        ],
+        "rotation_xyz_rad": [
+          1.6929693222045898,
+          0.0,
+          -5.42101526260376
+        ],
+        "lens_mm": 50.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 26.895,
+      "sha256": "ce8c1d548207c9eba8d1119a43b4f73ca8d49261b23a4eabcc46c3db62eae698"
+    },
+    "B01_after_gray_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B01_after",
+        "frame": 0,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -9.0,
+          9.0,
+          5.014999866485596
+        ],
+        "rotation_xyz_rad": [
+          1.6929693222045898,
+          0.0,
+          -5.42101526260376
+        ],
+        "lens_mm": 50.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 25.339,
+      "sha256": "ebba361ee00c04da909fce417d4352138c4e86ef9d8737da90932ddacbfd89ac"
+    },
+    "B02_before_gray_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "58dc4db293cc0334dc382dfcd920107fa2cb2801ae4a18549abd46918ac51e2c",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B02_before",
+        "frame": 0,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -14.0,
+          -11.0,
+          5.023333549499512
+        ],
+        "rotation_xyz_rad": [
+          1.7976890802383423,
+          0.0,
+          -3.624105930328369
+        ],
+        "lens_mm": 42.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 28.824,
+      "sha256": "e213a59f809ba56eccaf04f2072e85d76bd1288bc5ad73b5602a5a89a41d597f"
+    },
+    "B02_after_gray_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B02_after",
+        "frame": 0,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -14.0,
+          -11.0,
+          5.023333549499512
+        ],
+        "rotation_xyz_rad": [
+          1.7976890802383423,
+          0.0,
+          -3.624105930328369
+        ],
+        "lens_mm": 42.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 28.364,
+      "sha256": "1cc61f6927350c8653f5b487a088c9883e6be3e80c7fb4bddb2141d64d2df94a"
+    },
+    "B06_before_gray_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "58dc4db293cc0334dc382dfcd920107fa2cb2801ae4a18549abd46918ac51e2c",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B06_before",
+        "frame": 0,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -248.0,
+          1.0,
+          6.013333320617676
+        ],
+        "rotation_xyz_rad": [
+          1.972222089767456,
+          0.0,
+          -5.662935733795166
+        ],
+        "lens_mm": 53.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 20.584,
+      "sha256": "861c0cc5199c77718dd96f31715faa85fb4b4577f71b8df65e74bf73334d033d"
+    },
+    "B06_after_gray_preview_0000": {
+      "params": {
+        "commit": "1c85a6796b007151aca4a7910363be4641b1ffde",
+        "manifest": "31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e",
+        "region": "xiying",
+        "blender": "4.3.2",
+        "shot": "B06_after",
+        "frame": 0,
+        "mode": "gray",
+        "preset": "preview",
+        "spp": 16,
+        "engine": "Cycles CPU",
+        "display": "AgX/sRGB",
+        "size": [
+          960,
+          540
+        ],
+        "exposure": -0.4000000059604645,
+        "mist": 0.22,
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "camera": [
+          -248.0,
+          1.0,
+          6.013333320617676
+        ],
+        "rotation_xyz_rad": [
+          1.972222089767456,
+          0.0,
+          -5.662935733795166
+        ],
+        "lens_mm": 53.0,
+        "ortho_width_m": null,
+        "shift_y": 0.0,
+        "look": "AgX - Medium High Contrast",
+        "seed": 1932,
+        "projection": "PERSP"
+      },
+      "seconds": 23.732,
+      "sha256": "e415db9ee6e1ebd9b80e606552fce2dd4ca17bffca81ac99ea52b113791f2b3b"
+    }
+  },
+  "gallery": {
+    "S02.jpg": {
+      "frames": [
+        "S02_gray_preview_0575"
+      ],
+      "bytes": 79568,
+      "sha256": "bb366a1c60b0e941d504b429e0eb12dff6c1477f8c8cd2934b06e0a1ca0fab0d"
+    },
+    "S02_evidence.jpg": {
+      "frames": [
+        "S02_evidence_preview_0575"
+      ],
+      "bytes": 132654,
+      "sha256": "24f05360f8c324d793a23c44cfbc4d1c0c5b49f71c2a71319edf95681633eb23"
+    },
+    "S02_sheet.jpg": {
+      "frames": [
+        "S02_gray_preview_0000",
+        "S02_gray_preview_0288",
+        "S02_gray_preview_0575"
+      ],
+      "bytes": 83286,
+      "sha256": "ce8506d3afd765a4effa09d86362eac75d4f39e92e332b7b9de71a786874700e"
+    },
+    "S03b.jpg": {
+      "frames": [
+        "S03b_gray_preview_0287"
+      ],
+      "bytes": 76594,
+      "sha256": "180e3ff25b454fb687fd0f478d72b617f819799cdf048b570e12ec5935892713"
+    },
+    "S03b_evidence.jpg": {
+      "frames": [
+        "S03b_evidence_preview_0287"
+      ],
+      "bytes": 113347,
+      "sha256": "b80c667dbd273ae0afbb5db055622feff22df11f19bc9f9b30dd5c94fda747e3"
+    },
+    "S03b_sheet.jpg": {
+      "frames": [
+        "S03b_gray_preview_0000",
+        "S03b_gray_preview_0144",
+        "S03b_gray_preview_0287"
+      ],
+      "bytes": 92397,
+      "sha256": "7bf9642edad69511c6f26b1f66f3bdf149819106971b1877ea62a57522d7c057"
+    },
+    "S03c.jpg": {
+      "frames": [
+        "S03c_gray_preview_0287"
+      ],
+      "bytes": 42495,
+      "sha256": "40a141a3ef11f1b7f35ea9e75398a036669a9692dc68aa8ca2e0175d6a33e31c"
+    },
+    "S03c_evidence.jpg": {
+      "frames": [
+        "S03c_evidence_preview_0287"
+      ],
+      "bytes": 64172,
+      "sha256": "0bf3c45670a92f20ce32ec59e49d863a07990248dec5121276205d9de8d9bf68"
+    },
+    "S03c_sheet.jpg": {
+      "frames": [
+        "S03c_gray_preview_0000",
+        "S03c_gray_preview_0144",
+        "S03c_gray_preview_0287"
+      ],
+      "bytes": 70837,
+      "sha256": "2c3273bb8a07321d29406aefb23147444b452d56066eed28efc7316f2f08114d"
+    },
+    "B01.jpg": {
+      "frames": [
+        "B01_gray_preview_0000"
+      ],
+      "bytes": 93926,
+      "sha256": "680af89aa4f5a88d6913bdcdeedd13099b477261f9b05effb578d5489f15e1d2"
+    },
+    "B01_evidence.jpg": {
+      "frames": [
+        "B01_evidence_preview_0000"
+      ],
+      "bytes": 155015,
+      "sha256": "1471483773cd8b0fdc1d9dea7c09017eb9980be8b0ec84c8ddbf26c98ac102a9"
+    },
+    "B01_compare.jpg": {
+      "frames": [
+        "B01_white_preview_0000",
+        "B01_gray_preview_0000"
+      ],
+      "bytes": 128694,
+      "sha256": "ce9e3aaac82902d3296c662e30405d3ca1a36b96394347ad08d2998d2fd507ca"
+    },
+    "B02.jpg": {
+      "frames": [
+        "B02_gray_preview_0000"
+      ],
+      "bytes": 68623,
+      "sha256": "8ee2dea3e57671b4f452087891d3373a02d4c17afbd3e686ca96c1dc06fdf2bc"
+    },
+    "B02_evidence.jpg": {
+      "frames": [
+        "B02_evidence_preview_0000"
+      ],
+      "bytes": 117279,
+      "sha256": "8c2fbc3b6dcb6b933a29eb44839bdfde00497d3b7517d3a9a4639f69604d33f0"
+    },
+    "B02_compare.jpg": {
+      "frames": [
+        "B02_white_preview_0000",
+        "B02_gray_preview_0000"
+      ],
+      "bytes": 104898,
+      "sha256": "2b8a4a8e02699407ed18b94f86622922b563031d02500d8b1ad2683f951c4c9c"
+    },
+    "B03.jpg": {
+      "frames": [
+        "B03_gray_preview_0000"
+      ],
+      "bytes": 68175,
+      "sha256": "18156021d406b094792d134673321c0d790e423d302e5b8e3e04c256a299a921"
+    },
+    "B03_evidence.jpg": {
+      "frames": [
+        "B03_evidence_preview_0000"
+      ],
+      "bytes": 99682,
+      "sha256": "a7af1497e61682a107f183f6a56f09b6638b48f742589c6f5f5bde509d44635f"
+    },
+    "B03_compare.jpg": {
+      "frames": [
+        "B03_white_preview_0000",
+        "B03_gray_preview_0000"
+      ],
+      "bytes": 98694,
+      "sha256": "3ddf80f3a31342d5bc74289efcdbe73498dbb9343e480582bf999191e01ed1c7"
+    },
+    "B06.jpg": {
+      "frames": [
+        "B06_gray_preview_0000"
+      ],
+      "bytes": 81978,
+      "sha256": "b98306b56ed399fd6dd9ca849be1ec04e547771668c822b8acc37facf9dfef65"
+    },
+    "B06_evidence.jpg": {
+      "frames": [
+        "B06_evidence_preview_0000"
+      ],
+      "bytes": 130177,
+      "sha256": "bb7134b52979e0afe853f85874246f3ba554fafc9f74726d728c414c348bc9ed"
+    },
+    "B06_compare.jpg": {
+      "frames": [
+        "B06_white_preview_0000",
+        "B06_gray_preview_0000"
+      ],
+      "bytes": 111354,
+      "sha256": "9de5d80b38e7f44d45f9f9c9ea834d04c9d9f2f1fa3d1b2b6b081310cf4f7564"
+    },
+    "B05.jpg": {
+      "frames": [
+        "B05_gray_preview_0000"
+      ],
+      "bytes": 57748,
+      "sha256": "b47735df897235c25c2338f20a4112185b288a2d0fe4296f4b440755629a8817"
+    },
+    "B05_evidence.jpg": {
+      "frames": [
+        "B05_evidence_preview_0000"
+      ],
+      "bytes": 89553,
+      "sha256": "eb5327c24b2f57616889408d8fbccc28c1367a6217b0bc1840a006fd390adf09"
+    },
+    "B05_compare.jpg": {
+      "frames": [
+        "B05_white_preview_0000",
+        "B05_gray_preview_0000"
+      ],
+      "bytes": 91768,
+      "sha256": "a5e56e91aa82fbb3e267b415a8c3a839f3ee1fe59949f4ae59cee6296119655c"
+    },
+    "B01_joints.jpg": {
+      "frames": [
+        "B01_before_gray_preview_0000",
+        "B01_after_gray_preview_0000"
+      ],
+      "bytes": 218950,
+      "sha256": "d308675da3620e77a0c86291974d8ef60bbca2301a1218ad5a96e8ea83018134"
+    },
+    "B02_joints.jpg": {
+      "frames": [
+        "B02_before_gray_preview_0000",
+        "B02_after_gray_preview_0000"
+      ],
+      "bytes": 122513,
+      "sha256": "e9ad11456db9ff12ec24c5c5a443992e2a4ed9ea45049158ede93ab7a086bcd0"
+    },
+    "B06_joints.jpg": {
+      "frames": [
+        "B06_before_gray_preview_0000",
+        "B06_after_gray_preview_0000"
+      ],
+      "bytes": 219605,
+      "sha256": "35faebf782696f52c2996963c333524275bcedc2260a38b1e3e1bb818bebf137"
+    }
+  }
+}

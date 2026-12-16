@@ -1,0 +1,168 @@
+"""§11.0 in Blender NDC. Intersect the evaluated render geometry, not hidden LODs."""
+
+from math import dist
+
+import bpy
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Vector
+
+from gzw.visibility import RAIL, RISER, TREAD, check_visibility, summarize
+from gzw_bl.scene import pose
+
+
+def sample(scene, shot):
+    pose(scene, shot, shot["duration_s"] * scene.render.fps - 1)
+    cam = scene.camera
+
+    def ndc(target):
+        x, y, z = world_to_camera_view(scene, cam, Vector(target))
+        assert z > 0
+        return round(x, 7), round(y, 7)
+
+    def tip(name):
+        mesh = scene.objects[name]
+        assert not mesh.hide_render
+        verts = [mesh.matrix_world @ v.co for v in mesh.data.vertices]
+        z = max(v.z for v in verts)
+        top = [v for v in verts if abs(v.z - z) < 0.0001]
+        return sum(top, Vector()) / len(top)
+
+    hidden = [obj for obj in scene.objects if obj.hide_render and not obj.hide_get()]
+    for obj in hidden:
+        obj.hide_set(True)
+    try:
+        bpy.context.view_layer.update()
+        graph = bpy.context.evaluated_depsgraph_get()
+
+        def first(target):
+            d = Vector(target) - cam.location
+            hit = scene.ray_cast(graph, cam.location, d.normalized(), distance=d.length + 0.015)
+            if not hit[0]:
+                return "MISS"
+            if hit[4].name == "B01.stairs":
+                # Face normal of the first intersection in world coordinates.
+                if hit[2].z > 0.99:
+                    return TREAD
+                assert abs(hit[2].z) < 0.001, "Unexpected stair surface"
+                return RISER
+            return hit[4].name
+
+        if shot["id"] == "S03c":
+            pts = [tip(f"B05.spire{i}.E") for i in (-1, 1)]
+            return {"spires": [ndc(v) for v in pts], "hits": [first(v) for v in pts]}
+        tower = tip("B01.tower")
+        # Use actual tread top polygons. Sample alternating columns across every riser.
+        stair = scene.objects["B01.stairs"]
+        treads = [p for p in stair.data.polygons if p.normal.z > 0.99]
+        assert len(treads) == 401
+        targets = [stair.matrix_world @ p.center for p in treads[:-1:2]]
+        assert len(targets) == 200
+        hits = [first(pt) for pt in targets]
+        dial = scene.objects["B01.dial"]
+        center = Vector([(min(a) + max(a)) / 2 for a in zip(*dial.bound_box)])
+        center.y = min(v[1] for v in dial.bound_box)
+        return {
+            "front": ndc((-31, 15, 8.75)),
+            "corner": ndc((-13, -12, 7.64)),
+            "tip": ndc(tower),
+            "tip_hit": first(tower),
+            "clock_hits": [
+                first(center + Vector((x, 0, z)))
+                for x, z in [(0, 0), (-0.43, 0), (0.43, 0), (0, 0.43), (0, -0.43)]
+            ],
+            **summarize(hits),
+        }
+    finally:
+        for obj in hidden:
+            obj.hide_set(False)
+
+
+def verify(result):
+    def inside(pt):
+        return all(0.03 <= v <= 0.97 for v in pt)
+
+    if "spires" in result:
+        assert all(inside(t) for t in result["spires"])
+        assert result["hits"] == ["B05.spire-1.E", "B05.spire1.E"]
+    else:
+        assert 0.55 <= result["front"][0] <= 0.80
+        assert 0.03 <= result["corner"][0] <= 0.30
+        assert inside(result["tip"]) and result["tip_hit"] == "B01.tower"
+        check_visibility(result)
+
+
+def check(scene, project):
+    for shot in project.film["shots"]:
+        key = shot["id"]
+        if key not in ("S02", "S03c"):
+            continue
+        cam = shot["camera"]
+        assert 28 <= cam["lens_mm"] <= 40
+        original = ([7, -13, 1.6], 295) if key == "S02" else ([-500, 0, 1.6], 270)
+        for k in cam["keys"][-(2 if key == "S02" else 1) :]:
+            assert dist(k["loc"], original[0]) <= 3 and abs(k["heading_deg"] - original[1]) <= 8
+        result = sample(scene, shot)
+        print("NDC", key, result, flush=True)
+        verify(result)
+
+
+def check_limits(scene, project):
+    """Prove that the acceptance predicates actually reject misses and obstructions."""
+    from copy import deepcopy
+
+    def rejected(result):
+        try:
+            verify(result)
+        except AssertionError:
+            return
+        raise AssertionError("Composition false positive: " + repr(result))
+
+    shots = {s["id"]: s for s in project.film["shots"]}
+    shot = deepcopy(shots["S02"])
+    result = sample(scene, shot)
+    verify(
+        {
+            **result,
+            **summarize([TREAD] * 110 + [RISER] * 10 + [RAIL] * 20 + ["wall"] * 60),
+            "front": (0.55, 0.5),
+            "corner": (0.30, 0.5),
+            "tip": (0.97, 0.03),
+        }
+    )
+    for bad in [
+        summarize([TREAD] * 139 + ["wall"] * 61),
+        {"blocked": 61},
+        summarize([TREAD] * 199),
+        summarize([TREAD] * 201),
+        summarize([TREAD] * 199 + ["MISS"]),
+        {"rays": 199},
+        {"front": (0.5499, 0.5)},
+        {"front": (0.8001, 0.5)},
+        {"corner": (0.0299, 0.5)},
+        {"corner": (0.3001, 0.5)},
+        {"tip": (0.5, 0.9701)},
+        {"tip_hit": "B01.roof"},
+        {"clock_hits": ["B01.cornice"]},
+        {"clock_hits": []},
+        {"clock_hits": ["B01.dial"] * 4},
+        {"clock_hits": ["B01.dial"] * 6},
+        {"clock_hits": ["B01.ticks"] * 4 + ["B01.cornice"]},
+        {"clock_hits": ["B01.ticks"] * 4 + ["MISS"]},
+    ]:
+        rejected({**result, **bad})
+    # Historical test fixture: the uncorrected pose clips the lower part of the clock.
+    shot["camera"]["lens_mm"] = 35
+    for k in shot["camera"]["keys"][-2:]:
+        k.update(loc=[7, -13, 1.6], heading_deg=295)
+    original = sample(scene, shot)
+    assert "B01.cornice" in original["clock_hits"]
+    rejected(original)
+    spires = sample(scene, shots["S03c"])
+    for side in (0, 1):
+        clipped = deepcopy(spires)
+        clipped["spires"][side] = (0.5, 0.97001)
+        rejected(clipped)
+        blocked = deepcopy(spires)
+        blocked["hits"][side] = "MISS"
+        rejected(blocked)
+    print("PASS composition limits, 23 rejection cases including original S02 clock occlusion")

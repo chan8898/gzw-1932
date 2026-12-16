@@ -88,8 +88,9 @@ shots:
     NOTES）
   sources: [V04, E08, E09, E10]
   daylight: true
+  # action 和 optics 逐字保留规格原文。实际机位按 §11.0 搜索，下方 camera 与 NOTES 为准。
   camera:
-    lens_mm: 35
+    lens_mm: 32
     f_stop: 5.6
     shift_y: 0.08
     keys:
@@ -98,16 +99,16 @@ shots:
       heading_deg: 0
       pitch_deg: 0
     - t: 14
-      loc: [7, -13, 1.6]
+      loc: [7, -15.6, 2.85]
       heading_deg: 0
       pitch_deg: 0
     - t: 17
-      loc: [7, -13, 1.6]
-      heading_deg: 295
+      loc: [7, -15.6, 2.85]
+      heading_deg: 301
       pitch_deg: 0
     - t: 24
-      loc: [7, -13, 1.6]
-      heading_deg: 295
+      loc: [7, -15.6, 2.85]
+      heading_deg: 301
       pitch_deg: 0
     focus_m: 45
 - id: S03a

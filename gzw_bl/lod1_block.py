@@ -1,11 +1,23 @@
-"""T1 envelopes only. No facade, openings, architectural detail or later-stage generators."""
+"""District massing and distant proxies for the detailed Xiying collections."""
 
 from .roads import old_street
 from .terrain import elevation
 from .units import Parts
 
 
-def block(site, key, name, rect, top, eaves=None, *, hip=0, across=False, approx=False, split=None):
+def block(
+    site,
+    key,
+    name,
+    rect,
+    top,
+    eaves=None,
+    *,
+    hip=0,
+    across=False,
+    approx=False,
+    split=None,
+):
     x0, x1, y0, y1 = rect
     ground = elevation(site, (x0 + x1) / 2)
     body = Parts()
@@ -31,7 +43,13 @@ def block(site, key, name, rect, top, eaves=None, *, hip=0, across=False, approx
         roof = Parts()
         roof.box(x0 - 0.14, x1 + 0.14, y0 - 0.1, y1 + 0.1, z - 0.14, z)
         roof.roof(x0 - 0.14, x1 + 0.14, y0 - 0.1, y1 + 0.1, z, ground + top, hip, across)
-        site.put(key, name + ".roof", roof, "tile", approx=approx or key in ("B01", "B02", "B08"))
+        site.put(
+            key,
+            name + ".roof",
+            roof,
+            "tile",
+            approx=approx or key in ("B01", "B02", "B08"),
+        )
     return obj
 
 
@@ -66,7 +84,14 @@ def landmarks(site, keys):
             w, d = p["tower"]
             z = elevation(site, x)
             tower = Parts()
-            tower.box(x - w / 2, x + w / 2, y - d / 2, y + d / 2, z + eaves, z + p["height"] - 0.8)
+            tower.box(
+                x - w / 2,
+                x + w / 2,
+                y - d / 2,
+                y + d / 2,
+                z + eaves,
+                z + p["height"] - 0.8,
+            )
             tower.roof(
                 x - w / 2,
                 x + w / 2,
@@ -89,33 +114,89 @@ def landmarks(site, keys):
 
 
 def xiying(site):
-    landmarks(site, ["B01", "B02", "B03", "B05", "B06", "B06n"])
-    for key, spans in [
-        ("B01w", [(-48, -35, 7, 7.28), (-27, -12, 7, 7.28), (-12.28, -12, 7.28, 37)]),
-        ("B02w", [(-37, -27, -7.28, -7), (-21, -11, -7.28, -7), (-11.28, -11, -30, -7.28)]),
-    ]:
-        walls = Parts()
-        for a, b, c, d in spans:
-            z = elevation(site, (a + b) / 2)
-            walls.box(a, b, c, d, z - 0.05, z + site.params(key)["height"])
-        site.put(key, key, walls, "lime")
+    from .buildings import (
+        arcade_barrack,
+        bank,
+        church_gothic,
+        courtyard_wall,
+        gov_house,
+        residence_veranda,
+    )
+
+    detail = {
+        "B01": gov_house,
+        "B02": residence_veranda,
+        "B03": arcade_barrack,
+        "B05": church_gothic,
+        "B06": bank,
+    }
+    landmarks(site, [*detail, "B06n"])
+    for obj in list(site.scene.objects):
+        key = obj.get("source_id")
+        if key in detail:
+            obj.name = "far." + obj.name
+            obj["detail"] = 1
+            obj["lod_center"] = site.xy(key)
+            obj["form"] = "U"
+    for key, module in detail.items():
+        collection = module.build({"site": site, "key": key}, site.rng(key))
+        for obj in collection.objects:
+            obj["lod_center"] = site.xy(key)
+    for key in ["B01w", "B02w", "B05f"]:
+        courtyard_wall.build({"site": site, "key": key}, site.rng(key))
     yard = Parts()
-    yard.box(-46, -16, 7.3, 15, 2.95, 3.09)
+    yard.box(-46, -16, 7.3, 15, 2.95, 3.08)
     site.put("B01c", "B01c", yard, "stone")
-    # Simple envelope of the entrance volume, no individual stair geometry.
-    reserve = Parts()
-    reserve.box(-34, -28, 9, 15, 3.08, 3.05 + site.params("B01")["floors"][0])
-    site.put("B01c", "B01c.reserve", reserve, "stone", approx=True)
-    # Coarse blocks only; keep road crossings, bank and chapel plots free.
-    for side in [-1, 1]:
-        for i in range(20):
-            x = -71 - i * 23
-            if -315 < x < -231:
-                continue
-            name = f"L_xy.{side}.{i}"
-            rng = site.rng(name)
-            a, b = sorted((side * rng.uniform(8, 13), side * 26))
-            block(site, "L_xy", name, (x - 9, x + 9, a, b), rng.uniform(6, 10), 4.8)
+    lots = [
+        (side, i, -71 - i * 23)
+        for side in (-1, 1)
+        for i in range(20)
+        if not -315 < -71 - i * 23 < -231
+    ]
+    porches = set(
+        site.rng("L_xy").sample(lots, round(len(lots) * site.params("L_xy")["veranda_fraction"]))
+    )
+    for side, i, x in lots:
+        name = f"L_xy.{side}.{i}"
+        rng = site.rng(name)
+        setback = rng.uniform(8, 13)
+        a, b = sorted((side * setback, side * 26))
+        z = elevation(site, x)
+        height = rng.choice([4.25, 7.65])
+        veranda = (side, i, x) in porches
+        block(
+            site,
+            "L_xy",
+            name,
+            (
+                x - 9,
+                x + 9,
+                a + (2 if veranda and side > 0 else 0),
+                b - (2 if veranda and side < 0 else 0),
+            ),
+            height + 1.65,
+            height,
+            hip=0.24,
+        )
+        wall = Parts()
+        wall.box(
+            x - 10,
+            x + 10,
+            side * 6 - 0.11,
+            side * 6 + 0.11,
+            z - 0.05,
+            z + site.params("L_xy")["wall_height"],
+        )
+        site.put("L_xy", name + ".wall", wall, "lime")
+        if veranda:
+            veranda_mesh = Parts()
+            y = side * setback
+            lo, hi = sorted([y, y + side * 2.1])
+            veranda_mesh.box(x - 9, x + 9, lo, hi, z + height - 0.24, z + height)
+            for n in range(6):
+                u = x - 8.8 + 3.52 * n
+                veranda_mesh.box(u - 0.17, u + 0.17, y - 0.17, y + 0.17, z, z + height)
+            site.put("L_xy", name + ".veranda", veranda_mesh, "lime")
 
 
 def stairs(site, key):

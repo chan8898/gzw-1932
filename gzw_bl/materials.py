@@ -108,7 +108,12 @@ def procedural(name, key, rgb, damp):
         math("ABSOLUTE", z(geo.outputs["Normal"], "Normal Z"), 0, "Slope"),
         "Vertical",
     )
-    rain = math("MULTIPLY", noise(stretch.outputs[0], 1.3, "Rain streaks"), vertical, "Streak mask")
+    rain = math(
+        "MULTIPLY",
+        noise(stretch.outputs[0], 1.3, "Rain streaks"),
+        vertical,
+        "Streak mask",
+    )
     origin = node("Attribute", "Local datum")
     origin.attribute_type = "OBJECT"
     origin.attribute_name = "ground_z"
@@ -153,7 +158,11 @@ def procedural(name, key, rgb, damp):
         brick.inputs["Scale"].default_value = 1.3 if key in ("stone", "transition") else 2.5
         brick.inputs["Mortar Size"].default_value = 0.006
         strength = math(
-            "ADD", strength, math("MULTIPLY", brick.outputs["Fac"], 0.20, "Mortar"), "Joints", True
+            "ADD",
+            strength,
+            math("MULTIPLY", brick.outputs["Fac"], 0.20, "Mortar"),
+            "Joints",
+            True,
         )
     tone = mix(base, (*(c * 0.48 for c in rgb), 1), strength, "Patina")
     plug(bsdf.inputs["Base Color"], tone)
@@ -178,3 +187,11 @@ def library(common):
         for mode, color in [("gray", (gray,) * 3), ("trial", rgb)]:
             procedural(mode + "." + key, key, color, common["aging"]["damp_m"])
         plain("white." + key, (WHITE.get(key, 0.65),) * 3)
+    for key, trial, gray in [
+        ("shadow", (0.045, 0.033, 0.025), 0.042),
+        ("glassBlue", (0.04, 0.17, 0.29), 0.145),
+        ("glassAmber", (0.41, 0.18, 0.04), 0.145),
+    ]:
+        plain("gray." + key, (gray,) * 3)
+        plain("trial." + key, trial)
+        plain("white." + key, (0.36,) * 3)

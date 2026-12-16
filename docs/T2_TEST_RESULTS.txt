@@ -1,0 +1,185 @@
+审核基线 05e6b6f83d9fec60ac06b22f661a3bff38336e2f
+复验代码 49154819caa89993afceca142aee468eb6acc21b
+环境自检
+开发和 CPU 预览基线 Blender 4.3.2 已获批准，正式生产基线未获批准
+Blender 4.3.2
+blender 4.3.2+dfsg-2
+blender-data 4.3.2+dfsg-2
+/usr/bin/blender: OK
+/workspace/gzw-1932/cache/oidn-2.5.1.x86_64.linux/bin/oidnDenoise: OK
+No broken requirements found.
+bpy 4.3.2
+Cycles CPU /usr/bin/blender 4.3.2 3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+Blender 4.3.2
+
+Blender quit
+External OIDN 2.5.1
+  Type: CPU
+ ... ass               V->V       Render ASS subtitles onto input video using the libass library.
+ ... subtitles         V->V       Render text subtitles onto input video using the libass library.
+ V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)
+ V....D libx264rgb           libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB (codec h264)
+Noto Sans CJK SC
+Noto Serif CJK SC
+可选对照图缺失 S-P01_wharf.jpg
+可选对照图缺失 S-P02_government_house.jpg
+可选对照图缺失 S-P03_chinese_area.jpg
+可选对照图缺失 S-P04_chamber.jpg
+可选对照图缺失 S-M05_map_1931.png
+数据层
+1932 数据校验通过 · H01–H20 · 110 条来源 · 61 条对象/组 · 13 镜头 · 17 字幕 · 4524 帧 / 188.5 s
+几何、构图与渲染未执行。
+独立 Python 测试与静态检查
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 64%]
+........................................................................ [ 86%]
+.............................................                            [100%]
+333 passed in 9.83s
+{'tests': '333', 'failures': '0', 'errors': '0', 'skipped': '0'}
+PASS pytest test_stair_assembly_and_direct_tread_are_distinct
+PASS pytest test_external_boundary[0]
+PASS pytest test_external_boundary[59]
+PASS pytest test_external_boundary[60]
+PASS pytest test_external_boundary[61]
+PASS pytest test_external_boundary[200]
+PASS pytest test_clock_requires_five_valid_samples[None]
+PASS pytest test_clock_requires_five_valid_samples[hits1]
+PASS pytest test_clock_requires_five_valid_samples[hits2]
+PASS pytest test_clock_requires_five_valid_samples[hits3]
+PASS pytest test_clock_requires_five_valid_samples[hits4]
+PASS pytest test_clock_requires_five_valid_samples[hits5]
+PASS pytest test_missing_or_surplus_stair_rays[hits0]
+PASS pytest test_missing_or_surplus_stair_rays[hits1]
+PASS pytest test_missing_or_surplus_stair_rays[hits2]
+PASS pytest test_missing_or_surplus_stair_rays[hits3]
+PASS pytest test_inconsistent_summary[treads]
+PASS pytest test_inconsistent_summary[risers]
+PASS pytest test_inconsistent_summary[rail]
+PASS pytest test_inconsistent_summary[blocked]
+PASS pytest test_inconsistent_summary[rays]
+PASS pytest test_inconsistent_summary[external_fraction]
+All checks passed!
+T1 西营、本轮三区、西营审核基线
+BUILT xiying 112 1934 c86edcfd770645d5d4069400efe36164bb84539640c0998b9be5cae0af0ab837 0.661
+BUILT xiying 546 325142 31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e 1.641
+BUILT xichi_road 20 7646 40cb0e10712419e10a14d2f1c7d2bd513724fd88af56a606b0c4aea1386a7cbb 0.779
+BUILT chikan 385 31978 e1e6f3fb8480811ea0418013b1191a134d3abcbd189274c860904fbfb624ef2e 0.771
+BUILT xiying 546 326974 58dc4db293cc0334dc382dfcd920107fa2cb2801ae4a18549abd46918ac51e2c 1.185
+三区独立进程重建，manifest 文件 cmp 相同
+BUILT xiying 546 325142 31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e 1.613
+BUILT xichi_road 20 7646 40cb0e10712419e10a14d2f1c7d2bd513724fd88af56a606b0c4aea1386a7cbb 1.014
+BUILT chikan 385 31978 e1e6f3fb8480811ea0418013b1191a134d3abcbd189274c860904fbfb624ef2e 1.04
+ddc9f99e2f45a37a365dd9ca47b14938af1f8f1d2a57026ca368aca800195e17  build/chikan_manifest.json
+9ced716beca44fd90fe189beabdc4c6806c4cbdaa05845c8f3f76374d8c792c2  build/xichi_road_manifest.json
+3e4ef94ed6402071b79f857b196d1661e2537ba1c901116a5eec236cf6e9f1c8  build/xiying_manifest.json
+ddc9f99e2f45a37a365dd9ca47b14938af1f8f1d2a57026ca368aca800195e17  build/repeat/chikan_manifest.json
+9ced716beca44fd90fe189beabdc4c6806c4cbdaa05845c8f3f76374d8c792c2  build/repeat/xichi_road_manifest.json
+3e4ef94ed6402071b79f857b196d1661e2537ba1c901116a5eec236cf6e9f1c8  build/repeat/xiying_manifest.json
+Blender 4.3.2 全量回归含保存重载、反例、首命中、几何指纹
+PASS widths xiying {'R01': 12, 'R02': 9, 'R02x': 8, 'R02y': 8}
+PASS elevations 3/3.5/4 m, shore 3, mud 0.5..0, sea 0, open drains and landmark envelopes
+PASS B01 E08 footprint 30 21 eave 11.4 tower/roof 15.75
+PASS B02 E09 footprint 22 16 eave 9.2 tower/roof 11
+PASS B03 E10 footprint 12 42 eave 5.5 tower/roof 7
+PASS B05 E12 footprint 38 16 eave 10 tower/roof 16
+PASS B06 E12 footprint 18 14 eave 13.5 tower/roof 14
+PASS walls, B05f fence, 50% verandas, LOD boundaries
+JOINT B01 80 samples 0 duplicate 0 missing
+JOINT B02 96 samples 0 duplicate 0 missing
+JOINT B06 96 samples 0 duplicate 0 missing
+PASS joint inspection single exterior surfaces
+PASS rejected missing source and 2% footprint drift on each of five landmarks
+NDC S02 {'front': (0.6224459, 0.4525941), 'corner': (0.1624135, 0.5066733), 'tip': (0.7589921, 0.7386238), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'first_hits': {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28}, 'rays': 200, 'treads': 114, 'risers': 21, 'rail': 30, 'blocked': 35, 'external_fraction': 0.175, 'non_step_fraction': 0.325, 'non_tread_fraction': 0.43}
+NDC S03c {'spires': [(0.4197099, 0.598123), (0.5802901, 0.598123)], 'hits': ['B05.spire-1.E', 'B05.spire1.E']}
+PASS composition limits, 23 rejection cases including original S02 clock occlusion
+PASS sky, mist, material modes, evidence, perspective key heights and QA xiying
+PASS repeat + reload xiying 31a467d0f06393d3d3a8f1a04bf9b778c20cc774abe4d944529dcf898948d54e 546 325142 1.807
+PASS widths xichi_road {'R09': 6}
+PASS field 0 m, pond -0.18 m, road centreline 600.0000146089621
+PASS sky, mist, material modes, evidence, perspective key heights and QA xichi_road
+PASS repeat + reload xichi_road 40cb0e10712419e10a14d2f1c7d2bd513724fd88af56a606b0c4aea1386a7cbb 20 7646 0.828
+PASS widths chikan {'R06': 8, 'R_dz': 7, 'R08.ns.0': 8, 'R08.ns.1': 8, 'R08.ns.2': 8, 'R08.ns.3': 8, 'R08.ns.4': 8, 'R08.ew.0': 8, 'R08.ew.1': 8, 'R08.ew.2': 8, 'R08.ew.3': 8, 'R08.ew.5': 8, 'R08.ew.6': 8, 'R08.ew.7': 8, 'R08.ew.8': 8}
+PASS terrace 5/0 m, P04/P05 36 steps, B08, R05 401 sections 3.3934364318847656 4.599613189697266
+PASS sky, mist, material modes, evidence, perspective key heights and QA chikan
+PASS repeat + reload chikan e1e6f3fb8480811ea0418013b1191a134d3abcbd189274c860904fbfb624ef2e 385 31978 0.996
+PASS tide changes physical mesh and digest
+VARIANT B01 {'bays_front': 3, 'veranda_support': '券'} 94 113964 d4863a0a590e7ab6d7c9e9ee42273c29694d3abece9fee9573b38747ae94aec2
+VARIANT B01 {'bays_front': 3, 'veranda_support': '方柱'} 94 108012 c342f1cc28d33bcd082832cced8a5d37fae33c2db027f8c2b40c4efbf95847d9
+VARIANT B01 {'bays_front': 5, 'veranda_support': '券'} 105 125236 7895b1459f89d6a27ae8ec1092de7c7d4211a6acc5130d2ec27a349eb654f3e1
+VARIANT B01 {'bays_front': 5, 'veranda_support': '方柱'} 105 117796 b8111b8110489d0086eb9da3a41b65e3d8dbee820d91038d3a2cda5a388b96f7
+VARIANT B01 {'bays_front': 7, 'veranda_support': '券'} 115 135404 712de51473abdae4b359aea28cd3e8a3cf4569ddfaee589d8353ebcaa4ceabfb
+VARIANT B01 {'bays_front': 7, 'veranda_support': '方柱'} 115 126476 b45eaf5061d37c45ee0d7dd30ac6b9150b12b2dea1b4cf18faec30d4acc7c53e
+VARIANT B01 {'bays_front': 9, 'veranda_support': '券'} 125 144692 ac7cff906a9549c9fd3730fd91688a2a6f71d5fdf5676b55c0d3c2af477c67d4
+VARIANT B01 {'bays_front': 9, 'veranda_support': '方柱'} 125 134276 125119ab751aad7ef812f68702a511288172bab5d2bfb67bc1871e9dea41a5e4
+VARIANT B01 {'bays_front': 11, 'veranda_support': '券'} 135 152044 db16c32a5a2b2770b5327ce864cd8c3633f61404746821dea91dba60d2c4bda8
+VARIANT B01 {'bays_front': 11, 'veranda_support': '方柱'} 135 140140 09c073b23fe2ce018dd8461f2405b4532fa298f261ff80142b741ec4eee69c95
+VARIANT B03 {'floors': 1} 60 54512 04d6ffec65aa7c2840fc397e30c3f3ca27ff49d93cc7f6cd8aac7a90cf742db4
+VARIANT B03 {'floors': 2} 89 94532 1a504511f9917eb9297905cfbde749110e7c475517238c4cee5c1fa1f4e9aa16
+PASS 12 distinct geometry variants, 4 invalid specimens rejected; original project unchanged
+独立检测转角，先审核基线，再本轮重建
+JOINT B01 80 samples 80 duplicate 0 missing
+JOINT B02 96 samples 96 duplicate 0 missing
+JOINT B06 96 samples 96 duplicate 0 missing
+PASS joint inspection review baseline duplicates reproduced
+JOINT B01 80 samples 0 duplicate 0 missing
+JOINT B02 96 samples 0 duplicate 0 missing
+JOINT B06 96 samples 0 duplicate 0 missing
+PASS joint inspection single exterior surfaces
+构图候选，机位未改
+TRY [7, -13, 1.6] 55 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.cornice']
+TRY [7, -15.6, 1.6] 47 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.cornice']
+TRY [7, -15.4, 1.6] 49 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.cornice']
+TRY [7, -15.8, 1.6] 47 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.cornice']
+TRY [7, -15.6, 2.2] 40 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.roof']
+TRY [7, -15.4, 2.2] 41 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.cornice']
+TRY [7, -15.8, 2.2] 40 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.roof']
+TRY [7, -15.6, 2.6] 40 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.roof']
+TRY [7, -15.4, 2.6] 41 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.roof']
+TRY [7, -15.8, 2.6] 40 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.roof']
+TRY [7, -15.6, 2.85] 35 ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks']
+SELECT {'lens_mm': 32, 'f_stop': 5.6, 'shift_y': 0.08, 'keys': [{'t': 0, 'loc': [5, -30, 1.6], 'heading_deg': 0, 'pitch_deg': 0}, {'t': 14, 'loc': [7, -15.6, 2.85], 'heading_deg': 0, 'pitch_deg': 0}, {'t': 17, 'loc': [7, -15.6, 2.85], 'heading_deg': 301, 'pitch_deg': 0}, {'t': 24, 'loc': [7, -15.6, 2.85], 'heading_deg': 301, 'pitch_deg': 0}], 'focus_m': 45} {'front': (0.6224459, 0.4525941), 'corner': (0.1624135, 0.5066733), 'tip': (0.7589921, 0.7386238), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'first_hits': {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28}, 'rays': 200, 'treads': 114, 'risers': 21, 'rail': 30, 'blocked': 35, 'external_fraction': 0.175, 'non_step_fraction': 0.325, 'non_tread_fraction': 0.43}
+AUDIT tested 71 accepted 5 best tread, pose, riser, rail, external (123, [6, -15.4, 3], 14, 30, 33)
+AUDIT most tread+riser hits 137
+Cycles CPU 输出耗时（秒）
+RENDERED S02_gray_preview_0000 10.492
+RENDERED S02_gray_preview_0288 9.469
+RENDERED S02_gray_preview_0575 17.759
+RENDERED S02_evidence_preview_0575 9.888
+RENDERED S03b_gray_preview_0000 12.349
+RENDERED S03b_gray_preview_0144 12.328
+RENDERED S03b_gray_preview_0287 17.272
+RENDERED S03b_evidence_preview_0287 12.637
+RENDERED S03c_gray_preview_0000 11.463
+RENDERED S03c_gray_preview_0144 9.351
+RENDERED S03c_gray_preview_0287 5.262
+RENDERED S03c_evidence_preview_0287 4.57
+RENDERED B01_gray_preview_0000 17.351
+RENDERED B01_evidence_preview_0000 10.343
+RENDERED B02_gray_preview_0000 15.678
+RENDERED B02_evidence_preview_0000 9.626
+RENDERED B03_gray_preview_0000 12.759
+RENDERED B03_evidence_preview_0000 9.288
+RENDERED B06_gray_preview_0000 16.582
+RENDERED B06_evidence_preview_0000 9.636
+RENDERED B05_gray_preview_0000 8.755
+RENDERED B05_evidence_preview_0000 4.924
+RENDERED B01_white_preview_0000 9.958
+RENDERED B02_white_preview_0000 7.886
+RENDERED B03_white_preview_0000 6.167
+RENDERED B06_white_preview_0000 6.438
+RENDERED B05_white_preview_0000 5.081
+RENDERED B01_before_gray_preview_0000 26.895
+RENDERED B02_before_gray_preview_0000 28.824
+RENDERED B06_before_gray_preview_0000 20.584
+RENDERED B01_after_gray_preview_0000 25.339
+RENDERED B02_after_gray_preview_0000 28.364
+RENDERED B06_after_gray_preview_0000 23.732
+RENDERED QA_B01_7_arch_gray_preview_0000 16.88
+RENDERED QA_B01_7_square_gray_preview_0000 15.199
+RENDERED QA_B01_9_arch_gray_preview_0000 16.538
+RENDERED QA_B01_9_square_gray_preview_0000 16.41
+RENDERED QA_B03_1_gray_preview_0000 12.704
+RENDERED QA_B03_2_gray_preview_0000 15.642
+隔离试件 12 份指纹与测试记录逐字节相同
+相对审核基线 data、SPEC、CODEX_TASKS、docs/research、T4_REQUIRED、previews/T1 差异为零
