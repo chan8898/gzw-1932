@@ -1,0 +1,834 @@
+{
+  "benchmark": {
+    "artifact_records": [
+      {
+        "digest": "sha256:f4af852c2ae566639923acd3cd08d7d7bb712205f3e74f1c582bd990182c90e1",
+        "expires_at": "2026-12-23T08:56:39Z",
+        "id": 16979898287,
+        "name": "measure-S07",
+        "size_in_bytes": 5605345
+      },
+      {
+        "digest": "sha256:804eee281419e5ec885005cdc4bce7aac45863beb0be33716b58d96a13ffba41",
+        "expires_at": "2026-12-23T08:33:54Z",
+        "id": 16979110115,
+        "name": "measure-S06",
+        "size_in_bytes": 4095007
+      },
+      {
+        "digest": "sha256:e32afd06cfc37a787cfc121f1e067c2e2fd6db7739834fb4dc2296e049efba70",
+        "expires_at": "2026-12-23T08:28:16Z",
+        "id": 16978110518,
+        "name": "measure-S04a",
+        "size_in_bytes": 4251595
+      },
+      {
+        "digest": "sha256:d751e2044954199d987fb87151d70e118bf03ab9150b0d763af2bc1a293dd420",
+        "expires_at": "2026-12-23T08:39:58Z",
+        "id": 16977924147,
+        "name": "measure-S05",
+        "size_in_bytes": 4417437
+      },
+      {
+        "digest": "sha256:a8d399ac8c874c120576dd064722c7441c4adffe7f02d7037898f25525083851",
+        "expires_at": "2026-12-23T08:29:27Z",
+        "id": 16977707028,
+        "name": "measure-S99",
+        "size_in_bytes": 264347
+      },
+      {
+        "digest": "sha256:78803593bc93956a48cd71cf550d8c2e05afe57aa8ebf963f756f7ba96cde443",
+        "expires_at": "2026-12-23T08:35:10Z",
+        "id": 16977618115,
+        "name": "measure-S03a",
+        "size_in_bytes": 6249399
+      },
+      {
+        "digest": "sha256:8ccf2fe3d6c5dd9f915626daf1f3675befa997b96ced192ee49788e4a515391c",
+        "expires_at": "2026-12-23T08:46:56Z",
+        "id": 16977589946,
+        "name": "measure-S02",
+        "size_in_bytes": 5770232
+      },
+      {
+        "digest": "sha256:a9703bbf903b007a2e2ac2e7693ce67fd6d3adad4e0f9a5e204a6d75ab3fb36d",
+        "expires_at": "2026-12-23T08:27:50Z",
+        "id": 16977512631,
+        "name": "measure-S03b",
+        "size_in_bytes": 5976967
+      },
+      {
+        "digest": "sha256:66f106c41b6cc9cd91290076815147af9cca308817d46375b7dfa9eb3ef9f3fa",
+        "expires_at": "2026-12-23T08:09:51Z",
+        "id": 16976811212,
+        "name": "measure-S01a",
+        "size_in_bytes": 2773467
+      },
+      {
+        "digest": "sha256:45783657f90f8ab7f26db60f0e6ab0cd1b8e2e88d78c07afb3cac6cd47ebfeaf",
+        "expires_at": "2026-12-23T08:24:35Z",
+        "id": 16976778597,
+        "name": "measure-S00",
+        "size_in_bytes": 1600137
+      },
+      {
+        "digest": "sha256:11745d78477610e8eedc0253d79e7f88c959f6cf90bee25a4342704444d2fd67",
+        "expires_at": "2026-12-23T08:18:26Z",
+        "id": 16976594539,
+        "name": "measure-S03c",
+        "size_in_bytes": 6694787
+      },
+      {
+        "digest": "sha256:c7d70000f3be1687cfe692f484c3c90d59b59dae1fb2ca8ac68f2cc76aaed687",
+        "expires_at": "2026-12-23T08:17:54Z",
+        "id": 16976229842,
+        "name": "measure-S04b",
+        "size_in_bytes": 5130743
+      },
+      {
+        "digest": "sha256:cc48e01ff0d508039bc46c9ab9efd5e8979044aec4465359110526ec071aa238",
+        "expires_at": "2026-12-23T08:13:40Z",
+        "id": 16976228956,
+        "name": "measure-S01b",
+        "size_in_bytes": 3748293
+      }
+    ],
+    "conclusion": "success",
+    "created_at": "2026-12-16T08:03:52Z",
+    "head_sha": "8f95ccb68daa818e923971d68dd9d17491360f9c",
+    "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49749526491",
+    "id": 49749526491,
+    "jobs": [
+      {
+        "completed_at": "2026-12-16T08:28:00Z",
+        "conclusion": "success",
+        "duration_s": 1445,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257199612",
+        "id": 153257199612,
+        "name": "timings (S03b)",
+        "start_offset_s": 3,
+        "started_at": "2026-12-16T08:03:55Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:13:49Z",
+        "conclusion": "success",
+        "duration_s": 594,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200008",
+        "id": 153257200008,
+        "name": "timings (S01b)",
+        "start_offset_s": 3,
+        "started_at": "2026-12-16T08:03:55Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:18:34Z",
+        "conclusion": "success",
+        "duration_s": 879,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200023",
+        "id": 153257200023,
+        "name": "timings (S03c)",
+        "start_offset_s": 3,
+        "started_at": "2026-12-16T08:03:55Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:18:04Z",
+        "conclusion": "success",
+        "duration_s": 849,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200038",
+        "id": 153257200038,
+        "name": "timings (S04b)",
+        "start_offset_s": 3,
+        "started_at": "2026-12-16T08:03:55Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:10:03Z",
+        "conclusion": "success",
+        "duration_s": 368,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200042",
+        "id": 153257200042,
+        "name": "timings (S01a)",
+        "start_offset_s": 3,
+        "started_at": "2026-12-16T08:03:55Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:34:00Z",
+        "conclusion": "success",
+        "duration_s": 1208,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200153",
+        "id": 153257200153,
+        "name": "timings (S06)",
+        "start_offset_s": 600,
+        "started_at": "2026-12-16T08:13:52Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:40:04Z",
+        "conclusion": "success",
+        "duration_s": 1646,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200200",
+        "id": 153257200200,
+        "name": "timings (S05)",
+        "start_offset_s": 526,
+        "started_at": "2026-12-16T08:12:38Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:56:46Z",
+        "conclusion": "success",
+        "duration_s": 1724,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200344",
+        "id": 153257200344,
+        "name": "timings (S07)",
+        "start_offset_s": 1450,
+        "started_at": "2026-12-16T08:28:02Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:29:34Z",
+        "conclusion": "success",
+        "duration_s": 71,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200349",
+        "id": 153257200349,
+        "name": "timings (S99)",
+        "start_offset_s": 1471,
+        "started_at": "2026-12-16T08:28:23Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:47:00Z",
+        "conclusion": "success",
+        "duration_s": 1258,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200369",
+        "id": 153257200369,
+        "name": "timings (S02)",
+        "start_offset_s": 1330,
+        "started_at": "2026-12-16T08:26:02Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:35:17Z",
+        "conclusion": "success",
+        "duration_s": 1030,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200416",
+        "id": 153257200416,
+        "name": "timings (S03a)",
+        "start_offset_s": 855,
+        "started_at": "2026-12-16T08:18:07Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:28:22Z",
+        "conclusion": "success",
+        "duration_s": 616,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200457",
+        "id": 153257200457,
+        "name": "timings (S04a)",
+        "start_offset_s": 854,
+        "started_at": "2026-12-16T08:18:06Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:24:46Z",
+        "conclusion": "success",
+        "duration_s": 70,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200488",
+        "id": 153257200488,
+        "name": "timings (S00)",
+        "start_offset_s": 1184,
+        "started_at": "2026-12-16T08:23:36Z"
+      }
+    ],
+    "max_start_offset_s": 1471,
+    "runner_s": 11758,
+    "updated_at": "2026-12-16T08:56:47Z",
+    "wall_s": 3175
+  },
+  "benchmark_run": 49749526491,
+  "delivery": {
+    "decoded": {
+      "avg_frame_rate": "24/1",
+      "bytes": 1666015,
+      "height": 180,
+      "pix_fmt": "yuv420p",
+      "plan": "118938e415c352ed912696374876ff8b89f9c2ea1b3d6dcc90cf07806f159adc",
+      "sha256": "4acab889d15c5e5c93d7bb40855564e4ec920bcce40f834db1cb16312043f4b2",
+      "unique_frames": 120,
+      "width": 320
+    },
+    "digest": "sha256:d7e1a2f9234ad190270d1f34f6806b537a77cf5e43072ee641a09c84120750a8",
+    "expires_at": "2026-12-23T08:35:57Z",
+    "id": 16977248123,
+    "name": "delivery",
+    "size_in_bytes": 1666170
+  },
+  "mean_ideal_20_h": 23.285,
+  "mean_runner_hours": 465.695,
+  "metrics": {
+    "S00": {
+      "peak_kib": 32396,
+      "request": {
+        "commit": "5b733e28a189fc4217aea7959facb50727a3d28d",
+        "directory": "out/farm/bench",
+        "frames": [
+          0,
+          120,
+          239
+        ],
+        "gpu": false,
+        "identity": "benchmark",
+        "manifest": "ee99f7cfc84fa84747f37a5b1979507852d35c0b37677501923dfe96a9b5f8a9",
+        "mode": "trial",
+        "preset": "final",
+        "shot": "S00",
+        "size": [
+          1920,
+          1080
+        ],
+        "spp": 64
+      },
+      "seconds": [
+        0.137206680999995,
+        0.10389894600000105,
+        0.10313418900000215
+      ]
+    },
+    "S01a": {
+      "peak_kib": 1293084,
+      "request": {
+        "commit": "5b733e28a189fc4217aea7959facb50727a3d28d",
+        "directory": "out/farm/bench",
+        "frames": [
+          0,
+          120,
+          239
+        ],
+        "gpu": false,
+        "identity": "benchmark",
+        "manifest": "e9f545561c158bacb296f4291d7f26cc9f955d39db1011b3f23b636624d9a877",
+        "mode": "trial",
+        "preset": "final",
+        "shot": "S01a",
+        "size": [
+          1920,
+          1080
+        ],
+        "spp": 64
+      },
+      "seconds": [
+        98.586,
+        96.905,
+        98.604
+      ]
+    },
+    "S01b": {
+      "peak_kib": 1293044,
+      "request": {
+        "commit": "5b733e28a189fc4217aea7959facb50727a3d28d",
+        "directory": "out/farm/bench",
+        "frames": [
+          0,
+          120,
+          239
+        ],
+        "gpu": false,
+        "identity": "benchmark",
+        "manifest": "e9f545561c158bacb296f4291d7f26cc9f955d39db1011b3f23b636624d9a877",
+        "mode": "trial",
+        "preset": "final",
+        "shot": "S01b",
+        "size": [
+          1920,
+          1080
+        ],
+        "spp": 64
+      },
+      "seconds": [
+        162.269,
+        172.183,
+        186.112
+      ]
+    },
+    "S02": {
+      "peak_kib": 1293176,
+      "request": {
+        "commit": "5b733e28a189fc4217aea7959facb50727a3d28d",
+        "directory": "out/farm/bench",
+        "frames": [
+          0,
+          288,
+          575
+        ],
+        "gpu": false,
+        "identity": "benchmark",
+        "manifest": "e9f545561c158bacb296f4291d7f26cc9f955d39db1011b3f23b636624d9a877",
+        "mode": "trial",
+        "preset": "final",
+        "shot": "S02",
+        "size": [
+          1920,
+          1080
+        ],
+        "spp": 64
+      },
+      "seconds": [
+        377.308,
+        344.377,
+        457.003
+      ]
+    },
+    "S03a": {
+      "peak_kib": 1197456,
+      "request": {
+        "commit": "5b733e28a189fc4217aea7959facb50727a3d28d",
+        "directory": "out/farm/bench",
+        "frames": [
+          0,
+          144,
+          287
+        ],
+        "gpu": false,
+        "identity": "benchmark",
+        "manifest": "e9f545561c158bacb296f4291d7f26cc9f955d39db1011b3f23b636624d9a877",
+        "mode": "trial",
+        "preset": "final",
+        "shot": "S03a",
+        "size": [
+          1920,
+          1080
+        ],
+        "spp": 64
+      },
+      "seconds": [
+        312.334,
+        315.14,
+        331.124
+      ]
+    },
+    "S03b": {
+      "peak_kib": 1293064,
+      "request": {
+        "commit": "5b733e28a189fc4217aea7959facb50727a3d28d",
+        "directory": "out/farm/bench",
+        "frames": [
+          0,
+          144,
+          287
+        ],
+        "gpu": false,
+        "identity": "benchmark",
+        "manifest": "e9f545561c158bacb296f4291d7f26cc9f955d39db1011b3f23b636624d9a877",
+        "mode": "trial",
+        "preset": "final",
+        "shot": "S03b",
+        "size": [
+          1920,
+          1080
+        ],
+        "spp": 64
+      },
+      "seconds": [
+        443.494,
+        410.656,
+        504.075
+      ]
+    },
+    "S03c": {
+      "peak_kib": 1293040,
+      "request": {
+        "commit": "5b733e28a189fc4217aea7959facb50727a3d28d",
+        "directory": "out/farm/bench",
+        "frames": [
+          0,
+          144,
+          287
+        ],
+        "gpu": false,
+        "identity": "benchmark",
+        "manifest": "e9f545561c158bacb296f4291d7f26cc9f955d39db1011b3f23b636624d9a877",
+        "mode": "trial",
+        "preset": "final",
+        "shot": "S03c",
+        "size": [
+          1920,
+          1080
+        ],
+        "spp": 64
+      },
+      "seconds": [
+        301.739,
+        275.818,
+        231.202
+      ]
+    },
+    "S04a": {
+      "peak_kib": 889436,
+      "request": {
+        "commit": "5b733e28a189fc4217aea7959facb50727a3d28d",
+        "directory": "out/farm/bench",
+        "frames": [
+          0,
+          96,
+          191
+        ],
+        "gpu": false,
+        "identity": "benchmark",
+        "manifest": "2f7f4086ec7563dbfcd1640f847db21547502f42b7220b8757fd30070fa7c0a6",
+        "mode": "trial",
+        "preset": "final",
+        "shot": "S04a",
+        "size": [
+          1920,
+          1080
+        ],
+        "spp": 64
+      },
+      "seconds": [
+        176.542,
+        199.966,
+        174.177
+      ]
+    },
+    "S04b": {
+      "peak_kib": 1293040,
+      "request": {
+        "commit": "5b733e28a189fc4217aea7959facb50727a3d28d",
+        "directory": "out/farm/bench",
+        "frames": [
+          0,
+          96,
+          191
+        ],
+        "gpu": false,
+        "identity": "benchmark",
+        "manifest": "2f7f4086ec7563dbfcd1640f847db21547502f42b7220b8757fd30070fa7c0a6",
+        "mode": "trial",
+        "preset": "final",
+        "shot": "S04b",
+        "size": [
+          1920,
+          1080
+        ],
+        "spp": 64
+      },
+      "seconds": [
+        253.968,
+        257.359,
+        264.185
+      ]
+    },
+    "S05": {
+      "peak_kib": 1432852,
+      "request": {
+        "commit": "5b733e28a189fc4217aea7959facb50727a3d28d",
+        "directory": "out/farm/bench",
+        "frames": [
+          0,
+          288,
+          575
+        ],
+        "gpu": false,
+        "identity": "benchmark",
+        "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+        "mode": "trial",
+        "preset": "final",
+        "shot": "S05",
+        "size": [
+          1920,
+          1080
+        ],
+        "spp": 64
+      },
+      "seconds": [
+        519.156,
+        511.912,
+        521.398
+      ]
+    },
+    "S06": {
+      "peak_kib": 1430260,
+      "request": {
+        "commit": "5b733e28a189fc4217aea7959facb50727a3d28d",
+        "directory": "out/farm/bench",
+        "frames": [
+          0,
+          480,
+          959
+        ],
+        "gpu": false,
+        "identity": "benchmark",
+        "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+        "mode": "trial",
+        "preset": "final",
+        "shot": "S06",
+        "size": [
+          1920,
+          1080
+        ],
+        "spp": 64
+      },
+      "seconds": [
+        362.574,
+        424.59,
+        348.846
+      ]
+    },
+    "S07": {
+      "peak_kib": 1429516,
+      "request": {
+        "commit": "5b733e28a189fc4217aea7959facb50727a3d28d",
+        "directory": "out/farm/bench",
+        "frames": [
+          0,
+          312,
+          623
+        ],
+        "gpu": false,
+        "identity": "benchmark",
+        "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+        "mode": "trial",
+        "preset": "final",
+        "shot": "S07",
+        "size": [
+          1920,
+          1080
+        ],
+        "spp": 64
+      },
+      "seconds": [
+        517.605,
+        548.88,
+        560.616
+      ]
+    },
+    "S99": {
+      "peak_kib": 32440,
+      "request": {
+        "commit": "5b733e28a189fc4217aea7959facb50727a3d28d",
+        "directory": "out/farm/bench",
+        "frames": [
+          0,
+          144,
+          287
+        ],
+        "gpu": false,
+        "identity": "benchmark",
+        "manifest": "ee99f7cfc84fa84747f37a5b1979507852d35c0b37677501923dfe96a9b5f8a9",
+        "mode": "trial",
+        "preset": "final",
+        "shot": "S99",
+        "size": [
+          1920,
+          1080
+        ],
+        "spp": 64
+      },
+      "seconds": [
+        0.10529333900001348,
+        0.09227935800001319,
+        0.0862281090000181
+      ]
+    }
+  },
+  "rehearsal": {
+    "artifact_records": [
+      {
+        "digest": "sha256:e6429839b5f15a20498f51f01e2fa04c6bd23642668df87e387bff68a1d7033d",
+        "expires_at": "2026-12-23T08:34:13Z",
+        "id": 16978167898,
+        "name": "chunk-S07-192-252",
+        "size_in_bytes": 1406252
+      },
+      {
+        "digest": "sha256:9b896dcb0b1e6a98cf32ad5ec14d374a1252a26432543215deaf4c2b028e1a79",
+        "expires_at": "2026-12-23T08:31:00Z",
+        "id": 16977771626,
+        "name": "plan",
+        "size_in_bytes": 613
+      },
+      {
+        "digest": "sha256:ec0fb8cabb7c08c6321364c54682f08310d120879e458ccc54aafe73123826b2",
+        "expires_at": "2026-12-23T08:34:32Z",
+        "id": 16977668866,
+        "name": "chunk-S07-252-312",
+        "size_in_bytes": 1526559
+      },
+      {
+        "digest": "sha256:d7e1a2f9234ad190270d1f34f6806b537a77cf5e43072ee641a09c84120750a8",
+        "expires_at": "2026-12-23T08:35:57Z",
+        "id": 16977248123,
+        "name": "delivery",
+        "size_in_bytes": 1666170
+      },
+      {
+        "digest": "sha256:54b79c288c34c4384fb6c46cd2337cd6fcd3c80d51addeab4f73b2e542846a31",
+        "expires_at": "2026-12-23T08:25:57Z",
+        "id": 16976444765,
+        "name": "bench-S07",
+        "size_in_bytes": 417
+      },
+      {
+        "digest": "sha256:d6b4335a74d1b6b51d56f2b32c6cde8d791666d0192da808b9ee3f5f75260e85",
+        "expires_at": "2026-12-23T08:23:22Z",
+        "id": 16975829710,
+        "name": "baseline",
+        "size_in_bytes": 622960
+      }
+    ],
+    "conclusion": "success",
+    "created_at": "2026-12-16T08:13:06Z",
+    "head_sha": "1770ca430543696ea7a19b0cadab1e2ac7f0c9cd",
+    "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49751029465",
+    "id": 49751029465,
+    "jobs": [
+      {
+        "completed_at": "2026-12-16T08:23:34Z",
+        "conclusion": "success",
+        "duration_s": 298,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49751029465/job/153262228727",
+        "id": 153262228727,
+        "name": "prepare",
+        "start_offset_s": 330,
+        "started_at": "2026-12-16T08:18:36Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:26:00Z",
+        "conclusion": "success",
+        "duration_s": 72,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49751029465/job/153268031522",
+        "id": 153268031522,
+        "name": "measure (S07)",
+        "start_offset_s": 702,
+        "started_at": "2026-12-16T08:24:48Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:31:11Z",
+        "conclusion": "success",
+        "duration_s": 95,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49751029465/job/153269411463",
+        "id": 153269411463,
+        "name": "plan",
+        "start_offset_s": 990,
+        "started_at": "2026-12-16T08:29:36Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:34:18Z",
+        "conclusion": "success",
+        "duration_s": 184,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49751029465/job/153272381961",
+        "id": 153272381961,
+        "name": "render (chunk-S07-192-252)",
+        "start_offset_s": 1088,
+        "started_at": "2026-12-16T08:31:14Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:34:38Z",
+        "conclusion": "success",
+        "duration_s": 204,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49751029465/job/153272382375",
+        "id": 153272382375,
+        "name": "render (chunk-S07-252-312)",
+        "start_offset_s": 1088,
+        "started_at": "2026-12-16T08:31:14Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:36:07Z",
+        "conclusion": "success",
+        "duration_s": 86,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49751029465/job/153274358739",
+        "id": 153274358739,
+        "name": "assemble",
+        "start_offset_s": 1295,
+        "started_at": "2026-12-16T08:34:41Z"
+      },
+      {
+        "completed_at": "2026-12-16T08:36:07Z",
+        "conclusion": "skipped",
+        "duration_s": 0,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49751029465/job/153275207891",
+        "id": 153275207891,
+        "name": "release",
+        "start_offset_s": 1381,
+        "started_at": "2026-12-16T08:36:07Z"
+      }
+    ],
+    "max_start_offset_s": 1381,
+    "runner_s": 939,
+    "updated_at": "2026-12-16T08:36:07Z",
+    "wall_s": 1381
+  },
+  "rehearsal_run": 49751029465,
+  "runner_minutes": 27941.7,
+  "source_frames": 4992,
+  "summary": {
+    "artifact_records": [],
+    "conclusion": "success",
+    "created_at": "2026-12-16T08:58:03Z",
+    "head_sha": "46e87f59f668cb603870f2236a90012c6ae42b03",
+    "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49758642936",
+    "id": 49758642936,
+    "jobs": [
+      {
+        "completed_at": "2026-12-16T08:58:26Z",
+        "conclusion": "success",
+        "duration_s": 21,
+        "html_url": "https://github.com/chan8898/gzw-1932/actions/runs/49758642936/job/153287711382",
+        "id": 153287711382,
+        "name": "summarize",
+        "start_offset_s": 2,
+        "started_at": "2026-12-16T08:58:05Z"
+      }
+    ],
+    "max_start_offset_s": 2,
+    "runner_s": 21,
+    "updated_at": "2026-12-16T08:58:27Z",
+    "wall_s": 24
+  },
+  "summary_run": 49758642936,
+  "tiers": [
+    {
+      "chunks": 122,
+      "longest_s": 16098,
+      "quality": [
+        1920,
+        1080,
+        64
+      ],
+      "reject": "more than 60 chunks",
+      "runner_h": 508.466,
+      "waves_20_h": 25.983,
+      "waves_5_h": 102.354
+    },
+    {
+      "chunks": 94,
+      "longest_s": 16080,
+      "quality": [
+        1920,
+        1080,
+        48
+      ],
+      "reject": "more than 60 chunks",
+      "runner_h": 381.648,
+      "waves_20_h": 21.06,
+      "waves_5_h": 78.419
+    },
+    {
+      "chunks": 63,
+      "longest_s": 16187,
+      "quality": [
+        1920,
+        1080,
+        32
+      ],
+      "reject": "more than 60 chunks",
+      "runner_h": 254.687,
+      "waves_20_h": 15.772,
+      "waves_5_h": 53.774
+    },
+    {
+      "chunks": 33,
+      "longest_s": 15816,
+      "quality": [
+        1280,
+        720,
+        32
+      ],
+      "reject": null,
+      "runner_h": 113.84,
+      "waves_20_h": 7.601,
+      "waves_5_h": 24.49
+    }
+  ],
+  "timeline_frames": 4812
+}

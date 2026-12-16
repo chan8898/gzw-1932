@@ -1467,3 +1467,34 @@ PASS tests.test_visibility test_inconsistent_summary[rail] 0.000
 PASS tests.test_visibility test_inconsistent_summary[blocked] 0.000
 PASS tests.test_visibility test_inconsistent_summary[rays] 0.000
 PASS tests.test_visibility test_inconsistent_summary[external_fraction] 0.002
+
+GitHub Actions · runs, artifacts and durations in T6_PERFORMANCE.json
+https://github.com/chan8898/gzw-1932/actions/runs/49749526491 8f95ccb68daa818e923971d68dd9d17491360f9c success 3175 wall seconds
+timings (S03b) success 1445 seconds https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257199612
+timings (S01b) success 594 seconds https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200008
+timings (S03c) success 879 seconds https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200023
+timings (S04b) success 849 seconds https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200038
+timings (S01a) success 368 seconds https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200042
+timings (S06) success 1208 seconds https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200153
+timings (S05) success 1646 seconds https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200200
+timings (S07) success 1724 seconds https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200344
+timings (S99) success 71 seconds https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200349
+timings (S02) success 1258 seconds https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200369
+timings (S03a) success 1030 seconds https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200416
+timings (S04a) success 616 seconds https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200457
+timings (S00) success 70 seconds https://github.com/chan8898/gzw-1932/actions/runs/49749526491/job/153257200488
+https://github.com/chan8898/gzw-1932/actions/runs/49751029465 1770ca430543696ea7a19b0cadab1e2ac7f0c9cd success 1381 wall seconds
+prepare success 298 seconds https://github.com/chan8898/gzw-1932/actions/runs/49751029465/job/153262228727
+measure (S07) success 72 seconds https://github.com/chan8898/gzw-1932/actions/runs/49751029465/job/153268031522
+plan success 95 seconds https://github.com/chan8898/gzw-1932/actions/runs/49751029465/job/153269411463
+render (chunk-S07-192-252) success 184 seconds https://github.com/chan8898/gzw-1932/actions/runs/49751029465/job/153272381961
+render (chunk-S07-252-312) success 204 seconds https://github.com/chan8898/gzw-1932/actions/runs/49751029465/job/153272382375
+assemble success 86 seconds https://github.com/chan8898/gzw-1932/actions/runs/49751029465/job/153274358739
+release skipped 0 seconds https://github.com/chan8898/gzw-1932/actions/runs/49751029465/job/153275207891
+https://github.com/chan8898/gzw-1932/actions/runs/49758642936 46e87f59f668cb603870f2236a90012c6ae42b03 success 24 wall seconds
+summarize success 21 seconds https://github.com/chan8898/gzw-1932/actions/runs/49758642936/job/153287711382
+PASS downloaded delivery in summary workflow, decoded 120 unique frames, 24 fps, 320x180. Identical to Cloud MP4 before mobile re-encode: 4acab889d15c5e5c93d7bb40855564e4ec920bcce40f834db1cb16312043f4b2
+PASS planner rejected actual timings with default quality, no render launched. explicit reduction approval required: [{'size': [1920, 1080], 'spp': 64, 'chunks': 122, 'wall_s': 93539, 'runner_s': 1830477, 'issue': 'more than 60 chunks'}, {'size': [1920, 1080], 'spp': 48, 'chunks': 94, 'wall_s': 75816, 'runner_s': 1373934, 'issue': 'more than 60 chunks'}, {'size': [1920, 1080], 'spp': 32, 'chunks': 63, 'wall_s': 56778, 'runner_s': 916873, 'issue': 'more than 60 chunks'}, {'size': [1280, 720], 'spp': 32, 'chunks': 33, 'wall_s': 27364, 'runner_s': 409823, 'issue': None}]
+FAIL performance target. Measurements above 120s 30 of 33 3D frames (budget not met)
+Workflow warning: GitHub runs v4 actions targeting Node 20 on Node 24. No step failed due to this warning.
+PASS actionlint, ci.yml and render.yml after removal of temporary measurement hooks.
