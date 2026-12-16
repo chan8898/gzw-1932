@@ -91,3 +91,23 @@ python scripts/contact_sheet.py --shot S02
 在配好 Blender 4.3.2、OIDN、Noto CJK、带 libass 的 FFmpeg 和项目 Python 环境的干净检出中运行 `bash scripts/t5_review.sh`。脚本按顺序重建三区、复验 D、检查转场并生成审片材料。会刷新本地预览图和渲染记录。若已有本次完整且校验一致的预览帧，可在 `source scripts/runtime.sh` 后依次运行 `python scripts/assemble.py`、`python scripts/t5_video_check.py` 和 `python scripts/t5_gallery.py`。
 
 `out/animatic.mp4` 是 12 fps 的抽帧全长审片。`out/gzw_1932_{bw,color}[_sub].mp4` 是同批素材按 24 fps 时间线输出的灰阶、试色及中文字幕低清版本。`out/T5/S06-S07.mp4` 单独检验连续 5 秒运动。审片下载由 Git LFS 托管，未安装 LFS 时可从报告点开下载。正式成片规格见原 SPEC 及已批准的 T4 修订。
+
+## T6 云端逐帧渲染
+
+[工程验收记录](docs/T6_ACCEPTANCE.md) · [T7 待审清单](docs/T7_QUALITY_BACKLOG.md)
+
+GitHub **Actions → Measured frame farm → Run workflow**。工作流合入默认分支后可用。此次 PR 只验收工程和测试片，未授权全片、正式发布或付费 GPU。GitHub 的 PR 检查只用标准 CPU。原 T5 的两条 LFS 链接为一次性例外。T6 后的大文件由 Actions Artifacts 或获批的 Release 托管。
+
+1. 选择已审核的分支和提交。首次调试建议填 `preset=preview`、`shots=S02`、`variant=both`、`runner=ubuntu-latest`、`max_wall_hours=8`。保留所有开关关闭。农场的 preview 按 960×540、16 spp **逐帧**执行，单镜头也可能耗时很长。只需三帧测量时，在 Cloud 构建对应区域后运行 `source scripts/runtime.sh` 和 `python scripts/plan_render.py benchmark --shots S02 --preset preview`。
+2. 全片用 `shots=all`，单镜头重跑填原编号，多个用英文逗号连接，例如 `S02,S07`。子集交付独立 24 fps 中间审片和计划，不拼接非相邻镜头或发布不完整全片。要恢复同一次任务，在 Actions 选择 **Re-run failed jobs**。若改过提交或计划，重新测量并构建。切勿手动混用旧块。
+3. `prepare` 执行 pytest、H01–H20、三区重建、确定性、几何构图及重载。每个镜头独立测量首中尾，基准与分块从相同代码重建相应区域。S00、S99 为程序二维图层。使用 `chunk-镜头-起点-终点`，从零计、含起不含止。每块由最慢样本估时，预留启动及编码时间，限制 270 分钟、合计最多 60 块，20 路一批。8 小时是分块波次估算，不含排队、首次安装、基准和最终合成。并发额度较低时按实际槽位重算。
+4. `final` 只允许 main 且仓库 Actions 变量 `APPROVED_RENDER_SHA` 精确匹配所有者批准的 40 位提交。默认 1920×1080、64 spp，超预算返回失败。只有经授权选中 `allow_reduce` 才能自动依次试算 48、32 spp，再到 1280×720、32 spp。每档写入计划，仍超预算就停止。帧率始终 24。T8 独立附录完成前，`include_1941=true` 会被拒绝。
+5. 失败时先在作业内重试一次。已完成的源帧有独立参数和摘要，无效帧重新渲染。编码校验后删除暂存 PNG。失败缓存按运行号、任务和重试次数隔离。若硬终止、缓存被逐出或产物过期，可能需要从块首或整次重跑。各块、计划和 delivery 产物保存 7 天。完整 delivery 包含所选灰阶或试色净图与字幕版、SRT、13 份联系表、校验报告、计划与文件摘要。未启用正式渲染时可下载测试运行的 Artifacts。
+6. 默认 `publish=false`。仅当所有者另行明确批准正式发布，且 `APPROVED_RELEASE_SHA` 与已批准制作的 main 提交相同时，选择 `final`、`all`、`both` 和 `publish=true`，在通过所有验收后自动建草稿、上传并发布 `render-YYYYMMDD-短SHA`。当天同提交标签已存在时不覆盖。按次清除审批变量，避免误触发。仅发布作业有 contents 写权限。
+7. 私有仓库先核对 Actions 分钟、存储、并发和费用上限，按实际运行器重测，不按公开仓库额度推算。需 GPU 时必须另获批准，由所有者配置支持 Docker 和 NVIDIA 容器的 Linux larger runner、精确标签 `APPROVED_GPU_RUNNER` 及经核验的官方 Blender 4.3.2 Linux x64 压缩包摘要 `GPU_ARCHIVE_SHA`。手填对应 runner，选择 OptiX，设备不可用时尝试 CUDA。无支持设备、版本或场景摘要不合均终止，绝不自动购买或切换运行器。GPU 路径尚待单独实机验证。
+
+### 分离样片与正式输入
+
+`scripts/assemble.py` 继续只处理 T5 稀疏预览。T6 使用 `scripts/farm_assemble.py`，只消费通过任务清单、摘要及逐帧时间戳检查的中间片。三维各镜头独立渲染，S06 和 S07 重叠处两组输入共享相同时钟及采样种子。二维来源卡按时间线生成。全片 4992 张源帧经 180 帧溶接后为 4812 帧。缺帧即报错。严禁使用 T5 持帧或插帧补齐。原 SPEC、生产画质和历史门槛保持不变。
+
+Cloud 本地复现 5 秒专项时使用干净检出和新建的 `out/farm` 输出区。运行 `source scripts/runtime.sh`、`bash scripts/t4_release.sh`、`python scripts/plan_render.py benchmark --shots S02 --preset preview`、`python scripts/t6_probe.py`、`python scripts/farm_assemble.py`。测试限定 S07 的 [192,312)，不输出全片。不同版本使用独立工作区，勿覆盖既有证据。

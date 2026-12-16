@@ -345,3 +345,97 @@ def test_2d_provenance(original, tmp_path):
     assert chunk.pending(p, j, tmp_path) == []
     chunk.encode(p, j, tmp_path, tmp_path / "out", 1)
     chunk.verify(p, j, tmp_path / "out")
+
+
+@pytest.mark.parametrize(
+    "overrides,accepted",
+    [
+        ({}, True),
+        ({"APPENDIX": "true"}, False),
+        ({"PUBLISH": "true"}, False),
+        ({"PRESET": "final"}, False),
+        (
+            {
+                "PRESET": "final",
+                "FINAL_SHA": "approved",
+                "GITHUB_REF": "refs/heads/side",
+            },
+            False,
+        ),
+        ({"PRESET": "final", "FINAL_SHA": "approved"}, True),
+        ({"GPU": "true", "LABEL": "larger"}, False),
+        (
+            {
+                "GPU": "true",
+                "GPU_LABEL": "larger",
+                "LABEL": "larger",
+                "GPU_ARCHIVE_SHA": "a" * 64,
+            },
+            True,
+        ),
+        (
+            {
+                "PRESET": "final",
+                "FINAL_SHA": "approved",
+                "PUBLISH": "true",
+                "RELEASE_SHA": "other",
+            },
+            False,
+        ),
+        (
+            {
+                "PRESET": "final",
+                "FINAL_SHA": "approved",
+                "PUBLISH": "true",
+                "RELEASE_SHA": "approved",
+                "SHOTS": "S02",
+            },
+            False,
+        ),
+        (
+            {
+                "PRESET": "final",
+                "FINAL_SHA": "approved",
+                "PUBLISH": "true",
+                "RELEASE_SHA": "approved",
+                "VARIANT": "color",
+            },
+            False,
+        ),
+        (
+            {
+                "PRESET": "final",
+                "FINAL_SHA": "approved",
+                "PUBLISH": "true",
+                "RELEASE_SHA": "approved",
+            },
+            True,
+        ),
+    ],
+)
+def test_dispatch_gate(overrides, accepted):
+    # Run only the local condition block. No network request, spending or release.
+    from pathlib import Path
+
+    import yaml
+
+    config = yaml.load(
+        Path(".github/workflows/render.yml").read_text(), Loader=yaml.BaseLoader
+    )
+    gate = config["jobs"]["prepare"]["steps"][0]["run"]
+    env = {
+        "GITHUB_SHA": "approved",
+        "GITHUB_REF": "refs/heads/main",
+        "APPENDIX": "false",
+        "GPU": "false",
+        "PRESET": "preview",
+        "SHOTS": "all",
+        "VARIANT": "both",
+        "PUBLISH": "false",
+    }
+    proc = subprocess.run(
+        ["/bin/bash", "-eo", "pipefail", "-c", gate],
+        check=False,
+        env={**env, **overrides},
+    )
+    assert (proc.returncode == 0) == accepted

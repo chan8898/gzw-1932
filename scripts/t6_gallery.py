@@ -99,6 +99,31 @@ def mobile():
         encode_images(frames, video, (320, 180), 120, crf, "yuv420p")
         if video.stat().st_size <= 400000:
             break
+    gif = GALLERY / "S07.gif"
+    # GIF uses centiseconds. Round cumulative timestamps to retain the full 5 s.
+    delays = [
+        10 * (round((i + 1) * 100 / 24) - round(i * 100 / 24)) for i in range(120)
+    ]
+    for width in (160, 144, 128, 112, 96):
+        small = [
+            im.resize((width, width * 9 // 16), Image.Resampling.LANCZOS).quantize(20)
+            for im in frames
+        ]
+        small[0].save(
+            gif,
+            save_all=True,
+            append_images=small[1:],
+            duration=delays,
+            loop=0,
+            disposal=2,
+        )
+        if gif.stat().st_size <= 400000:
+            break
+    with Image.open(gif) as file:
+        assert file.n_frames == 120
+        for i in range(120):
+            file.seek(i)
+            assert file.info["duration"] == delays[i]
     samples = [checksum_frame(i) for i in decoded(video, 120, (320, 180))]
     if len(set(samples)) != 120 or video.stat().st_size > 400000:
         raise ValueError("mobile copy")
