@@ -1,5 +1,62 @@
 # 广州湾 1932 · T3 西营街景与程序化资产验收
 
+## PR #4 补强复验 · 一人船尾摇橹
+
+按 SPEC §8.2 修正独立舢板试件。**保留原 6 米船壳，将左右双桨改为船尾一支橹。** 船工双脚站稳，身体跟随橹柄侧移，两臂根据两个握点反算姿态，橹叶在横摆两端换向。原西营街景与历史坐标未改动。
+
+[复验输出](https://github.com/chan8898/gzw-1932/blob/e79be2f74b43432de473e537246027106a4ba44d/docs/T3_SAMPAN_TESTS.txt) · [逐帧参数、用时及 SHA-256](https://github.com/chan8898/gzw-1932/blob/e79be2f74b43432de473e537246027106a4ba44d/docs/T3_SAMPAN_RENDER.json) · [工程估算](https://github.com/chan8898/gzw-1932/blob/e79be2f74b43432de473e537246027106a4ba44d/NOTES.md)
+
+### 六米舢板 · 上图修复前，下图修复后
+
+从审核提交 `64c559f956c701d78fa97204ec198923fd04207d` 重建旧船，核对原试件 manifest 后，与新船使用相同的 37 mm 机位、光照和曝光重渲第 0 帧。旧船手部与双桨错位，新船双手握住同一支橹。水线平面仅用于观察入水位置。
+
+[![同机位舢板修复前后对比](https://raw.githubusercontent.com/chan8898/gzw-1932/e79be2f74b43432de473e537246027106a4ba44d/previews/T3/Sampan_compare.jpg)](https://raw.githubusercontent.com/chan8898/gzw-1932/e79be2f74b43432de473e537246027106a4ba44d/previews/T3/Sampan_compare.jpg)
+
+### 船尾摇橹 · 3 秒循环
+
+24 fps 时间轴上每隔 3 帧采样一次，24 张实际渲染静帧组成两个完整周期。点按可单独打开 GIF。固定船身与相机，便于观察掌心、支点和橹叶。
+
+[![一人摇橹动态预览，3 秒](https://raw.githubusercontent.com/chan8898/gzw-1932/e79be2f74b43432de473e537246027106a4ba44d/previews/T3/Sculling.gif)](https://raw.githubusercontent.com/chan8898/gzw-1932/e79be2f74b43432de473e537246027106a4ba44d/previews/T3/Sculling.gif)
+
+### 左右换向 · 第 9 帧与第 27 帧
+
+[![两个换向点的船工站姿与握点](https://raw.githubusercontent.com/chan8898/gzw-1932/e79be2f74b43432de473e537246027106a4ba44d/previews/T3/Scull_turns.jpg)](https://raw.githubusercontent.com/chan8898/gzw-1932/e79be2f74b43432de473e537246027106a4ba44d/previews/T3/Scull_turns.jpg)
+
+### 形制证据 · E27、S-D10
+
+🟢 **A 绿** 直接或多源证据　🟡 **B 黄** 间接依据　🟠 **C 橙** 类比估算　🔴 **U 红加线框** 未知或工程占位
+
+图按 `vendors` 整体形制 B 着色，诊断平面没有史料含义。存在等级 A，尺寸、颜色和位置为 U。支点、握距、站姿与动作周期也按 U 处理。5–7 米与一人摇橹是规格要求。
+
+[![舢板整体形制证据图](https://raw.githubusercontent.com/chan8898/gzw-1932/e79be2f74b43432de473e537246027106a4ba44d/previews/T3/Scull_evidence.jpg)](https://raw.githubusercontent.com/chan8898/gzw-1932/e79be2f74b43432de473e537246027106a4ba44d/previews/T3/Scull_evidence.jpg)
+
+### 复验结果
+
+| 检查 | 实测 |
+|---|---|
+| Python | 单独运行原 350 项通过。合并新增 13 项后 363 项通过，零失败、零跳过 |
+| 史实与 Blender | H01–H20 数据校验通过。原 Blender 全量回归通过，三区重建与重载、另 12 个试件摘要均与审核基线一致 |
+| 5、6、7 米船长 | 每种从 0 到 36 帧按半帧检查 73 个姿态，共 219 个。两掌最大中心偏差 0.63011 mm，低于 2 mm 工程上限 |
+| 动作及接触 | 双手接触握柄，鞋底四角贴舱底，支点连接船尾，橹尖始终在水线下，横向范围约 ±0.528 m。检查摆幅、翻叶方向、躯干相位与周期接缝 |
+| 穿模检查 | 在采样点对网格表面求交。未发现橹穿船体、座板或掌外身体，未发现船工穿船、双前臂相交或前臂穿躯干 |
+| 13 个 Blender 反例 | 全部拒绝。覆盖双舷桨、缺橹、双人、侧置支点、支点脱离、脱手、躯干错位与冻结、脚底离位、座板穿人、橹穿船、翻叶冻结和横摆冻结 |
+| 6 米船保存重载 | 独立重建两次及重载后摘要一致。再测连续两周期 145 个姿态，橹尖和躯干相隔 36 帧的位置最大差为 0 m |
+
+手掌包覆握柄和支点接合是预期接触。离散采样不保证任意连续时刻无碰撞，未模拟逐指抓握、水动力、船速或波浪。S02 外部遮挡仍为 38/200（19%），计入扶栏为 34%，水平踏面未直视率为 44.5%。钟盘 5 条射线及 S03c 双尖塔命中通过。
+
+### 复现与保留项
+
+- 模型及渲染提交 `816ec62412bb7b1d38fad40c3a4e083f7c4ad095`。新试件 manifest 为 `a845cb6dcf1f08ea32c78ab05f0bea7999d659c54855610024fc13a1d72d6b4e`。测试及 GIF 编码提交 `25cbcac1e389f9b6cc7ad9616499fd0b6f5beab5`。
+- Codex Cloud，Blender 4.3.2，Cycles CPU 4 线程，种子 1932。5 张 preview 960 × 540、16 spp 和 24 张 smoke 320 × 180、4 spp，源帧处理合计 72.996 秒，含动态预览源帧 29.823 秒。新增三张 JPEG、一张 GIF，最大 130,083 字节。
+- 完整检出并保留审核基线历史后，运行 `bash scripts/t3_sampan.sh` 仅重建舢板图集与逐帧记录。全量复验命令见上方复验输出。
+- **正式渲染性能仍待验证。赤坎东侧铺屋 12 米进深仍未通过，保留为 T4 强制项。** 地图尚未配准，五份可选参考资料仍缺。未启动 T4 或正式生产渲染。
+
+---
+
+## 原 T3 验收记录 · 64c559f
+
+以下保留原图、原测试次数和原性能统计。舢板以本页上方补强结果为准。原图集的复现脚本应在原审核提交的独立检出中运行，以免覆盖归档图片。
+
 西营四个镜头已加入行道树、庭院植被、木电杆与分镜人群。S02 另有古榕、巡警及一辆双轮人力车。**请复审 S02 遮挡统计、S03c 双塔与树冠，以及独立道具和人物动作。** 全部图片来自本次 Codex Cloud 的 Blender 4.3.2 Cycles CPU 静帧。点按可放大。
 
 [完整测试输出](https://github.com/chan8898/gzw-1932/blob/ddc0fe1a1501598b71a5b9f31650157f6f2424a8/docs/T3_TEST_RESULTS.txt) · [逐帧记录](https://github.com/chan8898/gzw-1932/blob/ddc0fe1a1501598b71a5b9f31650157f6f2424a8/docs/T3_RENDER_RECORD.json) · [估算及资源预算](https://github.com/chan8898/gzw-1932/blob/ddc0fe1a1501598b71a5b9f31650157f6f2424a8/NOTES.md) · [史料索引](https://github.com/chan8898/gzw-1932/blob/ddc0fe1a1501598b71a5b9f31650157f6f2424a8/data/sources_index.yaml) · [T4 强制项](https://github.com/chan8898/gzw-1932/blob/ddc0fe1a1501598b71a5b9f31650157f6f2424a8/docs/T4_REQUIRED.md)
@@ -236,9 +293,9 @@ E27、V14。仅以 S04a 身份在隔离环境生成一辆无字客车。外形 U
 
 `previews/T3/S04a.jpg` · 43,401 字节
 
-### 六米舢板
+### 六米舢板 · 修复前归档
 
-E27、S-D10。一人划桨，座板和桨架为简化形态。
+E27、S-D10。原双桨试件不符合一人摇橹要求，保留本图供追溯。
 
 [![六米舢板](https://raw.githubusercontent.com/chan8898/gzw-1932/ddc0fe1a1501598b71a5b9f31650157f6f2424a8/previews/T3/Sampan.jpg)](https://raw.githubusercontent.com/chan8898/gzw-1932/ddc0fe1a1501598b71a5b9f31650157f6f2424a8/previews/T3/Sampan.jpg)
 
