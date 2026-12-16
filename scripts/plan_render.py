@@ -7,6 +7,7 @@ import resource
 import subprocess
 import sys
 import time
+from hashlib import sha256
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,7 +72,29 @@ def execute(region, requests, project, timeout):
                 draw(req["shot"], i, project, tuple(req["size"])).save(
                     directory / (stem + ".png")
                 )
-                write(directory / (stem + ".json"), {"seconds": time.monotonic() - t})
+                params = {
+                    k: req[k]
+                    for k in (
+                        "mode",
+                        "shot",
+                        "size",
+                        "spp",
+                        "manifest",
+                        "commit",
+                        "preset",
+                    )
+                }
+                params.update(engine="2D", frame=i, farm=req["identity"])
+                write(
+                    directory / (stem + ".json"),
+                    {
+                        "seconds": time.monotonic() - t,
+                        "params": params,
+                        "sha256": sha256(
+                            (directory / (stem + ".png")).read_bytes()
+                        ).hexdigest(),
+                    },
+                )
         return
     job = directory / (region + ".json")
     write(job, requests)
@@ -131,10 +154,10 @@ def collect(p, args):
         tag = q["id"]
         item = read(FARM / "metrics" / (tag + ".json"))
         n = q["duration_s"] * 24
-        tier = TIERS[0] if args.preset == "final" else PREVIEW
+        tier = {"preview": PREVIEW, "final": TIERS[0], "test": SMOKE}[args.preset]
         if item["request"] != request(
             q,
-            args.preset,
+            "smoke" if args.preset == "test" else args.preset,
             tier,
             [0, n // 2, n - 1],
             FARM / "bench",
@@ -153,6 +176,7 @@ def collect(p, args):
         args.hours,
         args.allow_reduce,
         args.gpu,
+        clip=[192, 312] if args.preset == "test" else None,
     )
     write(FARM / "render_plan.json", result)
     print("TIERS", result["tiers"])
@@ -169,7 +193,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("action", choices=["smoke", "benchmark", "matrix", "select"])
     ap.add_argument("--shots", default="all")
-    ap.add_argument("--preset", choices=("preview", "final"), default="preview")
+    ap.add_argument("--preset", choices=("preview", "final", "test"), default="preview")
     ap.add_argument("--hours", type=float, default=8)
     ap.add_argument("--allow-reduce", action="store_true")
     ap.add_argument("--gpu", action="store_true")
@@ -182,4 +206,4 @@ if __name__ == "__main__":
     elif a.action == "smoke":
         benchmark(p, "all", "smoke", smoke=True)
     else:
-        benchmark(p, a.shots, a.preset, a.gpu)
+        benchmark(p, a.shots, "smoke" if a.preset == "test" else a.preset, a.gpu)

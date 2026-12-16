@@ -11,7 +11,9 @@ import bpy
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 from render_shot import render
+
 from gzw.model import load_project
+from gzw.seeds import object_seed
 from gzw_bl import evidence_view
 from gzw_bl.scene import input_hash, manifest
 
@@ -99,6 +101,16 @@ def batch(path):
         for f in j["frames"]:
             if not 0 <= f < shot["duration_s"] * 24:
                 raise ValueError("frame outside source")
+            if j["identity"] not in ("benchmark", "T6-static-64"):
+                # A new sample stream per source instant; share the 18 dissolve handles.
+                key = (
+                    f"S07/{f - 942}"
+                    if j["shot"] == "S06" and f >= 942
+                    else f"{j['shot']}/{f}"
+                )
+                s.cycles.seed = object_seed("film/" + key, p.common["global_seed"]) % (
+                    2**31
+                )
             render(s, args, shot, f, j["commit"])
             print(
                 "PEAK_KIB",

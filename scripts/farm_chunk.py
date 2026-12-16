@@ -13,7 +13,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 from PIL import Image
 from plan_render import FARM, execute, fields, head, manifests, request
 
-from gzw.farm import read, receipt, validate_plan, write
+from gzw.farm import digest, read, receipt, validate_plan, write
 from gzw.model import load_project
 
 
@@ -100,6 +100,13 @@ def plate(p, j, work, i):
         "smoke" if p["preset"] == "test" else p["preset"],
     ):
         raise ValueError("wrong source provenance")
+    allowed = (
+        ("2D",)
+        if p["sources"][j["shot"]]["region"] == "2D"
+        else (("Cycles OPTIX", "Cycles CUDA") if p["gpu"] else ("Cycles CPU",))
+    )
+    if r["engine"] not in allowed or not 0 < record["seconds"] < 16200:
+        raise ValueError("wrong device or duration")
     if checksum(png) != record["sha256"]:
         raise ValueError("PNG digest")
     with Image.open(png) as im:
@@ -116,6 +123,10 @@ def plate(p, j, work, i):
 
 def encode(p, j, work, dest, elapsed, timeout=900):
     rows = [plate(p, j, work, i) for i in indices(j)]
+    if p["sources"][j["shot"]]["region"] != "2D" and len(
+        {r["sha256"] for r in rows}
+    ) != len(rows):
+        raise ValueError("duplicate rendered source")
     dest.mkdir(parents=True, exist_ok=True)
     movie = dest / "mezzanine.mp4"
     temp = dest / "encoding.mp4"
@@ -157,6 +168,7 @@ def encode(p, j, work, dest, elapsed, timeout=900):
         "sha256": checksum(movie),
         "elapsed_s": elapsed + time.monotonic() - start,
     }
+    record["seal"] = digest(record)
     write(dest / "chunk_done.json", record)
     for i in indices(j):
         for f in paths(p, j, work, i):
@@ -166,6 +178,9 @@ def encode(p, j, work, dest, elapsed, timeout=900):
 
 def verify(p, j, dest):
     r = read(dest / "chunk_done.json")
+    seal = r.pop("seal", None)
+    if seal != digest(r):
+        raise ValueError("receipt integrity")
     if any(r[k] != v for k, v in receipt(p, j).items()):
         raise ValueError("wrong receipt or manifest")
     if [x["frame"] for x in r["frames"]] != list(indices(j)):
@@ -184,8 +199,15 @@ def inventory(p, folder):
         or {f.name for f in folder.iterdir()} != expected
     ):
         raise ValueError("duplicate, missing or extra chunk")
+    seen = {}
     for j in p["jobs"]:
-        verify(p, j, folder / j["id"])
+        r = verify(p, j, folder / j["id"])
+        if p["sources"][j["shot"]]["region"] != "2D":
+            unique = seen.setdefault(j["shot"], set())
+            for row in r["frames"]:
+                if row["sha256"] in unique:
+                    raise ValueError("duplicate rendered source")
+                unique.add(row["sha256"])
 
 
 def retry(fn, timeout, attempts=2):

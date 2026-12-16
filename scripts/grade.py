@@ -1,6 +1,9 @@
 """Reproducible film treatment on a common sRGB edit. No distressed-film overlays."""
 
+import subprocess
+
 from gzw.seeds import rng_for
+from gzw.timing import timeline
 
 
 def flashes(cfg, frames, seed):
@@ -43,3 +46,84 @@ def filters(cfg, look, total, seed):
         if match:
             chain.append(f"eq=brightness={sign * cfg['flicker']}:enable='{match}'")
     return ",".join(chain)
+
+
+def outputs(src, project, cfg, root, directory, log, variant="both"):
+    total = timeline(project.film["shots"])["total_frames"]
+    fps = cfg["timeline_fps"]
+    end = cfg["fade_frames"]
+    ambience = root / "audio/ambience.wav"
+    audio = (
+        ["-stream_loop", "-1", "-i", str(ambience)]
+        if ambience.exists()
+        else ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
+    )
+    filters_all = []
+    maps = []
+    paths = []
+    # Grade once per look. Burn the same approved cue layout after branching.
+    looks = ["bw", "color"] if variant == "both" else [variant]
+    if len(looks) > 1:
+        filters_all.append("[0:v]split=2[inbw][incolor]")
+    for look in looks:
+        label = "in" + look if len(looks) > 1 else "0:v"
+        treatment = filters(cfg, look, total, project.common["global_seed"])
+        filters_all.append(f"[{label}]{treatment},split=2[{look}][copy{look}]")
+        filters_all.append(
+            f"[copy{look}]ass={directory.relative_to(root).as_posix()}/gzw_1932.ass[{look}_sub]"
+        )
+        for suffix in ("", "_sub"):
+            tag = look + suffix
+            path = directory / f"gzw_1932_{tag}.mp4"
+            paths.append(path)
+            filters_all.append(
+                f"[{tag}]fade=in:0:{end},fade=out:{total - end - 1}:{end},format=yuv420p[film{tag}]"
+            )
+            maps.extend(
+                [
+                    "-map",
+                    f"[film{tag}]",
+                    "-map",
+                    "1:a",
+                    "-t",
+                    str(total / fps),
+                    "-c:a",
+                    "aac",
+                    "-b:a",
+                    "96k",
+                    "-c:v",
+                    "libx264",
+                    "-profile:v",
+                    "high",
+                    "-crf",
+                    str(cfg["crf"]),
+                    "-threads",
+                    "2",
+                    "-preset",
+                    "fast",
+                    "-movflags",
+                    "+faststart",
+                    str(path),
+                ]
+            )
+    graph = ";".join(filters_all)
+    log.write_text(graph + "\n")
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-v",
+            "error",
+            "-i",
+            str(src),
+            *audio,
+            "-filter_complex_threads",
+            "2",
+            "-filter_complex",
+            graph,
+            *maps,
+        ],
+        cwd=root,
+        check=True,
+    )
+    return paths

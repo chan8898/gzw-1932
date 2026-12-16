@@ -14,7 +14,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 
-from grade import filters
+from grade import outputs
 from make_map import frame, inset
 from make_subtitles import write
 from make_titles import end_card
@@ -184,76 +184,7 @@ class Edit:
 def finish(src, project, cfg):
     total = timeline(project.film["shots"])["total_frames"]
     fps = cfg["timeline_fps"]
-    end = cfg["fade_frames"]
-    ambience = ROOT / "audio/ambience.wav"
-    audio = (
-        ["-stream_loop", "-1", "-i", str(ambience)]
-        if ambience.exists()
-        else ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
-    )
-    filters_all = []
-    maps = []
-    paths = []
-    # Grade once per look. Burn the same approved cue layout after branching.
-    filters_all.append("[0:v]split=2[gray][trial]")
-    for label, look in [("gray", "bw"), ("trial", "color")]:
-        treatment = filters(cfg, look, total, project.common["global_seed"])
-        filters_all.append(f"[{label}]{treatment},split=2[{look}][copy{look}]")
-        filters_all.append(f"[copy{look}]ass=out/gzw_1932.ass[{look}_sub]")
-        for suffix in ("", "_sub"):
-            tag = look + suffix
-            path = OUT / f"gzw_1932_{tag}.mp4"
-            paths.append(path)
-            filters_all.append(
-                f"[{tag}]fade=in:0:{end},fade=out:{total - end - 1}:{end},format=yuv420p[film{tag}]"
-            )
-            maps.extend(
-                [
-                    "-map",
-                    f"[film{tag}]",
-                    "-map",
-                    "1:a",
-                    "-t",
-                    str(total / fps),
-                    "-c:a",
-                    "aac",
-                    "-b:a",
-                    "96k",
-                    "-c:v",
-                    "libx264",
-                    "-profile:v",
-                    "high",
-                    "-crf",
-                    str(cfg["crf"]),
-                    "-threads",
-                    "2",
-                    "-preset",
-                    "fast",
-                    "-movflags",
-                    "+faststart",
-                    str(path),
-                ]
-            )
-    graph = ";".join(filters_all)
-    (OUT / "T5/grade.ffgraph").write_text(graph + "\n")
-    subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-v",
-            "error",
-            "-i",
-            str(src),
-            *audio,
-            "-filter_complex_threads",
-            "2",
-            "-filter_complex",
-            graph,
-            *maps,
-        ],
-        cwd=ROOT,
-        check=True,
-    )
+    paths = outputs(src, project, cfg, ROOT, OUT, OUT / "T5/grade.ffgraph")
     for_video = OUT / "animatic.mp4"
     subprocess.run(
         [

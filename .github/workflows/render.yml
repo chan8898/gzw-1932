@@ -1,0 +1,270 @@
+name: Measured frame farm
+on:
+  pull_request:
+    types: [synchronize]
+  workflow_dispatch:
+    inputs:
+      preset:
+        type: choice
+        options: [preview, final]
+        default: preview
+      shots:
+        description: all or comma-separated source IDs
+        type: string
+        default: all
+      variant:
+        type: choice
+        options: [both, bw, color]
+        default: both
+      max_wall_hours:
+        type: number
+        default: 8
+      runner:
+        type: string
+        default: ubuntu-latest
+      include_1941:
+        type: boolean
+        default: false
+      allow_reduce:
+        description: Authorize only the SPEC 64-48-32-720 ladder
+        type: boolean
+        default: false
+      publish:
+        description: Publish an owner-approved complete final cut
+        type: boolean
+        default: false
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  SHOTS: ${{ inputs.shots || 'S07' }}
+  PRESET: ${{ inputs.preset || 'test' }}
+  HOURS: ${{ inputs.max_wall_hours || 1 }}
+  REDUCE: ${{ inputs.allow_reduce }}
+  GPU: ${{ (inputs.runner || 'ubuntu-latest') != 'ubuntu-latest' }}
+  GPU_ARCHIVE_SHA: ${{ vars.GPU_ARCHIVE_SHA }}
+jobs:
+  prepare:
+    if: github.event_name == 'workflow_dispatch' || (github.event.before == '8f95ccb68daa818e923971d68dd9d17491360f9c' && github.head_ref == 'codex/t6-farm' && github.event.number == 7)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    container: python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+    outputs:
+      shots: ${{ steps.selected.outputs.shots }}
+    steps:
+      - name: Enforce ownership and stage boundaries
+        env:
+          FINAL_SHA: ${{ vars.APPROVED_RENDER_SHA }}
+          RELEASE_SHA: ${{ vars.APPROVED_RELEASE_SHA }}
+          GPU_LABEL: ${{ vars.APPROVED_GPU_RUNNER }}
+          LABEL: ${{ inputs.runner || 'ubuntu-latest' }}
+          APPENDIX: ${{ inputs.include_1941 || false }}
+          PUBLISH: ${{ inputs.publish || false }}
+        run: |
+          [[ "$APPENDIX" == false ]] || { echo 'T8 is not implemented. Never mix 1941 into 1932.'; exit 1; }
+          if [[ "$PRESET" == final ]]; then
+            [[ "$FINAL_SHA" == "$GITHUB_SHA" && "$GITHUB_REF" == refs/heads/main ]] || exit 1
+          fi
+          if [[ "$GPU" == true ]]; then
+            [[ -n "$GPU_LABEL" && "$GPU_LABEL" == "$LABEL" && "$GPU_ARCHIVE_SHA" =~ ^[0-9a-f]{64}$ ]] || exit 1
+          fi
+          if [[ "$PUBLISH" == true ]]; then
+            [[ "$RELEASE_SHA" == "$GITHUB_SHA" && "$PRESET" == final && "$SHOTS" == all ]] || exit 1
+          fi
+      - run: apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/farm
+      - id: selected
+        run: |
+          source scripts/runtime.sh
+          python scripts/plan_render.py select --shots "$SHOTS"
+          bash scripts/t4_release.sh
+          blender -b --factory-startup -t 4 --python-exit-code 1 -P tests_blender/t5_journey.py
+          echo 'Blender geometry, D, composition and T5 journey gates passed.' >> out/validation_report.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baseline
+          path: |
+            build/*_manifest.json
+            out/validation_report.md
+          retention-days: 7
+          overwrite: true
+  measure:
+    needs: prepare
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    timeout-minutes: 340
+    container:
+      image: python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+      options: ${{ (inputs.runner || 'ubuntu-latest') != 'ubuntu-latest' && '--gpus all' || '' }}
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix:
+        shot: ${{ fromJSON(needs.prepare.outputs.shots) }}
+    steps:
+      - run: apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/farm
+        with:
+          gpu: ${{ env.GPU }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: baseline
+      - env:
+          SHOT: ${{ matrix.shot }}
+        run: |
+          source scripts/runtime.sh
+          python scripts/farm_build.py "$SHOT"
+          args=()
+          if [[ "$GPU" == true ]]; then args+=(--gpu); fi
+          python scripts/plan_render.py benchmark --shots "$SHOT" --preset "$PRESET" "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench-${{ matrix.shot }}
+          path: out/farm/metrics
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+  plan:
+    needs: measure
+    runs-on: ubuntu-latest
+    container: python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+    outputs:
+      matrix: ${{ steps.planner.outputs.matrix }}
+    steps:
+      - run: apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/farm
+      - uses: actions/download-artifact@v4
+        with:
+          name: baseline
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bench-*
+          merge-multiple: true
+          path: out/farm/metrics
+      - id: planner
+        run: |
+          source scripts/runtime.sh
+          args=()
+          if [[ "$GPU" == true ]]; then args+=(--gpu); fi
+          if [[ "$REDUCE" == true ]]; then args+=(--allow-reduce); fi
+          python scripts/plan_render.py matrix --shots "$SHOTS" --preset "$PRESET" --hours "$HOURS" "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          path: out/farm/render_plan.json
+          overwrite: true
+          retention-days: 7
+  render:
+    needs: plan
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    timeout-minutes: 340
+    container:
+      image: python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+      options: ${{ (inputs.runner || 'ubuntu-latest') != 'ubuntu-latest' && '--gpus all' || '' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      CHUNK: ${{ matrix.chunk }}
+    steps:
+      - run: apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/farm
+        with:
+          gpu: ${{ env.GPU }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: baseline
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+          path: out/farm
+      - uses: actions/cache/restore@v4
+        with:
+          path: out/farm/resume
+          key: frames-${{ github.run_id }}-${{ matrix.chunk }}-${{ github.run_attempt }}
+          restore-keys: frames-${{ github.run_id }}-${{ matrix.chunk }}-
+      - run: |
+          source scripts/runtime.sh
+          python scripts/farm_build.py "$CHUNK"
+          python scripts/farm_chunk.py "$CHUNK"
+      - if: failure()
+        uses: actions/cache/save@v4
+        with:
+          path: out/farm/resume
+          key: frames-${{ github.run_id }}-${{ matrix.chunk }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.chunk }}
+          path: out/farm/chunks/${{ matrix.chunk }}
+          overwrite: true
+          retention-days: 7
+          if-no-files-found: error
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    container: python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+    steps:
+      - run: apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/farm
+      - uses: actions/download-artifact@v4
+        with:
+          name: baseline
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+          path: out/farm
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: out/farm/chunks
+      - env:
+          VARIANT: ${{ inputs.variant || 'both' }}
+        run: |
+          source scripts/runtime.sh
+          python scripts/farm_assemble.py --variant "$VARIANT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: delivery
+          path: out/farm/delivery
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 7
+  release:
+    needs: assemble
+    if: inputs.publish && inputs.preset == 'final' && inputs.shots == 'all' && github.ref == 'refs/heads/main' && vars.APPROVED_RELEASE_SHA == github.sha
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: delivery
+          path: delivery
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd delivery
+          jq -r 'to_entries[] | "\(.value)  \(.key)"' checksums.json | sha256sum -c -
+          tag="render-$(date -u +%Y%m%d)-${GITHUB_SHA:0:7}"
+          jq -r '.tiers[] | "Quality \(.size) · \(.spp) spp · \(.wall_s)s · \(.issue // "accepted")"' render_plan.json > ../notes
+          gh release create "$tag" --draft --target "$GITHUB_SHA" --notes-file ../notes ./*
+          gh release edit "$tag" --draft=false
