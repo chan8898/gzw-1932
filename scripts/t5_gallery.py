@@ -109,13 +109,14 @@ def main():
     gallery = {}
     for path in sorted(DEST.glob("*")):
         with Image.open(path) as im:
-            for i in range(im.n_frames):
+            frames = getattr(im, "n_frames", 1)
+            for i in range(frames):
                 im.seek(i)
                 im.load()
             assert path.stat().st_size <= 400000
             gallery[path.name] = {
                 "size": im.size,
-                "frames": im.n_frames,
+                "frames": frames,
                 "bytes": path.stat().st_size,
                 "sha256": sha(path),
             }
