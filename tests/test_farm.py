@@ -439,3 +439,101 @@ def test_dispatch_gate(overrides, accepted):
         env={**env, **overrides},
     )
     assert (proc.returncode == 0) == accepted
+
+
+def test_entire_edit_consumes_every_index(original, monkeypatch, tmp_path):
+    """Use index markers only, without rendering or encoding a film."""
+    from gzw.timing import timeline
+
+    shots = original.film["shots"]
+    cut = timeline(shots)
+    sources = {q["id"]: {"range": [0, q["duration_s"] * 24]} for q in shots}
+    consumed = []
+
+    def marker(p, tag, folder):
+        for i in range(*sources[tag]["range"]):
+            consumed.append((tag, i))
+            yield i, Image.new("RGB", (2, 2), (i % 256, i // 256, 1))
+
+    monkeypatch.setattr(assembly, "source", marker)
+    assert (
+        sum(1 for _ in assembly.edit({"sources": sources}, None, cut, tmp_path)) == 4812
+    )
+    assert len(consumed) == len(set(consumed)) == 4992
+    assert len(list(tmp_path.glob("*_sheet.jpg"))) == 13
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        "none",
+        "missing",
+        "unlisted",
+        "empty",
+        "damaged",
+        "commit",
+        "subset",
+        "preview",
+        "frames",
+        "receipt",
+    ],
+)
+def test_offline_release_inventory(original, tmp_path, damage):
+    """Execute the workflow's local checks, never the release commands."""
+    from pathlib import Path
+
+    import yaml
+
+    config = yaml.load(
+        Path(".github/workflows/render.yml").read_text(), Loader=yaml.BaseLoader
+    )
+    script = config["jobs"]["release"]["steps"][-1]["run"].split('tag="render-', 1)[0]
+    assert "hashlib.file_digest" in script and "gh release" not in script
+    sources = {
+        q["id"]: {"range": [0, q["duration_s"] * 24]} for q in original.film["shots"]
+    }
+    plan = {
+        "commit": "approved",
+        "sources": sources,
+        "fps": 24,
+        "shots": "all",
+        "preset": "final",
+    }
+    dest = tmp_path / "delivery"
+    dest.mkdir()
+    if damage == "commit":
+        plan["commit"] = "different"
+    if damage == "subset":
+        plan["shots"] = "S02"
+    if damage == "preview":
+        plan["preset"] = "preview"
+    if damage == "frames":
+        sources["S07"]["range"][1] -= 1
+    write(dest / "render_plan.json", plan)
+    for name in [
+        "gzw_1932.srt",
+        "validation_report.md",
+        *(tag + "_sheet.jpg" for tag in sources),
+        *(f"gzw_1932_{tag}.mp4" for tag in ("bw", "bw_sub", "color", "color_sub")),
+    ]:
+        (dest / name).write_text("fixture")
+    item = dest / "gzw_1932_color_sub.mp4"
+    if damage == "empty":
+        item.write_text("")
+    if damage == "missing":
+        item.unlink()
+    hashes = {p.name: chunk.checksum(p) for p in dest.iterdir()}
+    if damage == "receipt":
+        hashes.pop("S07_sheet.jpg")
+    write(dest / "checksums.json", hashes)
+    if damage == "damaged":
+        item.write_text("changed")
+    if damage == "unlisted":
+        (dest / "other.txt").write_text("unlisted")
+    proc = subprocess.run(
+        ["/bin/bash", "-eo", "pipefail", "-c", script],
+        cwd=tmp_path,
+        env={"GITHUB_SHA": "approved", "PATH": "/usr/local/bin:/usr/bin:/bin"},
+        check=False,
+    )
+    assert (proc.returncode == 0) == (damage == "none")

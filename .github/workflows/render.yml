@@ -261,7 +261,30 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           cd delivery
-          jq -r 'to_entries[] | "\(.value)  \(.key)"' checksums.json | sha256sum -c -
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          plan = json.loads(Path("render_plan.json").read_text())
+          if (plan["commit"], plan["preset"], plan["shots"], plan["fps"]) != (os.environ["GITHUB_SHA"], "final", "all", 24):
+              raise SystemExit("Not the approved full plan")
+          sources = plan["sources"]
+          if len(sources) != 13 or sum(x["range"][1] - x["range"][0] for x in sources.values()) != 4992:
+              raise SystemExit("Incomplete source inventory")
+          expected = {"render_plan.json", "validation_report.md", "gzw_1932.srt"}
+          expected.update(f"{tag}_sheet.jpg" for tag in sources)
+          expected.update(f"gzw_1932_{look}{suffix}.mp4" for look in ("bw", "color") for suffix in ("", "_sub"))
+          hashes = json.loads(Path("checksums.json").read_text())
+          if set(hashes) != expected:
+              raise SystemExit("Incomplete checksums")
+          if {p.name for p in Path.cwd().iterdir()} != expected | {"checksums.json"}:
+              raise SystemExit("Unexpected delivery inventory")
+          if any(not Path(k).is_file() or not Path(k).stat().st_size for k in expected):
+              raise SystemExit("Missing or empty deliverable")
+          for k in expected:
+              with Path(k).open("rb") as stream:
+                  if hashlib.file_digest(stream, "sha256").hexdigest() != hashes[k]:
+                      raise SystemExit("Invalid checksum for " + k)
+          PY
           tag="render-$(date -u +%Y%m%d)-${GITHUB_SHA:0:7}"
           jq -r '.tiers[] | "Quality \(.size) · \(.spp) spp · \(.wall_s)s · \(.issue // "accepted")"' render_plan.json > ../notes
           gh release create "$tag" --draft --target "$GITHUB_SHA" --notes-file ../notes ./*
