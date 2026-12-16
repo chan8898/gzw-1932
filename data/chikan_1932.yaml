@@ -1,0 +1,404 @@
+type: region
+region: chikan
+year: 1932
+origin: 海边街与大众路中线交点
+objects:
+- id: land_ck
+  kind: terrain
+  name_hist: 赤坎两级阶地
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: A, dims: A, color: U, location: U}
+  sources: [E14, B09, V08]
+  transform:
+    loc: [-24.5, 0, 0]
+    heading_deg: 0
+  params: {edge_x: -24.5, high_z: 5, low_z: 0, retaining: 砖石挡墙，墙顶铺屋后墙与古榕}
+  uncertain_params: [edge_x]
+  tags: []
+- id: R06
+  kind: road
+  name_hist: 海边街／克兰满索路
+  name_today: 民主路
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: A, dims: C, color: U, location: C}
+  sources: [E16, E15, R06, V10]
+  transform:
+    loc: [0, -250, 0]
+    heading_deg: 0
+  params:
+    centerline:
+    - [0, -250]
+    - [0, 250]
+    width: 8
+    surface: 青石板向碎石过渡
+    columns_x: [-4, 4]
+    walls_x: [-7, 7]
+    arcade_depth: 3
+    total_width: 14
+    drain: 西侧明渠
+    street_trees: false
+  uncertain_params: [arcade_depth, street_trees, total_width]
+  tags: []
+- id: R_dz
+  kind: road
+  name_hist: 大众路
+  name_today: 大众路
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E14, V10]
+  transform:
+    loc: [4, 0, 0]
+    heading_deg: 90
+  params:
+    centerline:
+    - [4, 0]
+    - [200, 0]
+    width: 7
+    surface: 碎石
+  uncertain_params: [width]
+  tags: []
+- id: R05
+  kind: road
+  name_hist: 大通街
+  name_today: 大通街
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: A, dims: A, color: U, location: C}
+  sources: [E17, R05, V09]
+  transform:
+    loc: [-29, -120, 0]
+    heading_deg: 0
+  params:
+    centerline:
+    - [-29, -120]
+    - [-29, 0]
+    - [-29, 80]
+    width: 4
+    surface: 青石条
+    width_range: [3, 5]
+    curve: 三点缓曲，西北至东南，宽度随噪声变化
+    drain: 单侧石砌明渠局部瓦通管
+  uncertain_params: [centerline]
+  tags: []
+- id: R08
+  kind: road
+  name_hist: 三民片区方格网
+  name_today: 三民片区
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: A, dims: U, color: U, location: U}
+  sources: [R08, E15]
+  transform:
+    loc: [7, 0, 0]
+    heading_deg: 90
+  params:
+    centerline:
+    - [7, 0]
+    - [220, 0]
+    width: 8
+    surface: 碎石
+    block: [40, 60]
+  uncertain_params: [width, block, centerline]
+  tags: []
+- id: P04
+  kind: building.pier_steps
+  name_hist: 4 号古码头
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: A, dims: C, color: U, location: C}
+  sources: [B09, E14, V08]
+  transform:
+    loc: [-4, 0, 0]
+    heading_deg: 270
+  params:
+    length: 20.5
+    width: 2.35
+    drop: 5
+    steps: 36
+    riser: 0.139
+    landings: [1, 2]
+    x_range: [-24.5, -4]
+    surface: 青石叠砌，踏面磨损、石缝青苔
+    dry: true
+    well: false
+    opposite: R_dz
+  uncertain_params: [landings]
+  tags: []
+- id: P05
+  kind: building.pier_steps
+  name_hist: 5 号古码头
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: A, dims: A, color: U, location: C}
+  sources: [B09, E14, V08]
+  transform:
+    loc: [-4, -46, 0]
+    heading_deg: 270
+  params:
+    length: 20.5
+    width: 2.35
+    drop: 5
+    steps: 36
+    riser: 0.139
+    landings: [1, 2]
+    x_range: [-24.5, -4]
+    surface: 青石叠砌，踏面磨损、石缝青苔
+    dry: true
+    well: true
+    opposite: 未知
+  uncertain_params: [landings]
+  tags: []
+- id: P_others
+  kind: building.pier_steps
+  name_hist: 其余八个古码头巷口
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E14, B09, V08]
+  transform:
+    loc: [-4, 0, 0]
+    heading_deg: 270
+  params:
+    count: 8
+    y_range: [-110, 70]
+    exclude_y: [0, -46]
+    dry: true
+  uncertain_params: [y_range]
+  tags: [lod1]
+- id: B08
+  kind: building.chamber_clocktower
+  name_hist: 广州湾商会会馆
+  name_today: 民主路 105 号
+  year_range: [1925, 1945]
+  evidence: {existence: A, form: A, dims: C, color: U, location: U}
+  sources: [E13, B08, V10, S-P04, S-D02, S-L01, S-L02]
+  transform:
+    loc: [-14, 10.2, 0]
+    heading_deg: 90
+  params:
+    bounds: [-24, -4, 1.2, 19.2]
+    floors: [4.8, 4.6]
+    eaves: 9.6
+    height: 13.8
+    tower: [3.6, 3.6]
+    tower_cap: 小穹顶
+    bays_front: 5
+    side: 北
+    facade: 钢筋混凝土，柱廊、券拱、中央入口、四面钟
+    rear: 花园与井 LOD1
+  uncertain_params: [bounds, floors, tower, tower_cap, bays_front, side]
+  tags: [landmark, lod3]
+- id: W_sqa
+  kind: wall
+  name_hist: 双清庵红墙
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: A, dims: C, color: A, location: C}
+  sources: [B09, E14, V10]
+  transform:
+    loc: [-14, -1.2, 0]
+    heading_deg: 90
+  params:
+    x_range: [-24, -4]
+    top_z: 7.5
+    material: 红砖
+    upper_height: 2.5
+  uncertain_params: []
+  tags: []
+- id: B_sqa
+  kind: building.temple
+  name_hist: 双清庵
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: U, dims: U, color: U, location: U}
+  sources: [E14, B09, V10]
+  transform:
+    loc: [-15.5, -7.6, 0]
+    heading_deg: 90
+  params:
+    bounds: [-24, -7, -14, -1.2]
+    roof: 瓦坡顶
+    height: 7
+  uncertain_params: [bounds, roof, height]
+  tags: [lod2]
+- id: T_ck
+  kind: tree.banyan
+  name_hist: 巷口与坎边老榕
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: A, dims: U, color: U, location: U}
+  sources: [E21, E14, V10]
+  transform:
+    loc: [-24.5, -1.2, 0]
+    heading_deg: 0
+  params:
+    anchors: [P04, W_sqa, P05, land_ck]
+    height_range: [10, 16]
+    wall_roots: true
+  uncertain_params: [height_range]
+  tags: []
+- id: Q_w
+  kind: building.qilou
+  name_hist: 海边街连排骑楼
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: A, dims: U, color: U, location: U}
+  sources: [E15, B10, R06, V10]
+  transform:
+    loc: [-7, 0, 0]
+    heading_deg: 90
+  params:
+    along: R06
+    exclude: [B08, P04, W_sqa]
+    floors: [4.2, 3.6]
+    parapet: 1.2
+    height: 9
+    bay: 4
+    bay_range: [3.6, 4.5]
+    depth: 3
+    arch_fraction: 0.5
+    features: 趟栊门，木百叶窗，巴洛克卷草灰塑
+  uncertain_params: [floors, parapet, height, bay, bay_range, depth, arch_fraction]
+  tags: []
+- id: Q_e
+  kind: building.qilou
+  name_hist: 海边街连排骑楼
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: A, dims: U, color: U, location: U}
+  sources: [E15, B10, R06, V10]
+  transform:
+    loc: [7, 0, 0]
+    heading_deg: 270
+  params:
+    along: R06
+    exclude: [R_dz]
+    floors: [4.2, 3.6]
+    parapet: 1.2
+    height: 9
+    bay: 4
+    bay_range: [3.6, 4.5]
+    depth: 3
+    arch_fraction: 0.5
+    features: 趟栊门，木百叶窗，巴洛克卷草灰塑
+  uncertain_params: [floors, parapet, height, bay, bay_range, depth, arch_fraction]
+  tags: []
+- id: SH
+  kind: building.shophouse_old
+  name_hist: 大通街两侧铺屋
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: A, dims: C, color: U, location: C}
+  sources: [E17, B09, V09]
+  transform:
+    loc: [-29, 0, 0]
+    heading_deg: 0
+  params:
+    along: R05
+    width_range: [4, 5]
+    depth: 12
+    eaves_range: [6, 6.8]
+    height: 8
+    features: 下层砖石通风孔，上层木构，硬山灰瓦
+    gable_fraction: 0.1
+    high_wall_fraction: 0.05
+  uncertain_params: [height, gable_fraction, high_wall_fraction]
+  tags: []
+- id: L_sm
+  kind: building.lod1_block
+  name_hist: 三民片区填充
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: A, dims: U, color: U, location: U}
+  sources: [R08, E15]
+  transform:
+    loc: [7, 0, 0]
+    heading_deg: 0
+  params: {along: R08, floors: 2, height: 9, style: 骑楼}
+  uncertain_params: [height]
+  tags: [lod1, lod2]
+- id: pole_ck
+  kind: prop.pole
+  name_hist: 海边街西侧木电杆
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E25, V10]
+  transform:
+    loc: [-4, 0, 0]
+    heading_deg: 0
+  params: {spacing: 40}
+  uncertain_params: [spacing]
+  tags: []
+- id: ck_rickshaw
+  kind: vehicle.rickshaw
+  name_hist: 黄包车
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E28, V10]
+  transform:
+    loc: [0, 0, 0]
+    heading_deg: 0
+  params:
+    shots: [S07]
+  uncertain_params: []
+  tags: []
+- id: ck_handcart
+  kind: vehicle.handcart
+  name_hist: 木板车
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E28, V10]
+  transform:
+    loc: [4, 0, 0]
+    heading_deg: 0
+  params:
+    shots: [S07]
+  uncertain_params: []
+  tags: []
+- id: ck_shoulder_pole
+  kind: prop.shoulder_pole
+  name_hist: 扁担与竹筐
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E28, V10]
+  transform:
+    loc: [-4, 0, 0]
+    heading_deg: 0
+  params:
+    shots: [S07]
+  uncertain_params: []
+  tags: []
+- id: ck_signboard_blank
+  kind: prop.signboard_blank
+  name_hist: 空白木匾或布幌
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E29, V10]
+  transform:
+    loc: [7, 0, 0]
+    heading_deg: 0
+  params:
+    shots: [S07]
+  uncertain_params: []
+  tags: []
+- id: people_ck
+  kind: crowd
+  name_hist: 赤坎行人与挑担者
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E28, V09, V10]
+  transform:
+    loc: [0, 0, 0]
+    heading_deg: 0
+  params:
+    density:
+      S05: [8, 12]
+      S07: [12, 18]
+    roles: [resident, puller, porter]
+  uncertain_params: [density]
+  tags: []

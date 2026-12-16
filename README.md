@@ -1,8 +1,26 @@
-# 广州湾 1932 · 证据分级 3D 复原漫游
+# 广州湾 1932 · 证据分级历史城市风貌复原
 
-- 规格：docs/SPEC.md
-- Codex 执行手册：docs/CODEX_TASKS.md
-- 史实依据：docs/research/广州湾城市风貌复原研究.md（需自行放入）
-- Agent 规则：AGENTS.md
+T0 补强版提供纯 Python 数据、史料索引和校验。主片以 1932 年为唯一年份，按西营、西赤路、赤坎分区。没有项目场景或成片。T0 审核合并后才开始 T1。
 
-（其余内容由 Codex 在 T0/T6 中补全。）
+## 在 Codex Cloud 复验
+
+在仓库根目录使用 Bash。所有者已批准 Blender 4.3.2 用于开发和 CPU 预览，正式生产基线仍待审。当前云环境已安装相应依赖。首次配置同类云实例时可执行 `bash scripts/install_cpu_trial.sh`，要求 Debian 13 amd64 预装指定 Blender、FFmpeg、Noto CJK 和 Python 3.12。运行期不下载资产。
+
+```bash
+source scripts/runtime.sh
+bash scripts/doctor.sh
+pytest -q
+python -m gzw.validate --year 1932
+```
+
+- 环境自检会核对 CLI、内嵌 bpy、Cycles、独立 OIDN、外部 Python、libass、x264、中文字体及可选参考图。开发和 CPU 预览配置与原 4.2 LTS 安装路径分开，4.2 安装保持暂停，详见[版本审议](docs/BLENDER_REVIEW.md)。
+- 校验失败返回非零，诊断写入 `out/validation_report.md`。仅成功时生成 `out/timeline.json`，用从 0 开始、左闭右开的帧区间。可用 `--data 目录 --out 目录` 隔离测试数据与结果。
+- 纯 Python 代码在 `gzw/`，无需导入 bpy。Blender 包、几何测试、工作流及预览目录仅预留。构建、输出和依赖缓存分别使用忽略目录 `build/`、`out/`、`cache/`。
+
+## 数据与证据
+
+八份 YAML 使用 [JSON Schema 2020-12](data/schema.json)。`sources_index.yaml` 的行号指向[原研究报告](docs/research/广州湾城市风貌复原研究.md)，保留原报告的查阅状态和限制。编号在来源表与对象表中分属不同命名空间。每个区域对象按存在、形制、尺寸、颜色、位置分别判级。布置组表达数量或范围，不能当作单体实测清单。
+
+坐标为各区域局部米制，东、北、上依次为正轴。物体 z 为地形偏移，镜头 z 为眼高。正立面默认指向局部 +Y。GeoJSON 接口接收已投影并对齐至局部坐标的 Point、LineString、Polygon，以对象 ID 建索引，暂不自动改写数据。全局种子与对象 ID 生成独立随机流。
+
+[规格](docs/SPEC.md) · [分阶段任务](docs/CODEX_TASKS.md) · [估算和冲突](NOTES.md) · [T0 验收](docs/T0_ACCEPTANCE.md) · [协作规则](AGENTS.md)

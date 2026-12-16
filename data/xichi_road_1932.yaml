@@ -1,0 +1,139 @@
+type: region
+region: xichi_road
+year: 1932
+origin: 代表路段中点（U）
+objects:
+- id: R09
+  kind: road
+  name_hist: 西赤路
+  name_today: 椹川大道
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: A, dims: U, color: A, location: U}
+  sources: [E22, R09, V14]
+  transform:
+    loc: [0, -300, 0]
+    heading_deg: 0
+  params:
+    centerline:
+    - [0, -300]
+    - [0, 0]
+    - [0, 300]
+    width: 6
+    surface: 碎石黄泥河沙
+    route_length: 12000
+    segment_length: 600
+    bend: 直线接缓弯
+    ruts: true
+    bridge: false
+  uncertain_params: [width, centerline, bend]
+  tags: []
+- id: fields
+  kind: terrain
+  name_hist: 红土农田与荒坡
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: B, form: U, dims: U, color: U, location: U}
+  sources: [V14, S-D02, S-M01]
+  transform:
+    loc: [-50, 0, 0]
+    heading_deg: 0
+  params: {ridges: 同向, horizon: 低平无山峰}
+  uncertain_params: [ridges, horizon]
+  tags: [lod1]
+- id: village
+  kind: building.lod1_block
+  name_hist: 零星村落
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: B, form: U, dims: U, color: U, location: U}
+  sources: [V14, S-D02, S-M01]
+  transform:
+    loc: [70, 100, 0]
+    heading_deg: 0
+  params: {roof: 低矮瓦屋群, height: 5}
+  uncertain_params: [roof, height]
+  tags: [lod1]
+- id: kiln
+  kind: building.kiln
+  name_hist: 砖窑
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: B, form: U, dims: U, color: U, location: U}
+  sources: [V14, S-D02, S-M01]
+  transform:
+    loc: [-60, 120, 0]
+    heading_deg: 0
+  params: {height: 8, chimney: true}
+  uncertain_params: [height, chimney]
+  tags: [lod1]
+- id: pond
+  kind: water
+  name_hist: 鱼塘
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: B, form: U, dims: U, color: U, location: U}
+  sources: [V14, S-D02, S-M01]
+  transform:
+    loc: [45, -100, 0]
+    heading_deg: 0
+  params: {use: 养殖}
+  uncertain_params: []
+  tags: [lod1]
+- id: rural_banyan
+  kind: tree.banyan
+  name_hist: 零星榕树
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: B, form: U, dims: U, color: U, location: U}
+  sources: [V14, S-M01, E21]
+  transform:
+    loc: [-9, 0, 0]
+    heading_deg: 0
+  params: {height: 12}
+  uncertain_params: [height]
+  tags: [lod1]
+- id: rural_shrub
+  kind: tree.shrub
+  name_hist: 零星灌木
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: B, form: U, dims: U, color: U, location: U}
+  sources: [V14, S-M01, E21]
+  transform:
+    loc: [8, 0, 0]
+    heading_deg: 0
+  params: {height: 1}
+  uncertain_params: [height]
+  tags: [lod1]
+- id: bus
+  kind: vehicle.bus_1930s
+  name_hist: 公共汽车
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: U, dims: U, color: U, location: U}
+  sources: [E27, V14, S-D08]
+  transform:
+    loc: [0, 0, 0]
+    heading_deg: 0
+  params:
+    shots: [S04a]
+    count: 1
+    dust: 淡尘
+    motion_blur: true
+  uncertain_params: [dust]
+  tags: []
+- id: ox
+  kind: vehicle.oxcart_highwheel
+  name_hist: 高脚牛车
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E28, V14]
+  transform:
+    loc: [0, 0, 0]
+    heading_deg: 0
+  params:
+    shots: [S04b]
+    speed: 0.9
+  uncertain_params: [speed]
+  tags: []

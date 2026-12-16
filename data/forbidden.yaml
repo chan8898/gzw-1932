@@ -1,0 +1,14 @@
+type: forbidden
+rules:
+  H02: [NANHUA, JINGHUA, NANTIAN, CHANGQIAO_PIER, 南华大酒店, 南華大酒店, 南华酒店, 京华酒店, 京華酒店, 南天酒店, 长桥码头, 長橋碼頭]
+  H03: [T_PIER, MILITARY_PIER_1902, ARSENAL_PIER, DRY_DOCK, T形码头, T形深水码头, 军港栈桥, 军械码头, 修船坞]
+  H08: [asphalt, road_marking, zebra, modern_curb, grate, hydrant, 沥青, 柏油, 标线, 斑马线, 现代路缘石, 雨水篦子, 消防栓]
+  H10: [japanese_army, japanese_flag, 日军, 日軍, 日本旗, 日本国旗, 日本軍旗, 日本军旗, 膏药旗, 湛江市, 中山二路, 九二一路, 逸仙路, 椹川大道, 海滨大道南, 民主路, 延安路, 海滨一路]
+  H11: [aluminum_window, security_bars, air_conditioner, neon, LED, plastic, PVC, motorcycle, e_bike, modern_car, modern_bus,
+        铝窗, 铝合金, 防盗网, 空调, 霓虹, 塑料, 摩托, 电动车, 电动自行车, 现代汽车, 现代公交, 玻璃幕墙, 亮面漆, 金属拉丝, 西装, 旗袍, 长衫]
+  H12: [casuarina, royal_palm, alexandra_palm, 假槟榔, 大王椰子, 木麻黄]
+  H13: [orange_paint, retrofit_glass, 橘红漆, 后装玻璃窗, 弹孔]
+  H16: [night, 夜景]
+  H17: [东堤, 西营海边街]
+  H18: [diaolou, manzhou_window, 开平, 碉楼, 满洲窗, 滿洲窗]
+  H19: [plaza, 广场]
