@@ -1,0 +1,46 @@
+name: One-off T6 CPU sampling
+on:
+  pull_request:
+    types: [opened]
+permissions:
+  contents: read
+jobs:
+  timings:
+    if: github.head_ref == 'codex/t6-farm' && !github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    container: python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+    strategy:
+      fail-fast: false
+      max-parallel: 11
+      matrix:
+        shot: [S00, S01a, S01b, S02, S03a, S03b, S03c, S04a, S04b, S05, S06, S07, S99]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/farm
+      - env:
+          SHOT: ${{ matrix.shot }}
+        run: |
+          source scripts/runtime.sh
+          python -m gzw.validate --year 1932
+          case "$SHOT" in
+            S00|S99) region=2D ;;
+            S04*) region=xichi_road ;;
+            S05|S06|S07) region=chikan ;;
+            *) region=xiying ;;
+          esac
+          if [[ $region != 2D ]]; then
+            blender -b --factory-startup -t 4 --python-exit-code 1 -P scripts/build_scene.py -- --region "$region" --year 1932 --out "build/${region}_1932.blend"
+          fi
+          python scripts/plan_render.py benchmark --preset final --shots "$SHOT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measure-${{ matrix.shot }}
+          path: out/farm
+          retention-days: 7
