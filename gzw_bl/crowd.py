@@ -29,7 +29,7 @@ def plan(site, shot):
         result = []
         for j, y in enumerate([21, 17, 12, 8, 4, 0, -4, -9]):
             # Pedestrians stay ahead of the camera until the turn.
-            p = Path(-29 + (-0.79 if j % 2 else 0.78), y, 0, -rng.uniform(1.16, 1.22))
+            p = Path(site.xy("R05")[0] + (-0.79 if j % 2 else 0.78), y-1, 0, -rng.uniform(1.16, 1.22))
             p = avoid(p, [v for _, _, v in result], duration)
             result.append(("resident", "walk", p))
         return result

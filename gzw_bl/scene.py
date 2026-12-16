@@ -180,6 +180,14 @@ def cull(scene):
             obj.hide_render = True
 
 
+def input_hash(project,region):
+    records={row["id"]:row for row in project.scenes[region]["objects"]}
+    payload=[project.common,records,project.film]
+    if region=="chikan":
+        payload.append(project.layout)
+    return digest(payload)
+
+
 def build(region, year=1932, tide=None):
     if bpy.app.version != (4, 3, 2):
         raise RuntimeError("Requires Blender 4.3.2")
@@ -193,7 +201,7 @@ def build(region, year=1932, tide=None):
     site = Site(project, region)
     s = site.scene
     s["region"], s["year"] = region, year
-    s["data_hash"] = digest([site.common, site.records, project.film])
+    s["data_hash"] = input_hash(project,region)
     s.unit_settings.system = "METRIC"
     s.unit_settings.scale_length = 1
     s.render.engine = "CYCLES"

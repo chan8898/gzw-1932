@@ -4,8 +4,8 @@ import bpy
 
 from gzw.motion import Path
 
-from . import craft, crowd, people, vegetation
-from .buildings import chamber_clocktower, pier_steps, qilou, shophouse_old, temple_wall
+from . import chikan_d, craft, crowd, people, vegetation
+from .buildings import chamber_clocktower, pier_steps, qilou, temple_wall
 from .props import handcart, rickshaw
 from .units import Parts
 from .vegetation import banyan, lsystem
@@ -131,7 +131,6 @@ def build(site, project):
         ("P04", pier_steps),
         ("P05", pier_steps),
         ("P_others", pier_steps),
-        ("SH", shophouse_old),
         ("Q_w", qilou),
         ("Q_e", qilou),
     ]:
@@ -139,8 +138,9 @@ def build(site, project):
     blocks(site)
     street(site)
     actors(site, project)
+    chikan_d.install(site, project.layout)
     site.scene.frame_start = 0
-    site.scene.frame_end = 671
+    site.scene.frame_end = max(q["duration_s"] for q in project.film["shots"] if q["region"]=="chikan") * project.film["fps"] - 1
     print(
-        "U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. HOLD eastern SH."
+        "U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. D speculative placement, six entrances and four branches."
     )

@@ -1,23 +1,21 @@
-"""Build one isolated layout from the best 2D fit. No historical input writes."""
+"""Construct the approved D geometry directly on the upper terrace."""
 
 import itertools
 
 import bpy
 from mathutils import Matrix
 
+from gzw.baseline import PLAN_HASH, approved
 from gzw.chikan import MOUTHS
-from gzw.chikan_d import BASE, HALF, STRIP, cameras, shortlist
-from gzw.model import load_project
+from gzw.chikan_d import HALF, STRIP
 
 from .buildings import shophouse_old
-from .chikan_trial import samples
-from .scene import build, digest, pose
 from .terrain import plane
-from .units import Parts, Site
+from .units import Parts
 
 
 def mark(o):
-    o["trial"] = "D"
+    o["layout"] = "D"
     o["form"] = o["location_grade"] = "U"
     return o
 
@@ -91,31 +89,20 @@ def grow(o):
     o.data.update()
 
 
-def candidate():
-    project = load_project()
-    p = shortlist()[0]
+def install(site, plan):
+    p = approved(plan)
+    s = site.scene
     shift = p["shift"]
-    seq = cameras(project.film, shift)
-    s = build("chikan", 1932)
-    site = Site(project, "chikan")
-    s["trial"] = "D"
+    s["layout"] = "D"
+    s["layout_hash"] = PLAN_HASH
     s["shift_m"] = shift
-    s["data_hash"] = digest([s["data_hash"], BASE, p, seq])
     for o in list(s.objects):
-        if o.name.startswith("SH.") or o.name == "lookout":
-            bpy.data.objects.remove(o, do_unlink=True)
-        elif o.name.startswith("R05"):
+        if o.name.startswith("R05"):
             mark(o).location.x -= shift
         elif o.get("tree"):
             grow(o)
         elif o.type == "ARMATURE" and o.get("shot") == "S05":
-            for fc in o.animation_data.action.fcurves:
-                if fc.data_path == "location" and fc.array_index in (0, 1):
-                    for k in fc.keyframe_points:
-                        k.co.y -= (shift, 1.0)[fc.array_index]
-                    fc.update()
-            mark(o)["route"][0] -= shift
-            o["route"][1] -= 1.0
+            mark(o)
             for part in o.children_recursive:
                 mark(part)
     upper = mark(s.objects["upper"])
@@ -124,7 +111,9 @@ def candidate():
             v.co.x -= shift
     upper.data.update()
     bpy.context.view_layer.update()
-    paving(site, p, samples(s))
+    road = s.objects["R05"]
+    xs = [(road.matrix_world @ v.co).x for v in road.data.vertices]
+    paving(site, p, list(zip(xs[::2], xs[1::2], strict=True)))
     old = {row[0]: row for row in shophouse_old.lots(site)}
     for key, x, y, w in p["lots"]:
         _, side, _, _, _, e, top = old[key]
@@ -160,5 +149,3 @@ def candidate():
                     m = obj.modifiers[0]
                     m.count = round(w / 0.2)
                     m.constant_offset_displace.y = -side * (w - 0.12) / (m.count - 1)
-    pose(s, seq["S07"], 623)
-    return s

@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 
+from .baseline import approved
 from .schema import DATA, check_document, load_schema, read_yaml
 
 REGIONS = ("xiying", "xichi_road", "chikan")
@@ -23,6 +24,7 @@ class Project:
     scenes: dict
     film: dict
     subtitles: dict
+    layout: dict
 
     def objects(self):
         for region, scene in self.scenes.items():
@@ -47,4 +49,5 @@ def load_project(root=DATA):
         {r: docs[r + "_1932"] for r in REGIONS},
         docs["shots_1932"],
         docs["subtitles_zh"],
+        approved(read_yaml(root / "chikan_d.json")),
     )

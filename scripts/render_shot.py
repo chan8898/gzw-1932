@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from gzw.model import load_project
 from gzw_bl import evidence_view
-from gzw_bl.scene import digest, manifest, pose
+from gzw_bl.scene import input_hash, manifest, pose
 
 
 def render(scene, args, shot, frame, sha):
@@ -115,9 +115,9 @@ def main():
         raise RuntimeError("Requires Blender 4.3.2 Cycles CPU")
     project = load_project()
     region = s["region"]
-    records = {o["id"]: o for o in project.scenes[region]["objects"]}
     if (
-        digest([project.common, records, project.film]) != s["data_hash"]
+        (region=="chikan" and (s.get("layout")!="D" or s.get("trial") is not None))
+        or input_hash(project,region) != s["data_hash"]
         or manifest(s)["hash"] != s["manifest_hash"]
     ):
         raise ValueError("Stale scene or geometry, rebuild first")

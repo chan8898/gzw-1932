@@ -241,7 +241,7 @@ shots:
   duration_s: 24
   transition: 溶接 18 帧
   overlap_frames: 18
-  action: 在大通街上从 (−29, +30, z = 5 + 1.6) 向南走到 (−29, +3)，用时 22 s，最后 2 s 左转到 heading 90，对准 P04 巷口
+  action: 沿大通街从 (−42.25, 30) 向南走到 (−42.25, 0)，22 s 后左转，23.25 s 时对准 P04，停 0.75 s
   optics: 28 mm f/5.6
   content: 窄街、青石板、明渠、两层铺屋；8–12 个行人
   sources: [V09, E17]
@@ -252,23 +252,27 @@ shots:
     shift_y: 0
     keys:
     - t: 0
-      loc: [-29, 30, 1.6]
+      loc: [-42.25, 30, 1.6]
       heading_deg: 180
       pitch_deg: 0
     - t: 22
-      loc: [-29, 3, 1.6]
+      loc: [-42.25, 0, 1.6]
       heading_deg: 180
       pitch_deg: 0
+    - t: 23.25
+      loc: [-42.25, 0, 1.6]
+      heading_deg: 90
+      pitch_deg: 0
     - t: 24
-      loc: [-29, 3, 1.6]
+      loc: [-42.25, 0, 1.6]
       heading_deg: 90
       pitch_deg: 0
 - id: S06
   region: chikan
-  duration_s: 28
+  duration_s: 40
   transition: 直切
   overlap_frames: 0
-  action: 沿 P04 从 (−26, 0, z = 5 + 1.6) 走到 (−5, 0, z = 0 + 1.6)，用时 24 s（下台阶时竖直颠簸与 36 级踢面同步）；最后 4 s 走出巷口到 (−2, 0)
+  action: 在 (−42.25, 0) 停 0.75 s，向东走至 (−26, 0)，第 12 s 接原石阶路径，24 s 后到 (−5, 0)，最后 4 s 到 (−2, 0)
   optics: 28 mm f/4，对焦 6 m
   content: 两侧是商会侧墙和双清庵红墙，墙头探出榕树枝叶；巷口外的海边街渐渐变亮
   sources: [V08, E14]
@@ -279,14 +283,22 @@ shots:
     shift_y: 0
     keys:
     - t: 0
+      loc: [-42.25, 0, 1.6]
+      heading_deg: 90
+      pitch_deg: 0
+    - t: 0.75
+      loc: [-42.25, 0, 1.6]
+      heading_deg: 90
+      pitch_deg: 0
+    - t: 12
       loc: [-26, 0, 1.6]
       heading_deg: 90
       pitch_deg: 0
-    - t: 24
+    - t: 36
       loc: [-5, 0, 1.6]
       heading_deg: 90
       pitch_deg: 0
-    - t: 28
+    - t: 40
       loc: [-2, 0, 1.6]
       heading_deg: 90
       pitch_deg: 0

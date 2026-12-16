@@ -13,8 +13,8 @@ cues:
 - {shot: S04b, start_s: 1, end_s: 7, text: 西营与赤坎之间是农田、荒坡与村落}
 - {shot: S05, start_s: 2, end_s: 12, text: 赤坎大通街 ／ 宽约 3–5 米的青石板老街}
 - {shot: S05, start_s: 13, end_s: 23, text: 铺屋下层砖石、上层木构，门窗上方留通风孔}
-- {shot: S06, start_s: 2, end_s: 12, text: 四号古码头 ／ 1925—1931 年填海后，古码头不再临水}
-- {shot: S06, start_s: 14, end_s: 26, text: 台阶尺寸参照五号码头实测：高差 5 米、36 级}
+- {shot: S06, start_s: 14, end_s: 24, text: 四号古码头 ／ 1925—1931 年填海后，古码头不再临水}
+- {shot: S06, start_s: 26, end_s: 38, text: 台阶尺寸参照五号码头实测：高差 5 米、36 级}
 - {shot: S07, start_s: 2, end_s: 12, text: 海边街（克兰满索路，今民主路）}
 - {shot: S07, start_s: 14, end_s: 25, text: 广州湾商会会馆（1925 年落成）——1932 年赤坎的制高点}
 - {shot: S99, start_s: 0, end_s: 12, text: 本片为证据分级的复原推测 ／ 建筑主体依据文保本体与同期文献；外墙色彩、街宽、开间数等为估算 ／ 主要来源：BnF 广州湾地形图、Bonningue《La France
