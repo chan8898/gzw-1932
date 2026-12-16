@@ -18,7 +18,23 @@ def blocks(site):
             l, r = y - 23, y + 23
             name = f"L_sm.{x}.{y}"
             upper, piers = Parts(), Parts()
-            upper.box(a, b, l, r, 4.2, 9)
+            if abs(y) == 30 and x <= 147:
+                edge = 7 if y > 0 else -7
+                sign = 1 if y > 0 else -1
+                timber, dark = Parts(), Parts()
+                qilou.return_wall(
+                    upper, timber, dark, edge, a, b, round((b - a) / 4), 4.2, 7.8, sign
+                )
+                site.put("L_sm", name + ".return", timber, "wood", approx=True)
+                site.put("L_sm", name + ".dark", dark, "shadow", approx=True)
+                upper.box(
+                    a, b, l + (0.52 if sign > 0 else 0), r - (0.52 if sign < 0 else 0), 4.2, 7.8
+                )
+                upper.box(a, b, l, r, 7.8, 9)
+                upper.box(a - 0.04, b + 0.04, l - 0.14, r + 0.14, 4, 4.2)
+                upper.box(a - 0.04, b + 0.04, l - 0.15, r + 0.15, 8.76, 8.94)
+            else:
+                upper.box(a, b, l, r, 4.2, 9)
             upper.box(a + 2.8, b - 2.8, l + 2.8, r - 2.8, 0, 4.2)
             for u in (a, b - 0.39):
                 for i in range(12):

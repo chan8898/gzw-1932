@@ -229,3 +229,68 @@ def chamber(scene, shot, frame=623):
     finally:
         for o in hidden:
             o.hide_set(False)
+
+
+def alley_hold(scene, shot):
+    """The camera is locked after the turn. Ray-test fixed geometry once and every moving pose."""
+    from mathutils.bvhtree import BVHTree
+
+    pose(scene, shot, 312)
+    cam = scene.camera
+    eye = cam.location.copy()
+    fixed = cam.matrix_world.copy()
+    targets = [
+        Vector((-4, 2.35 * ((i + 0.5) / 20 - 0.5), 0.14 + 2.5 * (j + 0.5) / 10))
+        for i in range(20)
+        for j in range(10)
+    ]
+    mobile = [o for o in scene.objects if o.type == "MESH" and o.get("shot") == "S07"]
+    assert mobile and not any(o.hide_render or o.modifiers for o in mobile)
+    hide = [
+        o for o in scene.objects if (o.hide_render or o.get("shot") == "S07") and not o.hide_get()
+    ]
+    for o in hide:
+        o.hide_set(True)
+    try:
+        graph = bpy.context.evaluated_depsgraph_get()
+        rays = []
+        for v in targets:
+            x, y, z = world_to_camera_view(scene, cam, v)
+            d = v - eye
+            if (
+                z > 0
+                and 0 <= x <= 1
+                and 0 <= y <= 1
+                and not scene.ray_cast(graph, eye, d.normalized(), distance=d.length + 0.002)[0]
+            ):
+                rays.append((d.normalized(), d.length + 0.002))
+    finally:
+        for o in hide:
+            o.hide_set(False)
+    counts = []
+    for frame in range(312, 624):
+        scene.frame_set(frame)
+        assert cam.matrix_world == fixed
+        points, faces = [], []
+        for o in mobile:
+            mat = o.matrix_world
+            bounds = [mat @ Vector(v) for v in o.bound_box]
+            if min(v.y for v in bounds) > 1.175 or max(v.y for v in bounds) < eye.y:
+                continue
+            n = len(points)
+            points.extend(mat @ v.co for v in o.data.vertices)
+            faces.extend(tuple(n + k for k in p.vertices) for p in o.data.polygons)
+        tree = BVHTree.FromPolygons(points, faces) if faces else None
+        counts.append(sum(not tree or tree.ray_cast(eye, d, l)[0] is None for d, l in rays))
+    print(
+        "S07 hold",
+        len(counts),
+        "frames",
+        min(counts),
+        "at",
+        312 + counts.index(min(counts)),
+        max(counts),
+        counts[-1],
+        flush=True,
+    )
+    return counts

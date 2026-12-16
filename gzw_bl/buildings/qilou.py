@@ -64,6 +64,41 @@ def repeated(site, key, name, shape, material, origin, angle, cache, token):
     return obj
 
 
+def return_wall(lime, wood, shadow, edge, start, end, bays, z, top, sign):
+    """End-facing wall at an exposed block corner, with actual 0.30 m reveals.
+    X follows the street. The sign points into the lot along Y.
+    """
+
+    def box(mesh, l, r, v, w, b, t):
+        a, c = sorted((edge + v * sign, edge + w * sign))
+        mesh.box(l, r, a, c, b, t)
+
+    span = (end - start) / bays
+    for i in range(bays):
+        a = start + i * span
+        c = a + span / 2
+        l, r = c - 0.83, c + 0.83
+        for low, high in ((a, l), (r, a + span)):
+            box(lime, low, high, 0, 0.52, z, top)
+        bottom = z + 0.78
+        lintel = top - 0.65
+        box(lime, l, r, 0, 0.52, z, bottom)
+        box(lime, l, r, 0, 0.52, lintel, top)
+        box(lime, l - 0.14, r + 0.14, -0.105, 0.02, bottom - 0.12, bottom)
+        box(lime, l - 0.14, r + 0.14, -0.065, 0.02, lintel, lintel + 0.10)
+        box(shadow, l, r, 0.47, 0.52, bottom, lintel)
+        for u in (l, c - 0.04, r - 0.08):
+            box(wood, u, u + 0.08, 0.30, 0.46, bottom, lintel)
+        for v in (bottom, lintel - 0.1, lintel - 0.48):
+            box(wood, l, r, 0.29, 0.47, v, v + 0.1)
+        for k in range(1, 8):
+            u = l + k * (r - l) / 8
+            box(wood, u - 0.016, u + 0.016, 0.37, 0.46, bottom + 0.1, lintel - 0.48)
+        box(lime, a, a + 0.16, -0.035, 0, z, top)
+    for h in (z + 0.05, top - 0.15):
+        box(lime, start, end, -0.09, 0.01, h, h + 0.10)
+
+
 def unit(site, key, name, side, a, b, rng, cache):
     p = site.params(key)
     g, u = p["floors"]
@@ -90,8 +125,26 @@ def unit(site, key, name, side, a, b, rng, cache):
         del proxy["lod_center"]
         return
     lime = m("lime")
-    lime.box(-r, r, d + 0.66, 16, 0, g)
-    lime.box(-r, r, 0.62, 16, g, h)
+    # On Dazhong Road, a side facade closes both exposed ends. Local +X
+    # points south on the east row. Build in world coordinates at these returns.
+    sign = 1 if abs(a - 3.5) < 1e-6 else -1 if abs(b + 3.5) < 1e-6 else 0
+    if sign and side > 0:
+        ret = Model(site, key, name + ".return")
+        for start, z, top in ((7.66, 0, g - 0.26), (4.62, g, h)):
+            return_wall(
+                ret("lime"), ret("wood"), ret("shadow"), sign * 3.5, start, 20, 4, z, top, sign
+            )
+        ret("lime").box(4.27, 20, *sorted((sign * 3.5, sign * 3.76)), h, h + p["parapet"])
+        for obj in ret.emit():
+            obj["form"] = "U"
+            obj["lod_center"] = [side * 4, y]
+            obj["detail"] = 2
+    else:
+        sign = 0
+    lo = -r + (0.52 if sign < 0 else 0)
+    hi = r - (0.52 if sign > 0 else 0)
+    lime.box(lo, hi, d + 0.66, 16, 0, g - 0.26)
+    lime.box(lo, hi, 0.62, 16, g, h)
     lime.box(-r, r, 0, 16, g - 0.26, g)
     lime.box(-r, r, 0, 0.28, h, h + p["parapet"])
     for z, offset in ((g - 0.33, 0.14), (g - 0.12, 0.22), (h - 0.18, 0.17), (h + 0.99, 0.16)):

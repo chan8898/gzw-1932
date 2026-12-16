@@ -7,6 +7,7 @@ from argparse import Namespace
 from pathlib import Path
 
 import bpy
+from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
@@ -78,12 +79,12 @@ def main(batch):
     elif batch == "survey":
         for name, target, direction, width, near, far, mode in [
             ("District", (85, 0, 0), (1, -0.21, 1.48), 650, 0.1, 5000, "gray"),
-            ("Court", (-10, 10.2, 6.9), (1, -0.1, 0.13), 27, 935, 5000, "gray"),
-            ("Bell", (-10.1, 10.2, 11.57), (1, -0.62, 0.34), 10, 936, 5000, "gray"),
+            ("Court", (-10, 10.2, 6.9), (1, -0.1, 0.13), 27, 939, 5000, "gray"),
+            ("Bell", (-10.1, 10.2, 11.57), (1, -0.62, 0.34), 10, 940, 5000, "gray"),
             ("Plan", (-29, 8.24, 0), (0, 0, 1), 32, 0.1, 5000, "evidence"),
-            ("Section", (-29, 8.24, 6.2), (0, -1, 0), 32, 949.8, 950.2, "evidence"),
+            ("Section", (-29, 8.24, 6.2), (0, -1, 0), 32, 949.8, 952.3, "evidence"),
         ]:
-            OVERVIEWS["chikan"] = (target, direction, width)
+            OVERVIEWS["chikan"] = (target, Vector(direction).normalized(), width)
             s.camera.data.clip_start = near
             s.camera.data.clip_end = far
             frame(name, "QA", 0, mode)

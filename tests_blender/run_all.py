@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tests_blender")]
 import itertools
 
+import t4_required
+import test_chikan
 import test_composition
 import test_joints
 import test_landmarks
@@ -214,6 +216,8 @@ def main():
                 test_composition.check(s, project)
                 test_composition.check_limits(s, project)
                 test_street.check(s, project)
+            if region == "chikan":
+                pending = test_chikan.check(s, project)
             check_views(s, project, region)
             repeat = manifest(build(region, args.year))
             assert repeat == info
@@ -238,6 +242,8 @@ def main():
     test_variants.check(project)
     test_street.check_library(project)
     test_sampan.check(project)
+    # Finish prior-phase checks before reporting the independent owner gate.
+    t4_required.gate(pending)
 
 
 if __name__ == "__main__":
