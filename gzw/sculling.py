@@ -4,7 +4,7 @@ from math import cos, isfinite, sin, tau
 
 PERIOD = 36  # 1.5 seconds at 24 fps
 GRIPS = (1.17, 1.355)
-STAND = 1.58
+STAND = 1.57
 BLADE = 2.42
 
 

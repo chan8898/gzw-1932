@@ -42,7 +42,7 @@ def main(label, revision):
 
     plate(label, 8, -5, 2.7, -0.75, 0.8, 37, [0])
     if label == "After":
-        stern = (5, -8, 3, -2.52, 0.83, 52)
+        stern = (5, -8, 2.7, -2.60, 0.72, 47)
         plate("Stern", *stern, [9, 27])
         plate("Stern", *stern, [9], mode="evidence")
         plate("Scull", *stern, range(0, 72, 3), preset="smoke")

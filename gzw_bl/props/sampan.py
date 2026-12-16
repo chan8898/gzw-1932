@@ -105,6 +105,8 @@ def build(site, key, name, shot, length=6):
         y = length * f
         width = 0.49 if f < 0.3 else 0.39
         m("cane").box(-width, width, y - 0.115, y + 0.115, 0.255, 0.31)
+        for x in (-0.28, 0.28):
+            m("cane").box(x - 0.026, x + 0.026, y - 0.09, y + 0.09, 0.073, 0.255)
     boat, benches = m.emit(shot=shot)
     benches.parent = boat
     pin = Model(site, key, name + ".pin")
