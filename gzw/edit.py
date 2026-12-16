@@ -1,6 +1,7 @@
 """Frame-accurate edits. Keep the sparse animatic sampling separate from camera time."""
 
 from itertools import pairwise
+
 from .timing import timeline
 
 

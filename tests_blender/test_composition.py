@@ -173,11 +173,11 @@ def check_limits(scene, project):
     print("PASS composition limits, 23 rejection cases including original S02 clock occlusion")
 
 
-def chamber(scene, shot, frame=623):
+def chamber(scene, shot, frame=623, camera=pose):
     """S07, 20 by 10 equal-area cells across the first 2.35 x 2.5 m of alley."""
     from gzw.chikan import composition
 
-    pose(scene, shot, frame)
+    camera(scene, shot, frame)
     cam = scene.camera
     hidden = [o for o in scene.objects if o.hide_render and not o.hide_get()]
     for o in hidden:

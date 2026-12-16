@@ -1,9 +1,12 @@
 """Render-time motion, distinct from the archived survey poses."""
 
 from math import radians
+
 import bpy
 from mathutils import Euler
+
 from gzw.camera import sample
+
 from .scene import cull
 
 

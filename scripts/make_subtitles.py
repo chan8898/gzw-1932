@@ -1,15 +1,14 @@
 """Write exact SRT cue times and an ASS burn-in layer from the same reviewed strings."""
 
 import sys
-from pathlib import Path
 import unicodedata
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from gzw.baseline import reviewed_cut
 from gzw.edit import cues
 from gzw.model import load_project
-from gzw.baseline import reviewed_cut
-
 
 # Typographic line ends only. The source string, punctuation and spacing stay intact.
 BREAKS = {

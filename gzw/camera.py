@@ -1,7 +1,7 @@
 """T5 camera curves. Frames refer to the source shot, including incoming handles."""
 
-from math import sin, tau
 from itertools import pairwise
+from math import sin, tau
 
 
 def ease(t):
@@ -40,7 +40,7 @@ def sample(shot, frame):
             y = -2.65 / 8 * v
             # Recover the .5625 m overlap distance before the shared trajectory.
             if h < -0.75:
-                x -= 0.5625 * ease((-h - 0.75))
+                x -= 0.5625 * ease(-h - 0.75)
             shift = 0.2 * blend
             focus = 1 / ((1 - blend) / 6 + blend / 18)
             stop = 4 + 1.6 * blend

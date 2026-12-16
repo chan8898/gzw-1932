@@ -1,11 +1,12 @@
 """The entire approved credit cue is burned separately, below the title."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
+
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from make_map import ROOT, PAPER, font
+from make_map import PAPER, ROOT, font
 
 
 def end_card():

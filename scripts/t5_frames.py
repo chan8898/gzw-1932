@@ -1,16 +1,19 @@
 """Cycles CPU plates for contact sheets, animatic and the real-time seam test."""
 
-import sys, subprocess
+import subprocess
+import sys
 from argparse import Namespace
 from pathlib import Path
+
 import bpy
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
+from render_shot import render
+
 from gzw.model import load_project
 from gzw_bl import evidence_view
-from gzw_bl.scene import manifest, input_hash
-from render_shot import render
+from gzw_bl.scene import input_hash, manifest
 
 s = bpy.context.scene
 p = load_project()

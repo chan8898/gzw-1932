@@ -18,6 +18,9 @@
     },
     {
       "$ref": "#/$defs/subtitles"
+    },
+    {
+      "$ref": "#/$defs/postprocess"
     }
   ],
   "$defs": {
@@ -2127,6 +2130,80 @@
           "pattern": "\\S"
         }
       }
+    },
+    "postprocess": {
+      "type": "object",
+      "required": [
+        "type",
+        "preview_size",
+        "animatic_fps",
+        "timeline_fps",
+        "grain",
+        "vignette",
+        "warm",
+        "curves",
+        "trial_saturation",
+        "trial_highlights",
+        "flicker",
+        "spacing_s",
+        "fade_frames",
+        "crf"
+      ],
+      "properties": {
+        "type": {
+          "const": "postprocess"
+        },
+        "preview_size": {
+          "const": [
+            640,
+            360
+          ]
+        },
+        "animatic_fps": {
+          "const": 12
+        },
+        "timeline_fps": {
+          "const": 24
+        },
+        "grain": {
+          "const": 7
+        },
+        "vignette": {
+          "const": "PI/5"
+        },
+        "warm": {
+          "type": "boolean"
+        },
+        "curves": {
+          "type": "string",
+          "pattern": "^0/0( 0\\.[0-9]+/0\\.[0-9]+)+ 1/(1|0\\.[0-9]+)$"
+        },
+        "trial_saturation": {
+          "const": 0.55
+        },
+        "trial_highlights": {
+          "type": "string",
+          "pattern": "^0/0( 0\\.[0-9]+/0\\.[0-9]+)+ 1/(1|0\\.[0-9]+)$"
+        },
+        "flicker": {
+          "const": 0.015
+        },
+        "spacing_s": {
+          "const": [
+            2,
+            4
+          ]
+        },
+        "fade_frames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24
+        },
+        "crf": {
+          "const": 18
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

@@ -1,8 +1,8 @@
 """T5 sparse preview edit. All output media stay under out/."""
 
 import json
-import sys
 import subprocess
+import sys
 from functools import lru_cache
 from pathlib import Path
 
@@ -11,16 +11,16 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 
+from grade import filters
+from make_map import frame, inset
+from make_subtitles import write
+from make_titles import end_card
+from t4_migration_gallery import sha
+from t5_seam import probe
+
 from gzw.edit import indices, layers
 from gzw.model import load_project
 from gzw.timing import timeline
-from gzw.schema import read_yaml
-from grade import filters
-from make_map import frame, inset
-from make_titles import end_card
-from make_subtitles import write
-from t5_seam import probe
-from t4_migration_gallery import sha
 
 OUT = ROOT / "out"
 
@@ -60,8 +60,9 @@ class Edit:
         }
         self.end = end_card().resize(self.size, Image.Resampling.LANCZOS)
 
-    @lru_cache(12)
-    def read(self, tag, n):
+        self.read = lru_cache(12)(self._read)
+
+    def _read(self, tag, n):
         region, count = self.info[tag]
         preset = "preview" if n in (0, count // 2, count - 1) else "smoke"
         return still(tag, n, region, self.hashes[region], self.size, preset)
@@ -105,7 +106,7 @@ class Edit:
             "-pixel_format",
             "rgb24",
             "-s",
-            "%dx%d" % self.size,
+            f"{self.size[0]}x{self.size[1]}",
             "-r",
             str(fps),
             "-i",
@@ -239,7 +240,7 @@ def finish(src, project, cfg):
 
 def main():
     p = load_project()
-    cfg = read_yaml(ROOT / "data/grade.yaml")
+    cfg = p.grade
     (OUT / "T5").mkdir(exist_ok=True)
     write(p, OUT, cfg["preview_size"][1])
     src = OUT / "T5/edit.mp4"

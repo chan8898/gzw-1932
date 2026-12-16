@@ -2,9 +2,10 @@
 
 import json
 import math
-from pathlib import Path
 import subprocess
 import sys
+from itertools import pairwise
+from pathlib import Path
 
 from PIL import Image
 
@@ -12,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 from contact_sheet import save
 from t4_migration_gallery import grid, luma, mix, sha
+
 from gzw.edit import layers
 from gzw.model import load_project
 from gzw.timing import timeline
@@ -75,7 +77,7 @@ def probe(path, count, fps, size):
 
 
 def check_motion(frames):
-    for a, b in zip(frames, frames[1:]):
+    for a, b in pairwise(frames):
         if not (
             0 < math.dist(a["camera"], b["camera"]) < 0.08
             and 0 <= b["shift_y"] - a["shift_y"] < 0.003
@@ -113,6 +115,8 @@ def main():
         if len(plates) == 2:
             pair(plates[0][0], plates[1][0])
             im = mix(plates[0][1], plates[1][1], plates[1][2])
+            if frame == 3908:
+                after = grid([plates[0][1], im, plates[1][1]])
             assert im.tobytes() == plates[0][1].tobytes()
         else:
             im = plates[0][1]
@@ -133,7 +137,6 @@ def main():
     assert sha(old) == archive["gallery"][old.name]["sha256"]
     before = Image.open(old).convert("RGB")
     # Identical frame numbers on each side: S06, blend and S07 at global 3908.
-    after = grid([images[59]] * 3)
     save(grid([before, after], 2), "Transition", GALLERY)
     clip = OUT / "S06-S07.mp4"
     subprocess.run(

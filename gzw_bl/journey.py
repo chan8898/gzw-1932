@@ -1,8 +1,11 @@
 """Shot-local U staging of maritime and rural transport. No street anchors change."""
 
 from math import radians, tau
+
 import bpy
+
 from gzw.motion import Path
+
 from . import craft, crowd, vegetation
 from .props import bus_1930s, junk, oxcart, sampan, steamer
 from .vegetation import banyan, lsystem

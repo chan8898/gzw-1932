@@ -12,6 +12,7 @@ FILES = {
     "sources_index": "sources",
     "shots_1932": "shots",
     "subtitles_zh": "subtitles",
+    "grade": "postprocess",
     **{r + "_1932": "region" for r in REGIONS},
 }
 
@@ -25,6 +26,7 @@ class Project:
     film: dict
     subtitles: dict
     layout: dict
+    grade: dict
 
     def objects(self):
         for region, scene in self.scenes.items():
@@ -50,4 +52,5 @@ def load_project(root=DATA):
         docs["shots_1932"],
         docs["subtitles_zh"],
         approved(read_yaml(root / "chikan_d.json")),
+        docs["grade"],
     )
