@@ -13,12 +13,12 @@ def wheel(site, key, name, x, y, diameter, distance, frames, solid=False):
     wood = m("teak")
     wood.tube((-0.11, 0, 0), (0.11, 0, 0), 0.074, n=12)
     for side in (-1, 1):
-        for a, b, r in (
+        for a, b, flange in (
             (0.05, 0.082, 0.119),
             (0.082, 0.107, 0.092),
             (0.107, 0.128, 0.047),
         ):
-            m("iron").tube((side * a, 0, 0), (side * b, 0, 0), r, n=24)
+            m("iron").tube((side * a, 0, 0), (side * b, 0, 0), flange, n=24)
         for j in range(6):
             dy, dz = 0.092 * cos(j * tau / 6), 0.092 * sin(j * tau / 6)
             wood.tube((side * 0.08, dy, dz), (side * 0.094, dy, dz), 0.008, n=6)
