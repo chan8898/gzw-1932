@@ -110,11 +110,12 @@ def candidate():
             grow(o)
         elif o.type == "ARMATURE" and o.get("shot") == "S05":
             for fc in o.animation_data.action.fcurves:
-                if fc.data_path == "location" and fc.array_index == 0:
+                if fc.data_path == "location" and fc.array_index in (0, 1):
                     for k in fc.keyframe_points:
-                        k.co.y -= shift
+                        k.co.y -= (shift, 1.0)[fc.array_index]
                     fc.update()
             mark(o)["route"][0] -= shift
+            o["route"][1] -= 1.0
             for part in o.children_recursive:
                 mark(part)
     upper = mark(s.objects["upper"])
