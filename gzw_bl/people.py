@@ -119,12 +119,21 @@ def clothes(site, key, name, role, tone, hat, mode):
     )
     for sign in (-1, 1):
         head("skin").oval(sign * 0.088, 0.005, 0.104, 0.014, 0.017, 0.036, 12)
+    # Shallow orbital rims and lids, tapered nose bridge and defined lip line.
+    for sign in (-1, 1):
+        head("skin").oval(sign * 0.033, 0.101, 0.124, 0.023, 0.007, 0.009, 16)
+        head("iron").oval(sign * 0.033, 0.106, 0.12, 0.013, 0.003, 0.0023, 12)
+        head("iron").tube(
+            (sign * 0.012, 0.113, 0.137), (sign * 0.053, 0.095, 0.143), 0.0037, 0.0025
+        )
+    head("skin").tube((0, 0.107, 0.138), (0, 0.122, 0.083), 0.008, 0.013, 16)
+    head("skin").oval(0, 0.108, 0.054, 0.023, 0.006, 0.005, 16)
     head("iron").profile(
         0,
-        -0.021,
+        -0.014,
         [
-            (0.108, 0.083, 0.091),
-            (0.155, 0.093, 0.112),
+            (0.103, 0.083, 0.099),
+            (0.159, 0.093, 0.114),
             (0.181, 0.099, 0.124),
             (0.226, 0.085, 0.098),
             (0.251, 0.053, 0.07),
@@ -251,6 +260,7 @@ def animate(rig, mode, hz, phase, speed):
     bones = rig.pose.bones
     moving = mode in ("walk", "carry", "pull")
     rig["phase"] = phase
+    carriage = 0.034 * cos(phase) if mode == "walk" else 0
     for i in range(97):
         angle = tau * i / 96 + phase
         frame = i * 0.5 / hz
@@ -270,8 +280,8 @@ def animate(rig, mode, hz, phase, speed):
         root = bones["pelvis"]
         root.location.y = -0.49 if crouch else drop - 0.8
         root.keyframe_insert("location", index=1, frame=frame)
-        rotate("trunk", lean + 0.012 * sin(2 * angle))
-        rotate("head", -lean * 0.85)
+        rotate("trunk", lean + carriage + 0.012 * sin(2 * angle))
+        rotate("head", -lean * 0.85 + carriage * sin(angle))
         for sign in (-1, 1):
             k = str(sign)
             u = (angle / tau + (0.5 if sign == 1 else 0)) % 1
@@ -290,7 +300,10 @@ def animate(rig, mode, hz, phase, speed):
             rotate("hip" + k, thigh)
             rotate("knee" + k, -2 * bend)
             rotate("foot" + k, 2 * bend - thigh - 0.27 * lift * cos(pi * t))
-            shoulder, elbow = (-0.49 * cos(tau * u) - 0.15 if moving else -0.14, 0.32)
+            shoulder, elbow = (
+                -(0.43 + carriage * 3) * cos(tau * u) - 0.15 if moving else -0.14,
+                0.32 + carriage * 2,
+            )
             if mode == "pull":
                 # Two-link reach to the two timber grips in local body space.
                 dy = 0.066 / rig.scale.x + 0.49 * sin(lean)

@@ -20,6 +20,9 @@ def build(site, key, name):
             (s * 0.87, b, h - 0.046),
             (-s * 0.87, b, h - 0.046),
         )
+        # Inset fittings by their maximum radius. Keep shell and deck full length.
+        a = max(a, -p["length"] / 2 + 0.052)
+        b = min(b, p["length"] / 2 - 0.052)
         for side in (-1, 1):
             x = side * r * 0.95
             iron.tube((x, a, z), (x, a, z + 0.94), 0.029, n=8)
@@ -49,6 +52,9 @@ def build(site, key, name):
         # Walkable exterior galleries, stanchions, continuous top and mid rails.
         w -= 0.54
         m("linen").box(-w, w, -y, y, z, z + 2.09)
+        # Inset fittings by their maximum radius. Keep shell and deck full length.
+        a = max(a, -p["length"] / 2 + 0.052)
+        b = min(b, p["length"] / 2 - 0.052)
         for side in (-1, 1):
             x = side * (w + 0.78)
             for j in range(-y, y + 1):
