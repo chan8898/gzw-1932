@@ -1,6 +1,8 @@
 # 广州湾 1932 · 证据分级历史城市风貌复原
 
-T0 补强版提供纯 Python 数据、史料索引和校验。主片以 1932 年为唯一年份，按西营、西赤路、赤坎分区。没有项目场景或成片。T0 审核合并后才开始 T1。
+[打开 T1 手机图集与验收报告](docs/T1_ACCEPTANCE.md) · [查看逐帧记录](docs/T1_RENDER_RECORD.json)
+
+主片以 1932 年为唯一年份，按西营、西赤路、赤坎分区。T1 提供 Blender 白模、材质和证据视图，仅供阶段验收。地块尚未配准，未制作成片。
 
 ## 在 Codex Cloud 复验
 
@@ -15,7 +17,27 @@ python -m gzw.validate --year 1932
 
 - 环境自检会核对 CLI、内嵌 bpy、Cycles、独立 OIDN、外部 Python、libass、x264、中文字体及可选参考图。开发和 CPU 预览配置与原 4.2 LTS 安装路径分开，4.2 安装保持暂停，详见[版本审议](docs/BLENDER_REVIEW.md)。
 - 校验失败返回非零，诊断写入 `out/validation_report.md`。仅成功时生成 `out/timeline.json`，用从 0 开始、左闭右开的帧区间。可用 `--data 目录 --out 目录` 隔离测试数据与结果。
-- 纯 Python 代码在 `gzw/`，无需导入 bpy。Blender 包、几何测试、工作流及预览目录仅预留。构建、输出和依赖缓存分别使用忽略目录 `build/`、`out/`、`cache/`。
+- 纯 Python 代码在 `gzw/`，无需导入 bpy。Blender 代码在 `gzw_bl/` 和 `scripts/`，几何测试在 `tests_blender/`。构建、输出和依赖缓存分别使用忽略目录 `build/`、`out/`、`cache/`。
+
+## T1 静帧复验
+
+先执行上面的自检与数据校验。完整复验会重建三区、生成三张 smoke、十二张 preview 静帧、发布十一张 JPEG 至 `previews/T1/`，并更新逐帧记录。检查提交号时请使用干净的源码检出。
+
+```bash
+bash scripts/t1_previews.sh
+blender -b --factory-startup -t 4 --python-exit-code 1 -P tests_blender/run_all.py -- --year 1932
+```
+
+单区示例可在同一 Bash 环境运行。
+
+```bash
+blender -b --factory-startup -t 4 --python-exit-code 1 -P scripts/build_scene.py -- --region xiying --year 1932 --out build/xiying_1932.blend
+blender -b build/xiying_1932.blend -t 4 --python-exit-code 1 -P scripts/render_shot.py -- --shot S02 --preset preview --mode white --frames key
+blender -b build/xiying_1932.blend -t 4 --python-exit-code 1 -P scripts/render_shot.py -- --shot S02 --preset preview --mode evidence --frames end
+python scripts/contact_sheet.py --shot S02
+```
+
+模式为 white、evidence、gray、trial。帧选项为 key、start、middle、end。key 对 preview 取首中尾，对 smoke 取一帧。QA 仅输出单张正交验收视图。渲染器会校验重载的场景与数据，参数、提交、manifest 和 PNG 校验和一致时跳过已有帧，加 `--force` 可重算。各区域 manifest 写入 `build/<region>_manifest.json`，含对象、包围盒、变换、三角面数及几何哈希。无正式渲染入口。
 
 ## 数据与证据
 
