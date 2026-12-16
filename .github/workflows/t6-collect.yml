@@ -1,0 +1,80 @@
+name: T6 public timing summary
+on:
+  pull_request:
+    types: [synchronize]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  summarize:
+    if: github.event.number == 7 && github.head_ref == 'codex/t6-farm' && github.event.pull_request.head.repo.full_name == github.repository && github.event.before == '695a67104d986e8323e5b9b80334b7f66a3a41f5'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49749526491
+          pattern: measure-*
+          path: samples
+      - name: Report CPU samples without altering the source artifacts
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json,os
+          samples=list(Path("samples").glob("measure-*/metrics/*.json"))
+          for path in sorted(samples):
+              item=json.loads(path.read_text())
+              q=item["request"]
+              assert q["shot"]==path.stem and q["spp"]==64 and q["size"]==[1920,1080] and not q["gpu"]
+              for i in q["frames"]:
+                  f=path.parents[1]/"bench"/f"{path.stem}_trial_final_{i:04}.png"
+                  stats=json.loads(f.with_suffix(".json").read_text())
+                  if q["shot"] not in ("S00","S99"):
+                      assert stats["sha256"]==hashlib.sha256(f.read_bytes()).hexdigest()
+              data=json.dumps(item,separators=(",",":"))
+              Path(path.stem+".txt").write_text(data)
+              with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+                  print("-",path.stem,item["seconds"],"s",item["peak_kib"],"KiB",file=f)
+          assert len(samples)==13
+          PY
+
+      - name: Timings for first seven shots
+        run: |
+          for tag in S00 S01a S01b S02 S03a S03b S03c; do
+            echo "::notice title=T6-$tag::$(cat "$tag.txt")"
+          done
+      - name: Timings for remaining six shots
+        run: |
+          for tag in S04a S04b S05 S06 S07 S99; do
+            echo "::notice title=T6-$tag::$(cat "$tag.txt")"
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49751029465
+          name: delivery
+          path: delivery
+      - name: Check downloaded video and plan
+        run: |
+          cd delivery
+          jq -r 'to_entries[] | "\(.value)  \(.key)"' checksums.json | sha256sum -c -
+          if ! command -v ffprobe; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          f=Path("S07_192-312.mp4")
+          plan=json.load(open("render_plan.json"))
+          assert plan["preset"]=="test" and plan["clip"]==[192,312]
+          frames=json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v","-show_entries","frame=best_effort_timestamp_time:stream=width,height,avg_frame_rate,pix_fmt","-of","json",f]))
+          assert len(frames["frames"])==120
+          assert all(abs(float(p["best_effort_timestamp_time"])-i/24)<1e-5 for i,p in enumerate(frames["frames"]))
+          stream=frames["streams"][0]
+          assert (stream["width"],stream["height"],stream["avg_frame_rate"])==(320,180,"24/1")
+          md5=subprocess.check_output(["ffmpeg","-v","error","-xerror","-i",f,"-f","framemd5","-"],text=True)
+          assert len(set(x.split(",")[-1] for x in md5.splitlines() if not x.startswith("#")))==120
+          print("::notice title=Verified-MP4::"+json.dumps(dict(stream,unique_frames=120,bytes=f.stat().st_size,sha256=hashlib.sha256(f.read_bytes()).hexdigest(),plan=plan["identity"])))
+          PY
