@@ -242,6 +242,7 @@ def main():
     test_variants.check(project)
     test_street.check_library(project)
     test_sampan.check(project)
+    test_chikan.specimens(project)
     # Finish prior-phase checks before reporting the independent owner gate.
     t4_required.gate(pending)
 

@@ -67,6 +67,34 @@ def dry(s):
     print("PASS H05 ten dry stairways, no arcade or channel across flights")
 
 
+def corridors(s):
+    obs = s.objects
+    measure = t4_required.bounds
+    # Match each return to the inner face of the west and east walls.
+    for face in ("B08.walllime", "B08.walllime.N"):
+        left, right = measure(obs[face])[0]
+        near(left, measure(obs["B08.walllime.W"])[0][1])
+        near(right, measure(obs["B08.walllime.E"])[0][0])
+    # The 2.35 m corridor must remain clear to both landings, including reveals.
+    assert min(measure(o)[1][0] for o in obs if o.name.startswith("B08")) >= 1.175
+    assert max(measure(o)[1][1] for o in obs if o.name.startswith(("W_sqa", "B_sqa"))) <= -1.175
+    assert measure(obs["P05.red"])[1][1] <= -47.175
+    assert measure(obs["P05.well"])[1][0] >= -44.825
+    assert measure(obs["P05.well"])[0][1] < measure(obs["lookout"])[0][0]
+    for name in ("P04", "P05"):
+        (x, _), (l, r), _ = measure(obs[name])
+        near(x, measure(obs["terrace.wall"])[0][1])
+        for o in obs:
+            if o.name.startswith("SH.1."):
+                assert measure(o)[0][1] <= x and (measure(o)[1][1] <= l or measure(o)[1][0] >= r)
+        # Each lookout mesh combines distinct runs. Test on the actual faces.
+        obj = obs["lookout"]
+        for face in obj.data.polygons:
+            ys = [(obj.matrix_world @ obj.data.vertices[i].co).y for i in face.vertices]
+            assert min(ys) >= r or max(ys) <= l
+    print("PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance")
+
+
 def chamber(s):
     obs = s.objects
     near(t4_required.bounds(obs["B08"])[2][1], 9.6)
@@ -86,7 +114,8 @@ def chamber(s):
     for o in obs:
         if o.get("tree"):
             top[o["tree"]] = max(
-                top.get(o["tree"], 0), max((o.matrix_world @ v.co).z for v in o.data.vertices)
+                top.get(o["tree"], 0),
+                max((o.matrix_world @ v.co).z for v in o.data.vertices),
             )
     assert len(top) >= 2 and all(10 <= h <= 16 for h in top.values())
     print("PASS H07 chamber central clock 3.6 m four faces and tree crowns", top)
@@ -182,7 +211,15 @@ def actors(s, shots):
             for i in range(int(a["t"] * 24), int(b["t"] * 24) + 1)
         )
         assert minimum >= 6
-        print("PASS", name, len(group), "actors, swept clearance", clear, "camera min", minimum)
+        print(
+            "PASS",
+            name,
+            len(group),
+            "actors, swept clearance",
+            clear,
+            "camera min",
+            minimum,
+        )
     assert test_street.check_roll(s.objects["CK.Rick.teak"], 1.1, 26) == 1248
     for wheel in s.objects["CK.Cart.teak"].children:
         if "diameter" in wheel:
@@ -200,6 +237,9 @@ def negative(s):
         raise AssertionError("bad specimen accepted")
 
     for name, attr, value, check in [
+        ("B08.trim", "location", (0, -0.02, 0), lambda: corridors(s)),
+        ("B08.walllime", "location", (0.25, 0, 0), lambda: corridors(s)),
+        ("P05.well", "location", (0, -0.3, 0), lambda: corridors(s)),
         ("P04", "scale", (1, 0.98, 1), lambda: flight(s, "P04", 0)),
         ("P05", "scale", (1, 1, 0.94), lambda: flight(s, "P05", -46)),
         ("B08.tower", "location", (0, 0, 1), lambda: chamber(s)),
@@ -220,7 +260,9 @@ def negative(s):
     obj["surface"] = "water"
     rejected(lambda: dry(s))
     obj["surface"] = old
-    print("PASS rejected narrow P04, low P05, high tower, hidden marker, narrow R05 and water")
+    print(
+        "PASS rejected trim, open corner, shifted well, narrow P04, low P05, high tower, hidden marker, narrow R05 and water"
+    )
 
 
 def check(s, project):
@@ -229,6 +271,7 @@ def check(s, project):
         flight(s, key, y)
     dry(s)
     chamber(s)
+    corridors(s)
     arcade(s)
     actors(s, shots)
     negative(s)
@@ -239,9 +282,63 @@ def check(s, project):
     ]:
         pose(s, shots[name], frame)
         print(
-            "P04 projection", name, frame, tuple(world_to_camera_view(s, s.camera, Vector(target)))
+            "P04 projection",
+            name,
+            frame,
+            tuple(world_to_camera_view(s, s.camera, Vector(target))),
         )
     assert test_composition.chamber(s, shots["S07"])
     counts = test_composition.alley_hold(s, shots["S07"])
     assert len(counts) == 312 and min(counts) >= 120
     return t4_required.record(s)
+
+
+def specimens(project):
+    """Build at a local origin only. Never put the counterfactual on the terrace."""
+    import tempfile
+    from math import pi
+    from pathlib import Path as FilePath
+
+    from mathutils import Matrix
+
+    from gzw.chikan import fit
+    from gzw_bl import materials
+    from gzw_bl.buildings import shophouse_old
+    from gzw_bl.units import Site
+
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    site = Site(project, "chikan")
+    materials.library(site.common)
+    fronts = {}
+    for name, side, a, b, front, e, top in shophouse_old.lots(site):
+        if side < 0:
+            continue
+        key = "Fixture." + name
+        fronts[key] = front
+        half = (b - a) / 2
+        shophouse_old.house(site, key, -half, half, 0, e, top, False, False)
+        transform = Matrix.Translation((0, len(fronts) * 6, 0)) @ Matrix.Rotation(pi, 4, "Z")
+        for obj in site.scene.objects:
+            if obj.name == key or obj.name.startswith(key + "."):
+                obj.matrix_world = transform
+    assert len(fronts) == 40
+    with tempfile.TemporaryDirectory() as tmp:
+        path = str(FilePath(tmp) / "isolated.blend")
+        assert bpy.ops.wm.save_as_mainfile(filepath=path) == {"FINISHED"}
+        assert bpy.ops.wm.open_mainfile(filepath=path) == {"FINISHED"}
+        overruns = []
+        for key, front in fronts.items():
+            (x0, x1), (a, b), _ = t4_required.bounds(bpy.context.scene.objects[key])
+            near(x0, 0)
+            near(x1, 12)
+            near(b - a, 4.48)
+            gap = -24.5 - (front + x1)
+            assert fit(b - a, x1 - x0, 0) and gap < 0 and not fit(b - a, x1 - x0, gap)
+            overruns.append(-gap)
+        print(
+            "PASS isolated east models",
+            len(overruns),
+            "reloaded 12 x 4.48 m, all rejected on site, bank overrun m",
+            min(overruns),
+            max(overruns),
+        )

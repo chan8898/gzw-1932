@@ -76,14 +76,23 @@ def main(batch):
                 "camera": {"keys": keys, "lens_mm": lens, "shift_y": 0, "focus_m": 10, "f_stop": 8},
             }
             frame(name, q, 0, mode)
-    elif batch == "survey":
-        for name, target, direction, width, near, far, mode in [
-            ("District", (85, 0, 0), (1, -0.21, 1.48), 650, 0.1, 5000, "gray"),
-            ("Court", (-10, 10.2, 6.9), (1, -0.1, 0.13), 27, 939, 5000, "gray"),
-            ("Bell", (-10.1, 10.2, 11.57), (1, -0.62, 0.34), 10, 940, 5000, "gray"),
-            ("Plan", (-29, 8.24, 0), (0, -0.0001, 1), 32, 0.1, 5000, "evidence"),
-            ("Section", (-29, 8.24, 6.2), (0, -1, 0), 32, 949.8, 952.3, "evidence"),
-        ]:
+    elif batch in ("survey", "landings"):
+        extras = [
+            ("Grove", (-14, -5.5, 5.5), (1, 0.22, 1.75), 34, 0.1, 5000, "trial"),
+            ("Well", (-16, -46.0, 4.4), (0, -0.28, 2.1), 28, 0.1, 5000, "trial"),
+            ("Stone", (-14, 0, 2.6), (0.42, 0.04, 1), 4.5, 0.1, 5000, "trial"),
+        ]
+        for name, target, direction, width, near, far, mode in (
+            extras
+            if batch == "landings"
+            else [
+                ("District", (85, 0, 0), (1, -0.21, 1.48), 650, 0.1, 5000, "gray"),
+                ("Court", (-10, 10.2, 6.9), (1, -0.1, 0.13), 27, 939, 5000, "gray"),
+                ("Bell", (-10.1, 10.2, 11.57), (1, -0.62, 0.34), 10, 940, 5000, "gray"),
+                ("Plan", (-29, 8.24, 0), (0, -0.0001, 1), 32, 0.1, 5000, "evidence"),
+                ("Section", (-29, 8.24, 6.2), (0, -1, 0), 32, 949.8, 952.3, "evidence"),
+            ]
+        ):
             OVERVIEWS["chikan"] = (target, Vector(direction).normalized(), width)
             s.camera.data.clip_start = near
             s.camera.data.clip_end = far

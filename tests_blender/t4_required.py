@@ -25,6 +25,8 @@ def sections(road):
     for i, (a, b) in enumerate(pairs):
         assert a.y == b.y == -120 + i * 0.5 and 3 <= b.x - a.x <= 5 and a.z == b.z == 5, "R05"
     # Edges are linear between stations. No unmeasured extrema inside a span.
+    widths = [b.x - a.x for a, b in pairs]
+    print("R05 stations", len(widths), "width m", min(widths), max(widths))
     return pairs
 
 
