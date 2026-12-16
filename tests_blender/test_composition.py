@@ -10,8 +10,8 @@ from gzw.visibility import RAIL, RISER, TREAD, check_visibility, summarize
 from gzw_bl.scene import pose
 
 
-def sample(scene, shot):
-    pose(scene, shot, shot["duration_s"] * scene.render.fps - 1)
+def sample(scene, shot, frame=None):
+    pose(scene, shot, shot["duration_s"] * scene.render.fps - 1 if frame is None else frame)
     cam = scene.camera
 
     def ndc(target):
@@ -104,6 +104,11 @@ def check(scene, project):
         result = sample(scene, shot)
         print("NDC", key, result, flush=True)
         verify(result)
+        if key == "S02":
+            for second in range(17, 24):
+                probe = sample(scene, shot, second * scene.render.fps)
+                verify(probe)
+                print("HOLD", second, probe["first_hits"], probe["external_fraction"], flush=True)
 
 
 def check_limits(scene, project):

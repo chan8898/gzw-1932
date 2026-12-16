@@ -18,6 +18,7 @@ import itertools
 import test_composition
 import test_joints
 import test_landmarks
+import test_street
 import test_variants
 
 from gzw.model import REGIONS, load_project
@@ -211,6 +212,7 @@ def main():
                 test_landmarks.check_rejections(s, rows)
                 test_composition.check(s, project)
                 test_composition.check_limits(s, project)
+                test_street.check(s, project)
             check_views(s, project, region)
             repeat = manifest(build(region, args.year))
             assert repeat == info
@@ -233,6 +235,7 @@ def main():
         )
         print("PASS tide changes physical mesh and digest")
     test_variants.check(project)
+    test_street.check_library(project)
 
 
 if __name__ == "__main__":
