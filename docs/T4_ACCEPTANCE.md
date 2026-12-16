@@ -1,3 +1,155 @@
+# T4 最终专项复验 · 六条窄巷怎样连接十处古码头
+
+**方案 D 是待批准的推测性历史复原布局。** 84 栋铺屋均在原 200 m 街段，全部达到规定尺寸。六巷加四条支接的实体通达检查通过，S05 全程零穿墙。原十道直巷投影仍有 4 项 HOLD。没有可靠历史控制点，正式布局仍为 C，T4 暂不合并。
+
+[逐栋尺寸和坐标](https://github.com/chan8898/gzw-1932/blob/6db837075b51121aef30b5025ffba68c78d4516e/docs/T4D_LOTS.csv) · [1,184 组筛选记录](https://github.com/chan8898/gzw-1932/blob/6db837075b51121aef30b5025ffba68c78d4516e/docs/T4D_SCREEN.csv) · [候选参数](https://github.com/chan8898/gzw-1932/blob/6db837075b51121aef30b5025ffba68c78d4516e/docs/T4D_SOLUTION.json) · [新旧机位与字幕时码](https://github.com/chan8898/gzw-1932/blob/6db837075b51121aef30b5025ffba68c78d4516e/docs/T4D_TIMING.json)
+
+[完整回归和失败栈](https://github.com/chan8898/gzw-1932/blob/6db837075b51121aef30b5025ffba68c78d4516e/docs/T4D_TESTS.txt) · [逐帧渲染与哈希](https://github.com/chan8898/gzw-1932/blob/6db837075b51121aef30b5025ffba68c78d4516e/docs/T4D_RENDER.json) · [史料与配准限制](https://github.com/chan8898/gzw-1932/blob/6db837075b51121aef30b5025ffba68c78d4516e/docs/T4A_EVIDENCE.md) · [假设与修订](https://github.com/chan8898/gzw-1932/blob/6db837075b51121aef30b5025ffba68c78d4516e/NOTES.md)
+
+## 1　布局裁决
+
+**同一正交机位，自上而下 C、A、D。** C 和 A 直接复用上一轮已核验的原始渲染帧，D 来自本轮重载场景。拼接前比对相机、旋转、正交宽度、移轴、模式和帧号。画外标题仅供验收。
+
+[![大通街三案同机位对照](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Compare.jpg)](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Compare.jpg)
+
+|检查|C 正式冻结|A 已搁置|D 隔离候选|
+|---|---|---|---|
+|街心西移|0|11 m|13.25 m|
+|原段容纳|84 处，其中 40 处不足深|78 栋，另 6 栋越段|84 栋，无越段|
+|墙身进深|东排仅 1.42057–2.39926 m|12 m|12 m|
+|面宽|4.48 m|4.48 m|4.225–4.767 m|
+|十道直达投影冲突|14|0，含两处转出原街段|4，均有实建支接|
+|S05 入墙帧|上一轮副本 0|上一轮副本 396|本轮替代路径 0|
+
+**D 赤坎全景**　R05、V08–V10。西侧为两排大通街铺屋，东接坎边石阶、海边街与三民街区。未增设端场。
+
+[![赤坎 D 城区俯瞰](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_District.jpg)](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_District.jpg)
+
+**D 巷道连通图**　北向上。底图为实际正射渲染，叠加 XY 通达关系。青色直巷、黄色支巷和白色海边街线均为工程标记。图边数值是本地 Y 坐标，匿名阶口没有新编历史编号。
+
+[![六道直巷、四处支接和十座石阶](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Network.jpg)](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Network.jpg)
+
+|阶顶 Y，米|连接方式|
+|---|---|
+|−89、−46（P05）、−24.5、0（P04）、29、65|六条巷道直接连 R05|
+|−107、−71|分别向北、向南接 −89|
+|−59|向北接 P05，避开井口|
+|47|向南接 29|
+
+原研究 R05、P08 支持六条窄巷，B09、E14 与 §6.3 保留十处码头。共用关系、具体巷位、沿坎支巷及其 1.60 m 宽度均为 U。十处均下接 R06。古老渡街、福建街属于邻路研究线索，未凭推断延伸历史街界。宏观地图不能确定 13.25 m 偏移。沿用上轮零有效配准点的结论。
+
+**旧检查为什么仍报错。** 原测试把十个阶口的 Y 区间一直投影到铺屋前沿。D 中 SH.1.02、09、12、37 分别与 pier_U0、U2、U3、U6 的投影重合。实建支巷均从屋后沿坎转入相邻直巷，未穿过铺屋。保留旧检查退出码 1，未直接改写验收规则。
+
+**最小冲突及边界。** 固定十道全宽投影和 200 m 边界、东排 40 栋、单栋面宽至少 4 m、栋间正净距，这四项不能同时成立。即使两端不扣边距，对每段净长 L、间距 g 取 ⌊(L+g)/(4+g)⌋。按 0.20 m，十一段各能放 2、3、3、2、2、4、5、6、3、3、3 栋，合计 36 栋。正间距趋近零时上界仍为 36。强行零缝才可达 41，未采用。缩窄、减户或越段均不建议。D 改用六个直达投影和四处支接。
+
+**筛选过程。** 固定 P04、P05，另从 8 处选 4 处。70 种选择 × 4 档净距 × 19 档横移共 5,320 组。逐段动态规划排户，优先接近原面宽，并综合支巷长度、偏移量和间距评分。红墙中心在三个局部区间内避让阶口。37 种拓扑共 1,184 组满足二维限制。入选西移量 13.25–15 m，步长 0.25 m。该范围只适用于上述搜索参数。只建排名第一的布局，校正红墙与人群后重建同一候选。
+
+## 2　足尺和净空
+
+**俯视与剖面**　Y = 8.24 m 横穿西 28、东 29。标尺按实际墙身前沿和进深绘在图外。北向剖切保留后侧墙面，黑色为背光轮廓。图版裁切没有参与几何验收。
+
+[![D 两排铺屋正射尺寸图](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Plan.jpg)](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Plan.jpg)
+
+[![D 同断面向北剖视](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Cut.jpg)](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Cut.jpg)
+
+- 重载逐栋测量西 44、东 40 栋。全部可见，底标高 5 m、檐高 6.0–6.8 m，最小栋间距约 0.20 m。含实际瓦垄阵列的外包范围未越段、跨坎或堵巷。前檐至道路或明渠最小 0.15 m，后檐至坎最小 2.47161 m。
+- R05 全长 200 m。401 断面宽 3.39344–4.59961 m，另有 0.36 m 明渠。三段红砖墙共 8.895 m，占东排 177.90 m 总面宽的 5%。井、盖板、墙与通道分别检查。
+- P04、P05 干燥，20.5 × 2.35 m，36 级、落差 5 m。P04 尺寸仍为 C 级类推。其他八处保留原 LOD1，不能据简模推断实际踏步数或适步性。
+- 14 块连接地面各 891 条承托射线。上层 42,588 个点、石阶 13,310 个点测至地面上方 2.10 m，未发现净空阻挡。两座主要石阶另各测 243 处踏面。三株榕树低位根枝在建筑间引导生长，平面锚点不动。9 个树体网格对 1,185 个相关网格未检出相交。结果限于所列实体与采样范围。
+
+## 3　S05 至 S07
+
+各段 GIF 取连续 3 秒，每 3 个工程帧采 1 帧，24 帧、8 fps。证据图按形制着色。🟢 A 直接或多源　🟡 B 间接　🟠 C 类比　🔴 U 未知或工程试件。位置与尺寸另行判定。
+
+**S05 大通街 · 第 192 帧与同帧证据图**　E17、V09。青石条、明渠与砖木铺屋。重排后试件统一以 U 显示。
+
+[![S05 大通街街面](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Street.jpg)](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Street.jpg)
+
+[![S05 形制等级](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_StreetGrade.jpg)](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_StreetGrade.jpg)
+
+**S05 转向 · 480–549 帧**　连续转向节选。为满足原 6 m 跟镜距离，8 人整体南移 1 m，速度不变。实测最近 6.56 m。
+
+[![S05 步行转向](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_S05.gif)](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_S05.gif)
+
+**S05 末帧 · 第 575 帧**　P04 上口中心 x = 0.500，25/25 射线通畅。末帧和 S06 首帧眼点、朝向相同。
+
+[![S05 末帧对准 P04](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Entry.jpg)](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Entry.jpg)
+
+**S06 四号古码头 · 第 624 帧与同帧证据图**　E14、V08。对应原第 336 帧。下口中心 x = 0.500。
+
+[![S06 下行四号古码头](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Down.jpg)](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Down.jpg)
+
+[![S06 形制等级](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_DownGrade.jpg)](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_DownGrade.jpg)
+
+**S06 下阶 · 672–741 帧**
+
+[![S06 下阶段动态](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_S06.gif)](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_S06.gif)
+
+**S07 海边街回望 · 第 623 帧与同帧证据图**　E13、V10。B08 立面中心 x = 0.66735，钟亭留白 14.63%，P04 下口 x = 0.22566。定格 312 帧最少 139/200 即 69.5%，末帧 198/200。满足 §11.0。附加指标中四面钟盘各 0/5，拱廊及檐部遮挡，画面只见钟亭顶部。
+
+[![S07 定格商会与巷口](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Hold.jpg)](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Hold.jpg)
+
+[![S07 形制等级](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Grade.jpg)](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_Grade.jpg)
+
+**S07 转身 · 240–309 帧**
+
+[![S07 转身动态](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_S07.gif)](https://raw.githubusercontent.com/chan8898/gzw-1932/6db837075b51121aef30b5025ffba68c78d4516e/previews/T4D/D_S07.gif)
+
+## 4　镜头与时码裁决
+
+|镜头|正式 C|隔离 D|
+|---|---|---|
+|S05|X = −29，Y 从 30 到 3，22–24 s 左转|X = −42.25，Y 从 30 到 0，22–23.25 s 转至 90°，锁定 0.75 s。总长 24 s|
+|S06|从 (−26, 0) 起，28 s|从 (−42.25, 0) 起，先停 0.75 s，11.25 s 东行 16.25 m，随后接原路径，共 40 s|
+|S07|末位 (10.2, −2.65)，300°，28 mm，移轴 0.20|机位不动，全局顺延 12 s|
+
+- 超出原 ±3 m 的试验仅限 S05 和 S06。保持 28 mm 和眼高 1.6 m。按项目入镜重叠计，S05 接 S06 为直切，两端各停 0.75 s。两镜光圈和焦距设置沿用原值，对焦距离不同，未合成转场。S06 与 S07 端点键相同，但 18 帧溶接的同步眼点相距 0.5625–1.1360 m，仍需目视评审重影。
+- 17 条字幕原文不改。S06 两条本地时码由 2–12、14–26 s 变为 14–24、26–38 s。S07 本地时码不变，S07、S99 全局延后 288 帧。毛时长 196 → 208 s，净时长 188.5 → 200.5 s（4,524 → 4,812 帧）。仅为提案。
+- 逐帧验证 S05/S06/S07 共 576/960/624 帧，眼点入墙均为 0。按四角包围球和相邻帧最大位移保守扣除后，静态近裁剪余量至少 1.397/0.888/0.665 m。S06 阶面逐级取高，最大帧间位移 0.144 m。此处检查空间连续净空，未实现 T5 的平滑步态。
+- 8 名及 12 名行人分别复测。53 次人车包围盒接近后继续网格求交，未检出非法交叠。车夫与车把预期接触单列。黄包车轮速复核 1,248 个区间。动态物体按整帧检查。
+
+## 5　回归与复现
+
+|项目|结果|
+|---|---|
+|环境、静态检查、历史数据|doctor、Ruff、H01–H20 通过。110 条来源，61 个对象或组|
+|Python|原 420 项，新增 15 项，合计 435 项通过，零跳过|
+|Blender 反例|12/12 拒绝。含缩深、面宽双侧越界、越段、越坎、隐藏墙与屋顶、两种伪造等级、5 mm 栋缝、井堵通道、删除码头|
+|原始发布检查|C 全量末项退出 1，东侧 40 处。A 原试验退出 1。D 原十道投影退出 1，保留 4 项|
+|D 实体网络|独立几何、通达性、行人与车辆、动态机位及原 S07 构图检查通过|
+|确定性|三区、A 与 D 重建及保存重载一致。282 个原文件字节不变，另两份文档保留原文|
+
+D 共 2,520 个对象、1,475,840 个三角面。场景 manifest 为 `14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e`。主构建和渲染提交 `e2c6dcc22e2c43269bc15a47b688ef57d28a88be`，补充证据及剖切帧分别来自 `0c401a3`、`9ed5135`，逐帧记录包含完整 SHA。各批均核对此 manifest。
+
+本轮图版使用 Blender 4.3.2、Cycles CPU、种子 1932。D 的 12 张 preview 为 960 × 540、16 spp、OIDN，逐帧累计 392.355 s。72 张 smoke 为 320 × 180、4 spp，累计 210.817 s。GIF 等比缩至 256 × 144。另复用 C、A 各 1 帧。上述时间只计交付源帧，不含诊断试片。记录的渲染单进程峰值 RSS 1,275,788 KiB。15 张新增图版最大 397,732 字节。没有生产性能结论。
+
+复现时使用审核头 C、A 的已验证原始对照帧。D 构建与测试只读取正式输入，生成物隔离在 build/T4D 与 out/T4D。下列命令复现 D 专项，原有发布命令及非零退出记录见完整日志。
+
+```bash
+source scripts/runtime.sh
+python scripts/t4d_screen.py
+blender -b --factory-startup --python-exit-code 1 -P scripts/t4d_build.py
+for check in test_d_layout test_d_access test_d_motion chikan_paths
+do
+  blender -b build/T4D/isolated.blend --python-exit-code 1 -P "tests_blender/$check.py"
+done
+for batch in main evidence section
+do
+  blender -b build/T4D/isolated.blend --python-exit-code 1 -P scripts/t4d_frames.py -- "$batch" > "out/T4D/$batch.log"
+done
+cp out/T4D/main.log out/T4D/render.log
+cp out/T4D/section.log out/T4D/cut.log
+python scripts/t4d_gallery.py
+```
+
+**建议所有者分开裁决两件事。** 一是是否允许保留十道直巷旧检查作对照，并对推测性布局采用六巷实际通达的独立验收。二是是否批准 D 的坐标表、树形、人群调整及增加 12 秒的镜头方案。控制点不足之前维持 U。未经批准继续保留 C，不合并 PR #5，不进入 T5 或生产。
+
+---
+
+## 既有验收证据 · 审核头 2d23a173733a
+
+以下为上一轮原文和 41 张图版。有关暂停 A、发布失败与镜头调整的叙述对应各自审核时点。
+
 # T4 专项复验 · 大通街能否同时容纳铺屋和巷道
 
 **建议继续冻结方案 C，不采纳本轮方案 A。两套场景均未通过验收。** C 保留原坐标，东侧 40 处仍不足 12 m。A 西移街心 11 m 并重排铺屋，84 栋墙身都能做足尺寸，但原街段只能容纳其中 78 栋，S05 还有 396 帧穿墙。没有新的测绘支持改动历史坐标。
