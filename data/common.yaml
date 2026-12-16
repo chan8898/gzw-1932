@@ -1,0 +1,57 @@
+type: common
+year: 1932
+global_seed: 1932
+units: m
+evidence: {A: 直接或多源证据, B: 间接依据, C: 类比估算, U: 未知或工程占位}
+sun: {date: '1932-11-15', lat: 21.2, lon: 110.4, xiying: '09:00', chikan: '10:40', time_basis: local_solar}
+materials:
+  lime: {gray: 0.62, trial: 米白偏暖浅灰, grade: C}
+  granite: {gray: 0.50, trial: 浅灰斑点, grade: A}
+  blue_brick: {gray: 0.35, trial: 青灰, grade: A}
+  red_brick: {gray: 0.30, trial: 暗红, grade: A}
+  stone: {gray: 0.38, trial: 青灰湿暗反光, grade: A}
+  road: {gray: 0.55, trial: 黄褐, grade: A}
+  wood: {gray: 0.22, trial: 红棕, grade: A}
+  tile: {gray: 0.30, trial: 安南瓦或灰瓦, grade: B}
+  soil: {gray: 0.45, trial: 赭红, grade: A}
+aging:
+  streaks: 檐口与窗台下法线 Z 加拉伸噪声
+  damp_m: [0, 0.6]
+  moss: [墙根, 瓦面, 石缝]
+  corners: AO 与 pointiness
+  roof: 风化变暗
+  strength: 克制
+vegetation:
+  terminalia: {shape: 轮生分层水平枝与枝端阔叶, height: [10, 14], red_fraction_trial: 0.05}
+  banyan: {shape: 粗干宽冠与气根帘幕, wall_variant: 依墙贴壁}
+  palm: {shape: 羽状叶, height: [6, 9], placement: courtyard, species: U}
+  shrub: {shape: 普通灌木}
+leaves: {instanced: true, alpha: 程序化烘焙插片}
+vehicles:
+  rickshaw: {wheels: 2, diameter: 1.1, canopy: true, shafts: 2, driver: pull, synchronize: true, grade: A}
+  handcart: {body: 木板, grade: A}
+  oxcart_highwheel: {diameter: 1.6, wheel: 实木, ox: 低模步行循环, synchronize: true, grade: A}
+  bus_1930s: {shape: 简易公共汽车, motion_blur: true, grade: U}
+  sampan: {length: [5, 7], rowers: 1, grade: A}
+  junk_flatbottom: {tons: [30, 40], length: 16, batten_sails: [1, 2], grade: A}
+  steamer_anchored: {length: 70, stacks: 1, flag: false, anchor_chain: true, grade: U}
+props:
+  pole: {material: 木, grade: B}
+  shoulder_pole: {baskets: 2, material: 竹, grade: A}
+  signboard_blank: {options: [无字深色木匾, 素布幌], fraction: 0.4, grade: U}
+people:
+  height: [1.55, 1.72]
+  gait_hz: 1.8
+  modes: [walk, carry, pull, stand, squat]
+  rig: 低模骨架，手臂摆动
+  face_detail: false
+  min_camera_distance: 6
+  exception: 景深之外
+  paths: 人行带与骑楼下，速度障碍避让
+  wardrobe:
+    resident: [对襟唐装, 短打, 长裤, 斗笠, 草帽, 草鞋, 赤脚]
+    porter: [短打, 扁担]
+    puller: [短打, 长裤]
+    patrol: [白盔, 卡其殖民制服]
+  patrol_region: xiying
+  patrol_count: [1, 2]

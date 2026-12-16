@@ -1,0 +1,527 @@
+type: region
+region: xiying
+year: 1932
+origin: 霞飞大马路与比利时路中线交点
+objects:
+- id: land_xy
+  kind: terrain
+  name_hist: 西营街面
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [S-A01, S-M01, V04]
+  transform:
+    loc: [0, 0, 0]
+    heading_deg: 0
+  params:
+    street_z: 3
+    west_profile:
+    - [-600, 4]
+    - [0, 3]
+    walk_tree_x: [6, 14]
+  uncertain_params: [street_z, west_profile, walk_tree_x]
+  tags: []
+- id: shore
+  kind: shore
+  name_hist: 低石岸堤
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: C, location: U}
+  sources: [R01, E06, V01, S-M01]
+  transform:
+    loc: [16, 0, 0]
+    heading_deg: 0
+  params:
+    top_z: 3
+    mud_z: [0.5, 0]
+    slope: 缓
+  uncertain_params: [top_z, mud_z, slope]
+  tags: []
+- id: sea
+  kind: water
+  name_hist: 西营外海
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: A, dims: U, color: C, location: U}
+  sources: [S-M04, V15, E27]
+  transform:
+    loc: [16, 0, 0]
+    heading_deg: 0
+  params: {tide: 0, color: 灰绿至浅黄褐}
+  uncertain_params: [tide]
+  tags: []
+- id: steamer_1
+  kind: vehicle.steamer_anchored
+  name_hist: 沿海轮船
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: U, dims: U, color: U, location: U}
+  sources: [E27, V15]
+  transform:
+    loc: [730, -60, 0]
+    heading_deg: 200
+  params: {length: 70, stacks: 1, anchor_chain: true, flag: false, anchored: true}
+  uncertain_params: [length, stacks]
+  tags: []
+- id: vendors
+  kind: vehicle.sampan
+  name_hist: 小贩舢板群
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E27, S-D10]
+  transform:
+    loc: [730, -60, 0]
+    heading_deg: 0
+  params:
+    count: [3, 5]
+    radius: [10, 40]
+    around: steamer_1
+  uncertain_params: [count, radius]
+  tags: []
+- id: junk_1
+  kind: vehicle.junk_flatbottom
+  name_hist: 平底帆船
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E27, V15]
+  transform:
+    loc: [260, -40, 0]
+    heading_deg: 0
+  params:
+    length: 16
+    tons: [30, 40]
+    batten_sails: [1, 2]
+  uncertain_params: [length, batten_sails]
+  tags: []
+- id: junk_2
+  kind: vehicle.junk_flatbottom
+  name_hist: 平底帆船
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E27, V15]
+  transform:
+    loc: [320, -180, 0]
+    heading_deg: 0
+  params:
+    length: 16
+    tons: [30, 40]
+    batten_sails: [1, 2]
+  uncertain_params: [length, batten_sails]
+  tags: []
+- id: skiffs
+  kind: vehicle.sampan
+  name_hist: 摇橹划子群
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E27, S-D10]
+  transform:
+    loc: [220, 0, 0]
+    heading_deg: 0
+  params:
+    count: [4, 6]
+    x_range: [40, 400]
+  uncertain_params: [count, x_range]
+  tags: []
+- id: R01
+  kind: road
+  name_hist: 霞飞大马路
+  name_today: 海滨大道南
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: C, color: U, location: C}
+  sources: [R01, E22, V04]
+  transform:
+    loc: [0, -220, 0]
+    heading_deg: 0
+  params:
+    centerline:
+    - [0, -220]
+    - [0, 320]
+    width: 12
+    surface: 碎石黄泥河沙
+    width_range: [10, 14]
+    drain: 双侧石砌明沟
+    drain_width: 0.4
+  uncertain_params: [width, drain_width]
+  tags: []
+- id: R02
+  kind: road
+  name_hist: 比利时路／剑泉路
+  name_today: 延安路
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: C, color: U, location: C}
+  sources: [R02, E09, E22, V04]
+  transform:
+    loc: [-600, 0, 0]
+    heading_deg: 90
+  params:
+    centerline:
+    - [-600, 0]
+    - [-6, 0]
+    width: 9
+    surface: 碎石黄泥河沙
+    width_range: [8, 10]
+    drain: 双侧石砌明沟
+    drain_width: 0.4
+    sidewalk: [2, 3]
+  uncertain_params: [width, drain_width, sidewalk]
+  tags: []
+- id: R02x
+  kind: road
+  name_hist: 民治路
+  name_today: 民治路
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [R02, E12]
+  transform:
+    loc: [-250, -80, 0]
+    heading_deg: 0
+  params:
+    centerline:
+    - [-250, -80]
+    - [-250, 80]
+    width: 8
+    surface: 碎石黄泥河沙
+    drain: 双侧石砌明沟
+    drain_width: 0.4
+  uncertain_params: [width, centerline, drain_width]
+  tags: []
+- id: R02y
+  kind: road
+  name_hist: 绿荫路
+  name_today: 绿荫路
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [R02, E12]
+  transform:
+    loc: [-545, -60, 0]
+    heading_deg: 0
+  params:
+    centerline:
+    - [-545, -60]
+    - [-545, 60]
+    width: 8
+    surface: 碎石黄泥河沙
+    drain: 双侧石砌明沟
+    drain_width: 0.4
+  uncertain_params: [width, centerline, drain_width]
+  tags: []
+- id: B01
+  kind: building.gov_house
+  name_hist: 公使署旧址（公使堂）
+  name_today: 霞山区海滨一路 3 号
+  year_range: [1913, 1945]
+  evidence: {existence: A, form: A, dims: C, color: U, location: C}
+  sources: [B01, E08, S-P02, S-P13, S-L01, S-A01, V04]
+  transform:
+    loc: [-31, 25.5, 0]
+    heading_deg: 180
+  params:
+    size: [30, 21]
+    bounds: [-46, -16, 15, 36]
+    floors: [3.2, 4.2, 4]
+    eaves: 11.4
+    height: 15.75
+    bays_front: 7
+    center_bays: 3
+    stairs: 弧形大台阶与双侧小弧梯
+    platform: 6
+    veranda: 2.8
+    rail: 花瓶栏杆
+    roof_form: 四坡顶加檐口
+    slope: 18
+    tower: [4.2, 4.2]
+    tower_cap: 四坡顶与尖饰
+  uncertain_params: [bays_front, center_bays, roof_form, slope, tower, tower_cap, platform, veranda]
+  tags: [landmark, lod3]
+- id: B01c
+  kind: courtyard
+  name_hist: 前庭
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: B, form: C, dims: U, color: U, location: C}
+  sources: [B01, V04]
+  transform:
+    loc: [-31, 11, 0]
+    heading_deg: 180
+  params:
+    y_range: [7, 15]
+    depth: 8
+  uncertain_params: [depth]
+  tags: []
+- id: B01w
+  kind: wall
+  name_hist: 公使署院墙和院门
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: B, form: U, dims: U, color: U, location: U}
+  sources: [B01, E09]
+  transform:
+    loc: [-31, 7, 0]
+    heading_deg: 180
+  params: {south_y: 7, east_x: -12, height: 1.6, gate: 南墙正中素墙门柱}
+  uncertain_params: [south_y, east_x, height, gate]
+  tags: []
+- id: T_B01
+  kind: tree.banyan
+  name_hist: 院角古榕
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: A, dims: C, color: U, location: U}
+  sources: [E21, B01, V04]
+  transform:
+    loc: [-9, 10, 0]
+    heading_deg: 0
+  params: {crown: 14, height: 13}
+  uncertain_params: []
+  tags: []
+- id: B03
+  kind: building.arcade_barrack
+  name_hist: 西营邮政局旧址
+  name_today: 海滨一路 5 号
+  year_range: [1902, 1932]
+  evidence: {existence: A, form: A, dims: U, color: U, location: C}
+  sources: [B03, E10, S-A01]
+  transform:
+    loc: [-24, 60, 0]
+    heading_deg: 90
+  params:
+    size: [42, 12]
+    floors: 1
+    eaves: 5.5
+    height: 7
+    facade: 连续拱券外廊，侧背券洞填墙开方窗
+    roof: 安南瓦坡顶
+  uncertain_params: [size, floors, eaves, height]
+  tags: [lod2]
+- id: B02
+  kind: building.residence_veranda
+  name_hist: 官邸旧址（原用途存疑）
+  name_today: 延安路 1 号
+  year_range: [1921, 1932]
+  evidence: {existence: A, form: A, dims: U, color: U, location: C}
+  sources: [B02, E09, S-A01, S-P13, V04]
+  transform:
+    loc: [-24, -20, 0]
+    heading_deg: 0
+  params:
+    size: [22, 16]
+    bounds: [-35, -13, -28, -12]
+    floors: [4.6, 4.4]
+    eaves: 9.2
+    height: 11
+    veranda: 3.2
+    facade: 北面宽廊直入大厅，东侧转角，二层栏杆
+    roof: 四坡顶灰瓦
+  uncertain_params: [size, floors, height, veranda, roof]
+  tags: [landmark, lod3]
+- id: B02w
+  kind: wall
+  name_hist: 官邸院墙
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: B, form: U, dims: U, color: U, location: U}
+  sources: [E09, B02]
+  transform:
+    loc: [-24, -7, 0]
+    heading_deg: 0
+  params: {height: 1.6}
+  uncertain_params: [height]
+  tags: []
+- id: B06
+  kind: building.bank
+  name_hist: 东方汇理银行广州湾分行
+  name_today: ''
+  year_range: [1926, 1932]
+  evidence: {existence: A, form: A, dims: U, color: U, location: U}
+  sources: [B06, E12, V06, S-P13]
+  transform:
+    loc: [-262, 15, 0]
+    heading_deg: 180
+  params:
+    size: [18, 14]
+    bounds: [-271, -253, 8, 22]
+    floors: [4.5, 4, 4]
+    eaves: 13.5
+    height: 14
+    arches: 5
+    opening_depth_min: 0.5
+    entrance: 花岗岩券、圆柱、梯形坡顶雨遮、地下采光井
+    bullet_holes: false
+  uncertain_params: [size, floors, height]
+  tags: [landmark, lod3]
+- id: B06n
+  kind: building.lod1_block
+  name_hist: 西营福音堂
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: B, form: U, dims: U, color: U, location: U}
+  sources: [B06, R02]
+  transform:
+    loc: [-290, 18, 0]
+    heading_deg: 180
+  params:
+    size: [16, 12]
+    height: 8
+  uncertain_params: [size, height]
+  tags: [lod1]
+- id: B05
+  kind: building.church_gothic
+  name_hist: 维多尔天主教堂
+  name_today: ''
+  year_range: [1903, 1932]
+  evidence: {existence: A, form: A, dims: C, color: U, location: U}
+  sources: [B05, E12, V05, S-P13]
+  transform:
+    loc: [-580, 0, 0]
+    heading_deg: 90
+  params:
+    size: [38, 16]
+    spire_top: 28
+    towers: 2
+    tower_size: [5, 5]
+    eaves: 10
+    ridge: 16
+    features: 尖券彩窗与扶壁，彩窗仅试色
+  uncertain_params: [spire_top, tower_size, eaves, ridge]
+  tags: [landmark, lod3]
+- id: B05f
+  kind: fence
+  name_hist: 教堂东侧方柱铁栅
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: B, location: U}
+  sources: [B05, V05]
+  transform:
+    loc: [-557, 0, 0]
+    heading_deg: 90
+  params: {area: 61, height: 1.5, flowers: true}
+  uncertain_params: [height]
+  tags: []
+- id: L_xy
+  kind: building.lod1_block
+  name_hist: 比利时路两侧街区
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: B, form: U, dims: U, color: U, location: U}
+  sources: [R02, V04]
+  transform:
+    loc: [-290, 0, 0]
+    heading_deg: 90
+  params:
+    x_range: [-520, -60]
+    floors: [1, 2]
+    setback: [6, 15]
+    roof: 安南瓦或灰瓦坡顶
+    veranda_fraction: 0.5
+    wall_height: 1.6
+    height: 10
+  uncertain_params: [x_range, floors, setback, veranda_fraction, wall_height, height]
+  tags: [lod1, lod2]
+- id: T_xy
+  kind: tree.terminalia
+  name_hist: 两路两侧大叶榄仁
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: A, dims: U, color: U, location: U}
+  sources: [E21, V04]
+  transform:
+    loc: [0, 0, 0]
+    heading_deg: 0
+  params:
+    roads: [R01, R02]
+    spacing: 9
+    jitter: 2
+    gap: 0.15
+    height_range: [10, 14]
+  uncertain_params: [spacing, jitter, gap, height_range]
+  tags: []
+- id: palm_B01
+  kind: tree.palm
+  name_hist: 庭院棕榈
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E21, S-P07]
+  transform:
+    loc: [-31, 11, 0]
+    heading_deg: 0
+  params:
+    courtyard: B01
+    count: [1, 2]
+    height_range: [6, 9]
+  uncertain_params: [count, height_range]
+  tags: []
+- id: palm_B02
+  kind: tree.palm
+  name_hist: 庭院棕榈
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E21, S-P07]
+  transform:
+    loc: [-24, -9, 0]
+    heading_deg: 0
+  params:
+    courtyard: B02
+    count: [1, 2]
+    height_range: [6, 9]
+  uncertain_params: [count, height_range]
+  tags: []
+- id: pole_xy
+  kind: prop.pole
+  name_hist: 木电杆
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E25, V04]
+  transform:
+    loc: [-6, 0, 0]
+    heading_deg: 0
+  params:
+    routes: [R01西侧, R02北侧]
+    spacing: 38
+    jitter: 4
+    height: 7.5
+    wires: [2, 4]
+    sag: true
+  uncertain_params: [spacing, jitter, height, wires]
+  tags: []
+- id: rick_xy
+  kind: vehicle.rickshaw
+  name_hist: 黄包车
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E28, V04]
+  transform:
+    loc: [0, 0, 0]
+    heading_deg: 0
+  params:
+    shots: [S02]
+    count: 1
+  uncertain_params: []
+  tags: []
+- id: people_xy
+  kind: crowd
+  name_hist: 西营行人与车夫
+  name_today: ''
+  year_range: [1932, 1932]
+  evidence: {existence: A, form: B, dims: U, color: U, location: U}
+  sources: [E28, V04, S-D06]
+  transform:
+    loc: [0, 0, 0]
+    heading_deg: 0
+  params:
+    density:
+      S02: [4, 6]
+      S03a: [2, 4]
+      S03b: [2, 4]
+      S03c: [2, 4]
+    patrol: {S02: 1}
+    roles: [resident, puller, patrol]
+  uncertain_params: [density, patrol]
+  tags: []
