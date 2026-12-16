@@ -109,7 +109,7 @@ def clothes(site, key, name, role, tone, hat, mode):
         arm(tone).tube((0, 0, 0), (0, 0, -0.246), 0.082, 0.072)
         arm("skin").tube((0, 0, -0.226), (0, 0, -0.303), 0.056, 0.047)
         low = part("elbow" + k)
-        low("skin").tube((0, 0, 0.019), (0, 0, -0.271), 0.05, 0.036)
+        low("skin").tube((0, 0, 0.019), (0, 0, -0.226 if mode == "row" else -0.271), 0.05, 0.036)
         low("skin").oval(0, 0, -0.298, 0.041, 0.053, 0.077)
     if mode == "carry":
         from .props.shoulder_pole import build
@@ -129,9 +129,7 @@ def animate(rig, mode, hz, phase, speed):
         support = (0.5 - 2 * ((angle / tau) % 0.5)) * stride
         drop = (0.794**2 - support**2) ** 0.5 if moving else 0.793 + 0.002 * sin(angle)
         crouch = mode == "squat"
-        lean = {"pull": -0.25, "carry": -0.053, "squat": -0.33, "row": 0.28 * sin(angle)}.get(
-            mode, -0.04
-        )
+        lean = {"pull": -0.25, "carry": -0.053, "squat": -0.33}.get(mode, -0.04)
 
         def rotate(label, x, frame=frame):
             bone = bones[label]
@@ -140,7 +138,7 @@ def animate(rig, mode, hz, phase, speed):
             bone.keyframe_insert("rotation_euler", index=0, frame=frame)
 
         root = bones["pelvis"]
-        root.location.y = -0.49 if crouch else -0.52 if mode == "row" else drop - 0.8
+        root.location.y = -0.49 if crouch else drop - 0.8
         root.keyframe_insert("location", index=1, frame=frame)
         rotate("trunk", lean + 0.012 * sin(2 * angle))
         rotate("head", -lean * 0.85)
@@ -153,8 +151,6 @@ def animate(rig, mode, hz, phase, speed):
             down = drop - (max(0, -swing) * 0.117 if moving else 0)
             if crouch:
                 reach, down = 0.09, 0.31
-            if mode == "row":
-                reach, down = 0.54, 0.28
             bend = acos(min(1, hypot(reach, down) / 0.8))
             thigh = atan2(reach, down) + bend
             rotate("hip" + k, thigh)
@@ -171,8 +167,6 @@ def animate(rig, mode, hz, phase, speed):
                 shoulder, elbow = 0.7, 1.93
             if crouch:
                 shoulder, elbow = 0.72, 1.0
-            if mode == "row":
-                shoulder, elbow = 1.1 + 0.22 * sin(angle), 0.6
             rotate("arm" + k, shoulder - lean)
             rotate("elbow" + k, elbow)
     linear(rig, True)
@@ -190,7 +184,7 @@ def build(site, key, name, role, mode, shot, speed=0, variant=0):
         role, ("linen", "indigo")[variant % 2]
     )
     hat = role in ("porter", "puller") or (role == "resident" and variant % 3 != 0)
-    token = (role, tone, hat, mode == "carry", key)
+    token = (role, tone, hat, mode == "carry", mode == "row", key)
     if not hasattr(site, "wardrobe"):
         site.wardrobe = {}
     if token not in site.wardrobe:
@@ -222,6 +216,8 @@ def build(site, key, name, role, mode, shot, speed=0, variant=0):
         "hz": spec["gait_hz"],
     }.items():
         rig[k] = v
-    animate(rig, mode, spec["gait_hz"], rng.uniform(0, tau), speed / rig.scale.x)
+    # The stern scull solves both arms against its own transform.
+    if mode != "row":
+        animate(rig, mode, spec["gait_hz"], rng.uniform(0, tau), speed / rig.scale.x)
     bpy.context.view_layer.update()
     return rig
