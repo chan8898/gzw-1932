@@ -1,5 +1,7 @@
 # 广州湾 1932 · 证据分级历史城市风貌复原
 
+[打开 T2 西营地标手机图集与验收报告](docs/T2_ACCEPTANCE.md) · [逐帧记录](docs/T2_RENDER_RECORD.json) · [T4 强制解决清单](docs/T4_REQUIRED.md)
+
 [打开 T1 手机图集与验收报告](docs/T1_ACCEPTANCE.md) · [查看逐帧记录](docs/T1_RENDER_RECORD.json)
 
 主片以 1932 年为唯一年份，按西营、西赤路、赤坎分区。T1 提供 Blender 白模、材质和证据视图，仅供阶段验收。地块尚未配准，未制作成片。
@@ -19,7 +21,21 @@ python -m gzw.validate --year 1932
 - 校验失败返回非零，诊断写入 `out/validation_report.md`。仅成功时生成 `out/timeline.json`，用从 0 开始、左闭右开的帧区间。可用 `--data 目录 --out 目录` 隔离测试数据与结果。
 - 纯 Python 代码在 `gzw/`，无需导入 bpy。Blender 代码在 `gzw_bl/` 和 `scripts/`，几何测试在 `tests_blender/`。构建、输出和依赖缓存分别使用忽略目录 `build/`、`out/`、`cache/`。
 
+## T2 西营地标复验
+
+使用保留 T1 提交历史的完整检出。先运行上述自检、pytest 和校验。下面的命令从获批版本重建 T1 白模，构建当前三区，只渲染 T2 验收静帧和同机位对照，并运行包含 S02、S03c 的 Blender 回归。
+
+```bash
+bash scripts/t2_previews.sh
+blender -b --factory-startup -t 4 --python-exit-code 1 -P tests_blender/run_all.py -- --year 1932
+blender -b build/xiying_1932.blend -t 4 --python-exit-code 1 -P scripts/search_s02.py
+```
+
+近景、证据图、联系表和前后对照在 `previews/T2/`。机位搜索命令只打印候选与结果，采用的参数已回写镜头 YAML。地图未配准，建筑精度和未核事项见 NOTES。
+
 ## T1 静帧复验
+
+以下旧版命令仅适用于单独检出的 T1 提交 `744b3d99b16eec83dbf851d067bbdb0bd399a21b`，以免覆盖已归档的 T1 图集。
 
 先执行上面的自检与数据校验。完整复验会重建三区、生成三张 smoke、十二张 preview 静帧、发布十一张 JPEG 至 `previews/T1/`，并更新逐帧记录。检查提交号时请使用干净的源码检出。
 
