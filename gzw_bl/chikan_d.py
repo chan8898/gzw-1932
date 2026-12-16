@@ -59,7 +59,7 @@ def paving(site, p, cross):
                 (a, m - 0.085, 6.37, 6.56),
                 (m + 0.085, b, 6.37, 6.56),
             ]:
-                wall.box(-24.89, -24.61, l, r, z, t)
+                wall.box(-24.79, -24.51, l, r, z, t)
     mark(site.put("SH", "lookout", wall, "red_brick", approx=True))
 
 
