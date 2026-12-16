@@ -37,7 +37,9 @@ OVERVIEWS = {
 
 def digest(payload):
     return hashlib.sha256(
-        json.dumps(payload, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
+        json.dumps(
+            payload, sort_keys=True, allow_nan=False, separators=(",", ":")
+        ).encode()
     ).hexdigest()
 
 
@@ -48,7 +50,8 @@ def object_record(obj):
         "matrix": [list(r) for r in obj.matrix_world],
         "triangles": 0,
         "properties": {
-            k: value.to_list() if hasattr(value, "to_list") else value for k, value in obj.items()
+            k: value.to_list() if hasattr(value, "to_list") else value
+            for k, value in obj.items()
         },
     }
     if obj.parent:
@@ -67,7 +70,12 @@ def object_record(obj):
         )
     if obj.type == "ARMATURE":
         row["skeleton"] = [
-            [b.name, list(b.head_local), list(b.tail_local), b.parent.name if b.parent else None]
+            [
+                b.name,
+                list(b.head_local),
+                list(b.tail_local),
+                b.parent.name if b.parent else None,
+            ]
             for b in obj.data.bones
         ]
     if obj.type == "MESH":
@@ -99,7 +107,9 @@ def object_record(obj):
 
 def manifest(scene):
     bpy.context.view_layer.update()
-    objects = [object_record(obj) for obj in sorted(scene.objects, key=lambda obj: obj.name)]
+    objects = [
+        object_record(obj) for obj in sorted(scene.objects, key=lambda obj: obj.name)
+    ]
     body = {
         "region": scene["region"],
         "year": scene["year"],
@@ -130,10 +140,14 @@ def pose(scene, shot, frame):
         spec = shot["camera"]
         t = frame / scene.render.fps
         keys = spec["keys"]
-        a, b = next((a, b) for a, b in itertools.pairwise(keys) if a["t"] <= t <= b["t"])
+        a, b = next(
+            (a, b) for a, b in itertools.pairwise(keys) if a["t"] <= t <= b["t"]
+        )
         f = (t - a["t"]) / (b["t"] - a["t"])
         x, y, z = Vector(a["loc"]).lerp(Vector(b["loc"]), f)
-        yaw = a["heading_deg"] + f * ((b["heading_deg"] - a["heading_deg"] + 180) % 360 - 180)
+        yaw = a["heading_deg"] + f * (
+            (b["heading_deg"] - a["heading_deg"] + 180) % 360 - 180
+        )
         pitch = a["pitch_deg"] + f * (b["pitch_deg"] - a["pitch_deg"])
         cam.data.type = "PERSP"
         cam.data.lens = spec["lens_mm"]
@@ -150,7 +164,11 @@ def pose(scene, shot, frame):
             if x <= -24.5:
                 z += 5
             elif shot["id"] == "S06" and x < -4:
-                z += sum(5 / 36 for i in range(1, 37) if x < -4 - 20.5 * (i - 1 + (i > 18)) / 37)
+                z += sum(
+                    5 / 36
+                    for i in range(1, 37)
+                    if x < -4 - 20.5 * (i - 1 + (i > 18)) / 37
+                )
         cam.location = (x, y, z)
         cam.rotation_euler = (radians(90 + pitch), 0, radians(-yaw))
     bpy.context.view_layer.update()
@@ -168,7 +186,10 @@ def cull(scene):
             continue
         corners = [obj.matrix_world @ Vector(v) for v in obj.bound_box]
         nearest = Vector(
-            [max(min(axis) - c, 0, c - max(axis)) for axis, c in zip(zip(*corners), cam.location)]
+            [
+                max(min(axis) - c, 0, c - max(axis))
+                for axis, c in zip(zip(*corners), cam.location)
+            ]
         )
         if nearest.length <= 150:
             continue
@@ -178,6 +199,14 @@ def cull(scene):
             and any(max(axis) < 0 or min(axis) > 1 for axis in list(zip(*ndc))[:2])
         ):
             obj.hide_render = True
+
+
+def input_hash(project, region):
+    records = {row["id"]: row for row in project.scenes[region]["objects"]}
+    payload = [project.common, records, project.film]
+    if region == "chikan":
+        payload.append(project.layout)
+    return digest(payload)
 
 
 def build(region, year=1932, tide=None):
@@ -193,7 +222,7 @@ def build(region, year=1932, tide=None):
     site = Site(project, region)
     s = site.scene
     s["region"], s["year"] = region, year
-    s["data_hash"] = digest([site.common, site.records, project.film])
+    s["data_hash"] = input_hash(project, region)
     s.unit_settings.system = "METRIC"
     s.unit_settings.scale_length = 1
     s.render.engine = "CYCLES"
@@ -203,7 +232,9 @@ def build(region, year=1932, tide=None):
     s.cycles.use_adaptive_sampling = False
     s.cycles.seed = site.common["global_seed"]
     s.render.fps = project.film["fps"]
-    s.render.resolution_x, s.render.resolution_y = project.film["render_presets"]["preview"]["size"]
+    s.render.resolution_x, s.render.resolution_y = project.film["render_presets"][
+        "preview"
+    ]["size"]
     s.render.resolution_percentage = 100
     s.view_settings.view_transform = "AgX"
     s.display_settings.display_device = "sRGB"
@@ -214,7 +245,12 @@ def build(region, year=1932, tide=None):
     trenches = roads.build(site)
     terrain.build(site, trenches)
     water.build(site, tide)
-    lod1_block.build(site)
+    if region == "chikan":
+        from . import chikan
+
+        chikan.build(site, project)
+    else:
+        lod1_block.build(site)
     if region == "xiying":
         from . import craft, vegetation
         from .props import pole

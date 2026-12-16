@@ -15,7 +15,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tests_blender")]
 import itertools
 
+import chikan_paths
+import t4_required
+import test_chikan
 import test_composition
+import test_d_layout
+import test_d_motion
+import test_d_release
 import test_joints
 import test_landmarks
 import test_sampan
@@ -32,9 +38,11 @@ def close(actual, target, tol=1e-4):
 
 
 def hit(obj, x, y):
-    ok, point, _, _ = obj.ray_cast((x, y, 55), (0, 0, -1))
+    ok, point, _, _ = obj.ray_cast(
+        obj.matrix_world.inverted() @ Vector((x, y, 55)), (0, 0, -1)
+    )
     assert ok, (obj.name, x, y)
-    return point.z
+    return (obj.matrix_world @ point).z
 
 
 def widths(obj):
@@ -100,16 +108,22 @@ def check_geometry(s, region, rows):
                 close(math.hypot(a.x - b.x, a.y - b.y), 0.4)
         assert hit(obs["R01.drain.1.1"], 6.2, 20) < 2.8
         assert not obs["land_xy"].ray_cast((6.2, 20, 30), (0, 0, -1))[0]
-        for name, x, h in [("B01", -31, 11.4), ("B01.tower", -31, 15.75), ("B02", -24, 9.2)]:
+        for name, x, h in [
+            ("B01", -31, 11.4),
+            ("B01.tower", -31, 15.75),
+            ("B02", -24, 9.2),
+        ]:
             close(max(v[2] for v in obs[name].bound_box) - (3 - x / 600), h)
         print(
             "PASS elevations 3/3.5/4 m, shore 3, mud 0.5..0, sea 0, open drains and landmark envelopes"
         )
     elif region == "chikan":
-        assert not any(rows[o["source_id"]]["kind"] == "water" for o in obs if o.type == "MESH")
-        close(hit(obs["upper"], -39, 3), 5)
+        assert not any(
+            rows[o["source_id"]]["kind"] == "water" for o in obs if o.type == "MESH"
+        )
+        close(hit(obs["upper"], -35, 3), 5)
         close(hit(obs["lower"], 0, 7), 0)
-        close(hit(obs["R05"], -29, 16), 5)
+        close(hit(obs["R05"], -42.25, 16), 5)
         close(hit(obs["terrace.wall"], -24.55, 20), 5)
         measured = widths(obs["R05"])
         assert len(measured) == 401 and 3 <= min(measured) < 4 < max(measured) <= 5
@@ -147,7 +161,14 @@ def check_views(s, project, region):
     for key in project.common["materials"]:
         for mode in ("gray", "trial"):
             n = bpy.data.materials[mode + "." + key].node_tree.nodes
-            for label in ["Rain streaks", "Corner AO", "Damp", "Surface", "Micro relief", "Patina"]:
+            for label in [
+                "Rain streaks",
+                "Corner AO",
+                "Damp",
+                "Surface",
+                "Micro relief",
+                "Patina",
+            ]:
                 assert n.get(label), label
             assert n["Principled BSDF"].inputs["Base Color"].is_linked
             assert n["Principled BSDF"].inputs["Normal"].is_linked
@@ -156,7 +177,11 @@ def check_views(s, project, region):
         evidence_view.apply(s, mode)
         for o in s.objects:
             if o.type == "MESH":
-                name = "form." + o["form"] if mode == "evidence" else mode + "." + o["surface"]
+                name = (
+                    "form." + o["form"]
+                    if mode == "evidence"
+                    else mode + "." + o["surface"]
+                )
                 if mode == "evidence" and "tree" in o and o["surface"] != "bark":
                     name += "." + o["surface"]
                     assert (
@@ -165,13 +190,15 @@ def check_views(s, project, region):
                         .inputs["Alpha"]
                         .is_linked
                     )
-                assert o.data.materials[0].name == name
-    assert any(n.type == "WIREFRAME" for n in bpy.data.materials["form.U"].node_tree.nodes)
+                assert o.data.materials[0].name == name, (o.name, mode, name)
+    assert any(
+        n.type == "WIREFRAME" for n in bpy.data.materials["form.U"].node_tree.nodes
+    )
     for shot in project.film["shots"]:
         if shot["region"] != region:
             continue
         for key in shot["camera"]["keys"]:
-            pose(s, shot, key["t"] * 24)
+            pose(s, shot, round(key["t"] * 24))
             x, y, z = s.camera.location
             if region == "xiying":
                 ground = hit(s.objects["sea" if x > 16 else "land_xy"], x, y)
@@ -187,7 +214,10 @@ def check_views(s, project, region):
             assert 0 < z - ground <= 3, (shot["id"], z, ground)
     pose(s, "QA", 0)
     assert s.camera.data.type == "ORTHO" and not s.camera.data.dof.use_dof
-    print("PASS sky, mist, material modes, evidence, perspective key heights and QA", region)
+    print(
+        "PASS sky, mist, material modes, evidence, perspective key heights and QA",
+        region,
+    )
 
 
 def main():
@@ -214,7 +244,16 @@ def main():
                 test_composition.check(s, project)
                 test_composition.check_limits(s, project)
                 test_street.check(s, project)
+            if region == "chikan":
+                t4_required.release(s)
+                test_d_release.negative(s)
+                test_chikan.check(s, project)
+                test_d_motion.check(s, project)
+                chikan_paths.check(s)
             check_views(s, project, region)
+            if region == "chikan":
+                pose(s, next(q for q in project.film["shots"] if q["id"] == "S07"), 623)
+                test_d_layout.negative(s)
             repeat = manifest(build(region, args.year))
             assert repeat == info
             stored = ROOT / "build" / (region + "_manifest.json")
@@ -238,6 +277,8 @@ def main():
     test_variants.check(project)
     test_street.check_library(project)
     test_sampan.check(project)
+    test_chikan.specimens(project)
+    print("PASS T4 RELEASE full regression with approved D", flush=True)
 
 
 if __name__ == "__main__":

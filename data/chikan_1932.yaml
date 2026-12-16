@@ -63,16 +63,16 @@ objects:
   name_hist: 大通街
   name_today: 大通街
   year_range: [1932, 1932]
-  evidence: {existence: A, form: A, dims: A, color: U, location: C}
+  evidence: {existence: A, form: A, dims: A, color: U, location: U}
   sources: [E17, R05, V09]
   transform:
-    loc: [-29, -120, 0]
+    loc: [-42.25, -120, 0]
     heading_deg: 0
   params:
     centerline:
-    - [-29, -120]
-    - [-29, 0]
-    - [-29, 80]
+    - [-42.25, -120]
+    - [-42.25, 0]
+    - [-42.25, 80]
     width: 4
     surface: 青石条
     width_range: [3, 5]
@@ -287,10 +287,10 @@ objects:
   name_hist: 大通街两侧铺屋
   name_today: ''
   year_range: [1932, 1932]
-  evidence: {existence: A, form: A, dims: C, color: U, location: C}
+  evidence: {existence: A, form: A, dims: C, color: U, location: U}
   sources: [E17, B09, V09]
   transform:
-    loc: [-29, 0, 0]
+    loc: [-42.25, 0, 0]
     heading_deg: 0
   params:
     along: R05

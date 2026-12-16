@@ -416,6 +416,8 @@ def validate(project: Project, year=1932):
             errors.append(f"ID 对象重复 {key}")
         objs[key] = o
         locations[key] = region
+    from .baseline import check_data
+    check_data(project,objs,errors)
     shore_x = objs.get("shore", {}).get("transform", {}).get("loc", [16])[0]
     required = {
         "B01": "building.gov_house",

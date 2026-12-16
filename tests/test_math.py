@@ -15,9 +15,9 @@ from gzw.validate import validate
 def test_total(project):
     shots = project.film["shots"]
     out = timeline(shots)
-    assert sum(s["duration_s"] for s in shots) == 196
+    assert sum(s["duration_s"] for s in shots) == 208
     assert sum(s["overlap_frames"] for s in shots) == 180
-    assert out["total_frames"] == 4524 and out["duration_s"] == 188.5
+    assert out["total_frames"] == 4812 and out["duration_s"] == 200.5
     for a, b in zip(out["shots"], out["shots"][1:]):
         assert a["end_frame"] - b["start_frame"] == b["overlap_frames"]
 

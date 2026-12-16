@@ -1,5 +1,9 @@
 # 广州湾 1932 · 证据分级历史城市风貌复原
 
+[T4 正式迁移与连续预览](docs/T4_MIGRATION.md) · [所有者裁决及规格修订](docs/T4_OWNER_DECISION.md) · [全量复验记录](docs/T4M_TESTS.txt)
+
+当前赤坎默认使用 D 推测性复原布局。13 镜头、17 条字幕，24 fps，净长 200.5 秒。原规格、T4_REQUIRED 以及 C、A、D 试验报告按当时状态存档，现行差异以裁决文件为准。运行 `bash scripts/t4_release.sh` 可从标准入口构建三区并执行发布检查，不渲染成片。
+
 [打开 T3 西营街景手机验收与三秒跟拍](docs/T3_ACCEPTANCE.md) · [逐帧记录](docs/T3_RENDER_RECORD.json)
 
 [打开 T2 西营地标手机图集与验收报告](docs/T2_ACCEPTANCE.md) · [逐帧记录](docs/T2_RENDER_RECORD.json) · [T4 强制解决清单](docs/T4_REQUIRED.md)

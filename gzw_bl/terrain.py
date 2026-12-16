@@ -53,10 +53,17 @@ def build(site, trenches):
             plane(upper, -34, -25, c, d, p["high_z"])
         site.put("land_ck", "upper", upper, "soil")
         low = Parts()
-        for a, b in [(edge, -4.4), (-4, 485)]:
+        for a, b in [(edge, -5), (-4.6, 485)]:
             plane(low, a, b, -450, 450, p["low_z"])
         for c, d in [(-450, -250), (250, 450)]:
-            plane(low, -4.4, -4, c, d, p["low_z"])
+            plane(low, -5, -4.6, c, d, p["low_z"])
+        from gzw.chikan import MOUTHS
+
+        for c, d in [(y - 1.2, y + 1.2) for y in MOUTHS if y not in (0, -46)] + [
+            (-47.55, -44.8),
+            (-1.55, 19.2),
+        ]:
+            plane(low, -5, -4.6, c, d, p["low_z"])
         site.put("land_ck", "lower", low, "soil")
         wall = Parts()
         wall.box(edge - 0.16, edge, -450, 450, 0, 5)

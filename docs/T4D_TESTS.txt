@@ -1,0 +1,1226 @@
+T4 D · Codex Cloud · Blender 4.3.2 · Cycles CPU
+PR #5 review 2d23a173733a54f3566af4d6fc6b457b3c1e5fb9 D scene and main renders e2c6dcc22e2c43269bc15a47b688ef57d28a88be
+C、A 与 D 的十道直巷门禁仍失败。D 的六巷连通、镜头净空与几何测量独立执行。
+原测试不改动。标准错误与标准输出可能因缓冲交错。
+PASS protected files 282 identical and two additive documents retain original bytes
+PASS T3_RENDER_RECORD 31
+PASS T3_SAMPAN_RENDER 4
+PASS T4_RENDER_RECORD 25
+PASS T4A_RENDER 16
+source scripts/runtime.sh
+
+$ bash scripts/doctor.sh
+开发和 CPU 预览基线 Blender 4.3.2 已获批准，正式生产基线未获批准
+Blender 4.3.2
+blender 4.3.2+dfsg-2
+blender-data 4.3.2+dfsg-2
+/usr/bin/blender: OK
+/workspace/gzw-1932/cache/oidn-2.5.1.x86_64.linux/bin/oidnDenoise: OK
+No broken requirements found.
+bpy 4.3.2
+Cycles CPU /usr/bin/blender 4.3.2 3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+Blender 4.3.2
+
+Blender quit
+External OIDN 2.5.1
+  Type: CPU
+ ... ass               V->V       Render ASS subtitles onto input video using the libass library.
+ ... subtitles         V->V       Render text subtitles onto input video using the libass library.
+ V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)
+ V....D libx264rgb           libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB (codec h264)
+Noto Sans CJK SC
+Noto Serif CJK SC
+可选对照图缺失 S-P01_wharf.jpg
+可选对照图缺失 S-P02_government_house.jpg
+可选对照图缺失 S-P03_chinese_area.jpg
+可选对照图缺失 S-P04_chamber.jpg
+可选对照图缺失 S-M05_map_1931.png
+exit 0
+
+$ python -m gzw.validate --year 1932
+1932 数据校验通过 · H01–H20 · 110 条来源 · 61 条对象/组 · 13 镜头 · 17 字幕 · 4524 帧 / 188.5 s
+几何、构图与渲染未执行。
+exit 0
+
+$ ruff check --no-cache gzw gzw_bl tests tests_blender scripts/*.py
+All checks passed!
+exit 0
+
+$ python -m pytest -q --ignore=tests/test_chikan_d.py
+........................................................................ [ 17%]
+........................................................................ [ 34%]
+........................................................................ [ 51%]
+........................................................................ [ 68%]
+........................................................................ [ 85%]
+............................................................             [100%]
+420 passed in 7.32s
+exit 0
+
+$ python -m pytest -q tests/test_chikan_d.py
+...............                                                          [100%]
+15 passed in 2.41s
+exit 0
+
+$ python -m pytest -q --junitxml=out/T4D/results.xml
+........................................................................ [ 16%]
+........................................................................ [ 33%]
+........................................................................ [ 49%]
+........................................................................ [ 66%]
+........................................................................ [ 82%]
+........................................................................ [ 99%]
+...                                                                      [100%]
+435 passed in 12.46s
+exit 0
+
+$ python scripts/t4d_screen.py
+2D 70 x 4 x 19 = 5320, feasible 1184 topologies 37
+ten straight lanes gap 0 [3, 4, 4, 2, 2, 4, 5, 6, 4, 4, 3] 41
+ten straight lanes gap 0.001 [2, 3, 3, 2, 2, 4, 5, 6, 3, 3, 3] 36
+ten straight lanes gap 0.15 [2, 3, 3, 2, 2, 4, 5, 6, 3, 3, 3] 36
+ten straight lanes gap 0.2 [2, 3, 3, 2, 2, 4, 5, 6, 3, 3, 3] 36
+ten straight lanes gap 0.25 [2, 3, 3, 2, 2, 4, 5, 6, 3, 3, 3] 36
+ten straight lanes gap 0.3 [2, 3, 3, 2, 2, 4, 5, 6, 3, 3, 3] 36
+C 188.5 4524 [{'id': 'S05', 'start_frame': 2382, 'end_frame': 2958, 'overlap_frames': 18}, {'id': 'S06', 'start_frame': 2958, 'end_frame': 3630, 'overlap_frames': 0}, {'id': 'S07', 'start_frame': 3612, 'end_frame': 4236, 'overlap_frames': 18}, {'id': 'S99', 'start_frame': 4236, 'end_frame': 4524, 'overlap_frames': 0}]
+D 200.5 4812 [{'id': 'S05', 'start_frame': 2382, 'end_frame': 2958, 'overlap_frames': 18}, {'id': 'S06', 'start_frame': 2958, 'end_frame': 3918, 'overlap_frames': 0}, {'id': 'S07', 'start_frame': 3900, 'end_frame': 4524, 'overlap_frames': 18}, {'id': 'S99', 'start_frame': 4524, 'end_frame': 4812, 'overlap_frames': 0}]
+S06/S07 XY offset, 18 dissolve frames [0.5625, 0.59495, 0.62769, 0.66067, 0.69387, 0.72724, 0.76077, 0.79444, 0.82823, 0.86212, 0.89611, 0.93018, 0.96433, 0.99854, 1.03282, 1.06715, 1.10153, 1.13595]
+exit 0
+
+$ blender -b --factory-startup -t 3 --python-exit-code 1 -P tests_blender/run_all.py -- --year 1932
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+Info: Saved "xiying.blend"
+PASS widths xiying {'R01': 12, 'R02': 9, 'R02x': 8, 'R02y': 8}
+PASS elevations 3/3.5/4 m, shore 3, mud 0.5..0, sea 0, open drains and landmark envelopes
+PASS B01 E08 footprint 30 21 eave 11.4 tower/roof 15.75
+PASS B02 E09 footprint 22 16 eave 9.2 tower/roof 11
+PASS B03 E10 footprint 12 42 eave 5.5 tower/roof 7
+PASS B05 E12 footprint 38 16 eave 10 tower/roof 16
+PASS B06 E12 footprint 18 14 eave 13.5 tower/roof 14
+PASS walls, B05f fence, 50% verandas, LOD boundaries
+JOINT B01 80 samples 0 duplicate 0 missing
+JOINT B02 96 samples 0 duplicate 0 missing
+JOINT B06 96 samples 0 duplicate 0 missing
+PASS joint inspection single exterior surfaces
+PASS rejected missing source and 2% footprint drift on each of five landmarks
+NDC S02 {'front': (0.6224459, 0.4525941), 'corner': (0.1624135, 0.5066733), 'tip': (0.7589921, 0.7386238), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'first_hits': {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 111, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28, 'S02.actor0.head.cane': 2, 'S02.actor0.head.skin': 1}, 'rays': 200, 'treads': 111, 'risers': 21, 'rail': 30, 'blocked': 38, 'external_fraction': 0.19, 'non_step_fraction': 0.34, 'non_tread_fraction': 0.445}
+HOLD 17 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 18 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 19 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 20 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 21 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 22 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 23 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+NDC S03c {'spires': [(0.4197099, 0.598123), (0.5802901, 0.598123)], 'hits': ['B05.spire-1.E', 'B05.spire1.E']}
+PASS composition limits, 23 rejection cases including original S02 clock occlusion
+PASS trees 194 tallest 13.958077265421549 linked terminalia 5 old leaves 0.05035999486261267 wood poles 29
+PASS swept paths S02 4 minimum camera clearance 25.451 m
+PASS swept paths S03a 2 minimum camera clearance 22.602 m
+PASS swept paths S03b 2 minimum camera clearance 22.417 m
+PASS swept paths S03c 4 minimum camera clearance 17.344 m
+PASS puller 28 poses, max grip error m 0.013881556784960562
+PASS synchronized wheel intervals 1152 rejected wall penetration, wrong diameter and 5% wheel slip
+PASS sky, mist, material modes, evidence, perspective key heights and QA xiying
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+PASS repeat + reload xiying 18e7c61aa4c3d58cce6327a6b312d474e8e04fed5eac025c424adab5d7dffe75 1685 6044982 6.702
+U R09 ['dims', 'location'] {'width': 6, 'centerline': [[0, -300], [0, 0], [0, 300]], 'bend': '直线接缓弯'}
+U fields ['form', 'dims', 'color', 'location'] {'ridges': '同向', 'horizon': '低平无山峰'}
+U village ['form', 'dims', 'color', 'location'] {'roof': '低矮瓦屋群', 'height': 5}
+U kiln ['form', 'dims', 'color', 'location'] {'height': 8, 'chimney': True}
+U pond ['form', 'dims', 'color', 'location'] {}
+U rural_banyan ['form', 'dims', 'color', 'location'] {'height': 12}
+U rural_shrub ['form', 'dims', 'color', 'location'] {'height': 1}
+U bus ['form', 'dims', 'color', 'location'] {'dust': '淡尘'}
+U ox ['dims', 'color', 'location'] {'speed': 0.9}
+Info: Saved "xichi_road.blend"
+PASS widths xichi_road {'R09': 6}
+PASS field 0 m, pond -0.18 m, road centreline 600.0000146089621
+PASS sky, mist, material modes, evidence, perspective key heights and QA xichi_road
+U R09 ['dims', 'location'] {'width': 6, 'centerline': [[0, -300], [0, 0], [0, 300]], 'bend': '直线接缓弯'}
+U fields ['form', 'dims', 'color', 'location'] {'ridges': '同向', 'horizon': '低平无山峰'}
+U village ['form', 'dims', 'color', 'location'] {'roof': '低矮瓦屋群', 'height': 5}
+U kiln ['form', 'dims', 'color', 'location'] {'height': 8, 'chimney': True}
+U pond ['form', 'dims', 'color', 'location'] {}
+U rural_banyan ['form', 'dims', 'color', 'location'] {'height': 12}
+U rural_shrub ['form', 'dims', 'color', 'location'] {'height': 1}
+U bus ['form', 'dims', 'color', 'location'] {'dust': '淡尘'}
+U ox ['dims', 'color', 'location'] {'speed': 0.9}
+PASS repeat + reload xichi_road bfaa5387e93b81f12b187a77b8402362fac8b47dd9201cb8a8fe29de8a530706 20 7646 0.5
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. HOLD eastern SH.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color'] {'centerline': [[-29, -120], [-29, 0], [-29, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+Info: Saved "chikan.blend"
+PASS widths chikan {'R06': 8, 'R_dz': 7, 'R08.ns.0': 8, 'R08.ns.1': 8, 'R08.ns.2': 8, 'R08.ns.3': 8, 'R08.ns.4': 8, 'R08.ew.0': 8, 'R08.ew.1': 8, 'R08.ew.2': 8, 'R08.ew.3': 8, 'R08.ew.5': 8, 'R08.ew.6': 8, 'R08.ew.7': 8, 'R08.ew.8': 8}
+PASS terrace 5/0 m, P04/P05 36 steps, B08, R05 401 sections 3.3934364318847656 4.599613189697266
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS H05 ten dry stairways, no arcade or channel across flights
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 11.300000190734863, 'T_ck.1': 10.700000762939453, 'T_ck.2': 12.100000381469727}
+PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+PASS S05 8 actors, swept clearance 2.762226992376016 camera min 8.54938484046179
+PASS S07 12 actors, swept clearance 0.19000000000000006 camera min 8.022468448052631
+PASS moving rickshaw 1248 wheel intervals and stationary handcart
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS rejected trim, open corner, shifted well, narrow P04, low P05, high tower, hidden marker, narrow R05 and water
+P04 projection S05 575 (0.9825257658958435, 0.018610317260026932, 4.5957489013671875)
+P04 projection S06 0 (0.4999999701976776, 0.0939842239022255, 22.0)
+P04 projection S06 336 (0.4999999701976776, -0.061595454812049866, 9.75)
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+S07 hold 312 frames 139 at 477 200 198
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+T4_REQUIRED 84 walls, 40 HOLD
+PASS sky, mist, material modes, evidence, perspective key heights and QA chikan
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. HOLD eastern SH.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color'] {'centerline': [[-29, -120], [-29, 0], [-29, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+PASS repeat + reload chikan 526b1027e6f6e1b12096ed14798920581602c7a0ca0dfe7b120f628c035f5dd1 2422 1429880 11.612
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+PASS tide changes physical mesh and digest
+VARIANT B01 {'bays_front': 3, 'veranda_support': '券'} 94 113964 d4863a0a590e7ab6d7c9e9ee42273c29694d3abece9fee9573b38747ae94aec2
+VARIANT B01 {'bays_front': 3, 'veranda_support': '方柱'} 94 108012 c342f1cc28d33bcd082832cced8a5d37fae33c2db027f8c2b40c4efbf95847d9
+VARIANT B01 {'bays_front': 5, 'veranda_support': '券'} 105 125236 7895b1459f89d6a27ae8ec1092de7c7d4211a6acc5130d2ec27a349eb654f3e1
+VARIANT B01 {'bays_front': 5, 'veranda_support': '方柱'} 105 117796 b8111b8110489d0086eb9da3a41b65e3d8dbee820d91038d3a2cda5a388b96f7
+VARIANT B01 {'bays_front': 7, 'veranda_support': '券'} 115 135404 712de51473abdae4b359aea28cd3e8a3cf4569ddfaee589d8353ebcaa4ceabfb
+VARIANT B01 {'bays_front': 7, 'veranda_support': '方柱'} 115 126476 b45eaf5061d37c45ee0d7dd30ac6b9150b12b2dea1b4cf18faec30d4acc7c53e
+VARIANT B01 {'bays_front': 9, 'veranda_support': '券'} 125 144692 ac7cff906a9549c9fd3730fd91688a2a6f71d5fdf5676b55c0d3c2af477c67d4
+VARIANT B01 {'bays_front': 9, 'veranda_support': '方柱'} 125 134276 125119ab751aad7ef812f68702a511288172bab5d2bfb67bc1871e9dea41a5e4
+VARIANT B01 {'bays_front': 11, 'veranda_support': '券'} 135 152044 db16c32a5a2b2770b5327ce864cd8c3633f61404746821dea91dba60d2c4bda8
+VARIANT B01 {'bays_front': 11, 'veranda_support': '方柱'} 135 140140 09c073b23fe2ce018dd8461f2405b4532fa298f261ff80142b741ec4eee69c95
+VARIANT B03 {'floors': 1} 60 54512 04d6ffec65aa7c2840fc397e30c3f3ca27ff49d93cc7f6cd8aac7a90cf742db4
+VARIANT B03 {'floors': 2} 89 94532 1a504511f9917eb9297905cfbde749110e7c475517238c4cee5c1fa1f4e9aa16
+Traceback (most recent call last):
+  File "/workspace/gzw-1932/tests_blender/run_all.py", line 251, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/gzw-1932/tests_blender/run_all.py", line 247, in main
+    t4_required.gate(pending)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/workspace/gzw-1932/tests_blender/t4_required.py", line 106, in gate
+    raise AssertionError(
+        f"T4_REQUIRED: {len(failed)} unapproved shop envelopes. Owner decision required."
+    )
+AssertionError: T4_REQUIRED: 40 unapproved shop envelopes. Owner decision required.
+
+Error: script failed, file: 'tests_blender/run_all.py', exiting.
+PASS 12 distinct geometry variants, 4 invalid specimens rejected; original project unchanged
+PASS wheel Pull 1.1 144
+PASS specimen Pull 3716c528b18ea4c827277fec2b594533c6e2a2b3754b47b76af079192696a5e4
+PASS specimen Walk 41f7e12d13dd14b5a066a3edbb727ad9f707804478cdb37f70f198818e568834
+PASS specimen Carry c7c5489051af4aad243db183c1cb7b7f79e851d69ac1aeb8ba36255f2f0dcfd5
+PASS specimen Uniform ad832aceb8a711454ce32ee0aa2c774d01d36e03decc1531d597ab3a5d9677b9
+PASS wheel Handcart 0.9 144
+PASS specimen Handcart 718500dbbd32f83ecb168d8edbbca7c9e2cfdbb7cb35e3e25b15d057c642d34b
+PASS wheel Ox 1.6 144
+PASS specimen Ox c83ed05051eb5e49fbbbacb49ffa54c13cb00313f2d81aebd87e14f713a155e1
+PASS wheel S04a 0.96 288
+PASS specimen S04a f689f333ccdc429b4d2c8ee90aa495baf3c2b9a4311a99a2389863176760fce7
+PASS specimen Sampan a845cb6dcf1f08ea32c78ab05f0bea7999d659c54855610024fc13a1d72d6b4e
+PASS specimen Junk f07dde5cca22686601ebb091b399c43d702938510953d47befb3e24a26a5178a
+PASS specimen Steamer 270dda613f38e3041a58c0458770affb7e0dbff0571a62bc63fcb4c9bc34becc
+PASS specimen Terminalia 4a567c773b0fe81e0d8a008f79503ae7cba806f5a6fce8785c3b8d46cb5c6cfa
+PASS specimen Banyan 370e0405f7498b2186688d4946e43d217e2b6351ed2cd5286b2c837be86ee94f
+PASS specimen Garden 3985975899c18f3b545af97046b765d7a83f88eac81e3933402253468bd25f19
+PASS isolated crowd plan S05 8
+PASS isolated crowd plan S07 12
+PASS rejected extra bus, wrong region, long skiff, extra sail, role, action and nearshore steamer
+SCULL PASS 5 m poses 73 max grip mm 0.62989 tip x range (-0.528, 0.528)
+SCULL PASS 7 m poses 73 max grip mm 0.62966 tip x range (-0.528, 0.528)
+SCULL PASS 6 m poses 73 max grip mm 0.63011 tip x range (-0.528, 0.528)
+SCULL rejected paired side oars frame 9
+SCULL rejected one operator frame 9
+SCULL rejected stern pin frame 9.5
+SCULL rejected pivot slip frame 9.5
+SCULL rejected grip slip frame 9.5
+SCULL rejected body phase frame 9.5
+SCULL rejected deck contact frame 9.5
+SCULL rejected boatman penetration frame 9.5
+SCULL rejected frozen torso frame 9
+SCULL rejected scull penetration frame 9
+SCULL rejected feather phase frame 4.5
+SCULL rejected sweep phase frame 4.5
+SCULL rejected missing scull frame 9
+Info: Saved "isolated.blend"
+PASS isolated east models 40 reloaded 12 x 4.48 m, all rejected on site, bank overrun m 9.500741526766724 10.479432972930336
+Blender 4.3.2
+Read blend: "/tmp/tmp8rn_9ma2/xiying.blend"
+Read blend: "/tmp/tmp8rn_9ma2/xichi_road.blend"
+Read blend: "/tmp/tmp8rn_9ma2/chikan.blend"
+Read blend: "/tmp/tmp6nslkp4y/isolated.blend"
+
+Blender quit
+exit 1
+
+$ blender -b build/chikan_1932.blend -t 2 --python-exit-code 1 -P tests_blender/chikan_paths.py
+S07 623 ((0.6686992645263672, 0.4444023370742798), (0.5060014128684998, 1.0151787996292114), (0.07409119606018066, 0.11622165888547897), 118, -0.025363564491271973, 'B08.floor', 'B08.tower')
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+PASS original S07 rejected, chosen S07 accepted
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS S05 576 frames, minimum lateral/overhead margin 0.3304328918457031 vehicle pair BVH checks 0
+PASS S07 624 frames, minimum lateral/overhead margin 0.40895839691162106 vehicle pair BVH checks 53
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+exit 0
+
+$ blender -b --factory-startup -t 2 --python-exit-code 1 -P tests_blender/test_trial.py -- --release
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+C 526b1027e6f6e1b12096ed14798920581602c7a0ca0dfe7b120f628c035f5dd1 84 walls 40 HOLD 14 overlaps
+SWEEP resegmented {'west_m': 0.0, 'worst_wall_m': -10.458391, 'worst_eave_m': -10.688391, 'walls_in': 0, 'eaves_in': 0, 'eaves_10cm': 0}
+SWEEP resegmented {'west_m': 9.0, 'worst_wall_m': -1.458391, 'worst_eave_m': -1.688391, 'walls_in': 0, 'eaves_in': 0, 'eaves_10cm': 0}
+SWEEP resegmented {'west_m': 10.0, 'worst_wall_m': -0.458391, 'worst_eave_m': -0.688391, 'walls_in': 19, 'eaves_in': 10, 'eaves_10cm': 9}
+SWEEP resegmented {'west_m': 10.5, 'worst_wall_m': 0.041609, 'worst_eave_m': -0.188391, 'walls_in': 40, 'eaves_in': 31, 'eaves_10cm': 30}
+SWEEP resegmented {'west_m': 10.75, 'worst_wall_m': 0.291609, 'worst_eave_m': 0.061609, 'walls_in': 40, 'eaves_in': 40, 'eaves_10cm': 37}
+SWEEP resegmented {'west_m': 11.0, 'worst_wall_m': 0.541609, 'worst_eave_m': 0.311609, 'walls_in': 40, 'eaves_in': 40, 'eaves_10cm': 40}
+SWEEP resegmented {'west_m': 11.25, 'worst_wall_m': 0.791609, 'worst_eave_m': 0.561609, 'walls_in': 40, 'eaves_in': 40, 'eaves_10cm': 40}
+SWEEP resegmented {'west_m': 11.5, 'worst_wall_m': 1.041609, 'worst_eave_m': 0.811609, 'walls_in': 40, 'eaves_in': 40, 'eaves_10cm': 40}
+SWEEP resegmented {'west_m': 12.0, 'worst_wall_m': 1.541609, 'worst_eave_m': 1.311609, 'walls_in': 40, 'eaves_in': 40, 'eaves_10cm': 40}
+C P04 fixed 0 /243 actual step overhead contacts []
+C P04 tree 16 /243 actual step overhead contacts [(-24.498, -0.35), (-24.2418, -0.35), (-23.9856, -0.35)]
+C P05 fixed 0 /243 actual step overhead contacts []
+C P05 tree 0 /243 actual step overhead contacts []
+C S05 575 (-29.0, 3.0, 6.599999904632568) (0.982526, 0.021619, 4.595749) entry window 15 /25
+C S05 575 (-29.600000381469727, 0.10000000149011612, 6.599999904632568) (0.489795, 0.068964, 5.100542) entry window 24 /25
+C S05 strict all 25 rays False obstructions [(-0.5, 7.15, 'T_ck.0.leaf')]
+C S05 575 eye (-29.600000381469727, 0.10000000149011612, 6.599999904632568) P04 lower (0.477579, 0.218481, 25.589565)
+C S06 0 eye (-26.0, 0.0, 6.599999904632568) P04 lower (0.5, 0.172548, 22.0)
+C S06 336 eye (-13.75, 0.0, 4.099999904632568) P04 lower (0.5, 0.115676, 9.75)
+C S06 671 eye (-2.03125, 0.0, 1.600000023841858) P04 lower (0.5, 0.64749, -1.96875)
+C S05-S06 endpoint gap 3.6013886210738226
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+C clock B08.dial.E ['B08.arcade.E', 'B08.spandrels.E', 'B08.arcade.E', 'B08.moulding', 'B08'] 0 /5
+C clock B08.dial ['B08.arcade.E', 'B08', 'B08.spandrels.E', 'B08.spandrels.E', 'B08.arcade.E'] 0 /5
+C clock B08.dial.W ['B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.recess.E'] 0 /5
+C clock B08.dial.N ['B08.arcade.E', 'B08.arcade.E', 'B08.walllime.E', 'B08.arcade.E', 'B08.arcade.E'] 0 /5
+C S07 readable full dial False
+C S05 frames inside wall envelope 0 []
+C inside solid block 0
+A reload 585858ad41d7ed41feaae273067721168799459209815fc9f0f49a706fb8d2e9
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+A 84 reloaded walls + evaluated arrays, 14 to 0 conflicts. 10x504 access hits. Red 8.96 m. Frontages Counter({'R05': 78, 'OUTSIDE': 6}) min road/eave 0.06 min bank/eave 0.31161
+A P04 fixed 0 /243 actual step overhead contacts []
+A P04 tree 16 /243 actual step overhead contacts [(-24.498, -0.35), (-24.2418, -0.35), (-23.9856, -0.35)]
+A P05 fixed 0 /243 actual step overhead contacts []
+A P05 tree 0 /243 actual step overhead contacts []
+REJECT short wall depth
+REJECT bank crossing eave across bank
+REJECT eave over bank eave across bank
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT hidden wall ('hidden', 'SH.1.00')
+REJECT hidden roof ('hidden', 'SH.1.00.roof')
+REJECT fabricated grade ('grade', 'SH.1.00')
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT blocked P04 blocked
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT altered R05 street coordinate
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT displaced full lot SH.1.00
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS H05 ten dry stairways, no arcade or channel across flights
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 11.300000190734863, 'T_ck.1': 10.700000762939453, 'T_ck.2': 12.100000381469727}
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+PASS S05 8 actors, swept clearance 2.762226992376016 camera min 13.301578145104356
+PASS S07 12 actors, swept clearance 0.19000000000000006 camera min 8.022468448052631
+PASS moving rickshaw 1248 wheel intervals and stationary handcart
+A S05 575 (-29.0, 3.0, 6.599999904632568) (0.982526, 0.021619, 4.595749) entry window 0 /25
+A S05 575 (-29.600000381469727, 0.10000000149011612, 6.599999904632568) (0.489795, 0.068964, 5.100542) entry window 24 /25
+A S05 strict all 25 rays False obstructions [(-0.5, 7.15, 'T_ck.0.leaf')]
+A S05 575 eye (-29.600000381469727, 0.10000000149011612, 6.599999904632568) P04 lower (0.477579, 0.218481, 25.589565)
+A S06 0 eye (-26.0, 0.0, 6.599999904632568) P04 lower (0.5, 0.172548, 22.0)
+A S06 336 eye (-13.75, 0.0, 4.099999904632568) P04 lower (0.5, 0.115676, 9.75)
+A S06 671 eye (-2.03125, 0.0, 1.600000023841858) P04 lower (0.5, 0.64749, -1.96875)
+A S05-S06 endpoint gap 3.6013886210738226
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+A clock B08.dial.E ['B08.arcade.E', 'B08.spandrels.E', 'B08.arcade.E', 'B08.moulding', 'B08'] 0 /5
+A clock B08.dial ['B08.arcade.E', 'B08', 'B08.spandrels.E', 'B08.spandrels.E', 'B08.arcade.E'] 0 /5
+A clock B08.dial.W ['B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.recess.E'] 0 /5
+A clock B08.dial.N ['B08.arcade.E', 'B08.arcade.E', 'B08.walllime.E', 'B08.arcade.E', 'B08.arcade.E'] 0 /5
+A S07 readable full dial False
+A S05 frames inside wall envelope 396 ['SH.1.25', 'SH.1.28', 'SH.1.29', 'SH.1.30', 'SH.1.31']
+A inside solid block 396
+S07 hold 312 frames 139 at 477 200 198
+A physical checks completed. Release blockers: 6 outside, S05 blocked frames 396 dial readable False U only
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. HOLD eastern SH.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color'] {'centerline': [[-29, -120], [-29, 0], [-29, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+Info: Saved "again.blend"
+PASS repeat A + reload 585858ad41d7ed41feaae273067721168799459209815fc9f0f49a706fb8d2e9
+Traceback (most recent call last):
+  File "/workspace/gzw-1932/tests_blender/test_trial.py", line 556, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/gzw-1932/tests_blender/test_trial.py", line 546, in main
+    assert not any((outside, blocked, not readable, contacts_c, contacts_a)), (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (['SH.1.00', 'SH.1.01', 'SH.1.02', 'SH.1.41', 'SH.1.42', 'SH.1.43'], 396, False, 16, 16)
+
+Error: script failed, file: 'tests_blender/test_trial.py', exiting.
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+Read blend: "/workspace/gzw-1932/build/T4A/11.0/isolated.blend"
+Read blend: "/tmp/tmpjgay47ev/again.blend"
+
+Blender quit
+exit 1
+
+$ blender -b --factory-startup -t 2 --python-exit-code 1 -P tests_blender/trial_canopy.py
+Info: Saved "isolated.blend"
+CH repeat+reload e6d41c82bb4920813385ae2ef4400468b7a7b192c62bf3393c847131fa13179d
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 10.700000762939453, 'T_ck.2': 12.100000381469727}
+CH P04 fixed 0 /243 actual step overhead contacts []
+CH P04 tree 0 /243 actual step overhead contacts []
+CH P05 fixed 0 /243 actual step overhead contacts []
+CH P05 tree 0 /243 actual step overhead contacts []
+CH S05 575 (-29.0, 3.0, 6.599999904632568) (0.982526, 0.021619, 4.595749) entry window 15 /25
+CH S05 575 (-29.600000381469727, 0.10000000149011612, 6.599999904632568) (0.489795, 0.068964, 5.100542) entry window 25 /25
+CH S05 strict all 25 rays True obstructions []
+CH S05 575 eye (-29.600000381469727, 0.10000000149011612, 6.599999904632568) P04 lower (0.477579, 0.218481, 25.589565)
+CH S06 0 eye (-26.0, 0.0, 6.599999904632568) P04 lower (0.5, 0.172548, 22.0)
+CH S06 336 eye (-13.75, 0.0, 4.099999904632568) P04 lower (0.5, 0.115676, 9.75)
+CH S06 671 eye (-2.03125, 0.0, 1.600000023841858) P04 lower (0.5, 0.64749, -1.96875)
+CH S05-S06 endpoint gap 3.6013886210738226
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+CH clock B08.dial.E ['B08.arcade.E', 'B08.spandrels.E', 'B08.arcade.E', 'B08.moulding', 'B08'] 0 /5
+CH clock B08.dial ['B08.arcade.E', 'B08', 'B08.spandrels.E', 'B08.spandrels.E', 'B08.arcade.E'] 0 /5
+CH clock B08.dial.W ['B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.recess.E'] 0 /5
+CH clock B08.dial.N ['B08.arcade.E', 'B08.arcade.E', 'B08.walllime.E', 'B08.arcade.E', 'B08.arcade.E'] 0 /5
+CH S07 readable full dial False
+Info: Saved "isolated.blend"
+AH repeat+reload 699cc2d2840d92667f01c6a540821c8e8022b803ca61a96bd92b236a8d787367
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 10.700000762939453, 'T_ck.2': 12.100000381469727}
+AH P04 fixed 0 /243 actual step overhead contacts []
+AH P04 tree 0 /243 actual step overhead contacts []
+AH P05 fixed 0 /243 actual step overhead contacts []
+AH P05 tree 0 /243 actual step overhead contacts []
+AH S05 575 (-29.0, 3.0, 6.599999904632568) (0.982526, 0.021619, 4.595749) entry window 0 /25
+AH S05 575 (-29.600000381469727, 0.10000000149011612, 6.599999904632568) (0.489795, 0.068964, 5.100542) entry window 25 /25
+AH S05 strict all 25 rays True obstructions []
+AH S05 575 eye (-29.600000381469727, 0.10000000149011612, 6.599999904632568) P04 lower (0.477579, 0.218481, 25.589565)
+AH S06 0 eye (-26.0, 0.0, 6.599999904632568) P04 lower (0.5, 0.172548, 22.0)
+AH S06 336 eye (-13.75, 0.0, 4.099999904632568) P04 lower (0.5, 0.115676, 9.75)
+AH S06 671 eye (-2.03125, 0.0, 1.600000023841858) P04 lower (0.5, 0.64749, -1.96875)
+AH S05-S06 endpoint gap 3.6013886210738226
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+AH clock B08.dial.E ['B08.arcade.E', 'B08.spandrels.E', 'B08.arcade.E', 'B08.moulding', 'B08'] 0 /5
+AH clock B08.dial ['B08.arcade.E', 'B08', 'B08.spandrels.E', 'B08.spandrels.E', 'B08.arcade.E'] 0 /5
+AH clock B08.dial.W ['B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.recess.E'] 0 /5
+AH clock B08.dial.N ['B08.arcade.E', 'B08.arcade.E', 'B08.walllime.E', 'B08.arcade.E', 'B08.arcade.E'] 0 /5
+AH S07 readable full dial False
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+Read blend: "/workspace/gzw-1932/build/T4A/CH/isolated.blend"
+Read blend: "/workspace/gzw-1932/build/T4A/11.0/isolated.blend"
+Read blend: "/workspace/gzw-1932/build/T4A/11.0/isolated.blend"
+Read blend: "/workspace/gzw-1932/build/T4A/AH/isolated.blend"
+
+Blender quit
+exit 0
+
+$ blender -b --factory-startup -t 2 --python-exit-code 1 -P tests_blender/trial_limits.py
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+C B08.dial.E normal 5/5, grid 441 best 0 of 5, complete 0
+C B08.dial normal 5/5, grid 441 best 0 of 5, complete 0
+C B08.dial.W normal 5/5, grid 441 best 0 of 5, complete 0
+C B08.dial.N normal 5/5, grid 441 best 0 of 5, complete 0
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+A S05 east edge max -37.64501953125 gap to X=-32 5.64501953125
+A B08.dial.E normal 5/5, grid 441 best 0 of 5, complete 0
+A B08.dial normal 5/5, grid 441 best 0 of 5, complete 0
+A B08.dial.W normal 5/5, grid 441 best 0 of 5, complete 0
+A B08.dial.N normal 5/5, grid 441 best 0 of 5, complete 0
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+Read blend: "/workspace/gzw-1932/build/T4A/11.0/isolated.blend"
+
+Blender quit
+exit 0
+
+$ blender -b build/T4A/11.0/isolated.blend -t 2 --python-exit-code 1 -P tests_blender/chikan_paths.py
+S07 623 ((0.6686992645263672, 0.4444023370742798), (0.5060014128684998, 1.0151787996292114), (0.07409119606018066, 0.11622165888547897), 118, -0.025363564491271973, 'B08.floor', 'B08.tower')
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+PASS original S07 rejected, chosen S07 accepted
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS S05 576 frames, minimum lateral/overhead margin 0.33043670654296875 vehicle pair BVH checks 0
+PASS S07 624 frames, minimum lateral/overhead margin 0.40895839691162106 vehicle pair BVH checks 53
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/T4A/11.0/isolated.blend"
+
+Blender quit
+exit 0
+
+$ blender -b --factory-startup -t 4 --python-exit-code 1 -P scripts/t4d_build.py
+2D 1184 (1, 4, 5, 6, 7, 9) [(0, 1), (2, 1), (3, 4), (8, 7)] 13.25 0.2
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. HOLD eastern SH.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color'] {'centerline': [[-29, -120], [-29, 0], [-29, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+Info: Saved "isolated.blend"
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. HOLD eastern SH.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color'] {'centerline': [[-29, -120], [-29, 0], [-29, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+PASS repeat + reload D 14c4dbf56b7d22ed07ef4670fc19c902b797da2c2d3e5ca174154661bdff423e 2520 1475840
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/T4D/isolated.blend"
+
+Blender quit
+exit 0
+
+$ blender -b build/T4D/isolated.blend -t 2 --python-exit-code 1 -P tests_blender/test_d_layout.py
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS 84 inside, width 4.225 4.76666 joint 0.1999969482421875 min gap 0.15 rear to bank 2.47161 red 8.89499282836914
+PASS 6 direct + 4 branches, 14 x 891 surface probes, 10 to R06
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 14.766000747680664, 'T_ck.2': 15.003999710083008}
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+D P04 fixed 0 /243 actual step overhead contacts []
+D P04 tree 0 /243 actual step overhead contacts []
+D P05 fixed 0 /243 actual step overhead contacts []
+D P05 tree 0 /243 actual step overhead contacts []
+PASS banyan 9 meshes vs 1185 evaluated meshes, paths clear
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+Legacy straight projection holds (no waiver) {'SH.1.02': 'pier_U0', 'SH.1.09': 'pier_U2', 'SH.1.12': 'pier_U3', 'SH.1.37': 'pier_U6'}
+REJECT SH.1.00 scale (0.999, 1, 1) depth
+REJECT SH.1.00 scale (1, 0.8, 1) width
+REJECT SH.1.00 scale (1, 1.1, 1) width
+REJECT SH.1.00 location (-39, -119, 0) outside
+REJECT SH.1.00 hide_render True hidden
+REJECT SH.1.00.roof hide_viewport True hidden
+REJECT SH.1.00.roof location (-35, -117.4, 0) bank
+REJECT SH.1.00 form A grade
+REJECT SH.1.00 location_grade A grade
+REJECT 5 mm joint joint
+REJECT well on P05 blocked
+REJECT deleted pier lost stair
+PASS D network measurements and mutations
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/T4D/isolated.blend"
+
+Blender quit
+exit 0
+
+$ blender -b build/T4D/isolated.blend -t 2 --python-exit-code 1 -P tests_blender/test_d_access.py
+pier_U0 y -107 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U1 y -89 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U2 y -71 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U3 y -59 1331 step rays, 0 obstructions through +2.10, R06 joined
+P05 y -46 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U4 y -24.5 1331 step rays, 0 obstructions through +2.10, R06 joined
+P04 y 0 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U5 y 29 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U6 y 47 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U7 y 65 1331 step rays, 0 obstructions through +2.10, R06 joined
+PASS upper headroom all direct/branch faces 42588
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/T4D/isolated.blend"
+
+Blender quit
+exit 0
+
+$ blender -b build/T4D/isolated.blend -t 2 --python-exit-code 1 -P tests_blender/test_d_motion.py
+PASS S05 8 actors, swept clearance 2.762226992376016 camera min 6.560264112750585
+PASS S07 12 actors, swept clearance 0.19000000000000006 camera min 8.022468448052631
+PASS moving rickshaw 1248 wheel intervals and stationary handcart
+S05 end (0.4999999701976776, 0.376139760017395, 17.75) 25 /25
+S06 0 (-42.25, 0.0, 6.599999904632568) (0.4999999701976776, 0.31166139245033264, 38.25)
+S06 288 (-26.0, 0.0, 6.599999904632568) (0.4999999701976776, 0.17254763841629028, 22.0)
+S06 624 (-13.75, 0.0, 4.099999904632568) (0.4999999701976776, 0.11567582935094833, 9.75)
+S06 959 (-2.03125, 0.0, 1.600000023841858) (0.4999999701976776, 0.6474897265434265, -1.9687498807907104)
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+Supplement B08.dial.E ['B08.arcade.E', 'B08.spandrels.E', 'B08.arcade.E', 'B08.moulding', 'B08'] 0 /5
+Supplement B08.dial ['B08.arcade.E', 'B08', 'B08.spandrels.E', 'B08.spandrels.E', 'B08.arcade.E'] 0 /5
+Supplement B08.dial.N ['B08.arcade.E', 'B08.arcade.E', 'B08.walllime.E', 'B08.arcade.E', 'B08.arcade.E'] 0 /5
+Supplement B08.dial.W ['B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.recess.E'] 0 /5
+S07 hold 312 frames 139 at 477 200 198
+PASS S07 hold min 139 477 end 198
+S05 576 wall frames 0 near radius 0.12425880332791002 swept static margin 1.3970391284712855 sampled mobile margin 6.216801614361845 max step 0.056819915645432255
+S06 960 wall frames 0 near radius 0.12425880332791002 swept static margin 0.8883950245389024 sampled mobile margin None max step 0.1435953896748527
+S07 624 wall frames 0 near radius 0.1340192835896804 swept static margin 0.6647595405246749 sampled mobile margin 7.620660013189331 max step 0.06502457911118367
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/T4D/isolated.blend"
+
+Blender quit
+exit 0
+
+$ blender -b build/T4D/isolated.blend -t 2 --python-exit-code 1 -P tests_blender/chikan_paths.py
+S07 623 ((0.6686992645263672, 0.4444023370742798), (0.5060014128684998, 1.0151787996292114), (0.07409119606018066, 0.11622165888547897), 118, -0.025363564491271973, 'B08.floor', 'B08.tower')
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+PASS original S07 rejected, chosen S07 accepted
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS S05 576 frames, minimum lateral/overhead margin 0.33043670654296875 vehicle pair BVH checks 0
+PASS S07 624 frames, minimum lateral/overhead margin 0.40895839691162106 vehicle pair BVH checks 53
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/T4D/isolated.blend"
+
+Blender quit
+exit 0
+
+$ blender -b build/T4D/isolated.blend -t 2 --python-exit-code 1 --python-expr 'import sys,os,bpy;sys.path[:0]=[os.getcwd(),os.getcwd()+"/tests_blender"];import t4_required as t;rows=t.audit(bpy.context.scene);pending=[q for q in rows if q["status"]!="PASS"];print(pending);t.gate(pending)'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/gzw-1932/tests_blender/t4_required.py", line 106, in gate
+    raise AssertionError(
+        f"T4_REQUIRED: {len(failed)} unapproved shop envelopes. Owner decision required."
+    )
+AssertionError: T4_REQUIRED: 4 unapproved shop envelopes. Owner decision required.
+
+Error: script failed, expr: 'import sys,os,bpy;sys.path[:0]=[os.getcwd(),os.getcwd()+"/tests_blender"];import t4_required as t;rows=t.audit(bpy.context.scene);pending=[q for q in rows if q["status"]!="PASS"];print(pending);t.gate(pending)', exiting.
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+[{'id': 'SH.1.02', 'front_m': 4.76666, 'depth_m': 12.0, 'short_m': 0.0, 'front_x': -39.37163, 'south_y': -109.86666, 'north_y': -105.1, 'road_or_drain_gap_m': 0.36009, 'bank_gap_m': 2.87163, 'upper_access_overlap': 'pier_U0', 'status': 'HOLD'}, {'id': 'SH.1.09', 'front_m': 4.31389, 'depth_m': 12.0, 'short_m': 0.0, 'front_x': -39.59972, 'south_y': -74.25833, 'north_y': -69.94444, 'road_or_drain_gap_m': 0.36949, 'bank_gap_m': 3.09972, 'upper_access_overlap': 'pier_U2', 'status': 'HOLD'}, {'id': 'SH.1.12', 'front_m': 4.31389, 'depth_m': 12.0, 'short_m': 0.0, 'front_x': -39.28936, 'south_y': -60.71667, 'north_y': -56.40278, 'road_or_drain_gap_m': 0.37024, 'bank_gap_m': 2.78936, 'upper_access_overlap': 'pier_U3', 'status': 'HOLD'}, {'id': 'SH.1.37', 'front_m': 4.62857, 'depth_m': 12.0, 'short_m': 0.0, 'front_x': -40.12102, 'south_y': 44.68571, 'north_y': 49.31429, 'road_or_drain_gap_m': 0.36482, 'bank_gap_m': 3.62102, 'upper_access_overlap': 'pier_U6', 'status': 'HOLD'}]
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/T4D/isolated.blend"
+
+Blender quit
+exit 1
+
+开发中拦截的两个早期试件，均已弃用，未作交付渲染来源。最终重载验证见上。
+first Traceback (most recent call last):
+  File "/workspace/gzw-1932/tests_blender/test_d_layout.py", line 389, in <module>
+    ck.corridors(s)
+    ~~~~~~~~~~~~^^^
+  File "/workspace/gzw-1932/tests_blender/test_chikan.py", line 83, in corridors
+    assert measure(obs["P05.well"])[0][1] < measure(obs["lookout"])[0][0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+first_motion Traceback (most recent call last):
+  File "/workspace/gzw-1932/tests_blender/test_d_motion.py", line 178, in <module>
+    ck.actors(s, seq)
+    ~~~~~~~~~^^^^^^^^
+  File "/workspace/gzw-1932/tests_blender/test_chikan.py", line 213, in actors
+    assert minimum >= 6
+           ^^^^^^^^^^^^
+AssertionError
+PASS tests.test_chikan test_partition[16-4] 0.001s
+PASS tests.test_chikan test_partition[9-4.5] 0.000s
+PASS tests.test_chikan test_partition[7.2-3.6] 0.000s
+PASS tests.test_chikan test_partition[9-3.6] 0.000s
+PASS tests.test_chikan test_partition[17.75-4] 0.000s
+PASS tests.test_chikan test_no_narrow_residual[args0] 0.000s
+PASS tests.test_chikan test_no_narrow_residual[args1] 0.000s
+PASS tests.test_chikan test_no_narrow_residual[args2] 0.000s
+PASS tests.test_chikan test_no_narrow_residual[args3] 0.000s
+PASS tests.test_chikan test_no_narrow_residual[args4] 0.000s
+PASS tests.test_chikan test_no_narrow_residual[args5] 0.000s
+PASS tests.test_chikan test_width_depth_and_bank[4-12-0-True] 0.000s
+PASS tests.test_chikan test_width_depth_and_bank[5-12-0.1-True] 0.000s
+PASS tests.test_chikan test_width_depth_and_bank[3.999-12-0-False] 0.000s
+PASS tests.test_chikan test_width_depth_and_bank[5.001-12-1-False] 0.000s
+PASS tests.test_chikan test_width_depth_and_bank[4.48-2.4-0.01-False] 0.000s
+PASS tests.test_chikan test_width_depth_and_bank[4.48-11.999-0.01-False] 0.000s
+PASS tests.test_chikan test_width_depth_and_bank[4.48-12.001-0.01-False] 0.000s
+PASS tests.test_chikan test_width_depth_and_bank[4.48-12--0.01-False] 0.000s
+PASS tests.test_chikan test_invalid_dimension[args0] 0.000s
+PASS tests.test_chikan test_invalid_dimension[args1] 0.000s
+PASS tests.test_chikan test_invalid_dimension[args2] 0.000s
+PASS tests.test_chikan test_hold[0.5-tip0-0.03-120-True] 0.000s
+PASS tests.test_chikan test_hold[0.78-tip1-0.35-200-True] 0.000s
+PASS tests.test_chikan test_hold[0.499-tip2-0.2-200-False] 0.000s
+PASS tests.test_chikan test_hold[0.781-tip3-0.2-200-False] 0.000s
+PASS tests.test_chikan test_hold[0.62-tip4-0.2-200-False] 0.000s
+PASS tests.test_chikan test_hold[0.62-tip5-0.2-200-False] 0.000s
+PASS tests.test_chikan test_hold[0.62-tip6-0.029-200-False] 0.000s
+PASS tests.test_chikan test_hold[0.62-tip7-0.351-200-False] 0.000s
+PASS tests.test_chikan test_hold[0.62-tip8-0.2-119-False] 0.000s
+PASS tests.test_chikan test_hold[0.62-tip9-0.2-0-False] 0.000s
+PASS tests.test_chikan test_hold[0.62-tip10-0.2-200-False] 0.000s
+PASS tests.test_chikan test_bad_samples[samples0] 0.000s
+PASS tests.test_chikan test_bad_samples[samples1] 0.000s
+PASS tests.test_chikan test_bad_samples[samples2] 0.000s
+PASS tests.test_chikan test_bad_samples[samples3] 0.000s
+PASS tests.test_chikan test_bad_samples[samples4] 0.000s
+PASS tests.test_chikan_d test_ranking 1.158s
+PASS tests.test_chikan_d test_screened[0.15] 0.038s
+PASS tests.test_chikan_d test_screened[0.2] 0.036s
+PASS tests.test_chikan_d test_screened[0.25] 0.038s
+PASS tests.test_chikan_d test_screened[0.3] 0.040s
+PASS tests.test_chikan_d test_well_and_disconnected 0.001s
+PASS tests.test_chikan_d test_clearance_limit 0.001s
+PASS tests.test_chikan_d test_only_camera_copies 0.211s
+PASS tests.test_chikan_d test_transitions_and_cues 0.221s
+PASS tests.test_chikan_d test_ten_projection_capacity[0.001] 0.002s
+PASS tests.test_chikan_d test_ten_projection_capacity[0.15] 0.000s
+PASS tests.test_chikan_d test_ten_projection_capacity[0.2] 0.000s
+PASS tests.test_chikan_d test_ten_projection_capacity[0.25] 0.000s
+PASS tests.test_chikan_d test_ten_projection_capacity[0.3] 0.000s
+PASS tests.test_chikan_d test_subtitle_text_and_placement 0.227s
+PASS tests.test_chikan_trial test_capacity_and_id_mapping 0.000s
+PASS tests.test_chikan_trial test_a_sweep[0.0] 0.002s
+PASS tests.test_chikan_trial test_a_sweep[9.0] 0.001s
+PASS tests.test_chikan_trial test_a_sweep[10.0] 0.001s
+PASS tests.test_chikan_trial test_a_sweep[10.5] 0.002s
+PASS tests.test_chikan_trial test_a_sweep[10.75] 0.002s
+PASS tests.test_chikan_trial test_a_sweep[11.0] 0.002s
+PASS tests.test_chikan_trial test_a_sweep[11.25] 0.001s
+PASS tests.test_chikan_trial test_a_sweep[11.5] 0.001s
+PASS tests.test_chikan_trial test_a_sweep[12.0] 0.001s
+PASS tests.test_chikan_trial test_bad_offset[nan] 0.000s
+PASS tests.test_chikan_trial test_bad_offset[inf] 0.000s
+PASS tests.test_chikan_trial test_bad_offset[-0.01] 0.000s
+PASS tests.test_chikan_trial test_bad_offset[15.01] 0.000s
+PASS tests.test_chikan_trial test_bad_offset[-inf] 0.000s
+PASS tests.test_chikan_trial test_missing_or_added_station[0] 0.000s
+PASS tests.test_chikan_trial test_missing_or_added_station[400] 0.000s
+PASS tests.test_chikan_trial test_missing_or_added_station[402] 0.000s
+PASS tests.test_chikan_trial test_worst_station_inside_lot 0.000s
+PASS tests.test_dataset test_index 0.265s
+PASS tests.test_dataset test_spec_rows 0.001s
+PASS tests.test_dataset test_inventory 0.145s
+PASS tests.test_dataset test_every_document 0.291s
+PASS tests.test_dataset test_coordinates[coords0] 0.237s
+PASS tests.test_dataset test_coordinates[coords1] 0.013s
+PASS tests.test_dataset test_coordinates[coords2] 0.013s
+PASS tests.test_dataset test_coordinates[coords3] 0.013s
+PASS tests.test_dataset test_coordinates[coords4] 0.004s
+PASS tests.test_dataset test_coordinates[coords5] 0.003s
+PASS tests.test_dataset test_coordinates[coords6] 0.003s
+PASS tests.test_dataset test_invalid_record[sources-bad0] 0.012s
+PASS tests.test_dataset test_invalid_record[year_range-bad1] 0.026s
+PASS tests.test_dataset test_invalid_record[year_range-bad2] 0.013s
+PASS tests.test_dataset test_invalid_record[evidence-bad3] 0.012s
+PASS tests.test_dataset test_invalid_record[transform-bad4] 0.013s
+PASS tests.test_dataset test_invalid_record[id-] 0.012s
+PASS tests.test_dataset test_invalid_record[tags-bad6] 0.013s
+PASS tests.test_dataset test_bad_file 0.159s
+PASS tests.test_dataset test_cyclic_yaml 0.001s
+PASS tests.test_dataset test_cli[valid-\u6570\u636e\u6821\u9a8c\u901a\u8fc7] 0.492s
+PASS tests.test_dataset test_cli[year-H01] 0.325s
+PASS tests.test_dataset test_cli[forbidden-H02] 0.377s
+PASS tests.test_dataset test_cli[invalid-DATA] 0.201s
+PASS tests.test_dataset test_cli[missing-DATA] 0.261s
+PASS tests.test_dataset test_cli[unknown-REF] 0.835s
+PASS tests.test_history test_rule_pair[H01] 0.033s
+PASS tests.test_history test_rule_pair[H02] 0.044s
+PASS tests.test_history test_rule_pair[H03] 0.025s
+PASS tests.test_history test_rule_pair[H04] 0.019s
+PASS tests.test_history test_rule_pair[H05] 0.020s
+PASS tests.test_history test_rule_pair[H06] 0.019s
+PASS tests.test_history test_rule_pair[H07] 0.020s
+PASS tests.test_history test_rule_pair[H08] 0.024s
+PASS tests.test_history test_rule_pair[H09] 0.022s
+PASS tests.test_history test_rule_pair[H10] 0.053s
+PASS tests.test_history test_rule_pair[H11] 0.029s
+PASS tests.test_history test_rule_pair[H12] 0.054s
+PASS tests.test_history test_rule_pair[H13] 0.030s
+PASS tests.test_history test_rule_pair[H14] 0.029s
+PASS tests.test_history test_rule_pair[H15] 0.055s
+PASS tests.test_history test_rule_pair[H16] 0.029s
+PASS tests.test_history test_rule_pair[H17] 0.028s
+PASS tests.test_history test_rule_pair[H18] 0.043s
+PASS tests.test_history test_rule_pair[H19] 0.029s
+PASS tests.test_history test_rule_pair[H20] 0.054s
+PASS tests.test_history test_id_kind_tag[id-H02-NANHUA] 0.016s
+PASS tests.test_history test_id_kind_tag[id-H02-JINGHUA] 0.016s
+PASS tests.test_history test_id_kind_tag[id-H02-NANTIAN] 0.016s
+PASS tests.test_history test_id_kind_tag[id-H02-CHANGQIAO_PIER] 0.016s
+PASS tests.test_history test_id_kind_tag[id-H03-T_PIER] 0.043s
+PASS tests.test_history test_id_kind_tag[id-H03-MILITARY_PIER_1902] 0.016s
+PASS tests.test_history test_id_kind_tag[id-H03-ARSENAL_PIER] 0.016s
+PASS tests.test_history test_id_kind_tag[id-H03-DRY_DOCK] 0.016s
+PASS tests.test_history test_id_kind_tag[kind-H02-NANHUA] 0.042s
+PASS tests.test_history test_id_kind_tag[kind-H02-JINGHUA] 0.017s
+PASS tests.test_history test_id_kind_tag[kind-H02-NANTIAN] 0.017s
+PASS tests.test_history test_id_kind_tag[kind-H02-CHANGQIAO_PIER] 0.016s
+PASS tests.test_history test_id_kind_tag[kind-H03-T_PIER] 0.014s
+PASS tests.test_history test_id_kind_tag[kind-H03-MILITARY_PIER_1902] 0.031s
+PASS tests.test_history test_id_kind_tag[kind-H03-ARSENAL_PIER] 0.011s
+PASS tests.test_history test_id_kind_tag[kind-H03-DRY_DOCK] 0.011s
+PASS tests.test_history test_id_kind_tag[tags-H02-NANHUA] 0.011s
+PASS tests.test_history test_id_kind_tag[tags-H02-JINGHUA] 0.012s
+PASS tests.test_history test_id_kind_tag[tags-H02-NANTIAN] 0.010s
+PASS tests.test_history test_id_kind_tag[tags-H02-CHANGQIAO_PIER] 0.011s
+PASS tests.test_history test_id_kind_tag[tags-H03-T_PIER] 0.011s
+PASS tests.test_history test_id_kind_tag[tags-H03-MILITARY_PIER_1902] 0.010s
+PASS tests.test_history test_id_kind_tag[tags-H03-ARSENAL_PIER] 0.011s
+PASS tests.test_history test_id_kind_tag[tags-H03-DRY_DOCK] 0.010s
+PASS tests.test_history test_inclusive_limits[B01-height-15] 0.009s
+PASS tests.test_history test_inclusive_limits[B01-height-16.5] 0.010s
+PASS tests.test_history test_inclusive_limits[B01-eaves-11] 0.010s
+PASS tests.test_history test_inclusive_limits[B01-eaves-12] 0.010s
+PASS tests.test_history test_inclusive_limits[B02-eaves-8.5] 0.010s
+PASS tests.test_history test_inclusive_limits[B02-eaves-10] 0.010s
+PASS tests.test_history test_inclusive_limits[B08-height-13] 0.016s
+PASS tests.test_history test_inclusive_limits[B08-height-14.5] 0.010s
+PASS tests.test_history test_inclusive_limits[B08-eaves-9] 0.010s
+PASS tests.test_history test_inclusive_limits[B08-eaves-10] 0.013s
+PASS tests.test_history test_inclusive_limits[T_B01-height-16] 0.011s
+PASS tests.test_history test_inclusive_limits[Q_e-height-13] 0.011s
+PASS tests.test_history test_inclusive_limits[R02-width-8] 0.010s
+PASS tests.test_history test_inclusive_limits[R02-width-10] 0.010s
+PASS tests.test_history test_inclusive_limits[R05-width-3] 0.011s
+PASS tests.test_history test_inclusive_limits[R05-width-5] 0.010s
+PASS tests.test_history test_inclusive_limits[P04-drop-4.95] 0.010s
+PASS tests.test_history test_inclusive_limits[P04-drop-5.05] 0.010s
+PASS tests.test_history test_boundary 0.017s
+PASS tests.test_history test_counterexamples[P05-steps-35-DIM] 0.012s
+PASS tests.test_history test_counterexamples[P04-drop-4.94-DIM] 0.011s
+PASS tests.test_history test_counterexamples[R05-width-5.01-DIM] 0.011s
+PASS tests.test_history test_counterexamples[B01-eaves-10.9-H06] 0.011s
+PASS tests.test_history test_counterexamples[B08-height-14.51-H07] 0.011s
+PASS tests.test_history test_counterexamples[T_ck-height_range-wrong5-H07] 0.011s
+PASS tests.test_history test_counterexamples[T_xy-height_range-wrong6-H06] 0.012s
+PASS tests.test_history test_counterexamples[P04-docked-True-H05] 0.013s
+PASS tests.test_history test_counterexamples[steamer_1-anchored-False-H04] 0.012s
+PASS tests.test_history test_counterexamples[B06-sign-wrong9-H09] 0.013s
+PASS tests.test_history test_counterexamples[B06-windows-\u540e\u88c5\u73bb\u7483\u7a97-H13] 0.011s
+PASS tests.test_history test_counterexamples[B02-decor-\u65e5\u672c\u65d7-H10] 0.011s
+PASS tests.test_history test_counterexamples[B01-material-PVC-H11] 0.011s
+PASS tests.test_history test_counterexamples[R01-marking-\u73b0\u4ee3\u8def\u7f18\u77f3-H08] 0.010s
+PASS tests.test_history test_counterexamples[R05-equipment-\u6d88\u9632\u6813-H08] 0.009s
+PASS tests.test_history test_counterexamples[Q_e-decoration-\u5f00\u5e73\u7889\u697c-H18] 0.012s
+PASS tests.test_history test_counterexamples[R02-plaza-True-H19] 0.010s
+PASS tests.test_history test_counterexamples[bus-shots-wrong17-H20] 0.016s
+PASS tests.test_history test_duplicate_object_across_regions 0.016s
+PASS tests.test_history test_source[E99] 0.016s
+PASS tests.test_history test_source[S-P99] 0.016s
+PASS tests.test_history test_source[V99] 0.038s
+PASS tests.test_history test_source[R99] 0.017s
+PASS tests.test_history test_source[B99] 0.016s
+PASS tests.test_history test_second_motor_vehicle 0.015s
+PASS tests.test_history test_no_boats_or_water 0.010s
+PASS tests.test_history test_prison 0.017s
+PASS tests.test_history test_text 0.017s
+PASS tests.test_history test_anachronism[\u6e5b\u6c5f\u5e02] 0.009s
+PASS tests.test_history test_anachronism[\u6e5b\u6c5f] 0.009s
+PASS tests.test_history test_anachronism[\u4eca\u6e5b\u6c5f\u5e02] 0.009s
+PASS tests.test_history test_anachronism[\u4eca\u6e5b\u6c5f\u4e0e\u6e5b\u6c5f] 0.010s
+PASS tests.test_history test_wrong_year 0.010s
+PASS tests.test_history test_night 0.009s
+PASS tests.test_history test_banned_tags[\u73b0\u4ee3\u8def\u7f18\u77f3] 0.009s
+PASS tests.test_history test_banned_tags[\u73b0\u4ee3\u516c\u4ea4\u8f66] 0.010s
+PASS tests.test_history test_banned_tags[LED] 0.010s
+PASS tests.test_history test_banned_tags[\u5851\u6599] 0.010s
+PASS tests.test_history test_banned_tags[\u5927\u738b\u6930\u5b50] 0.010s
+PASS tests.test_history test_banned_tags[\u6728\u9ebb\u9ec4] 0.010s
+PASS tests.test_history test_banned_tags[\u5f00\u5e73\u7889\u697c] 0.011s
+PASS tests.test_history test_banned_tags[\u591c\u666f] 0.010s
+PASS tests.test_history test_banned_tags[\u65e5\u672c\u65d7] 0.011s
+PASS tests.test_history test_banned_tags[\u6a58\u7ea2\u6f06] 0.012s
+PASS tests.test_history test_banned_tags[\u540e\u88c5\u73bb\u7483\u7a97] 0.011s
+PASS tests.test_history test_vehicle_whitelist 0.011s
+PASS tests.test_history test_missing_walls 0.011s
+PASS tests.test_history test_region_vehicle 0.012s
+PASS tests.test_history test_modern_caption 0.010s
+PASS tests.test_history test_height_and_width_ranges 0.012s
+PASS tests.test_history test_layout_errors[B05-towers-1-H06] 0.011s
+PASS tests.test_history test_layout_errors[steamer_1-docked-True-H04] 0.011s
+PASS tests.test_history test_layout_errors[steamer_1-flag-True-H04] 0.011s
+PASS tests.test_history test_layout_errors[P_others-water-True-H05] 0.011s
+PASS tests.test_history test_layout_errors[ox-shots-bad4-H14] 0.011s
+PASS tests.test_history test_layout_errors[R02-centerline-bad5-RANGE] 0.014s
+PASS tests.test_history test_layout_errors[B08-bounds-bad6-RANGE] 0.011s
+PASS tests.test_history test_nested_shot_text 0.015s
+PASS tests.test_history test_wrong_street_in_s02 0.016s
+PASS tests.test_history test_no_georeferenced_positions 0.000s
+PASS tests.test_math test_total 0.003s
+PASS tests.test_math test_bad_transition[0-1] 0.005s
+PASS tests.test_math test_bad_transition[1--1] 0.008s
+PASS tests.test_math test_bad_transition[1-240] 0.007s
+PASS tests.test_math test_bad_transition[2-239] 0.007s
+PASS tests.test_math test_bad_cue 0.085s
+PASS tests.test_math test_sun[time0-expected0] 0.001s
+PASS tests.test_math test_sun[time1-expected1] 0.000s
+PASS tests.test_math test_compass[0-xy0] 0.000s
+PASS tests.test_math test_compass[90-xy1] 0.000s
+PASS tests.test_math test_compass[180-xy2] 0.000s
+PASS tests.test_math test_compass[270-xy3] 0.000s
+PASS tests.test_math test_seed_cross_process 0.020s
+PASS tests.test_math test_override[LineString-coords0-True] 0.002s
+PASS tests.test_math test_override[Point-coords1-True] 0.001s
+PASS tests.test_math test_override[Polygon-coords2-True] 0.001s
+PASS tests.test_math test_override[Point-coords3-False] 0.001s
+PASS tests.test_math test_override[Point-coords4-False] 0.001s
+PASS tests.test_math test_override[Point-coords5-False] 0.001s
+PASS tests.test_math test_override[LineString-coords6-False] 0.001s
+PASS tests.test_math test_override[Polygon-coords7-False] 0.001s
+PASS tests.test_math test_invalid_solar_input 0.000s
+PASS tests.test_math test_invalid_angles 0.000s
+PASS tests.test_math test_subtitles_cannot_overlap 0.011s
+PASS tests.test_motion test_one_turn_and_reverse[1.1] 0.000s
+PASS tests.test_motion test_one_turn_and_reverse[1.6] 0.000s
+PASS tests.test_motion test_one_turn_and_reverse[0.96] 0.000s
+PASS tests.test_motion test_one_turn_and_reverse[0.9] 0.000s
+PASS tests.test_motion test_nonphysical_roll[1-0] 0.000s
+PASS tests.test_motion test_nonphysical_roll[1--1] 0.000s
+PASS tests.test_motion test_nonphysical_roll[1-nan] 0.000s
+PASS tests.test_motion test_nonphysical_roll[inf-1] 0.000s
+PASS tests.test_motion test_avoid_continuous_crossing 0.000s
+PASS tests.test_motion test_overlap_rejected 0.000s
+PASS tests.test_motion test_clear_lanes[limits0] 0.000s
+PASS tests.test_motion test_clear_lanes[limits1] 0.000s
+PASS tests.test_motion test_clear_lanes[limits2] 0.000s
+PASS tests.test_motion test_clear_lanes[limits3] 0.000s
+PASS tests.test_motion test_density_error[limits0] 0.000s
+PASS tests.test_motion test_density_error[limits1] 0.000s
+PASS tests.test_motion test_short_frontage 0.000s
+PASS tests.test_sculling test_stern_pivot[5] 0.000s
+PASS tests.test_sculling test_stern_pivot[5.25] 0.000s
+PASS tests.test_sculling test_stern_pivot[6] 0.000s
+PASS tests.test_sculling test_stern_pivot[6.75] 0.000s
+PASS tests.test_sculling test_stern_pivot[7] 0.000s
+PASS tests.test_sculling test_reject_length[4.999] 0.000s
+PASS tests.test_sculling test_reject_length[7.001] 0.000s
+PASS tests.test_sculling test_reject_length[0] 0.000s
+PASS tests.test_sculling test_reject_length[-1] 0.000s
+PASS tests.test_sculling test_reject_length[inf] 0.000s
+PASS tests.test_sculling test_reject_length[-inf] 0.000s
+PASS tests.test_sculling test_reject_length[nan] 0.000s
+PASS tests.test_sculling test_scull_cycle 0.002s
+PASS tests.test_t0_review test_b01_missing[size] 0.132s
+PASS tests.test_t0_review test_b01_missing[floors] 0.022s
+PASS tests.test_t0_review test_b01_missing[base] 0.018s
+PASS tests.test_t0_review test_b01_missing[bays_front] 0.024s
+PASS tests.test_t0_review test_b01_missing[center_bays] 0.027s
+PASS tests.test_t0_review test_b01_missing[center_projecting] 0.023s
+PASS tests.test_t0_review test_b01_missing[east_facade] 0.022s
+PASS tests.test_t0_review test_b01_missing[stairs] 0.017s
+PASS tests.test_t0_review test_b01_missing[stair_access] 0.019s
+PASS tests.test_t0_review test_b01_missing[stair_material] 0.025s
+PASS tests.test_t0_review test_b01_missing[stair_rail] 0.024s
+PASS tests.test_t0_review test_b01_missing[platform] 0.024s
+PASS tests.test_t0_review test_b01_missing[veranda] 0.037s
+PASS tests.test_t0_review test_b01_missing[veranda_floors] 0.020s
+PASS tests.test_t0_review test_b01_missing[veranda_full_length] 0.016s
+PASS tests.test_t0_review test_b01_missing[veranda_support] 0.016s
+PASS tests.test_t0_review test_b01_missing[rail] 0.038s
+PASS tests.test_t0_review test_b01_missing[roof_form] 0.016s
+PASS tests.test_t0_review test_b01_missing[slope] 0.016s
+PASS tests.test_t0_review test_b01_missing[tower] 0.016s
+PASS tests.test_t0_review test_b01_missing[tower_position] 0.016s
+PASS tests.test_t0_review test_b01_missing[clock_faces] 0.047s
+PASS tests.test_t0_review test_b01_missing[tower_cap] 0.025s
+PASS tests.test_t0_review test_b01_shape[stairs-\u76f4\u68af] 0.016s
+PASS tests.test_t0_review test_b01_shape[rail-] 0.016s
+PASS tests.test_t0_review test_b01_shape[clock_faces-1] 0.017s
+PASS tests.test_t0_review test_b01_shape[floors-bad3] 0.015s
+PASS tests.test_t0_review test_b01_shape[veranda_floors-bad4] 0.012s
+PASS tests.test_t0_review test_b01_shape[veranda_full_length-False] 0.010s
+PASS tests.test_t0_review test_b01_shape[veranda_support-\u73bb\u7483] 0.011s
+PASS tests.test_t0_review test_b01_shape[tower-bad7] 0.034s
+PASS tests.test_t0_review test_b01_shape[tower-bad8] 0.015s
+PASS tests.test_t0_review test_b01_shape[tower_cap- ] 0.015s
+PASS tests.test_t0_review test_b01_shape[bays_front-2] 0.015s
+PASS tests.test_t0_review test_b01_shape[center_bays-0] 0.015s
+PASS tests.test_t0_review test_b01_shape[platform-0] 0.035s
+PASS tests.test_t0_review test_b01_shape[veranda--1] 0.015s
+PASS tests.test_t0_review test_b01_shape[east_facade-False] 0.015s
+PASS tests.test_t0_review test_b01_alternative 0.015s
+PASS tests.test_t0_review test_pier_dimensions[length-20.51-P04] 0.015s
+PASS tests.test_t0_review test_pier_dimensions[length-20.51-P05] 0.041s
+PASS tests.test_t0_review test_pier_dimensions[width-2.34-P04] 0.010s
+PASS tests.test_t0_review test_pier_dimensions[width-2.34-P05] 0.010s
+PASS tests.test_t0_review test_pier_dimensions[drop-5.051-P04] 0.011s
+PASS tests.test_t0_review test_pier_dimensions[drop-5.051-P05] 0.010s
+PASS tests.test_t0_review test_pier_dimensions[steps-37-P04] 0.011s
+PASS tests.test_t0_review test_pier_dimensions[steps-37-P05] 0.010s
+PASS tests.test_t0_review test_pier_dimensions[riser-0.2-P04] 0.033s
+PASS tests.test_t0_review test_pier_dimensions[riser-0.2-P05] 0.011s
+PASS tests.test_t0_review test_pier_dimensions[x_range-bad5-P04] 0.016s
+PASS tests.test_t0_review test_pier_dimensions[x_range-bad5-P05] 0.020s
+PASS tests.test_t0_review test_pier_dimensions[landings-bad6-P04] 0.017s
+PASS tests.test_t0_review test_pier_dimensions[landings-bad6-P05] 0.017s
+PASS tests.test_t0_review test_pier_dimensions[length-None-P04] 0.018s
+PASS tests.test_t0_review test_pier_dimensions[length-None-P05] 0.017s
+PASS tests.test_t0_review test_pier_dimensions[width-None-P04] 0.017s
+PASS tests.test_t0_review test_pier_dimensions[width-None-P05] 0.016s
+PASS tests.test_t0_review test_pier_dimensions[riser-None-P04] 0.015s
+PASS tests.test_t0_review test_pier_dimensions[riser-None-P05] 0.031s
+PASS tests.test_t0_review test_quantity_order[vendors-count-bad0] 0.016s
+PASS tests.test_t0_review test_quantity_order[skiffs-count-bad1] 0.016s
+PASS tests.test_t0_review test_quantity_order[palm_B01-count-bad2] 0.016s
+PASS tests.test_t0_review test_quantity_order[bus-count-bad3] 0.016s
+PASS tests.test_t0_review test_quantity_order[junk_1-batten_sails-bad4] 0.034s
+PASS tests.test_t0_review test_quantity_order[pole_xy-wires-bad5] 0.016s
+PASS tests.test_t0_review test_quantity_order[P04-landings-bad6] 0.016s
+PASS tests.test_t0_review test_quantity_order[L_xy-floors-bad7] 0.016s
+PASS tests.test_t0_review test_count_valid[3] 0.015s
+PASS tests.test_t0_review test_count_valid[value1] 0.034s
+PASS tests.test_t0_review test_count_valid[value2] 0.016s
+PASS tests.test_t0_review test_count_type[value0] 0.007s
+PASS tests.test_t0_review test_count_type[value1] 0.007s
+PASS tests.test_t0_review test_count_type[value2] 0.007s
+PASS tests.test_t0_review test_count_type[value3] 0.007s
+PASS tests.test_t0_review test_count_type[value4] 0.007s
+PASS tests.test_t0_review test_common_quantities 0.042s
+PASS tests.test_t0_review test_caption_bans[H01-1941 \u5e74\u7684\u8d64\u574e] 0.011s
+PASS tests.test_t0_review test_caption_bans[H02-\u5357\u534e\u5927\u9152\u5e97] 0.010s
+PASS tests.test_t0_review test_caption_bans[H02-\u4eac\u534e\u9152\u5e97] 0.011s
+PASS tests.test_t0_review test_caption_bans[H02-\u5357\u5929\u9152\u5e97] 0.010s
+PASS tests.test_t0_review test_caption_bans[H02-\u957f\u6865\u7801\u5934] 0.011s
+PASS tests.test_t0_review test_caption_bans[H02-NANHUA] 0.011s
+PASS tests.test_t0_review test_caption_bans[H03-T \u5f62\u6df1\u6c34\u7801\u5934] 0.034s
+PASS tests.test_t0_review test_caption_bans[H03-\u519b\u6e2f\u6808\u6865] 0.016s
+PASS tests.test_t0_review test_caption_bans[H08-\u6ca5\u9752\u8def\u9762] 0.016s
+PASS tests.test_t0_review test_caption_bans[H09-\u95e8\u724c \uff11\uff12 \u53f7] 0.016s
+PASS tests.test_t0_review test_caption_bans[H09-\u971e\u98de\u5927\u9a6c\u8def\u4e09\u53f7] 0.065s
+PASS tests.test_t0_review test_caption_bans[H10-\uff08\u4e2d\u5c71\u4e8c\u8def\uff0c\u4eca\u6c11\u4e3b\u8def\uff09] 0.016s
+PASS tests.test_t0_review test_caption_bans[H10-\uff08\u4eca\u6c11\u4e3b\u8def\u548c\u5ef6\u5b89\u8def\uff09] 0.016s
+PASS tests.test_t0_review test_caption_bans[H10-\u65e5\u672c\u56fd\u65d7] 0.014s
+PASS tests.test_t0_review test_caption_bans[H10-\u65e5 \u519b] 0.033s
+PASS tests.test_t0_review test_caption_bans[H10-\u4eca\u6e5b\u6c5f \u5e02] 0.017s
+PASS tests.test_t0_review test_caption_bans[H10-japanese_army] 0.017s
+PASS tests.test_t0_review test_caption_bans[H10-\u6e5b\u6c5f\u5e02\u57ce\u5efa\u5fd7] 0.016s
+PASS tests.test_t0_review test_caption_bans[H10-\u6c11\u4e3b\u8def] 0.023s
+PASS tests.test_t0_review test_caption_bans[H11-\u73b0\u4ee3\u516c\u4ea4] 0.023s
+PASS tests.test_t0_review test_caption_bans[H12-\u5927\u738b\u6930\u5b50] 0.074s
+PASS tests.test_t0_review test_caption_bans[H13-\u94f6\u884c\u5f39\u5b54] 0.017s
+PASS tests.test_t0_review test_caption_bans[H16-\u591c\u666f] 0.017s
+PASS tests.test_t0_review test_caption_bans[H17-\u897f\u8425\u6d77\u8fb9\u8857] 0.018s
+PASS tests.test_t0_review test_caption_bans[H18-\u6ee1\u6d32\u7a97] 0.017s
+PASS tests.test_t0_review test_caption_bans[H19-\u5e7f\u573a] 0.033s
+PASS tests.test_t0_review test_caption_exceptions_are_local[0- \uff0f \u73b0\u5728\u7684\u6e5b\u6c5f-H10] 0.012s
+PASS tests.test_t0_review test_caption_exceptions_are_local[3- \uff0f \u6939\u5ddd\u5927\u9053-H10] 0.010s
+PASS tests.test_t0_review test_caption_exceptions_are_local[4- \uff0f \u95e8\u724c 2 \u53f7-H09] 0.010s
+PASS tests.test_t0_review test_caption_exceptions_are_local[14- \uff0f \u4e1c\u5824\u8def-H17] 0.011s
+PASS tests.test_t0_review test_caption_exceptions_are_local[-1- \uff0f \u957f\u6865\u7801\u5934-H02] 0.010s
+PASS tests.test_t0_review test_credit_metadata_only 0.018s
+PASS tests.test_t0_review test_review_cli[xiying_1932-B01-stairs-None-stairs] 0.245s
+PASS tests.test_t0_review test_review_cli[chikan_1932-P04-width-2.36-P04] 0.390s
+PASS tests.test_t0_review test_review_cli[xiying_1932-vendors-count-bad2-RANGE] 0.426s
+PASS tests.test_t0_review test_review_cli[subtitles_zh-S07-text-\u5357\u534e\u5927\u9152\u5e97-H02] 0.435s
+PASS tests.test_t0_review test_gov_house_unknowns_remain_declared[bays_front] 0.038s
+PASS tests.test_t0_review test_gov_house_unknowns_remain_declared[roof_form] 0.010s
+PASS tests.test_t0_review test_gov_house_unknowns_remain_declared[tower_cap] 0.008s
+PASS tests.test_t0_review test_pier_boundary[4.95-P04] 0.011s
+PASS tests.test_t0_review test_pier_boundary[4.95-P05] 0.014s
+PASS tests.test_t0_review test_pier_boundary[5-P04] 0.015s
+PASS tests.test_t0_review test_pier_boundary[5-P05] 0.033s
+PASS tests.test_t0_review test_pier_boundary[5.05-P04] 0.016s
+PASS tests.test_t0_review test_pier_boundary[5.05-P05] 0.012s
+PASS tests.test_t0_review test_fill_storey_count[floors-bad0] 0.017s
+PASS tests.test_t0_review test_fill_storey_count[floors-bad1] 0.040s
+PASS tests.test_t0_review test_fill_storey_count[floors-bad2] 0.019s
+PASS tests.test_t0_review test_specific_cues[0-H01-1931 \u5e74\u5e7f\u5dde\u6e7e] 0.015s
+PASS tests.test_t0_review test_specific_cues[1-H01-\uff11\uff19\uff13\uff19 \u5e74\u9152\u5e97\u5f00\u4e1a] 0.015s
+PASS tests.test_t0_review test_specific_cues[3-H10-\u53f3\uff1a\u516c\u4f7f\u7f72\u65e7\u5740\u3000\u5de6\uff1a\u5ef6\u5b89\u8def 1 \u53f7 \uff0f \u9519\u7528\u5176\u4ed6\u5b57\u5e55\u7684\u4f8b\u5916] 0.015s
+PASS tests.test_t0_review test_specific_cues[14-H10-\u6d77\u8fb9\u8857\uff08\u4e2d\u5c71\u4e8c\u8def\uff0c\u4eca\u6c11\u4e3b\u8def\uff09] 0.045s
+PASS tests.test_t0_review test_specific_cues[15-H10-\u6d77\u8fb9\u8857\uff08\u514b\u5170\u6ee1\u7d22\u8def\uff0c\u4eca\u6c11\u4e3b\u8def\uff09] 0.017s
+PASS tests.test_t0_review test_specific_cues[16-H10-\u4eca\u5e7f\u4e1c\u6e5b\u6c5f\u5e02\u6587\u4fdd\u8d44\u6599] 0.015s
+PASS tests.test_t0_review test_specific_cues[14-H02-\u6d77\u8fb9\u8857\uff08\u4eca\u6c11\u4e3b\u8def\uff0c\u5357\u534e\u9152\u5e97\uff09] 0.015s
+PASS tests.test_t0_review test_specific_cues[1-H09-\u95e8\u724c\u53f7\uff1a\u4e00\u767e\u4e8c\u5341\u53f7] 0.015s
+PASS tests.test_t0_review test_specific_cues[16-DATA-\u3000 ] 0.034s
+PASS tests.test_t0_review test_allowed_caption[\u56db\u53f7\u53e4\u7801\u5934] 0.015s
+PASS tests.test_t0_review test_allowed_caption[\u53c2\u7167\u4e94\u53f7\u7801\u5934\u5b9e\u6d4b] 0.013s
+PASS tests.test_t0_review test_allowed_caption[\u4eca\u5e7f\u4e1c\u6e5b\u6c5f] 0.014s
+PASS tests.test_t0_review test_allowed_caption[\u4eca\u6e5b\u6c5f\u5730\u65b9\u57ce\u5efa\u5fd7] 0.041s
+PASS tests.test_t0_review test_allowed_caption[\u5e7f\u5dde\u6e7e\u5546\u4f1a\u4f1a\u9986\uff081925 \u5e74\u843d\u6210\uff09] 0.016s
+PASS tests.test_visibility test_stair_assembly_and_direct_tread_are_distinct 0.000s
+PASS tests.test_visibility test_external_boundary[0] 0.000s
+PASS tests.test_visibility test_external_boundary[59] 0.000s
+PASS tests.test_visibility test_external_boundary[60] 0.000s
+PASS tests.test_visibility test_external_boundary[61] 0.000s
+PASS tests.test_visibility test_external_boundary[200] 0.000s
+PASS tests.test_visibility test_clock_requires_five_valid_samples[None] 0.000s
+PASS tests.test_visibility test_clock_requires_five_valid_samples[hits1] 0.000s
+PASS tests.test_visibility test_clock_requires_five_valid_samples[hits2] 0.000s
+PASS tests.test_visibility test_clock_requires_five_valid_samples[hits3] 0.000s
+PASS tests.test_visibility test_clock_requires_five_valid_samples[hits4] 0.000s
+PASS tests.test_visibility test_clock_requires_five_valid_samples[hits5] 0.000s
+PASS tests.test_visibility test_missing_or_surplus_stair_rays[hits0] 0.000s
+PASS tests.test_visibility test_missing_or_surplus_stair_rays[hits1] 0.000s
+PASS tests.test_visibility test_missing_or_surplus_stair_rays[hits2] 0.000s
+PASS tests.test_visibility test_missing_or_surplus_stair_rays[hits3] 0.000s
+PASS tests.test_visibility test_inconsistent_summary[treads] 0.000s
+PASS tests.test_visibility test_inconsistent_summary[risers] 0.000s
+PASS tests.test_visibility test_inconsistent_summary[rail] 0.000s
+PASS tests.test_visibility test_inconsistent_summary[blocked] 0.000s
+PASS tests.test_visibility test_inconsistent_summary[rays] 0.000s
+PASS tests.test_visibility test_inconsistent_summary[external_fraction] 0.001s
