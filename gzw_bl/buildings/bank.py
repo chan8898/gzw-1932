@@ -49,7 +49,12 @@ def build(params, rng):
         for j in range(len(p["floors"])):
             top = sum(p["floors"][: j + 1])
             if j or side != "S":
-                face.windows(-a, a, y, z, top, n, depth=0.58, width=1.72)
+                cuts = (0, 0)
+                if side in ("E", "W"):
+                    cuts = (0.65 if j == 0 else 0.76, 0.76)
+                    if side == "W":
+                        cuts = cuts[::-1]
+                face.windows(-a, a, y, z, top, n, depth=0.58, width=1.72, end_cuts=cuts)
             z = top
         quoins(face, -a, a, y, 0, h)
     for z in (4.5, 8.5, 12.5, 13.3):

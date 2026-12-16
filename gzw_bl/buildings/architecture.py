@@ -149,21 +149,23 @@ class Face:
     ):
         """Open barrel with a separate recessed spandrel and projecting voussoirs."""
         r = w / 2
-        rise = r * (1.65 if point else 1)
+        rise = r * 1.65 if point else min(r, h - ring - 1.45)
         spring = z + h - ring - rise
         assert spring > z
         frame = self.part(name, stone)
         infill = self.part("spandrels")
-        for a, b in [(c - r - ring, c - r), (c + r, c + r + ring)]:
-            frame.box(a, b, y - 0.08, y + depth, z, spring)
-            frame.box(a - 0.065, b + 0.065, y - 0.15, y + depth + 0.035, spring - 0.15, spring)
-            frame.box(a - 0.055, b + 0.055, y - 0.12, y + depth, z, z + 0.23)
+        for left, (a, b) in enumerate([(c - r - ring, c - r), (c + r, c + r + ring)]):
+            frame.box(a, b, y - 0.08, y + depth, z + 0.23, spring - 0.15)
+            frame.box(
+                a - left * 0.065, b + (1 - left) * 0.065, y - 0.15, y + depth, spring - 0.15, spring
+            )
+            frame.box(a - left * 0.055, b + (1 - left) * 0.055, y - 0.12, y + depth, z, z + 0.23)
 
         def xy(t, outer):
             radius = r + outer
             if point:
                 return c + radius * sin(t), spring + (rise + outer) * (1 - abs(sin(t))) ** 0.61
-            return c + radius * sin(t), spring + radius * cos(t)
+            return c + radius * sin(t), spring + (rise + outer) * cos(t)
 
         for i in range(blocks):
             start = -pi / 2 + i * pi / blocks
@@ -204,6 +206,7 @@ class Face:
         mat="lime",
         width=1.46,
         sill=0.76,
+        end_cuts=(0, 0),
     ):
         """Build wall around each hole, leaving a measurable reveal before the timber."""
         wall = self.part("wall" + mat, mat)
@@ -216,7 +219,11 @@ class Face:
             l, u = c - r, c + r
             bot = z + (0.025 if j == door else sill)
             head = top - 0.70
-            for left, right in [(c - step / 2, l), (u, c + step / 2)]:
+            # Return walls stop at the inside of the through wall. Never
+            # stack two exterior skins on the same corner plane.
+            start = c - step / 2 + (end_cuts[0] if j == 0 else 0)
+            end = c + step / 2 - (end_cuts[1] if j == n - 1 else 0)
+            for left, right in [(start, l), (u, end)]:
                 wall.box(left, right, y, y + depth + 0.18, z, top)
             wall.box(l, u, y, y + depth + 0.18, z, bot)
             wall.box(l, u, y, y + depth + 0.18, head, top)
@@ -277,5 +284,7 @@ def quoins(face, a, b, y, z, top, stone="granite"):
     mesh = face.part("quoins", stone)
     for i in range(int((top - z) / 0.42)):
         w = 0.43 if i % 2 else 0.64
-        for x in (a - 0.085, b - w):
-            mesh.box(x, x + w + 0.085, y - 0.085, y + 0.012, z + i * 0.42, z + i * 0.42 + 0.397)
+        # The front/back quoins own the whole outside corner.
+        overhang = -0.012 if face.side in ("E", "W") else 0.085
+        for left, right in ((a - overhang, a + w), (b - w, b + overhang)):
+            mesh.box(left, right, y - 0.085, y + 0.012, z + i * 0.42, z + i * 0.42 + 0.397)

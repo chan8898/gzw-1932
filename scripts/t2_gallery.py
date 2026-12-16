@@ -14,6 +14,9 @@ SOURCE = ROOT / "out/T2/xiying"
 T1 = "744b3d99b16eec83dbf851d067bbdb0bd399a21b"
 
 
+REVIEW = "05e6b6f83d9fec60ac06b22f661a3bff38336e2f"
+
+
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -29,7 +32,12 @@ def main():
         "gallery"
     ].items():
         assert sha(ROOT / "previews/T1" / name) == data["sha256"]
+    review = json.loads(
+        subprocess.check_output(["git", "show", REVIEW + ":docs/T2_RENDER_RECORD.json"], cwd=ROOT)
+    )["manifest"]
     record = {
+        "review_commit": REVIEW,
+        "review_manifest": review,
         "commit": rev,
         "baseline": T1,
         "manifest": info["hash"],
@@ -44,7 +52,10 @@ def main():
         name = f"{key}_{mode}_preview_{n:04d}"
         meta = json.loads((SOURCE / (name + ".json")).read_text())
         p = meta["params"]
-        assert p["commit"] == rev and p["manifest"] == (before if mode == "white" else info["hash"])
+        expected = (
+            review if key.endswith("_before") else before if mode == "white" else info["hash"]
+        )
+        assert p["commit"] == rev and p["manifest"] == expected
         assert p["engine"] == "Cycles CPU" and p["blender"] == "4.3.2" and p["spp"] == 16
         assert (p["shot"], p["mode"], p["frame"]) == (key, mode, n)
         path = SOURCE / (name + ".png")
@@ -92,7 +103,25 @@ def main():
             )
         else:
             publish(key + "_compare", [white, main])
-    assert len(record["frames"]) == 27 and len(record["gallery"]) == 24
+    for key in ("B01", "B02", "B06"):
+        old = frame(key + "_before", "gray", 0)
+        new = frame(key + "_after", "gray", 0)
+        a, b = [record["frames"][v[0]]["params"] for v in (old, new)]
+        for field in (
+            "camera",
+            "rotation_xyz_rad",
+            "lens_mm",
+            "shift_y",
+            "exposure",
+            "seed",
+            "size",
+            "spp",
+            "mist",
+            "look",
+        ):
+            assert a[field] == b[field]
+        publish(key + "_joints", [old, new])
+    assert len(record["frames"]) == 33 and len(record["gallery"]) == 27
     (ROOT / "docs/T2_RENDER_RECORD.json").write_text(json.dumps(record, indent=2) + "\n")
 
 

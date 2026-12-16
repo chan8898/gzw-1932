@@ -10,7 +10,7 @@ def build(params, rng):
     b = Building(params)
     length, width = b.p["size"]
     floors = b.p["floors"]
-    if floors not in (1, 2):
+    if type(floors) is not int or floors not in (1, 2):
         raise ValueError("One or two floors")
     h = b.p["eaves"] + (floors - 1) * 4.6
     f = b.face()

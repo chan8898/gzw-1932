@@ -31,10 +31,19 @@ def build(params, rng):
                     face.balustrade(x + 0.21, x + step - 0.21, y + 0.28, z)
             left = a + v if side == "N" else a
             right = end - v if side == "E" else end
-            face.windows(left, right, y + v, z, top, n - 1, door=(n - 1) // 2)
+            face.windows(
+                left,
+                right,
+                y + v,
+                z,
+                top,
+                n - 1,
+                door=(n - 1) // 2,
+                end_cuts=(0.52, 0.52) if side == "E" else (0, 0),
+            )
             quoins(face, left, right, y + v, z, top, "lime")
         f.windows(-11, 11 - v, -8, z, top, 5)
-        b.face("W").windows(-8 + v, 8, -11, z, top, 4)
+        b.face("W").windows(-8 + v, 8, -11, z, top, 4, end_cuts=(0.52, 0.52))
         quoins(f, -11, 11 - v, -8, z, top)
         quoins(b.face("W"), -8 + v, 8, -11, z, top)
     b.cornice(w, d, h)
