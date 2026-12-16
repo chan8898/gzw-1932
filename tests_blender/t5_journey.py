@@ -57,6 +57,10 @@ def offshore(s):
 
 
 def sea(s, q):
+    for name in ("S02", "S03c"):
+        view = test_composition.sample(s, q[name], camera=take)
+        test_composition.verify(view)
+        print("PASS T5 moving end", name, view, flush=True)
     take(s, q["S01a"], 120)
     gap = offshore(s)
     o = s.objects["steamer_1.iron"]

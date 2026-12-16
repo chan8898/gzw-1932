@@ -83,3 +83,11 @@ python scripts/contact_sheet.py --shot S02
 坐标为各区域局部米制，东、北、上依次为正轴。物体 z 为地形偏移，镜头 z 为眼高。正立面默认指向局部 +Y。GeoJSON 接口接收已投影并对齐至局部坐标的 Point、LineString、Polygon，以对象 ID 建索引，暂不自动改写数据。全局种子与对象 ID 生成独立随机流。
 
 [规格](docs/SPEC.md) · [分阶段任务](docs/CODEX_TASKS.md) · [估算和冲突](NOTES.md) · [T0 验收](docs/T0_ACCEPTANCE.md) · [协作规则](AGENTS.md)
+
+### T5 低清样片
+
+[审片报告与逐镜图版](docs/T5_ACCEPTANCE.md) · [测试记录](docs/T5_TESTS.txt) · [渲染记录](docs/T5_RENDER.json)
+
+在配好 Blender 4.3.2、OIDN、Noto CJK、带 libass 的 FFmpeg 和项目 Python 环境的干净检出中运行 `bash scripts/t5_review.sh`。脚本按顺序重建三区、复验 D、检查转场并生成审片材料。会刷新本地预览图和渲染记录。若已有本次完整且校验一致的预览帧，可在 `source scripts/runtime.sh` 后依次运行 `python scripts/assemble.py`、`python scripts/t5_video_check.py` 和 `python scripts/t5_gallery.py`。
+
+`out/animatic.mp4` 是 12 fps 的抽帧全长审片。`out/gzw_1932_{bw,color}[_sub].mp4` 是同批素材按 24 fps 时间线输出的灰阶、试色及中文字幕低清版本。`out/T5/S06-S07.mp4` 单独检验连续 5 秒运动。审片下载由 Git LFS 托管，未安装 LFS 时可从报告点开下载。正式成片规格见原 SPEC 及已批准的 T4 修订。

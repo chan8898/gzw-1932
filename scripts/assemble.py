@@ -115,7 +115,7 @@ class Edit:
             "-c:v",
             "libx264",
             "-preset",
-            "veryfast",
+            "slow",
             "-crf",
             "12",
             "-pix_fmt",

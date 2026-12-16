@@ -184,3 +184,27 @@ def test_grade_schema(project, key, bad):
     project.grade[key] = bad
     with pytest.raises(ValueError):
         check_document(load_schema(), project.grade, "postprocess", "grade")
+
+
+@pytest.mark.parametrize("missing", [False, True])
+def test_decoded_caption_rejection(missing):
+    import numpy as np
+
+    from scripts.t5_video_check import compare
+
+    blank = np.zeros((360, 640, 3), np.uint8)
+    text = blank.copy()
+    text[292:308, 260:350] = 240
+    with pytest.raises(ValueError, match="caption mismatch"):
+        compare(blank, blank if missing else text, missing)
+    compare(blank, text, True)
+    compare(blank, blank, False)
+
+
+def test_animatic_join_samples():
+    a = indices("S06", 960)
+    b = indices("S07", 624)
+    for f in range(18):
+        assert min(a, key=lambda n: abs(n - 942 - f)) - 942 == min(
+            b, key=lambda n: abs(n - f)
+        )

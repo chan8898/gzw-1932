@@ -10,8 +10,8 @@ from gzw.visibility import RAIL, RISER, TREAD, check_visibility, summarize
 from gzw_bl.scene import pose
 
 
-def sample(scene, shot, frame=None):
-    pose(scene, shot, shot["duration_s"] * scene.render.fps - 1 if frame is None else frame)
+def sample(scene, shot, frame=None, camera=pose):
+    camera(scene, shot, shot["duration_s"] * scene.render.fps - 1 if frame is None else frame)
     cam = scene.camera
 
     def ndc(target):
