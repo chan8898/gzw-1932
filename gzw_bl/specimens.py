@@ -17,7 +17,7 @@ from .props import (
 )
 from .scene import digest, manifest
 from .units import Site
-from .vegetation import banyan, lsystem, palm, shrub, terminalia
+from .vegetation import banyan, instance, lsystem, palm, shrub, stock, terminalia
 
 # lateral camera distance, forward offset, target height, view width
 PLATES = {
@@ -97,8 +97,7 @@ def make(project, name):
                 wall.emit()
             else:
                 module.build(m, rng, height)
-            parts = m.emit(tree=key)
-            lsystem.uv(parts)
+            parts = instance(site, stock(site, m), key)
             for o in parts:
                 o.location.y = pos
 

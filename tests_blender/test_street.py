@@ -24,11 +24,15 @@ def rejects(fn):
 
 def trees(s):
     heights = {}
+    nursery = bpy.data.collections["Nursery"]
+    assert nursery.name not in s.collection.children
+    prototype_meshes = {obj.data for obj in nursery.objects}
     leaf_counts = {}
     meshes = set()
     for obj in s.objects:
         if "tree" not in obj:
             continue
+        assert obj.data in prototype_meshes and obj.data.users >= 2
         key = obj["tree"]
         surface = obj["surface"]
         top = max((obj.matrix_world @ Vector(c)).z for c in obj.bound_box)

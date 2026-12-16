@@ -2,9 +2,33 @@
 
 from math import tau
 
+import bpy
+
 from ..craft import Model, linked
 from ..terrain import elevation
 from . import banyan, lsystem, palm, terminalia
+
+
+def stock(site, model):
+    """Keep reusable unplaced tree prototypes in the blend, outside the render scene."""
+    library = bpy.data.collections.get("Nursery")
+    if library is None:
+        library = bpy.data.collections.new("Nursery")
+        library.use_fake_user = True
+    model.name = "Stock." + model.name
+    group = model.emit(tree=model.key)
+    lsystem.uv(group)
+    for obj in group:
+        library.objects.link(obj)
+        site.scene.collection.objects.unlink(obj)
+    return group
+
+
+def instance(site, group, name):
+    copies = [linked(site, o, name + "." + o["surface"]) for o in group]
+    for obj in copies:
+        obj["tree"] = name
+    return copies
 
 
 def build(site):
@@ -30,13 +54,11 @@ def build(site):
                 )
             for shape in m.parts.values():
                 shape.verts = [(x * spread, y * spread, z * factor) for x, y, z in shape.verts]
-            group = m.emit(tree=name)
-            lsystem.uv(group)
-            cache[token] = group
-        else:
-            group = [linked(site, o, name + "." + o["surface"]) for o in cache[token]]
+            cache[token] = stock(site, m), height
+        prototype, reference = cache[token]
+        group = instance(site, prototype, name)
         angle = rng.random() * tau
-        scale = height / group[0].get("design_h", height)
+        scale = height / reference
         for obj in group:
             obj["tree"] = name
             obj["design_h"] = height
