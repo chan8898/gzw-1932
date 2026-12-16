@@ -31,7 +31,7 @@ s.cycles.transmission_bounces = 4
 s.render.use_persistent_data = True
 
 
-def plate(name, frame, mode="trial", preset="preview"):
+def plate(name, frame, mode="trial", preset="preview", view=None):
     cfg = p.film["render_presets"][preset]
     s.render.resolution_x, s.render.resolution_y = cfg["size"]
     s.cycles.samples = cfg["spp"]
@@ -40,14 +40,34 @@ def plate(name, frame, mode="trial", preset="preview"):
     render(
         s,
         Namespace(stage="T5", shot=name, mode=mode, preset=preset, force=False),
-        seq[name],
+        view or seq[name],
         frame,
         rev,
     )
 
 
 batch = sys.argv[-1]
-if batch == "seam":
+if batch == "riser":
+    for f in range(891, 896):
+        plate("S06", f, "gray", "smoke")
+elif batch == "details":
+    from copy import deepcopy
+    from math import atan2, degrees
+
+    for tag, x, y, tx, ty, lens in [
+        ("Ox", 9, 10, 0, 5, 37),
+        ("Kiln", -42, 105, -60, 120, 36),
+        ("Pond", 19, -119, 45, -100, 34),
+        ("Village", 47, 84, 75, 106, 35),
+    ]:
+        view = deepcopy(seq["S04b"])
+        view["camera"]["lens_mm"] = lens
+        for k in view["camera"]["keys"]:
+            k["loc"] = [x, y, 1.65]
+            k["heading_deg"] = degrees(atan2(tx - x, ty - y))
+            k["pitch_deg"] = 3 if tag in ("Kiln", "Village") else -4
+        plate(tag, 96, view=view)
+elif batch == "seam":
     for k in range(-51, 69):
         if k < 18:
             plate("S06", 942 + k, "gray", "smoke")

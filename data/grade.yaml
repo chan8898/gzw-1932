@@ -1,0 +1,13 @@
+preview_size: [640, 360]
+animatic_fps: 12
+timeline_fps: 24
+grain: 7
+vignette: PI/5
+warm: true
+curves: "0/0 0.23/0.206 0.5/0.50 0.78/0.814 1/1"
+trial_saturation: 0.55
+trial_highlights: "0/0 0.55/0.55 1/0.92"
+flicker: 0.015
+spacing_s: [2, 4]
+fade_frames: 18
+crf: 18
