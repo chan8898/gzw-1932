@@ -1,4 +1,4 @@
-"""T1 Blender acceptance. Run with --factory-startup --python-exit-code 1."""
+"""T1/T2 Blender acceptance. Run with --factory-startup --python-exit-code 1."""
 
 import argparse
 import json
@@ -12,8 +12,11 @@ import bpy
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "tests_blender")]
 import itertools
+
+import test_composition
+import test_landmarks
 
 from gzw.model import REGIONS, load_project
 from gzw_bl import evidence_view
@@ -46,13 +49,14 @@ def check_geometry(s, region, rows):
         assert not obj.data.validate()
         assert all(math.isfinite(c) for v in obj.data.vertices for c in v.co)
         if rows[obj["source_id"]]["kind"].startswith("building."):
-            x, _y, z = [sum(axis) / 8 for axis in zip(*obj.bound_box)]
+            bounds = [obj.matrix_world @ Vector(pt) for pt in obj.bound_box]
+            x, _y, z = [sum(axis) / 8 for axis in zip(*bounds)]
             ground = 0
             if region == "xiying":
                 ground = 3 + min(1, max(0, -x / 600))
             elif region == "chikan" and x <= -24.5:
                 ground = 5
-            top = max(p[2] for p in obj.bound_box) - ground
+            top = max(p[2] for p in bounds) - ground
             cap = {"xiying": 16.5, "chikan": 13, "xichi_road": 8}[region]
             if obj["source_id"] == "B05":
                 cap = 28
@@ -167,7 +171,7 @@ def check_views(s, project, region):
             assert 0 < z - ground <= 3, (shot["id"], z, ground)
     pose(s, "QA", 0)
     assert s.camera.data.type == "ORTHO" and not s.camera.data.dof.use_dof
-    print("PASS sky, mist, material modes, evidence, T1 perspective key heights and QA", region)
+    print("PASS sky, mist, material modes, evidence, perspective key heights and QA", region)
 
 
 def main():
@@ -187,6 +191,9 @@ def main():
             s = bpy.context.scene
             assert manifest(s) == info
             check_geometry(s, region, rows)
+            if region == "xiying":
+                test_landmarks.check(s, rows)
+                test_composition.check(s, project)
             check_views(s, project, region)
             repeat = manifest(build(region, args.year))
             assert repeat == info

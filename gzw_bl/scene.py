@@ -1,4 +1,4 @@
-"""T1 construction, approximate diagnostic cameras and canonical geometry digests."""
+"""Region construction, film and diagnostic cameras and canonical geometry digests."""
 
 import hashlib
 import itertools

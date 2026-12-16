@@ -37,7 +37,7 @@ def build(params, rng):
             for z in (0.48, 1.32):
                 f.part("doors", "wood").box(x + 0.07, x + 0.915, -6.47, -6.44, z, z + 0.7)
         if i != 2:
-            f.part("well", "shadow", True).box(c - 0.69, c + 0.69, -7.27, -7.09, 0.085, 0.28)
+            f.part("well", "shadow", True).box(c - 0.69, c + 0.69, -7.27, -6.99, 0.085, 0.28)
     for side, a, y, n in [
         ("S", 9, -7, 5),
         ("N", 9, -7, 5),
@@ -46,7 +46,7 @@ def build(params, rng):
     ]:
         face = b.face(side)
         z = 0.32
-        for j, height in enumerate(p["floors"]):
+        for j in range(len(p["floors"])):
             top = sum(p["floors"][: j + 1])
             if j or side != "S":
                 face.windows(-a, a, y, z, top, n, depth=0.58, width=1.72)

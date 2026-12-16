@@ -277,5 +277,5 @@ def quoins(face, a, b, y, z, top, stone="granite"):
     mesh = face.part("quoins", stone)
     for i in range(int((top - z) / 0.42)):
         w = 0.43 if i % 2 else 0.64
-        for x in (a, b - w):
-            mesh.box(x, x + w, y - 0.085, y + 0.012, z + i * 0.42, z + i * 0.42 + 0.397)
+        for x in (a - 0.085, b - w):
+            mesh.box(x, x + w + 0.085, y - 0.085, y + 0.012, z + i * 0.42, z + i * 0.42 + 0.397)

@@ -1,4 +1,4 @@
-"""Static T1 review frames only. No final preset, animation render or video encoding."""
+"""Static T1 and T2 review frames only. No final preset, animation render or video encoding."""
 
 import argparse
 import json
