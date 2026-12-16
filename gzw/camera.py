@@ -48,11 +48,26 @@ def sample(shot, frame):
             # A half-tread ease across each actual riser, with the landing omitted.
             tread = 20.5 / 37
             d = (-4 - x) / tread
-            z += 5 / 36 * sum(ease((d - i) * 1.6 + 0.5) for i in range(37) if i != 18)
+            z += (
+                5
+                / 36
+                * sum(
+                    ease((d - i) * 1.6 + (0.5 if i else 0))
+                    for i in range(37)
+                    if i != 18
+                )
+            )
             phase = d if d < 18 else max(18, d - 1)
             z += 0.015 * sin(tau * phase) * ease(d) * ease(37 - d)
         elif k <= 192 and x >= -4:
             z += 0.015 * sin(tau * 1.8 * k / 24) * ease((192 - k) / 12)
+        # Steady the horizon through the focus pull, stop swaying on the hold.
+        gain = (
+            ease((t - 0.75) * 2) * ease((-4 - x) * 2)
+            if name == "S06"
+            else ease((k - 69) / 20) * ease((192 - k) / 15)
+        )
+        roll = 0.3 * sin(tau * 0.9 * k / 24) * gain
         if name == "S06" and x <= -24.5:
             z = 6.6 + 0.015 * sin(tau * 1.8 * (t - 0.75)) * ease((t - 0.75) * 2) * ease(
                 (-24.5 - x) * 2
