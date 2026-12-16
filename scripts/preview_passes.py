@@ -3,6 +3,7 @@
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -36,6 +37,7 @@ if sys.argv[5] == "preview":
         with (d / (key + ".pfm")).open("wb") as fp:
             fp.write(f"PF\n{width} {height}\n-1.0\n".encode())
             np.flipud(buf).astype("<f4").tofile(fp)
+    start = time.monotonic()
     subprocess.run(
         [
             os.environ["OIDN"],
@@ -59,6 +61,7 @@ if sys.argv[5] == "preview":
         cwd=d,
         check=True,
     )
+    (d / "oidn_seconds.txt").write_text(str(time.monotonic() - start))
     with (d / "clean.pfm").open("rb") as fp:
         if (
             fp.readline().strip() != b"PF"
@@ -73,5 +76,7 @@ if sys.argv[5] == "preview":
 factor = mist[:, :, None] * strength
 rgb = color * (1 - factor) + np.array([0.8, 0.84, 0.88], np.float32) * factor
 if sys.argv[6] in ("white", "gray"):
-    rgb = np.repeat((rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32))[:, :, None], 3, axis=2)
+    rgb = np.repeat(
+        (rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32))[:, :, None], 3, axis=2
+    )
 exr.File({}, {"RGB": np.ascontiguousarray(rgb)}).write(str(d / "display.exr"))

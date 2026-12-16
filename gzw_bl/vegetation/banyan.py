@@ -22,10 +22,10 @@ def build(m, rng, h=13, crown=14, wall=None):
     )
     tips = []
     for i in range(18):
-        a = i * tau / 18
+        a = (i + 0.31 * sin(i * 3.7)) * tau / 18
         wood.sweep(
             [
-                radial(a + 0.11 * sin(k + i), r, z)
+                radial(a + 0.14 * sin(k + i), r * (0.91 + 0.081 * sin(3 * i + k)), z)
                 for k, (r, z) in enumerate(
                     [
                         (1.12, -0.04),

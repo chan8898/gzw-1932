@@ -16,7 +16,7 @@ FINISH = {
     "wood": ((0.176, 0.076, 0.037), 0.59, 1.6, 0.002),
     "teak": ((0.223, 0.115, 0.05), 0.63, 1.4, 0.003),
     "bark": ((0.133, 0.101, 0.069), 0.91, 1.1, 0.012),
-    "iron": ((0.064, 0.066, 0.06), 0.47, 16, 0.0008),
+    "iron": ((0.064, 0.066, 0.06), 0.61, 16, 0.0014),
     "cane": ((0.416, 0.281, 0.129), 0.76, 120, 0.0012),
     "sail": ((0.53, 0.416, 0.27), 0.80, 164, 0.0018),
     "linen": ((0.53, 0.461, 0.351), 0.84, 200, 0.001),
@@ -127,7 +127,7 @@ def finish(mat, key):
         normal = relief(ripple, 0.022, 0.46, relief(wave, 0.087, 0.68))
         # Shallow, suspended sediment. Only a small amount of transmission.
         bs.inputs["IOR"].default_value = 1.333
-        bs.inputs["Transmission Weight"].default_value = 0.07
+        bs.inputs["Transmission Weight"].default_value = 0.044
         put(
             bs.inputs["Base Color"],
             blend(
@@ -196,8 +196,16 @@ def finish(mat, key):
         coarse = noise(p, 7, "Stone chips")
         normal = relief(coarse, 0.014 if key == "road" else 0.004, 0.46, normal)
         base = vec("MULTIPLY", base, add(0.49, mul(coarse, 0.97)))
+    if key in {"road", "soil"}:
+        chips = node("TexVoronoi", "Broken aggregate")
+        chips.voronoi_dimensions = "2D"
+        put(chips.inputs[0], p)
+        chips.inputs["Scale"].default_value = 18
+        dots = op("SUBTRACT", 1, mul(chips.outputs["Distance"], 4.9), True)
+        base = blend(base, (0.15, 0.109, 0.072, 1), dots)
+        normal = relief(dots, 0.006, 0.52, normal)
     if key == "iron":
-        bs.inputs["Metallic"].default_value = 0.74
+        bs.inputs["Metallic"].default_value = 0.52
     if key in {"linen", "indigo", "khaki", "sail"}:
         bs.inputs["Sheen Weight"].default_value = 0.22
     if nt.nodes.get("Corner AO"):

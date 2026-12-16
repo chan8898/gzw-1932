@@ -25,6 +25,17 @@ def build(site, key, name):
             iron.tube((x, a, z), (x, a, z + 0.94), 0.029, n=8)
             for v in (0.33, 0.63, 0.94):
                 iron.tube((x, a, z + v), (side * s * 0.95, b, h + v), 0.021, n=7)
+            # Sheer strake and plate laps along the rolled side of the hull.
+            timber.tube(
+                (side * r * 1.001, a, z - 0.09), (side * s * 1.001, b, h - 0.09), 0.052
+            )
+            if int(64 * (a / 70 + 0.5)) % 3 == 0:
+                iron.tube(
+                    (side * r * 0.926, a, 0.02), (side * r * 0.974, a, z * 0.605), 0.022
+                )
+                iron.tube(
+                    (side * r * 0.974, a, z * 0.605), (side * r, a, z - 0.05), 0.022
+                )
             if 8 < a + 35 < 61 and int(a) % 2 == 0:
                 # A bronze-toned rim backed by an unlit port, conforming to the shell.
                 u = side * (r * 0.981)
@@ -75,13 +86,27 @@ def build(site, key, name):
         for dx in (-1, 1):
             m("iron").tube((0, y, 15.73), (dx * 3.93, y - 4, 3.34), 0.047)
             m("teak").tube((0, y, 4.52), (dx * 3.93, y + 6.1, 9.47), 0.096)
+    # Stays, pulleys and ropes tie both derricks back to the mast.
+    for y in (-20, 19):
+        for dx in (-1, 1):
+            iron.tube((0, y, 14.35), (dx * 3.93, y + 6.1, 9.47), 0.035)
+            iron.tube((dx * 3.93, y + 6.1, 9.47), (dx * 2.09, y + 4, 3.91), 0.019)
+        for j in range(20):
+            timber.tube(
+                (-0.25, y - 0.26, 4.45 + j * 0.4),
+                (0.25, y - 0.26, 4.45 + j * 0.4),
+                0.023,
+            )
+        for x in (-0.25, 0.25):
+            iron.tube((x, y - 0.26, 4.23), (x, y - 0.26, 12.35), 0.025)
     for sign in (-1, 1):
         for j in (15, 19, 23):
             iron.tube((0, j, 3.62), (0, j, 5.1), 0.14)
             iron.tube((0, j, 5.1), (sign * 0.47, j, 5.1), 0.08)
         for y in (-20, 19):
             iron.tube((0, y, 16.15), (sign * 2.96, y, 12.96), 0.025)
-            iron.tube((sign * 2.96, y, 12.96), (-sign * 2.96, y, 12.96), 0.058)
+            if sign > 0:
+                iron.tube((sign * 2.96, y, 12.96), (-sign * 2.96, y, 12.96), 0.058)
             iron.tube((sign * 2.9, y, 12.96), (sign * 3.91, y, 3.9), 0.021)
             iron.tube((0, y, 15.24), (0, 34 if y > 0 else -33, 5.27), 0.028)
         iron.tube((0, -3.42, 14.75), (sign * 3.76, -7, 7.61), 0.034)

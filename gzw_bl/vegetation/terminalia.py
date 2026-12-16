@@ -1,4 +1,4 @@
-from math import tau
+from math import sin, tau
 
 from mathutils import Vector
 
@@ -27,9 +27,13 @@ def build(m, rng, h):
         for i in range(7):
             a = (i + 0.51 * layer) * tau / 7 + rng.uniform(-0.2, 0.2)
             start = Vector((0, 0, h * ratio + rng.uniform(-0.17, 0.17)))
-            fork = start + radial(a, radius * 0.44, 0.27)
+            drift = 0.27 * sin(a * 2.4 + layer * 1.93 + h)
+            fork = start + radial(a, radius * (0.44 + drift * 0.35), 0.18 + drift)
+
             end = fork + radial(
-                a + 0.19, radius * rng.uniform(0.44, 0.62), rng.uniform(-0.24, 0.12)
+                a + 0.19,
+                radius * (rng.uniform(0.44, 0.62) + drift * 0.59),
+                rng.uniform(-0.24, 0.12),
             )
             wood.sweep(
                 [
