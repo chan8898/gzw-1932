@@ -28,7 +28,9 @@ def render(scene, args, shot, frame, sha):
     pose(scene, shot, frame)
     if args.shot == "QA":
         scene.camera.data.dof.use_dof = False
-    scene.view_settings.exposure = {"S02": -0.4, "S05": -0.25, "B02": 0.45}.get(args.shot, -0.4)
+    scene.view_settings.exposure = {"T2_S02": -0.4, "S02": -0.4, "S05": -0.25, "B02": 0.45}.get(
+        args.shot, -0.4
+    )
     mist = 0 if args.shot == "QA" else 0.58 if args.shot.startswith("S01") else 0.22
     params = {
         "commit": sha,

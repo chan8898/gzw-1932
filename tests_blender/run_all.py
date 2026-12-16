@@ -43,6 +43,10 @@ def widths(obj):
 def check_geometry(s, region, rows):
     obs = s.objects
     for obj in obs:
+        if obj.type == "ARMATURE":
+            assert obj.get("source_id") in rows and len(obj.data.bones) == 13
+            assert obj.animation_data.action
+            continue
         assert obj.type in {"MESH", "CAMERA", "LIGHT"}
         if obj.type != "MESH":
             continue
@@ -151,6 +155,14 @@ def check_views(s, project, region):
         for o in s.objects:
             if o.type == "MESH":
                 name = "form." + o["form"] if mode == "evidence" else mode + "." + o["surface"]
+                if mode == "evidence" and "tree" in o and o["surface"] != "bark":
+                    name += "." + o["surface"]
+                    assert (
+                        bpy.data.materials[name]
+                        .node_tree.nodes["Principled BSDF"]
+                        .inputs["Alpha"]
+                        .is_linked
+                    )
                 assert o.data.materials[0].name == name
     assert any(n.type == "WIREFRAME" for n in bpy.data.materials["form.U"].node_tree.nodes)
     for shot in project.film["shots"]:

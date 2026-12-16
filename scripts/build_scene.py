@@ -1,6 +1,7 @@
 """blender -b --factory-startup --python-exit-code 1 -P scripts/build_scene.py -- ..."""
 
 import argparse
+import resource
 import sys
 import time
 from pathlib import Path
@@ -25,3 +26,4 @@ print(
     info["hash"],
     round(time.monotonic() - start, 3),
 )
+print("BUILD_PEAK_KIB", info["region"], resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
