@@ -23,15 +23,18 @@ python -m gzw.validate --year 1932
 
 ## T2 西营地标复验
 
-使用保留 T1 提交历史的完整检出。先运行上述自检、pytest 和校验。下面的命令从获批版本重建 T1 白模，构建当前三区，只渲染 T2 验收静帧和同机位对照，并运行包含 S02、S03c 的 Blender 回归。
+使用保留 T1 与 PR #3 审核基线 05e6b6f 提交历史的完整检出。先运行上述自检、pytest 和校验。下面的命令从获批版本重建 T1 白模，构建当前三区，只渲染 T2 验收静帧和同机位对照，并运行包含 S02、S03c 的 Blender 回归。
 
 ```bash
 bash scripts/t2_previews.sh
 blender -b --factory-startup -t 4 --python-exit-code 1 -P tests_blender/run_all.py -- --year 1932
 blender -b build/xiying_1932.blend -t 4 --python-exit-code 1 -P scripts/search_s02.py
+blender -b build/xiying_1932.blend -t 4 --python-exit-code 1 -P scripts/t2_view_audit.py
+blender -b --factory-startup -t 4 --python-exit-code 1 -P scripts/t2_specimens.py
+python scripts/t2_test_plates.py
 ```
 
-近景、证据图、联系表和前后对照在 `previews/T2/`。机位搜索命令只打印候选与结果，采用的参数已回写镜头 YAML。地图未配准，建筑精度和未核事项见 NOTES。
+近景、证据图、联系表和前后对照在 `previews/T2/`。搜索和抽查只打印结果，不改机位。最后两条命令只生成独立试件静帧及图版，参数记录见 [T2 试件](docs/T2_SPECIMENS.json)。地图未配准，建筑精度和未核事项见 NOTES。
 
 ## T1 静帧复验
 
