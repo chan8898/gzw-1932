@@ -10,6 +10,20 @@
 #   SKIP_REFS=1      跳过参考图下载
 set -euo pipefail
 
+# T6 runs in the pinned Debian container. Do not fall through to the legacy LTS setup.
+if [[ "${1:-}" == "--farm" ]]; then
+  cd "$(dirname "$0")/.."
+  source tools/toolchain.env
+  export DEBIAN_FRONTEND=noninteractive
+  mkdir -p cache/deb
+  apt-get update -qq
+  # apt verifies cached .deb files against the signed index before installation.
+  apt-get -y --no-install-recommends -o "Dir::Cache::archives=$PWD/cache/deb" install \
+      "blender=$DEB_VERSION" "blender-data=$DEB_VERSION" python3-yaml python3-jsonschema \
+      python3-numpy python3-pil ffmpeg fonts-noto-cjk fontconfig curl ca-certificates
+  exec bash scripts/install_cpu_trial.sh
+fi
+
 BLENDER_SERIES="${BLENDER_SERIES:-4.2}"
 BLENDER_DIR="${BLENDER_DIR:-/opt/blender}"
 REFS_DIR="${REFS_DIR:-/opt/gzw_refs}"

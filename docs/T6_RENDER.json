@@ -1,0 +1,1625 @@
+{
+  "chunks": [
+    {
+      "commit": "1770ca430543696ea7a19b0cadab1e2ac7f0c9cd",
+      "elapsed_s": 122.4484777899961,
+      "fps": 24,
+      "frames": [
+        {
+          "device": "Cycles CPU",
+          "frame": 192,
+          "seconds": 2.888,
+          "sha256": "b1da646d0ac4128e818adcc572233082b5b3036f1ddcf89e4b4d64084fa8cc68"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 193,
+          "seconds": 1.883,
+          "sha256": "f0eee6673d66d16c8f7b1ab3844262c5405d28d8119f32c5e8bf76131e190850"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 194,
+          "seconds": 1.672,
+          "sha256": "88f8a35abb1adccbe8bb193427fcd4df941e308c372f5e0bd6740be244a948bd"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 195,
+          "seconds": 1.758,
+          "sha256": "e2c01d19cd8fd52261a5082396b138dd587ac5d8a9279a11eedb908636367cf1"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 196,
+          "seconds": 1.779,
+          "sha256": "0033d8829c817174afc40dfae6b949d104d13f81e132288dafa982e4b48b4b9e"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 197,
+          "seconds": 1.717,
+          "sha256": "5e87f0f51abc2fa9dbf0d2866654bfcf750817834e3176dab698cb9dcc68d248"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 198,
+          "seconds": 1.846,
+          "sha256": "6f1fe0495022d6cb6a75f86bcb08fb79c0b0247c91e5add1b5f9d826ef9cceaa"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 199,
+          "seconds": 1.851,
+          "sha256": "5d5d64d039d30f2b87676d3fe63997b6a40d33f5dbbf9e440ec2c5a05eeceed0"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 200,
+          "seconds": 2.05,
+          "sha256": "2f6dbfd7981097d247a2f8b183d65c0f0fe34595e82892fa6cce0866812d82c1"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 201,
+          "seconds": 2.016,
+          "sha256": "432dc00b5309292377c8174a30eb795f853522e43f60567abfdb645aaacb05c3"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 202,
+          "seconds": 1.828,
+          "sha256": "55e124bbb4ffd29a2809d2fd5d0986beae156b0c48aeb7fdbcec28b013cb432e"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 203,
+          "seconds": 1.907,
+          "sha256": "040aa4b93bd7213dac91f8afc1f54655dfe38a93eb6ee622a0be38b0a8b52b17"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 204,
+          "seconds": 2.079,
+          "sha256": "b831cea37932251c1c882d5f5e54a4af66580b70ca99e61b98f73e3607b6c67d"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 205,
+          "seconds": 1.821,
+          "sha256": "cc0e7c1900b8a1e9b7522a534e52b8f985990de9ce522b6c3ade16178a84fa81"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 206,
+          "seconds": 1.851,
+          "sha256": "fc12fc8a60cb8b84160428807febf82f49e1a282f8f787aee84f187dc5682ca1"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 207,
+          "seconds": 1.957,
+          "sha256": "537dc26bd5b519d324646ba1ae5767fcc410702b87067407d538964f3767cee8"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 208,
+          "seconds": 1.852,
+          "sha256": "3d219ca5a6a43a5beb5067e1033da95c5bd6a0260bad528f23998b180ad676f3"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 209,
+          "seconds": 1.881,
+          "sha256": "6f1035e01306056b8f367317a0109f291f07879661b0ade0f85467153565dc82"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 210,
+          "seconds": 1.813,
+          "sha256": "5de4df6daae5d8292981d1f7e0372712834b42efb981b9efc5051b6ad4198b4b"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 211,
+          "seconds": 2.018,
+          "sha256": "864a540f42fa8e49042b08ad6bcdb2bf01a60f0c1f631a3d55adca72cf900d1d"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 212,
+          "seconds": 1.802,
+          "sha256": "6305c71cf92ba681c3d8a66f3e5b341430080f7292d543b1602cdd0807734747"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 213,
+          "seconds": 1.963,
+          "sha256": "0f31902c2b120a0207f6c925178b03ca7b1eab11563216c65860495b84b94fa1"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 214,
+          "seconds": 1.878,
+          "sha256": "6b06ac696f45f57314b98fea1dcb8f3b5ac9127d04b4a2a4374e5b8759051dc7"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 215,
+          "seconds": 1.768,
+          "sha256": "8b3f7424192062df421bae3ee4bafda548192f3129efd8c2d53b3be6f4fab12b"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 216,
+          "seconds": 1.868,
+          "sha256": "c51ed6b9b48024426cab78c858f99d2b45e06914927ed2bc41999ef393f98f2e"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 217,
+          "seconds": 1.969,
+          "sha256": "3eb5600da462e5bb4c396314a56c35fff3f5121e4fcafb113ac5178f0cd9160f"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 218,
+          "seconds": 2.071,
+          "sha256": "ba802f6ba934131cfed2663eab7b4028c6a8d3d92d078173557e8a0f2ad545a2"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 219,
+          "seconds": 2.097,
+          "sha256": "ea68027bd6ab116b900a866fe1c1fc5170ea6ff45d54a4bf036a359b24c5f1c5"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 220,
+          "seconds": 2.056,
+          "sha256": "fa2dc91a3b7daaa8058edf697f1bd611e19e7c0dfe7b7290f0437373240f3176"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 221,
+          "seconds": 2.104,
+          "sha256": "7fe74169334850501923eca29ea38ff78f1a328f0aad7b74cfdb2d2865b070d4"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 222,
+          "seconds": 2.086,
+          "sha256": "477176a0982f56ebd80944ebee6f9d4aef3355ecbd53d82e6137dabbd8b1d607"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 223,
+          "seconds": 2.002,
+          "sha256": "b35e0dc45da9bf21c9fcd70200aeca9c0815a8e768b2469b4cdb263b15ece7e4"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 224,
+          "seconds": 2.026,
+          "sha256": "15be6597d1ad268358b066418fa87ecf24c9cb2c15a9640dc40fd1b95d780589"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 225,
+          "seconds": 1.968,
+          "sha256": "af94e4382475b18b8a8d81b8d77724281829f43140b674e46c6f5b9878a9e243"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 226,
+          "seconds": 2.01,
+          "sha256": "02794f01b7d9a26b4ea6f66b9e41f940938d778bd612d8b3517cb5ac45929801"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 227,
+          "seconds": 1.994,
+          "sha256": "f8ad9af253dbaa3edd6b2e32d759a0a27dfce0db6580050e874159cbebec9ece"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 228,
+          "seconds": 1.841,
+          "sha256": "2a1a43005d22be62b3c541da53f0c551d4c1589fea5326aa982ce868e22936a9"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 229,
+          "seconds": 2.021,
+          "sha256": "8f437905f02c00f658dfaec55255c1a55f3e339a55b9416e4fc763b9fe005f6f"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 230,
+          "seconds": 1.951,
+          "sha256": "7374a371f9845cb4a2d949e7b6e56c5f4422704634295033952d545753facbd3"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 231,
+          "seconds": 1.955,
+          "sha256": "41c9671155e6ac29c38d99564bb84edcbf38899c77ab0b7e2ad5ba756affac4e"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 232,
+          "seconds": 1.866,
+          "sha256": "280c303dccd7850498673e7a2a369898205db7daddbd488f677884f4f0984d4d"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 233,
+          "seconds": 1.982,
+          "sha256": "a85b0f69658024a6ead6b1ba34bb26901fca6066f75a126f123fe521790c6fad"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 234,
+          "seconds": 1.952,
+          "sha256": "730e5bff0f63fb4f6a47bd3d1922cb25c299787a3c778b7fb6412426d237545e"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 235,
+          "seconds": 1.863,
+          "sha256": "f1e0ee0c050edc1d0d8b6abc168bf45e4ffe4e3af6439d98268ecda8e2603c63"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 236,
+          "seconds": 1.911,
+          "sha256": "0f08b8ffb2f56fe5e639bc2a4d034f69a45b209c1e29508e49af1f3202790b43"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 237,
+          "seconds": 1.824,
+          "sha256": "43d3577d09735142713af37befd72bf0c0bd602c676c3e268d7587a8364ad346"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 238,
+          "seconds": 1.924,
+          "sha256": "24e26afc7fa5baca818baba9121aecac309ccd6eec6198a874143dbce9100339"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 239,
+          "seconds": 2.128,
+          "sha256": "443d5ddd01e09ebd4d4b7ed6a36bcc432eef2649fb0851cad1b5912eac119791"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 240,
+          "seconds": 2.064,
+          "sha256": "8bcda6302046302b0208d4e336ce514776548b93d67cb9e9b0af22ea9074493e"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 241,
+          "seconds": 2.016,
+          "sha256": "a42ae6c9087ee10c8c330ae0815438b4264604174976098c1492b759404fb008"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 242,
+          "seconds": 2.092,
+          "sha256": "0ce2b168810c1c3ad5614e41dd70c6524dfa89296f422f0d5a4e6c2021b76ed7"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 243,
+          "seconds": 2.042,
+          "sha256": "c545695db79a383442abd0f8f17b26549e525819615b8cf14c7a8f11b80a6200"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 244,
+          "seconds": 2.083,
+          "sha256": "ec8260704605a62d7a6ecba010764e9fdf9d0f1800e7f1caa59cb0918eb1c8b5"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 245,
+          "seconds": 2.012,
+          "sha256": "5220a7a2346afbbb75979f561cbf56baaa875d319f4eca8e9f0f98536c16d7a5"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 246,
+          "seconds": 2.156,
+          "sha256": "6a8866cebc1b63e5d162694872523922343de4fd7f82656f1ca5d89a177700c9"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 247,
+          "seconds": 2.179,
+          "sha256": "f7fdacf2b0b4f9194c6bdc09565847b44ea4a12604d24d8e292c26cced4029f7"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 248,
+          "seconds": 2.095,
+          "sha256": "28ec89e1e28f4e4d17b5dfd2c4486a075f09ad5647c9196ece8af130124e28fd"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 249,
+          "seconds": 2.182,
+          "sha256": "59ad95d5b7d11aded0c87506b851b3c47736ec28f29b1b6281bb39479d6b002a"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 250,
+          "seconds": 1.835,
+          "sha256": "08538d6d024acaef9497fdd5862009de3c01f0f9aeed4e1f7c1936b39f4d619f"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 251,
+          "seconds": 1.947,
+          "sha256": "684614c7c1b8601f1317a42b36b5d2636db737488063ae1acd56698e672c8dfd"
+        }
+      ],
+      "identity": "ebd65be39f4ad5764870e1c29643403966db0881d5a2d86fbfd6177ef8a638ac",
+      "job": {
+        "end": 252,
+        "id": "chunk-S07-192-252",
+        "seconds": 393,
+        "shot": "S07",
+        "start": 192
+      },
+      "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+      "preset": "test",
+      "seal": "03b99d1f68e83ac0e8b33240af0cf8023297349443f40e00fa9e218f28878a00",
+      "sha256": "32da76be6157a68cd4977b2726ee2b00866c67f5ceb715e4824d55159da6872b",
+      "size": [
+        320,
+        180
+      ],
+      "spp": 4
+    },
+    {
+      "commit": "1770ca430543696ea7a19b0cadab1e2ac7f0c9cd",
+      "elapsed_s": 128.0038162439996,
+      "fps": 24,
+      "frames": [
+        {
+          "device": "Cycles CPU",
+          "frame": 252,
+          "seconds": 3.137,
+          "sha256": "7a65a9f4f32e7bbe87fdcc60c509a3b4d4d96b3cb86f47ad6a0212467c54b29b"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 253,
+          "seconds": 2.132,
+          "sha256": "81c76f4a9226d2b192fe04f8560291bfa6f4c9e05e34181ad7da10a64fac9645"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 254,
+          "seconds": 2.04,
+          "sha256": "5ffb43a8329c3ab1bb335e86ea3fd1c8855ebad2e7323e6dbfdb7a5d7070369e"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 255,
+          "seconds": 1.943,
+          "sha256": "6863b69732e7bca36e89662145a08a444b1261482c3adc490a47091479cd5c32"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 256,
+          "seconds": 2.288,
+          "sha256": "935e9374d156411546d35faa922cf0e48d6345c4a638fa86ad8009f83b84aebc"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 257,
+          "seconds": 2.152,
+          "sha256": "80eb6d7b1c72fd2ccae164b7088b24beecebd01d83f9c6963b1eb153b14a45a4"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 258,
+          "seconds": 2.344,
+          "sha256": "2a3b51923e86b909471832602455d3bcd354f2e2383dd4a538595dbc8cbbc596"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 259,
+          "seconds": 2.318,
+          "sha256": "161d6fcb636a088f52654e6f30e2d2ce1e10ed354c8ac685a958d87c782390d3"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 260,
+          "seconds": 1.981,
+          "sha256": "2f47119ea7268b569071f158140156a1394540648a2a7af13e87fa5244727223"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 261,
+          "seconds": 2.045,
+          "sha256": "9ecfc862c76187fc636d211cc4c983ffe07df8532334d7384dcbec8d6ef0170c"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 262,
+          "seconds": 1.92,
+          "sha256": "f69412260d239b4adff0a0c3a0bad9372463765e56b17cdc6ae2ae71511c02ef"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 263,
+          "seconds": 2.029,
+          "sha256": "a0ce711c941584ae833cb9f6c8f2ffaa74d031b2f3b48c52d320561cccb18379"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 264,
+          "seconds": 1.994,
+          "sha256": "cd83563b19323811926c78844fbed5e1b05351f33d45bec039f227fe3f202667"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 265,
+          "seconds": 1.879,
+          "sha256": "39ed29cc5f543597fd9a7e01cba40a69a086dcfda9c7ad193c0dc8db75d5f1bf"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 266,
+          "seconds": 2.041,
+          "sha256": "a7a5a8758c45a74ba77935c5301cd7b301f93e7c2dc9484c81d940492e65fc49"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 267,
+          "seconds": 1.929,
+          "sha256": "154b4ad0ffd557dd69fa0b44b7f3ee5d16fa2eaf0bae8af655caad6c615f505d"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 268,
+          "seconds": 2.132,
+          "sha256": "a71fb60a6b551c4dac28c13be813598a8d3bc6a0ea617a80057ba185ac92ca0d"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 269,
+          "seconds": 2.064,
+          "sha256": "98a91aa65c68d8c31f6de7ce1a7baef083bb2ce764e86d98a989d420346e0ab8"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 270,
+          "seconds": 1.948,
+          "sha256": "02eb8645298ceb2f88437e7f8f7c0b88c76d8e28083194c6be03040fb9fc8687"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 271,
+          "seconds": 2.035,
+          "sha256": "ca2e00d37882ad763920a7a6da16ff3e4edf919a4bb1f80a2929658fe1be28fb"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 272,
+          "seconds": 2.048,
+          "sha256": "64c12d3eef3e2dcddc7b10b7df2998b68412a57d9cbca6aea5f2e6098dcb8925"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 273,
+          "seconds": 2.035,
+          "sha256": "e3960a79a37c64b54f855b56d03a5545e6e85212ddac936ab3b1eb7514940e76"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 274,
+          "seconds": 1.917,
+          "sha256": "a36c992c01a10e0ba67b1603a3070ccb674333ddca5a61677c96fada232aa538"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 275,
+          "seconds": 1.938,
+          "sha256": "593826da4289678c1c4f146660884b5a22cacf4139a5d28fc62b6ccb13d1d3f6"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 276,
+          "seconds": 1.952,
+          "sha256": "97e8ccf3b8a434a5a6bfa475685059be3643e4527268659b03f0357616d797a1"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 277,
+          "seconds": 2.039,
+          "sha256": "27f91cd39eb71cf19527ddba3496a54b0a71039e4c6ca22e48c5ff73fa1da2e4"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 278,
+          "seconds": 1.998,
+          "sha256": "cf6bb60e060f4d7a94566a123e5b273f9ea80bc7b05b6350135efa0329623cda"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 279,
+          "seconds": 1.875,
+          "sha256": "5dd42e1e3640044120419b2de3fbc9a8c1568bc70c9ee5c5c6452ff4765a6723"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 280,
+          "seconds": 2.0,
+          "sha256": "7442c387057357bb17c832da420c506be8ac84639cb0888f813727cf7749964d"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 281,
+          "seconds": 2.295,
+          "sha256": "60212a2880af2c3ea784cfb29d69efdf3660eb9c22c8a596b383c176b3953537"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 282,
+          "seconds": 2.154,
+          "sha256": "c30c32087b0e9bd1e6a9714c26aa57de454602431384fd777ef16d878aacf55a"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 283,
+          "seconds": 2.158,
+          "sha256": "0e04a9f77cc2b6f81bc09e02f56cbf382be6ab0b69b4fb72bc9ab5eedef65e13"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 284,
+          "seconds": 2.186,
+          "sha256": "d82af27a17c8416cf68d49e1e96ba55d3fb1c3e39ac2970ed250bb1442129d15"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 285,
+          "seconds": 2.301,
+          "sha256": "49f136f578cb2303679fef682407e49b420b3483fb8314a53cf2bed39657a344"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 286,
+          "seconds": 2.189,
+          "sha256": "9a0c15708da8662fa67b1ec3b6c1effadef5066c5d2900a249a744e61b6fd853"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 287,
+          "seconds": 2.221,
+          "sha256": "a4e4d15e69506f688b780c8b791e94760bf8540b35f5781c78037a6a3b430fb2"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 288,
+          "seconds": 2.036,
+          "sha256": "c6b64f234083e76d2cca95dd055e2e1af43e6637ecc020def8bda17a561a2d00"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 289,
+          "seconds": 2.071,
+          "sha256": "baf22b5054802117fdeddbe360adc9ef9b37a9bd52f79f81c4f48a56c3f18165"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 290,
+          "seconds": 2.029,
+          "sha256": "504cb1d5fa88f39b2ea0462fa94bcb3c538d0a725fe7fe87e46c47c33dc13af5"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 291,
+          "seconds": 2.07,
+          "sha256": "d5afeec6123edda4261aa0edd1ee2a5d94bf264ec967c456c3aded4f1dccd939"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 292,
+          "seconds": 2.128,
+          "sha256": "d2f34664808091023d12731ae85f4fda9f860eb3915e0ac42498494a73d87f8c"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 293,
+          "seconds": 1.95,
+          "sha256": "46ca5b4f96a0879bccda924a34a5e5c957d6514d6b942e5bb7ff03c4c013540f"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 294,
+          "seconds": 1.929,
+          "sha256": "815d4897aac7c099ae245e0a1df4dc8914479689546e6a1bddf92f781702c0c1"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 295,
+          "seconds": 2.023,
+          "sha256": "96ebf6cd92556ad1a4e8db7696b5b691e1ce8be585eef36e8a30338462de4f09"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 296,
+          "seconds": 1.854,
+          "sha256": "7370a9661975c21df1fd0a9440ded16c99d7c3b6ecf5533220c0b98d3ca3bbfe"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 297,
+          "seconds": 2.027,
+          "sha256": "a74b97c653251ff934b5d9330d624c01314d8cafd99d812c2a4b7cbdb5224aa6"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 298,
+          "seconds": 2.005,
+          "sha256": "aa5baacbe3f34905201b0b75262c2553f2d51816f462601d202af875bc2eb372"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 299,
+          "seconds": 2.065,
+          "sha256": "18ddd3b678eea91b84ef3d7635844b5630f8377166312f8c9ee4117d840ceac4"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 300,
+          "seconds": 2.024,
+          "sha256": "965ce5491caf00b3dcbe260eeb59dddcddb91db1c47eac94e56fb4676c9a475e"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 301,
+          "seconds": 1.977,
+          "sha256": "60e14274d2f25651031f949f167d034af07962c5f62b1e6d2a6a940cf976953c"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 302,
+          "seconds": 2.188,
+          "sha256": "ba80e824da4a4a7c53aeb288ca5a431c04263951c401b5c0d400ac2ceb8c5f96"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 303,
+          "seconds": 2.017,
+          "sha256": "df9536af27134cec5ccc0ac0c8f138f49aa53f574b8db68ec8689df87e2b29f6"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 304,
+          "seconds": 1.994,
+          "sha256": "ecfdddd0cd98ae8d2ad82334cc17d273eda59e1fa06e18020a889d4649bc9d4b"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 305,
+          "seconds": 1.974,
+          "sha256": "b1a6355c296657ec887632d82e421a6da6f6c60181529d65fecce12f30655abb"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 306,
+          "seconds": 2.012,
+          "sha256": "57487db3c55e281a3947e0a59a9d3c9494b89f672c77c82608976156a58da530"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 307,
+          "seconds": 1.949,
+          "sha256": "5adb5d8a14bc288139a389ff5b26134e22175580eb242b3a08554aed20895edb"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 308,
+          "seconds": 1.978,
+          "sha256": "1c03d1d18252104f3e61e2c46d9b7eed1f1640e5bbb728aae5b3210a3477ac26"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 309,
+          "seconds": 2.069,
+          "sha256": "4790ee3c0c0d770ecba0e74a2b798306d56703eacf0df593b6aedd2fd865753c"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 310,
+          "seconds": 2.002,
+          "sha256": "c5c60f4d840cf7bedb1baa8c63469d1754384bef15d9651aaaf188169113d0c3"
+        },
+        {
+          "device": "Cycles CPU",
+          "frame": 311,
+          "seconds": 1.95,
+          "sha256": "6f7ae338372a0f0252281a7b8c454681bd88987f6397a406109f7493b3e79a16"
+        }
+      ],
+      "identity": "ebd65be39f4ad5764870e1c29643403966db0881d5a2d86fbfd6177ef8a638ac",
+      "job": {
+        "end": 312,
+        "id": "chunk-S07-252-312",
+        "seconds": 393,
+        "shot": "S07",
+        "start": 252
+      },
+      "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+      "preset": "test",
+      "seal": "c96b10653ee809429c223bb0af7b5b805b192b77c87705b533eb8d4844799d97",
+      "sha256": "567a26ed23c7e5b68191e07c6b0d95a95e7cf431043e035d6f10e5b39fb153ff",
+      "size": [
+        320,
+        180
+      ],
+      "spp": 4
+    }
+  ],
+  "gallery": {
+    "S02_64.jpg": {
+      "bytes": 390089,
+      "sha256": "0de388811fc152536933bff5f96e5b8d505eeb978aec4cc3b47d193e6fa5c939"
+    },
+    "S02_evidence.jpg": {
+      "bytes": 302730,
+      "sha256": "8df5993bd68febaf41fbc47a3c1baf7219db4f8a1d6ec3f03f7336184a4f2924"
+    },
+    "S02_sheet.jpg": {
+      "bytes": 252894,
+      "sha256": "90f4283bdd39fce485201fa3ba959cbf5e74552f2c59b3ad707c675c9e205f49"
+    },
+    "S07.gif": {
+      "bytes": 367748,
+      "sha256": "1cf0ad95c9442a2daa33ec6fc3f0c9314e8a655c7bd2bbcf1e046fbbcb29d63f"
+    },
+    "S07.mp4": {
+      "bytes": 328456,
+      "sha256": "703e42024f264f6ad361b01e11d81371f540da341e47612db4026a49455132c1"
+    },
+    "S07_64.jpg": {
+      "bytes": 390916,
+      "sha256": "e2b7066059b3cf5e42a5692c3198051dc68a17138d6993f684e33decc4943051"
+    },
+    "S07_evidence.jpg": {
+      "bytes": 277847,
+      "sha256": "f5c29027a7cad663bfe904843d6764491bbdde6a58f35c5f2f5372ac4d9a9dad"
+    },
+    "S07_sheet.jpg": {
+      "bytes": 214451,
+      "sha256": "babe1a31f00b79e2b1a77ba8aebd92ae3fc3bc4346bc1d5cfb22e2801d97082f"
+    },
+    "ref_S02_vs_SP02.jpg": {
+      "bytes": 212032,
+      "sha256": "6a37542ca0fbc11e16718d9d4d474ca8fa7908161ba985ca4e4d4c7227fa0f87"
+    },
+    "ref_S07_vs_SP04.jpg": {
+      "bytes": 188442,
+      "sha256": "0f99f7a8c5ba9217503c2c758d58e738e6908e59fe494da6739afeed2d1a1f62"
+    }
+  },
+  "mobile": {
+    "crf": 20,
+    "decoded_sha256": [
+      "1d2d9fb7011f280596cabcf7d927ddfc70190178e8f9f9dec1022cbb103ccd5b",
+      "6d8a4b8b4d44824c2c4459ab6d3753e53c7b306f1eee04c682bb85bb310832ba",
+      "5dc5b2a56869cb0d36c6ca3cba9649f5844ba7affecc33720a83bf70fd3e22bf",
+      "c2f3e528e5fac0958f517004bf19a4b48949d0f8f39d9019d32ef7081e062217",
+      "cb3344b2b265dc3597817d844f432ea742b59a25a334bebea6e200cbf5e63155",
+      "7fb1af43853a30757a19d2ed929b1a622ebc7820d98baca3adf3820f42e211fe",
+      "ea6383857642921aeedd30f784467fd32655517f1b28fc1e9277045f6274e398",
+      "a12c4097185da399f7a63485cf3ce7d8c9b73ed02fdf6dbf70b5a6ae4cdca4ab",
+      "1bb43bc3e847d0bbd08359aa72f26fcda44d225c5564dcbd0eb473bfed6e5cca",
+      "7b5b1de5791cb1448aea1f410eb2221b9062a4a318bf6f042aacd61c8907dfac",
+      "050c1d04470928c200ecc2abc8d0f9c0e660b739c1b370cbce42e4afddf7982b",
+      "4e058f2ce6db0733dee4ec8f3210f96e2eb45668541e386cc395077b329d5f3c",
+      "3eb6e73e4b5ad8206f4843cc0c9b0d6630f8b23556e29f09f15b2d5c56cae9d9",
+      "7ad1c0ff60637eaf4ba406796694fd347717f382786f50b916842721b86a091b",
+      "fec125b677c77b385a5d3eb232ad293a339fc146eb600b3bb67d30a2173e5eaa",
+      "1a994e54543f7d79007d5b7f1aae0254ddb472e44121b66d5eceaaf536a083ea",
+      "760073f94ca329b787265fb86a06912415514c0bcd8e48ddbe9ff9e81d23c4ea",
+      "96970c7183f4980ecad66c85c0944cc3363fdb8e7b06ffda200bbc7932a3799e",
+      "d9fcc3a4886f3da9aca8e8e952a8f699b6ba1ca260e887d5dab37a05e0eb928d",
+      "2d9aa91cb62390385c6dea2955ec3adf7549187e6170e361d2882fe9842212fc",
+      "73597d03d90c2d538c214c4b3154d4cdd6446a596a2dfc880644c28d70fe9df4",
+      "bfd9d09dcad5cf6843970c4783611adc7d181eb9ceef3d60d3f2a1a08db0ac31",
+      "12ef947dc28e260c96ef3ee6195f83cccb6f4fb958f19fcf814eeacd4eb61a90",
+      "17f21b6aba5c4627c0879a3f10f34c906af5fa5acb0700c6ee6f36ba6e6ddecb",
+      "7404afa4786b77c5ba986c00f8289c3bb06cc0c96da4b65a061d24a9e5ddf617",
+      "4605c47b075d98a5d42a8636cf6b3cde08a484b6a2c90f70a754c11555e6e9ea",
+      "ec7d296395b3ce0e67547ad7204b6bf168eb6f963b93e56d90c1572d727dcdd3",
+      "16ec0199adab698d56093c4844183616e4f61e96fb8c3fe9179cab3e97ddf20e",
+      "26e54087fee5bc95ed18bbe2fa636509578274c1a37ae9283c5479f6e91a7d1c",
+      "dc03ae367a9b49f5849ad2fb448778f73ba43f62b24504d2038e7c22cdd6db4d",
+      "95d80b0e9fc4fde2fc260a85d4b9e6860e15cf87c6c67e3ae9e943e369c0d51d",
+      "b5fcd253d56243ad3707332fd95cfccb7803283aab06b94d8139e5ae75b93da8",
+      "ca9f069429f7dd6a5e76d1692e58eb5be88aa1bcf5a6829bc4c57d6059fca034",
+      "dcb9682c2e61c5e88e47383f69ac6cccdc371504ffef1b3997105195ce1e5031",
+      "2118a48d9e244985327a747649db104354d7c78177221f7168b0e3e3695c697f",
+      "3f11bd605c0ee6731cdc67cc6f6650f2078cc0edcbfc2aa472861ad036397fa0",
+      "e30178ff4fa600e33c03a0c4b0a5c9c8d883f73e4d687f0272d5e2e28b84d786",
+      "d55b739d83fb183e41a5801d9c1a194719edb87aa77a5934ee4caddc34a32b54",
+      "02c300faa8169124ad2f62f56bafc1eba40f39d0673fe8b7f2c80cc72b3f8f0c",
+      "c6404dd5b6c5215d19de7ff7e4609a30c6318bb881f0ad35621ac01e450d2b07",
+      "a5c3e8445550ab7d5aee32c4f50b7dc46694235ac916992dada5a41ba35f413b",
+      "53e83a9e1e4ac058a035d3556a574b364ab19e23aaf61020dbb69a491498bc00",
+      "ddbe1eda8aa001f04fe8b136fc880b9339d8db4cbe6f483a7946a58d427b39e9",
+      "697a76f7b825d3c2e7a90b3744fa4539158ae5627f25e15f1ceb70c34cc7eabc",
+      "769ab064dee2a3b17770ec02805d96c092e8ed812c8aa357d95236ec03f2482f",
+      "56d78c3c05665a9f30dc855fcd50e04b26717eb6aa3b13598a391e9fbafb39fa",
+      "1483bcc503c54f60de2a0f1fdeb99d003fab0937c1ada23c0fdaccda7d3a173b",
+      "aa703ae285f1bfd1513ed5786eaa9f475bf624584854ae1da0dec045f9fb0d48",
+      "1b44daf0d93bf0d551ac50648d3474e3f85487cc868292838312a8e9e93970a1",
+      "0b06b81545052859e4fe4b766789aa9660f8ee85d89e111587cfcbad6fb676ca",
+      "f1c9c709d08c17d6095c9e4d4aaa49ddafc6fa30fac29e520939dba22cea72f2",
+      "8e47535be470ca97a9b42d9a806fbe251d14c919940d96f607118873e24afe0d",
+      "8bfcf22a6e3a05e4f0624819e65f32ff415d0e71633b08eee59f98ded5b919cb",
+      "e9ae350f4d6c9ef02bf47ddad4f016a13ac5efd5614f221fb0468e15d4ee4827",
+      "a51d9c05ec62b73a6703abb409f064dcae3432993b85e6804b5f3d6b924668c2",
+      "28f5ed2fbe9220728305d8ff02d15c0c3017618f0f95453e7f8b5ae70d324ae3",
+      "5860f7844c09464ff1168057ce314cf1d631dc92b8d3e2a812fd017eae7a9af1",
+      "6aeaac86d1b358255d3c74d6a0bc8d1ce20c09d31b4fd69b15f7dd8df395ebf0",
+      "dacdb89ac484e9fd9e85ef7219696f3dcb57ec467998e1c7b7edf26c61b6c8b2",
+      "a7d80870b47792a96a7075431c76431b31f112eaaa81ae4df6e72756c277964c",
+      "67eff6c89bd3a6049faa0b70bee3427da759e19c8ddf4c83f00654d32cf762f6",
+      "1ca2b9db569946e1d6c6f77e8e08720b6c23ad368f3ef84709b35b41f7359f8b",
+      "42a585fd50421e7c3fb7b2ea65c3ed9157d182802a3eb677a0dd2fa8d0296ccd",
+      "3a036d4dc4ec11fc5c8b0b47a68ab0a4d8c6952adddc61c1513d3354bd8d4b03",
+      "68501dc4dc841d472865f1e3d48a643bb9afb4aa506b9dd80d48daa0265939e2",
+      "0ec82684accfa7028a96a290c6983be004b5a325023fcf9268e486c56c5c3ab0",
+      "c4c540e0fbc89ea1a5b96f9c8a539695475b8fd0c2c79faa82dbf96e13f41f61",
+      "8cb92b8551e64129c16c3035e43acd41ee4845f69dd9f770b40810065ed6d930",
+      "4dbd68cb9307b85132200610f047cfacd75d478aefb446608849df906cf6b108",
+      "cb4a9b1291aa35781ae8cf5b84ab97bce24148f94f4875caf047e7bdc75df772",
+      "ca90b2ec5a4a83bc0b14b37774b1d13b34d8119c0f7c30f29c76adc81c098815",
+      "2cf0799f4314771bfcb9c96c768e5c9f0dcf284f25b5e7acc3ff3d38ee96c8e4",
+      "0ac1fe86190c2773e7efd015fa477f92b4a300dd7d12ab4fb99ae4a8dec761fe",
+      "4a1625d1d96f994b5f634d00f0d1e0b819fb85cdcf23aaeeb57736d2adb87a42",
+      "9a76613d06c5fb8d0b319fc8da1afd5b8e03a51bd27e21a90a3fccaa174063c6",
+      "18214ea7e4732e787d5dc1907222fed050142384c3a142799311cc870172e092",
+      "107a1d3e9588b9a7762bf7291b986cd8730993f9dc1eefcac81826e485e1d986",
+      "b0c25b4e793e8fb40a1dd0af40143fd4fe68ae537d45cffba3d9e04e0aeb78e7",
+      "1699ebfb936f7e7be15e7cbbf3975dead327aaf3170bebe959cf6004f998670d",
+      "c0ca70838117e3af9c807aa5d865819296b3741feedc2b17d1bec9b3cc15cf10",
+      "bcd60dafad55292bc012bd13041e4cd50e63cd1500cfddbb39001c0523d62aa6",
+      "fb40cb63432cb45d77b2810865b8354241c0ed0dbd3ac1add060cdbb71856b47",
+      "dc7ee08f6e16abd004118c4b1f2a90d58588b4912f201b4ba0247335e0304ca5",
+      "6b605abc3b568d1e6e72ba3116552661d8f20f44cba4f026e293bccec8d4761c",
+      "5a35ff3f1c062547399a92179853230447279cb22462c1359c84dff9ceaf3ce5",
+      "6ee27e87ab33ab2b435c36ca02db5228631a4732ee33df2af94f0c6fe9c31d60",
+      "fd37ffcf71846755c92bbff04a8149a4d9431df86c487024fb74d9fd28a05e5f",
+      "db693d90820a8b689f5312128b28b1b698adf30400670ea5ddf3882553373e21",
+      "db6b7e10a2d95d3827a34b347ac666afcef2bbbb23ae3c8d254b2682a4c66b78",
+      "d91e53ff2d53da5f00b2a0cb44a86de4429d1158a1c16921601504ac513dd9df",
+      "931bae328958c4cdf877ac02bf9fdb94515ab78e3bf6e64531091dc6f25917e7",
+      "288e160a6109bea6e19213f68a86be86710dc5dc96c65266efad92a7746ffb54",
+      "d03b26a9593ee28084813f154e1c93232c56e0695c86da0986b995d34440d37d",
+      "d3b58e2a63df3913e9c6e027bf32f5c44f7f0d934df88a00bc3c21035ae908c0",
+      "f418aea261e4ddda494c00b392bef0cd6c3feecca86eb63bce08098922b32db6",
+      "6853837711d268d086ddffdb2edbebe3e2bd4e4993eacb7d6090fe708f6bfebf",
+      "b765850294dfc3f2b0df28bdd3a475dea5e03759886f3e43b6e0de4239108c13",
+      "932eba53b2c9124f2284819e2574416adbc39dfc4f5ced597ebbdbe4647ee135",
+      "c18fa3e905d5d5fb960730c001058f555c8cd65b260191a295dcd07c724469d9",
+      "5d573fc5489e3bb269f58ac92488485258631351a6f33be31c8578401905487f",
+      "d3fe2bbc327ef74680f3e0c4d3e66cc1b7d3332ddde006723734c2b900eed2e7",
+      "17d7c9928009cd4376a2c56bf48d1f52039f9f3a475dd66130c6aa3691c6c8e7",
+      "68c36a1ab9c961b397769f2176bc506210e679acee3c2b5e9251e0e0bbb3b20c",
+      "74badc43d511a8fe1107dc9d8da9c1475d5cd93164ab4aaae8ddff61d10c110a",
+      "db37c038709e409e016c866ab1d6415c45b6f81225ba09d72c133afe0e36c39d",
+      "cb013f2f28bc991b7fee3becf8ea30412f2d72ac713a393cf15d16e5b3161f57",
+      "47789245236591e8f6977c408b4713b9818b864ae39239bc64a151e2e48de51b",
+      "9ec7323772156dbc8d1500a9286b70ab7b7708278b0a14699df36ca6c99fc910",
+      "3e6e8185049dab49a468d960ec863d242d11cc1eac060451e5f0e735c1a6be1f",
+      "0a1a64757bcd46ad1a3c5aec5654d2e6ee10d7de132c810d54f076f10e5e8180",
+      "af95797a9eae864921e9a5c7ba2ba9f1f67c7d34fc90bed2d30ffb369f1fbc96",
+      "d1dec4519cb43efb4eee3f9f6b2e5eb92798be2d0abf2ddc40396d79766f730f",
+      "2935ea60a67fb78dc6cddc1064f5194bae387ef8634cfa7da5fac874d5c631d6",
+      "d6651edb634240d1cb86ed12f75917c76e85166d8e87424359583a53c7dd9935",
+      "4fb225e41d277d3ba4c124d890d65ef8592d049760084b31914684a35a721cc8",
+      "24dc1bed30717482e3efc9b25e3e58e48334717fb948a5c6872a4d49a5290eae",
+      "00f40f95234c24f25b30d41cf6929bf0f66db120f5fdbec80a015273d1770e77",
+      "2575eb844e4db9fa64cb1458335ebff25262cec099f89b26176e5afbeb5ecd43",
+      "3b5a5cfd5b0f27efaceff7a967cb0045f155bef510a398508849db9f58aaf430",
+      "2d3a49acb0099ea6c185d0cc89edaeb62825d12393ccb3592fb529873a3610be"
+    ],
+    "source_sha256": "4acab889d15c5e5c93d7bb40855564e4ec920bcce40f834db1cb16312043f4b2"
+  },
+  "plan": {
+    "allow_reduce": false,
+    "clip": [
+      192,
+      312
+    ],
+    "commit": "1770ca430543696ea7a19b0cadab1e2ac7f0c9cd",
+    "fps": 24,
+    "gpu": false,
+    "identity": "ebd65be39f4ad5764870e1c29643403966db0881d5a2d86fbfd6177ef8a638ac",
+    "jobs": [
+      {
+        "end": 252,
+        "id": "chunk-S07-192-252",
+        "seconds": 393,
+        "shot": "S07",
+        "start": 192
+      },
+      {
+        "end": 312,
+        "id": "chunk-S07-252-312",
+        "seconds": 393,
+        "shot": "S07",
+        "start": 252
+      }
+    ],
+    "max_hours": 1,
+    "preset": "test",
+    "shots": "S07",
+    "sources": {
+      "S07": {
+        "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+        "range": [
+          192,
+          312
+        ],
+        "region": "chikan"
+      }
+    },
+    "tiers": [
+      {
+        "chunks": 2,
+        "issue": null,
+        "runner_s": 786,
+        "size": [
+          320,
+          180
+        ],
+        "spp": 4,
+        "wall_s": 393
+      }
+    ],
+    "timings": {
+      "S07": [
+        3.04,
+        2.161,
+        2.012
+      ]
+    },
+    "version": 1
+  },
+  "preview": {
+    "S02_evidence_preview_0000": {
+      "params": {
+        "actor_frame": 0,
+        "blender": "4.3.2",
+        "camera": [
+          5.0,
+          -30.0,
+          4.599999904632568
+        ],
+        "commit": "1770ca430543696ea7a19b0cadab1e2ac7f0c9cd",
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "display": "AgX/sRGB",
+        "engine": "Cycles CPU",
+        "exposure": -0.4000000059604645,
+        "farm": "benchmark",
+        "focus": 45.0,
+        "frame": 0,
+        "fstop": 5.599999904632568,
+        "lens_mm": 32.0,
+        "look": "AgX - Medium High Contrast",
+        "manifest": "e9f545561c158bacb296f4291d7f26cc9f955d39db1011b3f23b636624d9a877",
+        "mist": 0.22,
+        "mode": "evidence",
+        "ortho_width_m": null,
+        "preset": "preview",
+        "projection": "PERSP",
+        "region": "xiying",
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          -0.0,
+          0.0
+        ],
+        "seed": 1932,
+        "shift_y": 0.07999999821186066,
+        "shot": "S02",
+        "size": [
+          960,
+          540
+        ],
+        "spp": 16
+      },
+      "seconds": 18.966,
+      "sha256": "60bc852283c6bd48563e105ae1ee3bbc4b9582e7c0549428b6ee2aedd9f6a336"
+    },
+    "S02_evidence_preview_0288": {
+      "params": {
+        "actor_frame": 288,
+        "blender": "4.3.2",
+        "camera": [
+          6.740524768829346,
+          -17.46822166442871,
+          5.679011344909668
+        ],
+        "commit": "1770ca430543696ea7a19b0cadab1e2ac7f0c9cd",
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "display": "AgX/sRGB",
+        "engine": "Cycles CPU",
+        "exposure": -0.4000000059604645,
+        "farm": "benchmark",
+        "focus": 45.0,
+        "frame": 288,
+        "fstop": 5.599999904632568,
+        "lens_mm": 32.0,
+        "look": "AgX - Medium High Contrast",
+        "manifest": "e9f545561c158bacb296f4291d7f26cc9f955d39db1011b3f23b636624d9a877",
+        "mist": 0.22,
+        "mode": "evidence",
+        "ortho_width_m": null,
+        "preset": "preview",
+        "projection": "PERSP",
+        "region": "xiying",
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.004979720339179039,
+          2.176722829760891e-10
+        ],
+        "seed": 1932,
+        "shift_y": 0.07999999821186066,
+        "shot": "S02",
+        "size": [
+          960,
+          540
+        ],
+        "spp": 16
+      },
+      "seconds": 17.236,
+      "sha256": "e6a5a3a9242e11834ce88ea4edc44e156c1e4a2cf7c50f1b2f4e16754143529e"
+    },
+    "S02_evidence_preview_0575": {
+      "params": {
+        "actor_frame": 575,
+        "blender": "4.3.2",
+        "camera": [
+          7.0,
+          -15.600000381469727,
+          5.849999904632568
+        ],
+        "commit": "1770ca430543696ea7a19b0cadab1e2ac7f0c9cd",
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "display": "AgX/sRGB",
+        "engine": "Cycles CPU",
+        "exposure": -0.4000000059604645,
+        "farm": "benchmark",
+        "focus": 45.0,
+        "frame": 575,
+        "fstop": 5.599999904632568,
+        "lens_mm": 32.0,
+        "look": "AgX - Medium High Contrast",
+        "manifest": "e9f545561c158bacb296f4291d7f26cc9f955d39db1011b3f23b636624d9a877",
+        "mist": 0.22,
+        "mode": "evidence",
+        "ortho_width_m": null,
+        "preset": "preview",
+        "projection": "PERSP",
+        "region": "xiying",
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          -0.0,
+          1.0297445058822632
+        ],
+        "seed": 1932,
+        "shift_y": 0.07999999821186066,
+        "shot": "S02",
+        "size": [
+          960,
+          540
+        ],
+        "spp": 16
+      },
+      "seconds": 18.16,
+      "sha256": "1a9752633ef4460cc38863dd9edd0510a95c67b4a30e63e1e07f1e74a3efa434"
+    },
+    "S02_trial_preview_0000": {
+      "params": {
+        "actor_frame": 0,
+        "blender": "4.3.2",
+        "camera": [
+          5.0,
+          -30.0,
+          4.599999904632568
+        ],
+        "commit": "1770ca430543696ea7a19b0cadab1e2ac7f0c9cd",
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "display": "AgX/sRGB",
+        "engine": "Cycles CPU",
+        "exposure": -0.4000000059604645,
+        "farm": "benchmark",
+        "focus": 45.0,
+        "frame": 0,
+        "fstop": 5.599999904632568,
+        "lens_mm": 32.0,
+        "look": "AgX - Medium High Contrast",
+        "manifest": "e9f545561c158bacb296f4291d7f26cc9f955d39db1011b3f23b636624d9a877",
+        "mist": 0.22,
+        "mode": "trial",
+        "ortho_width_m": null,
+        "preset": "preview",
+        "projection": "PERSP",
+        "region": "xiying",
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          -0.0,
+          0.0
+        ],
+        "seed": 1932,
+        "shift_y": 0.07999999821186066,
+        "shot": "S02",
+        "size": [
+          960,
+          540
+        ],
+        "spp": 16
+      },
+      "seconds": 20.329,
+      "sha256": "beadc100be80eb7ff25bbcae9d869c4373f447a182ab398b7436f1fcf4fdaff7"
+    },
+    "S02_trial_preview_0288": {
+      "params": {
+        "actor_frame": 288,
+        "blender": "4.3.2",
+        "camera": [
+          6.740524768829346,
+          -17.46822166442871,
+          5.679011344909668
+        ],
+        "commit": "1770ca430543696ea7a19b0cadab1e2ac7f0c9cd",
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "display": "AgX/sRGB",
+        "engine": "Cycles CPU",
+        "exposure": -0.4000000059604645,
+        "farm": "benchmark",
+        "focus": 45.0,
+        "frame": 288,
+        "fstop": 5.599999904632568,
+        "lens_mm": 32.0,
+        "look": "AgX - Medium High Contrast",
+        "manifest": "e9f545561c158bacb296f4291d7f26cc9f955d39db1011b3f23b636624d9a877",
+        "mist": 0.22,
+        "mode": "trial",
+        "ortho_width_m": null,
+        "preset": "preview",
+        "projection": "PERSP",
+        "region": "xiying",
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          0.004979720339179039,
+          2.176722829760891e-10
+        ],
+        "seed": 1932,
+        "shift_y": 0.07999999821186066,
+        "shot": "S02",
+        "size": [
+          960,
+          540
+        ],
+        "spp": 16
+      },
+      "seconds": 17.521,
+      "sha256": "2a0b77a066733448cbe39b99b3dd5f3739b7b0f6d9b2bf54a016328ae1053b7b"
+    },
+    "S02_trial_preview_0575": {
+      "params": {
+        "actor_frame": 575,
+        "blender": "4.3.2",
+        "camera": [
+          7.0,
+          -15.600000381469727,
+          5.849999904632568
+        ],
+        "commit": "1770ca430543696ea7a19b0cadab1e2ac7f0c9cd",
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "display": "AgX/sRGB",
+        "engine": "Cycles CPU",
+        "exposure": -0.4000000059604645,
+        "farm": "benchmark",
+        "focus": 45.0,
+        "frame": 575,
+        "fstop": 5.599999904632568,
+        "lens_mm": 32.0,
+        "look": "AgX - Medium High Contrast",
+        "manifest": "e9f545561c158bacb296f4291d7f26cc9f955d39db1011b3f23b636624d9a877",
+        "mist": 0.22,
+        "mode": "trial",
+        "ortho_width_m": null,
+        "preset": "preview",
+        "projection": "PERSP",
+        "region": "xiying",
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          -0.0,
+          1.0297445058822632
+        ],
+        "seed": 1932,
+        "shift_y": 0.07999999821186066,
+        "shot": "S02",
+        "size": [
+          960,
+          540
+        ],
+        "spp": 16
+      },
+      "seconds": 22.609,
+      "sha256": "65b0211591f6642322c89b228939ab28d9c027ba3e31534c19a119c67b78ee20"
+    },
+    "S07_evidence_preview_0000": {
+      "params": {
+        "actor_frame": 0,
+        "blender": "4.3.2",
+        "camera": [
+          -1.8546874523162842,
+          -0.06210937350988388,
+          1.600000023841858
+        ],
+        "commit": "1770ca430543696ea7a19b0cadab1e2ac7f0c9cd",
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "display": "AgX/sRGB",
+        "engine": "Cycles CPU",
+        "exposure": -0.4000000059604645,
+        "farm": "benchmark",
+        "focus": 7.732469081878662,
+        "frame": 0,
+        "fstop": 4.537723064422607,
+        "lens_mm": 28.0,
+        "look": "AgX - Medium High Contrast",
+        "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+        "mist": 0.22,
+        "mode": "evidence",
+        "ortho_width_m": null,
+        "preset": "preview",
+        "projection": "PERSP",
+        "region": "chikan",
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          -0.0,
+          -1.5707963705062866
+        ],
+        "seed": 1932,
+        "shift_y": 0.06721536070108414,
+        "shot": "S07",
+        "size": [
+          960,
+          540
+        ],
+        "spp": 16
+      },
+      "seconds": 16.086,
+      "sha256": "fa995c8e961cdc8fdd4614f6a9c0678ac25a71d3268c39786a799b07da0157ed"
+    },
+    "S07_evidence_preview_0312": {
+      "params": {
+        "actor_frame": 312,
+        "blender": "4.3.2",
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "commit": "1770ca430543696ea7a19b0cadab1e2ac7f0c9cd",
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "display": "AgX/sRGB",
+        "engine": "Cycles CPU",
+        "exposure": -0.4000000059604645,
+        "farm": "benchmark",
+        "focus": 18.0,
+        "frame": 312,
+        "fstop": 5.599999904632568,
+        "lens_mm": 28.0,
+        "look": "AgX - Medium High Contrast",
+        "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+        "mist": 0.22,
+        "mode": "evidence",
+        "ortho_width_m": null,
+        "preset": "preview",
+        "projection": "PERSP",
+        "region": "chikan",
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          -0.0,
+          1.0471975803375244
+        ],
+        "seed": 1932,
+        "shift_y": 0.20000000298023224,
+        "shot": "S07",
+        "size": [
+          960,
+          540
+        ],
+        "spp": 16
+      },
+      "seconds": 16.535,
+      "sha256": "3759d93c6b6adfe7901d7b7e5d4403985c7331a4a93661f837b5e9a708e67167"
+    },
+    "S07_evidence_preview_0623": {
+      "params": {
+        "actor_frame": 623,
+        "blender": "4.3.2",
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "commit": "1770ca430543696ea7a19b0cadab1e2ac7f0c9cd",
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "display": "AgX/sRGB",
+        "engine": "Cycles CPU",
+        "exposure": -0.4000000059604645,
+        "farm": "benchmark",
+        "focus": 18.0,
+        "frame": 623,
+        "fstop": 5.599999904632568,
+        "lens_mm": 28.0,
+        "look": "AgX - Medium High Contrast",
+        "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+        "mist": 0.22,
+        "mode": "evidence",
+        "ortho_width_m": null,
+        "preset": "preview",
+        "projection": "PERSP",
+        "region": "chikan",
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          -0.0,
+          1.047197699546814
+        ],
+        "seed": 1932,
+        "shift_y": 0.20000000298023224,
+        "shot": "S07",
+        "size": [
+          960,
+          540
+        ],
+        "spp": 16
+      },
+      "seconds": 17.716,
+      "sha256": "6e61abe007704be04546443e4d287051e90dbaba6150d8cc3f61bbe0a792c5f7"
+    },
+    "S07_trial_preview_0000": {
+      "params": {
+        "actor_frame": 0,
+        "blender": "4.3.2",
+        "camera": [
+          -1.8546874523162842,
+          -0.06210937350988388,
+          1.600000023841858
+        ],
+        "commit": "1770ca430543696ea7a19b0cadab1e2ac7f0c9cd",
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "display": "AgX/sRGB",
+        "engine": "Cycles CPU",
+        "exposure": -0.4000000059604645,
+        "farm": "benchmark",
+        "focus": 7.732469081878662,
+        "frame": 0,
+        "fstop": 4.537723064422607,
+        "lens_mm": 28.0,
+        "look": "AgX - Medium High Contrast",
+        "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+        "mist": 0.22,
+        "mode": "trial",
+        "ortho_width_m": null,
+        "preset": "preview",
+        "projection": "PERSP",
+        "region": "chikan",
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          -0.0,
+          -1.5707963705062866
+        ],
+        "seed": 1932,
+        "shift_y": 0.06721536070108414,
+        "shot": "S07",
+        "size": [
+          960,
+          540
+        ],
+        "spp": 16
+      },
+      "seconds": 26.368,
+      "sha256": "8920a53900caa5e3939bc828c79ebaf238dc47d95779b6b5d4c8e4b9f43540c7"
+    },
+    "S07_trial_preview_0312": {
+      "params": {
+        "actor_frame": 312,
+        "blender": "4.3.2",
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "commit": "1770ca430543696ea7a19b0cadab1e2ac7f0c9cd",
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "display": "AgX/sRGB",
+        "engine": "Cycles CPU",
+        "exposure": -0.4000000059604645,
+        "farm": "benchmark",
+        "focus": 18.0,
+        "frame": 312,
+        "fstop": 5.599999904632568,
+        "lens_mm": 28.0,
+        "look": "AgX - Medium High Contrast",
+        "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+        "mist": 0.22,
+        "mode": "trial",
+        "ortho_width_m": null,
+        "preset": "preview",
+        "projection": "PERSP",
+        "region": "chikan",
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          -0.0,
+          1.0471975803375244
+        ],
+        "seed": 1932,
+        "shift_y": 0.20000000298023224,
+        "shot": "S07",
+        "size": [
+          960,
+          540
+        ],
+        "spp": 16
+      },
+      "seconds": 27.461,
+      "sha256": "f15f10837f7560eab3c719d757faf9c8095873aa590584734219c235fe2cc88f"
+    },
+    "S07_trial_preview_0623": {
+      "params": {
+        "actor_frame": 623,
+        "blender": "4.3.2",
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "commit": "1770ca430543696ea7a19b0cadab1e2ac7f0c9cd",
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "display": "AgX/sRGB",
+        "engine": "Cycles CPU",
+        "exposure": -0.4000000059604645,
+        "farm": "benchmark",
+        "focus": 18.0,
+        "frame": 623,
+        "fstop": 5.599999904632568,
+        "lens_mm": 28.0,
+        "look": "AgX - Medium High Contrast",
+        "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+        "mist": 0.22,
+        "mode": "trial",
+        "ortho_width_m": null,
+        "preset": "preview",
+        "projection": "PERSP",
+        "region": "chikan",
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          -0.0,
+          1.047197699546814
+        ],
+        "seed": 1932,
+        "shift_y": 0.20000000298023224,
+        "shot": "S07",
+        "size": [
+          960,
+          540
+        ],
+        "spp": 16
+      },
+      "seconds": 28.948,
+      "sha256": "ae4e121531f16db192761a36e7856abf5fe49e228c017e11fa8029a446fedc4c"
+    }
+  },
+  "stills": {
+    "S02": {
+      "blender_peak_kib": 1059584,
+      "children_peak_kib": 1281812,
+      "params": {
+        "actor_frame": 575,
+        "blender": "4.3.2",
+        "camera": [
+          7.0,
+          -15.600000381469727,
+          5.849999904632568
+        ],
+        "commit": "bbf4f7279ad8df039d09ee16ee664eb6afe332f5",
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "display": "AgX/sRGB",
+        "engine": "Cycles CPU",
+        "exposure": -0.4000000059604645,
+        "farm": "T6-static-64",
+        "focus": 45.0,
+        "frame": 575,
+        "fstop": 5.599999904632568,
+        "lens_mm": 32.0,
+        "look": "AgX - Medium High Contrast",
+        "manifest": "e9f545561c158bacb296f4291d7f26cc9f955d39db1011b3f23b636624d9a877",
+        "mist": 0.22,
+        "mode": "trial",
+        "ortho_width_m": null,
+        "preset": "final",
+        "projection": "PERSP",
+        "region": "xiying",
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          -0.0,
+          1.0297445058822632
+        ],
+        "seed": 1932,
+        "shift_y": 0.07999999821186066,
+        "shot": "S02",
+        "size": [
+          1920,
+          1080
+        ],
+        "spp": 64
+      },
+      "seconds": 343.547,
+      "sha256": "1e386047c685ec1732f46a394c5c3016a02c47af56d9f303e19a025a7c7b35bc"
+    },
+    "S07": {
+      "blender_peak_kib": 1303288,
+      "children_peak_kib": 1292268,
+      "params": {
+        "actor_frame": 623,
+        "blender": "4.3.2",
+        "camera": [
+          10.199999809265137,
+          -2.6500000953674316,
+          1.600000023841858
+        ],
+        "commit": "bbf4f7279ad8df039d09ee16ee664eb6afe332f5",
+        "denoise": "OIDN 2.5.1 RT high CPU",
+        "display": "AgX/sRGB",
+        "engine": "Cycles CPU",
+        "exposure": -0.4000000059604645,
+        "farm": "T6-static-64",
+        "focus": 18.0,
+        "frame": 623,
+        "fstop": 5.599999904632568,
+        "lens_mm": 28.0,
+        "look": "AgX - Medium High Contrast",
+        "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+        "mist": 0.22,
+        "mode": "trial",
+        "ortho_width_m": null,
+        "preset": "final",
+        "projection": "PERSP",
+        "region": "chikan",
+        "rotation_xyz_rad": [
+          1.5707963705062866,
+          -0.0,
+          1.047197699546814
+        ],
+        "seed": 1932,
+        "shift_y": 0.20000000298023224,
+        "shot": "S07",
+        "size": [
+          1920,
+          1080
+        ],
+        "spp": 64
+      },
+      "seconds": 415.498,
+      "sha256": "2a6a5f4acb7a3ac25d451d4c0dd62facf87e8e42edf34b91fc0e2d2072264b3d"
+    }
+  }
+}
