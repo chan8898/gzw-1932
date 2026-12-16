@@ -263,3 +263,85 @@ def test_timeout_and_retry():
 def test_sparse_edit_unavailable():
     assert not hasattr(assembly, "Edit")
     assert not hasattr(assembly, "indices")
+
+
+def test_dense_dissolve(monkeypatch, tmp_path):
+    from gzw.timing import timeline
+
+    cut = timeline(
+        [
+            {"id": "A", "duration_s": 1, "overlap_frames": 0},
+            {"id": "B", "duration_s": 1, "overlap_frames": 6},
+        ]
+    )
+    p = {"sources": {tag: {"range": [0, 24]} for tag in ("A", "B")}}
+
+    def generator(p, tag, folder):
+        for n in range(24):
+            yield n, Image.new("RGB", (16, 10), (n + (70 if tag == "B" else 0), 0, 0))
+
+    monkeypatch.setattr(assembly, "source", generator)
+    frames = list(assembly.edit(p, None, cut, tmp_path))
+    assert len(frames) == 42
+    assert frames[18].getpixel((0, 0))[0] == int(18 * 6 / 7 + 70 / 7)
+    assert frames[24].getpixel((0, 0))[0] == 76
+    assert frames[-1].getpixel((0, 0))[0] == 93
+
+    def dropped(p, tag, folder):
+        yield from ((f, im) for f, im in generator(p, tag, folder) if f != 10)
+
+    monkeypatch.setattr(assembly, "source", dropped)
+    with pytest.raises(ValueError, match="exact index"):
+        list(assembly.edit(p, None, cut, tmp_path))
+
+
+@pytest.mark.parametrize("variant", ["bw", "color", "both"])
+def test_small_real_grade(project, tmp_path, variant):
+    from scripts.grade import outputs
+
+    project.film["shots"] = [{"id": "dummy", "duration_s": 2, "overlap_frames": 0}]
+    out = tmp_path / "deliver"
+    out.mkdir()
+    (out / "gzw_1932.ass").write_text("""[Script Info]
+ScriptType: v4.00+
+PlayResX: 160
+PlayResY: 90
+[V4+ Styles]
+Format: Name,Fontname,Fontsize
+Style: Default,Noto Sans CJK SC,12
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.25,0:00:01.75,Default,,0,0,0,,试验
+""")
+    size = (160, 90)
+
+    def synthetic():
+        for i in range(48):
+            yield Image.new("RGB", size, (60 + i, 144, 88))
+
+    src = tmp_path / "test.mp4"
+    assembly.encode_images(synthetic(), src, size, 48)
+    files = outputs(
+        src, project, project.grade, tmp_path, out, out / "filter.txt", variant
+    )
+    assert len(files) == (4 if variant == "both" else 2)
+    for f in files:
+        chunk.check_media(f, size, 48, "yuv420p")
+    clean, burn = [list(assembly.decoded(f, 48, size)) for f in files[:2]]
+    assert clean[24].tobytes() != burn[24].tobytes()
+
+
+def test_2d_provenance(original, tmp_path):
+    from gzw.farm import SMOKE
+    from scripts.plan_render import execute, head, manifests, request
+
+    p = plan(
+        original, "S00", manifests(), {"S00": [0.1] * 3}, head(), "test", 1, clip=[0, 4]
+    )
+    (j,) = p["jobs"]
+    (q,) = select(original, "S00")
+    spec = request(q, "smoke", SMOKE, chunk.indices(j), tmp_path, p["identity"])
+    execute("2D", [spec], original, 10)
+    assert chunk.pending(p, j, tmp_path) == []
+    chunk.encode(p, j, tmp_path, tmp_path / "out", 1)
+    chunk.verify(p, j, tmp_path / "out")
