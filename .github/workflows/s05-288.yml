@@ -1,0 +1,76 @@
+name: S05 single still reproducibility
+on:
+  pull_request:
+    types: [synchronize]
+permissions:
+  contents: read
+jobs:
+  test:
+    # One revision only. Never render again on evidence commits or changes of scope.
+    if: github.event.before == '66f95a65a2cbe21c9dc047ed11bf0d626c505963' && github.event.number == 8 && github.head_ref == 'codex/t7a-documentary' && github.event.pull_request.head.repo.full_name == github.repository && github.event.repository.private == false && github.run_attempt == 1
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        task: [controls, repeat, regression]
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    container: python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/farm
+      - name: Inspect free CPU, verify inputs in an empty cache
+        run: |
+          set -eo pipefail
+          source scripts/runtime.sh
+          mkdir -p out/T7A_R2
+          (git rev-parse HEAD; nproc; cat /sys/fs/cgroup/{cpu,memory}.max; lscpu; df -h .) | tee out/T7A_R2/machine.log
+          test ! -e cache/T7A_R2
+          python scripts/t7a_r2_surfaces.py --fetch | tee out/T7A_R2/import.log
+      - name: Isolated D rebuild and limited frame 288 only
+        run: |
+          set -eo pipefail
+          source scripts/runtime.sh
+          opts=(--disable-autoexec -t 4 --python-exit-code 1)
+          function sample_s05_still {
+            blender -b build/chikan_1932.blend "${opts[@]}" -P scripts/t7a_r2_frame.py -- "$@" | tee "out/T7A_R2/$2.log"
+          }
+          if [[ '${{ matrix.task }}' == regression ]]; then
+            bash scripts/t4_release.sh | tee out/T7A_R2/baseline.log
+            blender -b --factory-startup "${opts[@]}" -P tests_blender/t5_journey.py | tee out/T7A_R2/journey.log
+            blender -b build/chikan_1932.blend "${opts[@]}" -P scripts/t7a_seams.py | tee out/T7A_R2/old-seams.log
+            blender -b build/chikan_1932.blend "${opts[@]}" -P scripts/t7a_r2_seams.py -- seams.json | tee out/T7A_R2/seams.log
+            sample_s05_still audit reopened
+          else
+            blender -b --factory-startup "${opts[@]}" -P scripts/build_scene.py -- --region chikan --year 1932 --out build/chikan_1932.blend
+            if [[ '${{ matrix.task }}' == repeat ]]; then
+              sample_s05_still master repeat
+            else
+              sample_s05_still proof reference
+              for layer in stone blue_brick red_brick wood tile cloth soil; do
+                sample_s05_still proof "off_$layer" --neutral "$layer"
+              done
+              sample_s05_still proof plaster --view lime
+              sample_s05_still proof off_lime --view lime --neutral lime
+            fi
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: S05-288-${{ matrix.task }}
+          path: |
+            out/T7A_R2/**/*.log
+            out/T7A_R2/**/*.json
+            out/T7A_R2/**/*.png
+            out/T7A_R2/reference/passes.exr
+            out/T7A_R2/plaster/passes.exr
+            out/T7A_R2/repeat/passes.exr
+          retention-days: 14
+          if-no-files-found: error
