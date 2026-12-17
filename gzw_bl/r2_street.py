@@ -51,6 +51,9 @@ class Library:
             return self.mats[key, variant]
         k, base, mean, power = STYLE[key]
         color = np.array(base) * [0.68, 0.82, 1, 1.17, 1.39][variant]
+        if k in ("blue_brick", "wood"):
+            tone = (variant - 2) * 0.038
+            color *= np.array([1 + tone, 1, 1 - tone])
         mat = bpy.data.materials.new(f"R2.{key}.{variant}")
         self.mats[key, variant] = mat
         mat.use_nodes = True
@@ -88,8 +91,8 @@ class Library:
         mul.inputs[2].default_value = (*(color / mean), 1)
         gamma = new("ShaderNodeGamma")
         exponent = {
-            "blue_brick": 0.44,
-            "wood": 0.73,
+            "blue_brick": 0.36,
+            "wood": 0.64,
             "stone": 0.77,
             "red_brick": 0.79,
         }.get(k, 1.0)
@@ -111,8 +114,8 @@ class Library:
             link(co.outputs["Object"], n.inputs["Vector"])
             m = new("ShaderNodeMath")
             m.operation = "MULTIPLY_ADD"
-            m.inputs[1].default_value = 0.95
-            m.inputs[2].default_value = 0.50
+            m.inputs[1].default_value = 1.23
+            m.inputs[2].default_value = 0.38
             link(n.outputs[0], m.inputs[0])
             variation = m.outputs[0]
             if k.endswith("brick"):
@@ -121,7 +124,7 @@ class Library:
                 lift = new("ShaderNodeMath")
                 lift.operation = "MULTIPLY_ADD"
                 lift.inputs[1].default_value = 0.99
-                lift.inputs[2].default_value = -4.96
+                lift.inputs[2].default_value = -5.40
                 link(sep.outputs["Z"], lift.inputs[0])
                 damp = new("ShaderNodeMath")
                 damp.operation = "ADD"
@@ -171,6 +174,10 @@ def project(obj, span, kind, rng):
     p = verts[loops]
     u = np.where(axis == 0, p[:, 1], p[:, 0])
     v = np.where(axis == 2, p[:, 1], p[:, 2])
+    if kind.endswith("brick") and obj.name.startswith("SH."):
+        # Continue each bed horizontally through a return instead of restarting its phase.
+        side = int(obj.name.split(".")[1])
+        u = np.where(axis == 1, p[:, 1] + np.sign(p[:, 1]) * side * p[:, 0], u)
     if kind in ("wood", "stone") and (
         obj.name.startswith("SH.") or obj.name.startswith("R05")
     ):
@@ -314,7 +321,9 @@ def furnish(s, lib):
         o.data.materials.append(
             lib.material(
                 key,
-                rng.choice([0, 1, 2, 3, 4]) if k == "wood" else rng.choice([1, 2, 3]),
+                rng.choice([0, 1, 2, 3, 4])
+                if k in ("wood", "blue_brick")
+                else rng.choice([1, 2, 3]),
             )
         )
         project(o, lib.span[k], k, rng)

@@ -7,7 +7,7 @@ permissions:
 jobs:
   test:
     # One revision only. Never render again on evidence commits or changes of scope.
-    if: github.event.before == '66f95a65a2cbe21c9dc047ed11bf0d626c505963' && github.event.number == 8 && github.head_ref == 'codex/t7a-documentary' && github.event.pull_request.head.repo.full_name == github.repository && github.event.repository.private == false && github.run_attempt == 1
+    if: github.event.before == 'a993be34b765436ea6d6610a7ebd2c097581ea67' && github.event.number == 8 && github.head_ref == 'codex/t7a-documentary' && github.event.pull_request.head.repo.full_name == github.repository && github.event.repository.private == false && github.run_attempt == 1
     strategy:
       fail-fast: false
       max-parallel: 3

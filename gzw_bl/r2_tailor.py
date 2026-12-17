@@ -56,7 +56,7 @@ def pattern(source, index, span):
     centers = v[fs].mean(1)
     z = centers[:, 2]
     keep = (
-        ((z > 1.39) & (abs(centers[:, 0]) < 0.096))
+        ((z > 1.402) & ((z > 1.445) | (abs(centers[:, 0]) < 0.065)))
         | ((z < 1.105) & arm[fs].all(1))
         | (z < 0.185)
     )
@@ -119,14 +119,14 @@ def pattern(source, index, span):
     def jacket(t, a):
         h = length + t * (1.415 - length)
         ripple = sin(8 * a + phase + 2 * t) + 0.48 * cos(15 * a - 6 * t)
-        drape = 0.009 * ripple * (1 - 0.68 * t) + 0.0047 * sin(
-            64 * t + 2 * a + phase + 3 * sin(a * 3 + t * 7)
+        drape = 0.009 * ripple * (1 - 0.48 * t) + 0.0047 * sin(
+            (53 + 12 * cos(phase)) * t + 2 * a + phase + 4.1 * sin(a * 3 + t * 7)
         ) * exp(-(((t - 0.46) / 0.33) ** 2))
         side = abs(cos(a))
         h += (
             0.012 * (1 - t) * sin(a * 3 + phase)
             + 0.006 * sin(6 * a + phase) * exp(-t * 10)
-            - 0.04 * side * t**8
+            - 0.029 * side * t**8
         )
         r = np.interp(
             t,
@@ -136,14 +136,15 @@ def pattern(source, index, span):
         d = np.interp(t, [0, 0.38, 0.72, 0.91, 1], [0.179, 0.139, 0.132, 0.095, 0.079])
         return (
             0,
-            0.005 + 0.028 * sin(t * 3.4),
+            0.005 + 0.028 * sin(t * 3.4) + 0.015 * t**7,
             h,
             r,
             d,
             drape
             + 0.003 * (t < 0.022)
             + 0.005 * (sin(a) > 0.997)
-            + 0.002 * (sin(a) < -0.998),
+            + 0.003 * (sin(a) < -0.998)
+            + 0.0025 * exp(-(((t - 0.83) / 0.013) ** 2)),
         )
 
     def core(z, a):
@@ -156,9 +157,9 @@ def pattern(source, index, span):
         0,
         lambda t, a: (
             0,
-            0.024,
-            1.365 + t * 0.062,
-            0.067 + 0.009 * (1 - t),
+            0.018,
+            1.364 + t * 0.067,
+            0.068 + 0.016 * (1 - t),
             0.08,
             0.001 * sin(7 * a) + 0.002 * (t > 0.8),
         ),
@@ -172,11 +173,11 @@ def pattern(source, index, span):
         radius = max(0.054, np.ptp(sh[:, 0]) * 0.5 + 0.022)
 
         def sleeve(t, a):
-            h = 1.037 + t * 0.331
+            h = 1.037 + t * 0.331 + 0.035 * sin(phase) * (1 - t)
             r = np.interp(
                 t,
                 [0, 0.45, 0.77, 0.9, 0.97, 1],
-                [0.072, 0.063, radius + 0.004, radius, 0.041, 0.008],
+                [0.069, 0.063, radius + 0.004, radius, 0.041, 0.008],
             )
             h += (
                 0.009 * sin(3 * a + phase) * (1 - t)
@@ -210,8 +211,8 @@ def pattern(source, index, span):
             d = np.interp(
                 t, [0, 0.25, 0.48, 0.88, 1], [0.078, 0.086, 0.081, 0.088, 0.085]
             )
-            wave = sin(6 * a + phase + side + 3 * t) * 0.004 + 0.005 * sin(
-                63 * t + side + 2 * cos(a * 3 - 7 * t)
+            wave = sin(6 * a + phase + side + 3 * t) * 0.003 + 0.0032 * sin(
+                (48 + 9 * sin(phase)) * t + phase + side + 3.5 * cos(a * 3 - 7 * t)
             ) * (
                 0.22
                 + exp(-(((t - 0.42) / 0.11) ** 2))
