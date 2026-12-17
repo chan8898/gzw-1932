@@ -1,0 +1,42 @@
+name: S05 isolated body fit
+on:
+  pull_request:
+    paths:
+      - .github/workflows/s05-body.yml
+      - gzw/r2_human.py
+      - scripts/t7a_r2_body*.py
+      - docs/T7A_R2_BODY_LOCK.json
+permissions:
+  contents: read
+jobs:
+  fit:
+    if: github.event.number == 8 && github.head_ref == 'codex/t7a-documentary' && github.event.pull_request.head.repo.full_name == github.repository && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/farm
+      - name: Verify MakeHuman inputs in an empty asset cache
+        run: |
+          source scripts/runtime.sh
+          test ! -e cache/T7A_R2
+          python scripts/t7a_r2_body_setup.py --fetch
+      - name: Rebuild approved D and exercise S05 controllers without rendering
+        run: |
+          source scripts/runtime.sh
+          blender -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P scripts/build_scene.py -- --region chikan --year 1932 --out build/chikan_1932.blend
+          blender -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P scripts/t7a_r2_body_probe.py
+          sha256sum out/T7A_R2/renew/fit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s05-body-metrics
+          path: out/T7A_R2/renew/fit.json
+          if-no-files-found: error
+          retention-days: 7
