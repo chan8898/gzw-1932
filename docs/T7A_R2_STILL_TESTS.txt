@@ -1,0 +1,1987 @@
+S05 R2 · 2026-12-17 UTC · Cloud 4 threads, CPU only. Per-test names and prior fixture mapping retained in T7A_R2_TESTS.txt.
+a993be34b765436ea6d6610a7ebd2c097581ea67 first still, declined at inspection · Actions 50006251634
+d5b70197111dee6f7a0dd66fb7ed1d86cacd649b revised still, WAIT_STILL · Actions 50007547786
+Original T6 / R1 probes run on original D files, without candidate edits. The cache, binding and seam scripts exercise the isolated variant.
+Commands from .github/workflows/s05-288.yml, scripts/t7a_r2_cache_tests.py, scripts/t7a_r2_binding_tests.py and scripts/t7a_r2_records.py.
+build_scene.py --region chikan --year 1932 + blender -b build/chikan_1932.blend --disable-autoexec -t 4 --python-exit-code 1 -P scripts/t7a_r2_frame.py -- master owner288
+Log whitespace normalized. For provenance use the raw digests and Actions ZIPs.
+First two aborted builds (exit 1), collar / waist defects and all nonzero diagnostics retained. The first comparison collector also stopped on a missing T6 shutter metadata field. Its original renderer has motion_blur_shutter = 0.5. Verified against frozen T6 code; the stored T6 metadata itself is unchanged.
+
+===== out/T7A_R2/cut1.log  raw.sha256 61e61e669e131ab294490ec42120c5d27af4669c009c3122a14b9e0c99341d0c =====
+Traceback (most recent call last):
+  File "/workspace/gzw-1932/scripts/t7a_r2_frame.py", line 144, in <module>
+    run(a)
+    ~~~^^^
+  File "/workspace/gzw-1932/scripts/t7a_r2_frame.py", line 91, in run
+    lib,cast=assemble(s,a.neutral)
+             ~~~~~~~~^^^^^^^^^^^^^
+  File "/workspace/gzw-1932/scripts/t7a_r2_frame.py", line 80, in assemble
+    cast=dress(s,lib,json.loads(raw),bind)
+  File "/workspace/gzw-1932/gzw_bl/r2_tailor.py", line 139, in dress
+    model,slots,num=pattern(source,idx,lib.span['cloth'])
+                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/gzw-1932/gzw_bl/r2_tailor.py", line 93, in pattern
+    band(57,64,0,jacket,core,1.07)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/gzw-1932/gzw_bl/r2_tailor.py", line 76, in band
+    tex.append([q/spokes*part/span[0],xyz[n][2]/span[1]])
+                                      ~~~^^^
+IndexError: list index out of range
+
+Error: script failed, file: 'scripts/t7a_r2_frame.py', exiting.
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+===== out/T7A_R2/cut2.log  raw.sha256 9b055cc61690b22522f2bb5298bf7a84b82ecafa643c667f1e8de524dc14b662 =====
+Traceback (most recent call last):
+  File "/workspace/gzw-1932/scripts/t7a_r2_frame.py", line 144, in <module>
+    run(a)
+    ~~~^^^
+  File "/workspace/gzw-1932/scripts/t7a_r2_frame.py", line 91, in run
+    lib,cast=assemble(s,a.neutral)
+             ~~~~~~~~^^^^^^^^^^^^^
+  File "/workspace/gzw-1932/scripts/t7a_r2_frame.py", line 80, in assemble
+    cast=dress(s,lib,json.loads(raw),bind)
+  File "/workspace/gzw-1932/gzw_bl/r2_tailor.py", line 141, in dress
+    obj=bind(s,rig,model)
+  File "/workspace/gzw-1932/scripts/t7a_r2_body_probe.py", line 25, in bind
+    assert not mesh.validate() and len(mesh.vertices) == COUNT
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'scripts/t7a_r2_frame.py', exiting.
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+===== out/T7A_R2/pbr/gallery.log  raw.sha256 f4616b0e7a9e379215715ad00c6068d56aba0b3e33429ec7c35522d5e40cca07 =====
+Traceback (most recent call last):
+  File "/workspace/gzw-1932/scripts/t7a_r2_gallery.py", line 221, in <module>
+    main()
+  File "/workspace/gzw-1932/scripts/t7a_r2_gallery.py", line 94, in main
+    assert j[key] == record["params"][key], (key, tag)
+                     ~~~~~~~~~~~~~~~~^^^^^
+KeyError: 'shutter'
+
+===== out/T7A_R2/seams1.log  raw.sha256 d1220dd1e5dd4eac639118f459a84b3900ac20440b91eb19e9d97cb6117663f5 =====
+poses 8 failures 8 [[288, 'S05.actor0', 120, 88, 0, 0, 0, 0, 0], [288, 'S05.actor1', 76, 83, 0, 0, 0, 0, 0], [288, 'S05.actor2', 126, 109, 0, 0, 0, 0, 0]]
+poses 16 failures 16 [[288, 'S05.actor0', 120, 88, 0, 0, 0, 0, 0], [288, 'S05.actor1', 76, 83, 0, 0, 0, 0, 0], [288, 'S05.actor2', 126, 109, 0, 0, 0, 0, 0]]
+poses 328 failures 328 [[288, 'S05.actor0', 120, 88, 0, 0, 0, 0, 0], [288, 'S05.actor1', 76, 83, 0, 0, 0, 0, 0], [288, 'S05.actor2', 126, 109, 0, 0, 0, 0, 0]]
+poses 648 failures 648 [[288, 'S05.actor0', 120, 88, 0, 0, 0, 0, 0], [288, 'S05.actor1', 76, 83, 0, 0, 0, 0, 0], [288, 'S05.actor2', 126, 109, 0, 0, 0, 0, 0]]
+CONTACT {'slip': [587, 0.0, 0.0020040273914572015], 'miss': [], 'gap': [648, -0.0010008811950683594, 0.020999908447265625], 'footprint': [648, -0.0010008811950683594, 0.006967067718505859]}
+Traceback (most recent call last):
+  File "/workspace/gzw-1932/scripts/t7a_r2_seams.py", line 57, in <module>
+    if __name__=='__main__':check()
+                            ~~~~~^^
+  File "/workspace/gzw-1932/scripts/t7a_r2_seams.py", line 55, in check
+    assert not failures and not contact['miss']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'scripts/t7a_r2_seams.py', exiting.
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+===== out/T7A_R2/seams2.log  raw.sha256 26b8e4fceb56483be1b31f2e193efec9000b16442175c149ce31ae00a8773375 =====
+poses 8 failures 3 [[288, 'S05.actor0', 14, 0, 0, 0, 0, 0, 0], [288, 'S05.actor2', 24, 0, 0, 0, 0, 0, 0], [288, 'S05.actor3', 0, 19, 0, 0, 0, 0, 0]]
+poses 16 failures 4 [[288, 'S05.actor0', 14, 0, 0, 0, 0, 0, 0], [288, 'S05.actor2', 24, 0, 0, 0, 0, 0, 0], [288, 'S05.actor3', 0, 19, 0, 0, 0, 0, 0]]
+poses 328 failures 68 [[288, 'S05.actor0', 14, 0, 0, 0, 0, 0, 0], [288, 'S05.actor2', 24, 0, 0, 0, 0, 0, 0], [288, 'S05.actor3', 0, 19, 0, 0, 0, 0, 0]]
+poses 648 failures 142 [[288, 'S05.actor0', 14, 0, 0, 0, 0, 0, 0], [288, 'S05.actor2', 24, 0, 0, 0, 0, 0, 0], [288, 'S05.actor3', 0, 19, 0, 0, 0, 0, 0]]
+CONTACT {'slip': [587, 0.0, 0.0020040273914572015], 'miss': [], 'gap': [648, -0.0010008811950683594, 0.020999908447265625], 'footprint': [648, -0.0010008811950683594, 0.006967067718505859]}
+Traceback (most recent call last):
+  File "/workspace/gzw-1932/scripts/t7a_r2_seams.py", line 57, in <module>
+    if __name__=='__main__':check()
+                            ~~~~~^^
+  File "/workspace/gzw-1932/scripts/t7a_r2_seams.py", line 55, in check
+    assert not failures and not contact['miss']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'scripts/t7a_r2_seams.py', exiting.
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+===== out/T7A_R2/seams3.log  raw.sha256 a44c1047e8f526b873254f60a590691ac18cad062db9a528cf3d94a87a2c5119 =====
+poses 8 failures 0 []
+poses 16 failures 0 []
+poses 328 failures 7 [[1, 'S05.actor1', 0, 0, 0, 4, 0, 0, 0], [13, 'S05.actor1', 0, 0, 0, 6, 0, 0, 0], [15, 'S05.actor1', 0, 0, 6, 0, 0, 0, 0]]
+poses 648 failures 16 [[1, 'S05.actor1', 0, 0, 0, 4, 0, 0, 0], [13, 'S05.actor1', 0, 0, 0, 6, 0, 0, 0], [15, 'S05.actor1', 0, 0, 6, 0, 0, 0, 0]]
+CONTACT {'slip': [587, 0.0, 0.0020040273914572015], 'miss': [], 'gap': [648, -0.0010008811950683594, 0.020999908447265625], 'footprint': [648, -0.0010008811950683594, 0.006967067718505859]}
+Traceback (most recent call last):
+  File "/workspace/gzw-1932/scripts/t7a_r2_seams.py", line 57, in <module>
+    if __name__=='__main__':check()
+                            ~~~~~^^
+  File "/workspace/gzw-1932/scripts/t7a_r2_seams.py", line 55, in check
+    assert not failures and not contact['miss']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'scripts/t7a_r2_seams.py', exiting.
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+===== out/T7A_R2/seams4.log  raw.sha256 c3fcea08f1348b798f1b416f2ca09d1126d8d17529a4d9433ee29bb5ccd5fcf5 =====
+poses 8 failures 0 []
+poses 16 failures 0 []
+poses 328 failures 1 [[21, 'S05.actor2', 2, 0, 0, 0, 0, 0, 0]]
+poses 648 failures 2 [[21, 'S05.actor2', 2, 0, 0, 0, 0, 0, 0], [74, 'S05.actor2', 2, 0, 0, 0, 0, 0, 0]]
+CONTACT {'slip': [587, 0.0, 0.0020040273914572015], 'miss': [], 'gap': [648, -0.0010008811950683594, 0.020999908447265625], 'footprint': [648, -0.0010008811950683594, 0.006967067718505859]}
+Traceback (most recent call last):
+  File "/workspace/gzw-1932/scripts/t7a_r2_seams.py", line 57, in <module>
+    if __name__=='__main__':check()
+                            ~~~~~^^
+  File "/workspace/gzw-1932/scripts/t7a_r2_seams.py", line 55, in check
+    assert not failures and not contact['miss']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'scripts/t7a_r2_seams.py', exiting.
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+===== out/T7A_R2/seams5.log  raw.sha256 223662e69e062ed062bc83c5ac14400f839599e942f102f428cef673b8e075a6 =====
+poses 8 failures 0 []
+poses 16 failures 0 []
+poses 328 failures 0 []
+poses 648 failures 0 []
+CONTACT {'slip': [587, 0.0, 0.0020040273914572015], 'miss': [], 'gap': [648, -0.0010008811950683594, 0.020999908447265625], 'footprint': [648, -0.0010008811950683594, 0.006967067718505859]}
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+===== out/T7A_R2/seams6.log  raw.sha256 8e3af8afcecf53c4759c69d145cc30fbfaec0ca830b9962ed09678db9b771d06 =====
+poses 8 failures 0 []
+poses 16 failures 0 []
+poses 328 failures 0 []
+poses 648 failures 1 [[79, 'S05.actor1', 0, 0, 6, 0, 0, 0, 0]]
+CONTACT {'slip': [587, 0.0, 0.0020040273914572015], 'miss': [], 'gap': [648, -0.0010008811950683594, 0.020999908447265625], 'footprint': [648, -0.0010008811950683594, 0.006967067718505859]}
+Traceback (most recent call last):
+  File "/workspace/gzw-1932/scripts/t7a_r2_seams.py", line 57, in <module>
+    if __name__=='__main__':check()
+                            ~~~~~^^
+  File "/workspace/gzw-1932/scripts/t7a_r2_seams.py", line 55, in check
+    assert not failures and not contact['miss']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'scripts/t7a_r2_seams.py', exiting.
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+===== out/T7A_R2/seams7.log  raw.sha256 223662e69e062ed062bc83c5ac14400f839599e942f102f428cef673b8e075a6 =====
+poses 8 failures 0 []
+poses 16 failures 0 []
+poses 328 failures 0 []
+poses 648 failures 0 []
+CONTACT {'slip': [587, 0.0, 0.0020040273914572015], 'miss': [], 'gap': [648, -0.0010008811950683594, 0.020999908447265625], 'footprint': [648, -0.0010008811950683594, 0.006967067718505859]}
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+===== out/T7A_R2/seams8.log  raw.sha256 223662e69e062ed062bc83c5ac14400f839599e942f102f428cef673b8e075a6 =====
+poses 8 failures 0 []
+poses 16 failures 0 []
+poses 328 failures 0 []
+poses 648 failures 0 []
+CONTACT {'slip': [587, 0.0, 0.0020040273914572015], 'miss': [], 'gap': [648, -0.0010008811950683594, 0.020999908447265625], 'footprint': [648, -0.0010008811950683594, 0.006967067718505859]}
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+===== out/T7A_R2/pbr/regress.log  raw.sha256 6d81180ff6176e4f08a4a3b21ea5c9bb6e09d1976041d594367780828cfb7e90 =====
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 28%]
+........................................................................ [ 38%]
+........................................................................ [ 47%]
+........................................................................ [ 57%]
+........................................................................ [ 66%]
+........................................................................ [ 76%]
+........................................................................ [ 85%]
+........................................................................ [ 95%]
+....................................                                     [100%]
+756 passed in 20.78s
+1932 数据校验通过 · H01–H20 · 110 条来源 · 61 条对象/组 · 13 镜头 · 17 字幕 · 4812 帧 / 200.5 s
+几何、构图与渲染未执行。
+REJECT B17 legacy shirt on actor7
+REJECT B18 hidden body
+REJECT B19 rig removed
+REJECT B19 modifier inactive
+REJECT B10 negligible scan weight
+REJECT B10 inactive normal
+REJECT B22 false class AOV
+REJECT hidden shop
+REJECT B10 unconnected image
+PASS 4a280d8977204e4b1bc1f37e4bdf109f8d52c6bcef7032860afb5d4ea44176f8
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+poses 8 failures 0 []
+poses 16 failures 0 []
+poses 328 failures 0 []
+poses 648 failures 0 []
+CONTACT {'slip': [587, 0.0, 0.0020040273914572015], 'miss': [], 'gap': [648, -0.0010008811950683594, 0.020999908447265625], 'footprint': [648, -0.0010008811950683594, 0.006967067718505859]}
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+MEASURE S02 {'S02.actor0/-1': {'n': 576, 'min_m': 0.00936337035831478, 'max_m': 0.00996788388383355}, 'S02.actor0/1': {'n': 576, 'min_m': 0.009363187891705115, 'max_m': 0.009967522556962215}}
+REJECT raised 250 mm Rick.teak
+MEASURE S07 {'S07.actor0/-1': {'n': 624, 'min_m': 0.01456982722303283, 'max_m': 0.014855973904938232}, 'S07.actor0/1': {'n': 624, 'min_m': 0.014569634451226863, 'max_m': 0.014856198616121651}, 'S07.actor1/1': {'n': 624, 'min_m': 0.005930401134976993, 'max_m': 0.005930725753864898}}
+REJECT raised 250 mm CK.Rick.teak
+REJECT raised 250 mm S07.actor1.load.cane
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/xiying_1932.blend"
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+PROFILE xichi_road ['trial.bark', 'trial.cane', 'trial.iron', 'trial.khaki', 'trial.lime', 'trial.linen', 'trial.red_brick', 'trial.road', 'trial.sea', 'trial.soil', 'trial.teak', 'trial.tile']
+REJECT unlinked PBR normal flat surface trial.bark
+PROFILE xiying ['trial.bark', 'trial.cane', 'trial.granite', 'trial.indigo', 'trial.iron', 'trial.khaki', 'trial.lime', 'trial.linen', 'trial.road', 'trial.sail', 'trial.sea', 'trial.skin', 'trial.soil', 'trial.stone', 'trial.teak', 'trial.tile', 'trial.wood']
+PROBE S01a 0 1133 0.424
+PROBE S01a 73 1133 1.04
+REJECT S01a hidden far.B01 geometry, visibility or shader drift at 79
+REJECT S01a frame-only substitution geometry, visibility or shader drift at 79
+MEASURE S01a {'cast': ['vendors.0.rower', 'vendors.1.rower', 'vendors.2.rower', 'vendors.3.rower']} 0
+PROBE S02 0 889 0.354
+PROBE S02 331 902 1.268
+REJECT S02 hidden B01 geometry, visibility or shader drift at 337
+REJECT S02 frame-only substitution geometry, visibility or shader drift at 337
+MEASURE S02 {'cast': ['S02.actor0', 'S02.actor1', 'S02.actor2', 'S02.actor3'], 'slip_m': {'n': 196, 'min': 0.0, 'max': 0.002391815185546875, 'absolute_p95': 1.1444091796875e-05}, 'gap_m': {'n': 225, 'min': -0.0005381107330322266, 'max': 0.0008435249328613281, 'absolute_p95': 0.000522613525390625}, 'footprint_m': {'n': 225, 'min': -0.0007207393646240234, 'max': 0.0005903244018554688, 'absolute_p95': 0.0006299018859863281}} 0
+REJECT unlinked PBR normal flat surface trial.bark
+PROFILE chikan ['trial.bark', 'trial.blue_brick', 'trial.cane', 'trial.granite', 'trial.indigo', 'trial.iron', 'trial.lime', 'trial.linen', 'trial.red_brick', 'trial.road', 'trial.skin', 'trial.soil', 'trial.stone', 'trial.teak', 'trial.tile', 'trial.transition', 'trial.wood']
+PROBE S05 0 1746 0.65
+PROBE S05 241 1748 1.601
+REJECT S05 hidden lookout geometry, visibility or shader drift at 247
+REJECT S05 frame-only substitution geometry, visibility or shader drift at 247
+MEASURE S05 {'cast': ['S05.actor0', 'S05.actor1', 'S05.actor2', 'S05.actor3', 'S05.actor4', 'S05.actor5', 'S05.actor6', 'S05.actor7'], 'slip_m': {'n': 528, 'min': 0.0, 'max': 0.0020055770874023438, 'absolute_p95': 1.239776611328125e-05}, 'gap_m': {'n': 592, 'min': -0.0009694099426269531, 'max': 0.020999908447265625, 'absolute_p95': 0.020966053009033203}, 'footprint_m': {'n': 592, 'min': -0.0009694099426269531, 'max': 0.006910800933837891, 'absolute_p95': 0.006694316864013672}} 0
+PROBE S07 0 1790 0.442
+PROBE S07 193 1830 1.333
+REJECT S07 hidden lookout geometry, visibility or shader drift at 199
+REJECT S07 frame-only substitution geometry, visibility or shader drift at 199
+MEASURE S07 {'cast': ['S07.actor0', 'S07.actor1', 'S07.actor10', 'S07.actor11', 'S07.actor2', 'S07.actor3', 'S07.actor4', 'S07.actor5', 'S07.actor6', 'S07.actor7', 'S07.actor8', 'S07.actor9'], 'slip_m': {'n': 657, 'min': 0.0, 'max': 0.0013103485107421875, 'absolute_p95': 4.76837158203125e-06}, 'gap_m': {'n': 750, 'min': -0.0030091451480984688, 'max': 0.00017589889466762543, 'absolute_p95': 0.00300617516040802}, 'footprint_m': {'n': 750, 'min': -0.0030091451480984688, 'max': 0.00012828130275011063, 'absolute_p95': 0.00300617516040802}} 0
+REJECT unlinked PBR normal flat surface trial.bark
+PASS audited assets, per-frame continuity and negative injections
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/xichi_road_1932.blend"
+Read blend: "/workspace/gzw-1932/build/xiying_1932.blend"
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+PASS frozen bytes
+
+===== out/T7A_R2/pbr/mutations.log  raw.sha256 e6e2b05f40e47f0e713a210837f2b15afaddf666cee524abe5483a97226b7c1b =====
+REJECT missing rock_face_03/Diffuse
+REJECT wrong byte rock_face_03/Diffuse
+REJECT symlink rock_face_03/Diffuse
+REJECT missing rock_face_03/Rough
+REJECT wrong byte rock_face_03/Rough
+REJECT symlink rock_face_03/Rough
+REJECT missing rock_face_03/nor_gl
+REJECT wrong byte rock_face_03/nor_gl
+REJECT symlink rock_face_03/nor_gl
+REJECT missing dark_brick_wall/Diffuse
+REJECT wrong byte dark_brick_wall/Diffuse
+REJECT symlink dark_brick_wall/Diffuse
+REJECT missing dark_brick_wall/Rough
+REJECT wrong byte dark_brick_wall/Rough
+REJECT symlink dark_brick_wall/Rough
+REJECT missing dark_brick_wall/nor_gl
+REJECT wrong byte dark_brick_wall/nor_gl
+REJECT symlink dark_brick_wall/nor_gl
+REJECT missing brick_wall_005/Diffuse
+REJECT wrong byte brick_wall_005/Diffuse
+REJECT symlink brick_wall_005/Diffuse
+REJECT missing brick_wall_005/Rough
+REJECT wrong byte brick_wall_005/Rough
+REJECT symlink brick_wall_005/Rough
+REJECT missing brick_wall_005/nor_gl
+REJECT wrong byte brick_wall_005/nor_gl
+REJECT symlink brick_wall_005/nor_gl
+REJECT missing white_plaster_02/Diffuse
+REJECT wrong byte white_plaster_02/Diffuse
+REJECT symlink white_plaster_02/Diffuse
+REJECT missing white_plaster_02/Rough
+REJECT wrong byte white_plaster_02/Rough
+REJECT symlink white_plaster_02/Rough
+REJECT missing white_plaster_02/nor_gl
+REJECT wrong byte white_plaster_02/nor_gl
+REJECT symlink white_plaster_02/nor_gl
+REJECT missing wood_cabinet_worn_long/Diffuse
+REJECT wrong byte wood_cabinet_worn_long/Diffuse
+REJECT symlink wood_cabinet_worn_long/Diffuse
+REJECT missing wood_cabinet_worn_long/Rough
+REJECT wrong byte wood_cabinet_worn_long/Rough
+REJECT symlink wood_cabinet_worn_long/Rough
+REJECT missing wood_cabinet_worn_long/nor_gl
+REJECT wrong byte wood_cabinet_worn_long/nor_gl
+REJECT symlink wood_cabinet_worn_long/nor_gl
+REJECT missing rough_linen/Diffuse
+REJECT wrong byte rough_linen/Diffuse
+REJECT symlink rough_linen/Diffuse
+REJECT missing rough_linen/Rough
+REJECT wrong byte rough_linen/Rough
+REJECT symlink rough_linen/Rough
+REJECT missing rough_linen/nor_gl
+REJECT wrong byte rough_linen/nor_gl
+REJECT symlink rough_linen/nor_gl
+REJECT missing clay_roof_tiles_02/Diffuse
+REJECT wrong byte clay_roof_tiles_02/Diffuse
+REJECT symlink clay_roof_tiles_02/Diffuse
+REJECT missing clay_roof_tiles_02/Rough
+REJECT wrong byte clay_roof_tiles_02/Rough
+REJECT symlink clay_roof_tiles_02/Rough
+REJECT missing clay_roof_tiles_02/nor_gl
+REJECT wrong byte clay_roof_tiles_02/nor_gl
+REJECT symlink clay_roof_tiles_02/nor_gl
+REJECT missing raked_dirt/Diffuse
+REJECT wrong byte raked_dirt/Diffuse
+REJECT symlink raked_dirt/Diffuse
+REJECT missing raked_dirt/Rough
+REJECT wrong byte raked_dirt/Rough
+REJECT symlink raked_dirt/Rough
+REJECT missing raked_dirt/nor_gl
+REJECT wrong byte raked_dirt/nor_gl
+REJECT symlink raked_dirt/nor_gl
+REJECT missing MakeHuman/makehuman/data/3dobjs/base.obj
+REJECT wrong byte MakeHuman/makehuman/data/3dobjs/base.obj
+REJECT symlink MakeHuman/makehuman/data/3dobjs/base.obj
+REJECT missing MakeHuman/makehuman/data/rigs/default.mhskel
+REJECT wrong byte MakeHuman/makehuman/data/rigs/default.mhskel
+REJECT symlink MakeHuman/makehuman/data/rigs/default.mhskel
+REJECT missing MakeHuman/makehuman/data/rigs/default_weights.mhw
+REJECT wrong byte MakeHuman/makehuman/data/rigs/default_weights.mhw
+REJECT symlink MakeHuman/makehuman/data/rigs/default_weights.mhw
+REJECT invalid legal evidence rock_face_03/Diffuse
+REJECT invalid legal evidence MakeHuman/makehuman/data/rigs/default_weights.mhw
+REJECT missing body fit
+body-only 13380 13378 2000640 3915c13a01e304e0a09f12f5b32f90aa99b30d24018187f460061d00cc5dbf53
+PASS restored independently after 84 actual mutations
+
+===== out/T7A_R2/pbr/second-binding.log  raw.sha256 4efc49ee22d27409f4023b622a7c311008cad8a5514ba3e28ec67632d0b8eb2f =====
+REJECT B17 legacy shirt on actor7
+REJECT B18 hidden body
+REJECT B19 rig removed
+REJECT B19 modifier inactive
+REJECT B10 negligible scan weight
+REJECT B10 inactive normal
+REJECT B22 false class AOV
+REJECT hidden shop
+REJECT B10 unconnected image
+PASS 4c1065124add4346b484193618d18a812d39ca1da1d687f96a94a1c85bb05ddc
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+===== out/T7A_R2/pbr/data_checks.log  raw.sha256 577c1503158a8d2e8bbb20a6d4cdfc70fca362a5f0b781be05d15edfb08a7e1b =====
+PASS loaded 24 maps and 3 body inputs
+PASS candidate -> source -> UV -> graph -> projection -> A/B
+PASS independent rebuild+reload
+PASS identical 648 poses and road measurements
+PASS originals SHA-256, ZIP digest and all 12 member bytes verified sha256:998764626957872f42dea7226aeb4263654c21d01da267df484cbcbf336b1dc1
+Round 1 poses with any overlap 648 of 648
+Round 2 poses with any overlap 142 of 648
+Round 3 poses with any overlap 16 of 648
+Round 4 poses with any overlap 2 of 648
+Round 5 poses with any overlap 0 of 648
+Round 6 poses with any overlap 1 of 648
+Round 7 poses with any overlap 0 of 648
+Round 8 poses with any overlap 0 of 648
+Cloud main sample and timing {'sha': 'd5b70197111dee6f7a0dd66fb7ed1d86cacd649b', 'job': {'mode': 'master', 'id': 'owner288', 'neutral': None, 'view': 'street'}, 'lock': 'd5ec8bdca1243baa2f67eb0f7ec3ef37b5f0b645b9460989897019e55e5b429b', 'manifest': '91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65', 'candidate': '4c1065124add4346b484193618d18a812d39ca1da1d687f96a94a1c85bb05ddc', 'shot': 'S05', 'frame': 288, 'exposure': -0.25, 'look': 'AgX - Medium High Contrast', 'display': 'AgX', 'camera': [-42.25, 13.53493595123291, 6.591183185577393], 'rotation_xyz_rad': [-1.570796251296997, 3.136612892150879, -8.720510180637575e-08], 'lens_mm': 28.0, 'focus': 15.0, 'fstop': 5.599999904632568, 'shift_y': 0.0, 'seed': 1932, 'fps': 24, 'size': [1920, 1080], 'spp': 64, 'device': 'CPU', 'engine': 'CYCLES', 'blender': '4.3.2', 'adaptive': True, 'threshold': 0.019999999552965164, 'shutter': 0.5, 'blur': True, 'bounces': 4, 'mist': 0.22, 'triangles': 3750368, 'images': 24, 'build_seconds': 8.09915596399992, 'mesh_objects': 2522, 'visible_mesh_objects': 1772, 'evaluated_instances': 0, 'materials': 41, 'decoded_rgb_bytes': 283189248, 'binding_sha256': '83e0fdfef16580ed4a74cb647cfb4f13e99274c230112726ed0c72a93b90ae98', 'cycles_seconds': 253.41872255599992, 'passes': 'd7143f647eec31dae0b8a515f6d1852625cd11b69e2e199378baa7d909f3c4a6', 'oidn_seconds': 2.6183966410001176, 'seconds': 258.195947551, 'sha256': '20990efc9ded35a78d63a6f2feda005e9fb26424abfc5b4e8a9c8b60bf1dee9e', 'rss_kib': 3399444, 'host': 'Cloud', 'rss_bytes': 3481030656, 'render_log_sha256': 'dd6c5ed8e74cb253b81cd43844ae0a74df38f9747e845414808747388607cd4f', 'first_sample_start': 3.54, 'last_sample_end': 252.7, 'path_tracing_s': 249.16, 'bvh_log_interval_s': [1.89, 2.4], 'post_excluding_oidn_s': 2.1588283539999793}
+
+===== out/T7A_R2/pbr/galleryv2.log  raw.sha256 a517a98dd382d04f8ab51e4241fabaaf505db65e90e40dbbe2c79e8620dbbc6f =====
+street.jpg 396248
+gray.jpg 381044
+east.jpg 208768
+west.jpg 324924
+hem.jpg 69541
+flags.jpg 130233
+distance.jpg 94560
+fixfront.jpg 134027
+fixside.jpg 107845
+fixback.jpg 138809
+p6door.jpg 112722
+p6lime.jpg 108347
+cut3.jpg 166868
+back2.jpg 141395
+p6back.jpg 141890
+alley1.jpg 185310
+door1.jpg 159695
+masks.jpg 198453
+{'areas': {'blue_brick': 531463.859375, 'red_brick': 189171.921875, 'stone': 395826.5, 'wood': 678365.859375, 'cloth': 29904.671875, 'tile': 17288.640625, 'soil': 77488.5625, 'lime': 0.0}, 'grade': "colorchannelmixer=.2126:.7152:.0722:0:.2126:.7152:.0722:0:.2126:.7152:.0722:0,curves=all='0/0 0.23/0.206 0.5/0.50 0.78/0.814 1/1',colorbalance=rm=0.009:bm=-0.009:pl=1", 'crops': {'east': (0, 0, 725, 941), 'west': (1150, 0, 1920, 981), 'hem': (687, 455, 1132, 897), 'flags': (854, 739, 1888, 1080), 'distance': (702, 172, 1203, 719)}}
+AB_blue_brick.jpg 44057
+AB_red_brick.jpg 42708
+AB_stone.jpg 30609
+AB_wood.jpg 28876
+AB_cloth.jpg 38646
+AB_tile.jpg 35550
+AB_soil.jpg 44130
+AB_lime.jpg 16652
+
+===== out/T7A_R2/pbr/verify.log  raw.sha256 6584abedece059dca1a296879171273ee45e89d44b79185f79a45d7b8d651c1e =====
+Same source, pose and dependencies. Independent CPU RGB MAE 0.0 max 0
+REJECT source mismatch sha
+REJECT source mismatch candidate
+REJECT source mismatch job
+REJECT source mismatch frame
+REJECT source mismatch spp
+REJECT source mismatch camera
+REJECT actual evidence mutation no controls
+REJECT actual evidence mutation missing cloth
+REJECT actual evidence mutation false AOV
+REJECT actual evidence mutation zero contribution
+REJECT actual evidence mutation replaced input
+REJECT actual evidence mutation lost mapping
+288 only. No sequence or visual approval. {'candidate': '4c1065124add4346b484193618d18a812d39ca1da1d687f96a94a1c85bb05ddc', 'code': 'd5b70197111dee6f7a0dd66fb7ed1d86cacd649b', 'asset_lock': 'd5ec8bdca1243baa2f67eb0f7ec3ef37b5f0b645b9460989897019e55e5b429b', 'shot': 'S05'}
+
+===== out/T7A_R2/pbr/links.log  raw.sha256 f37ce52db01b240d9544f692107892a15a1d5de703a8e4dc41f6226b21881f6f =====
+VERIFIED review/T7A_R2/SHA256SUMS 833 45265503c1059066754c9a572774d4c7490d5db009ea4f935605bdaf825c214c
+VERIFIED review/T7A_R2/R1.png 2326031 1df4e14849404144238538fb68fc48fc3e68a56234a8806593dd580d1db8ec30
+VERIFIED review/T7A_R2/T6.png 1708633 7687a56d57ffccb2691530456f2448745a4a27d6388abfbab1e4bcc0c1cda56d
+VERIFIED review/T7A_R2/S05_0288.png 2819559 20990efc9ded35a78d63a6f2feda005e9fb26424abfc5b4e8a9c8b60bf1dee9e
+VERIFIED review/T7A_R2/distance.png 303472 835f4cdde894ec59d045c37a1d6965ed7a9387c66e712166520b1d5a6203a2cc
+VERIFIED review/T7A_R2/east.png 763197 39c4d10cac1e05227991b80a48ae2355f908adef499d0a024b6c7d7eff8fed7e
+VERIFIED review/T7A_R2/flags.png 493599 c08b993adf9805cc912b5fce8f074d38c8f7d4bfaa725ea690252da35abe4242
+VERIFIED review/T7A_R2/gray.png 1702350 002d0b36d61e913f6b8ab9abd3d47e869b48fb858c179c61e1367b29730857ab
+VERIFIED review/T7A_R2/hem.png 241193 2f3113408f1d09c66c82156ba218883d872cc61243d6eb1c96056a8c4324db89
+VERIFIED review/T7A_R2/first.png 2893185 5b3bd71ccca1b47af97ad766c39f96dbd75224eb9ec9e3b7fe4d240009f7bf24
+VERIFIED review/T7A_R2/visible.npz 334386 d46c0326c892dc9fcba0c882b1db61a22d114230fe83ff35d01b68500202071e
+VERIFIED previews/T7A_R2/S05/AB_blue_brick.jpg 44057 8c6a0e68609fcb9872999257c9892c9bc22d33718d49ddf72e47856b4d52128e
+VERIFIED review/T7A_R2/west.png 1106468 0980e2ad1b7ca75a9de830840e6cd8a1cd1a9ccfa3a3c8f1643739a31960ae3a
+VERIFIED previews/T7A_R2/S05/AB_lime.jpg 16652 b7df8b627bc126e0ced98ab0f412f407321260859993bab10a4172a9aec7c8ae
+VERIFIED previews/T7A_R2/S05/AB_red_brick.jpg 42708 95078d90c8875fd5b2118c5e0e716fef1aaee9c076ce57ba7b5a9dc62721bfd5
+VERIFIED previews/T7A_R2/S05/AB_stone.jpg 30609 1f2bf6c5bff3c42926808e9a04743e3bb4351f0380973f0ae63bc3443a963d99
+VERIFIED previews/T7A_R2/S05/AB_soil.jpg 44130 fd61a75490c2442cc488ad8706f6abfd450785c97779c58503f48bb0b6f9e459
+VERIFIED previews/T7A_R2/S05/AB_tile.jpg 35550 63af496f8a6b9649966f6a4d6401229de7ca66c17d574cc8be527e97ccca318c
+VERIFIED previews/T7A_R2/S05/AB_wood.jpg 28876 8a907d83a1cc8e8cb9e5971b7580af20414768ff5dd243e3b95d0d93332b081f
+VERIFIED previews/T7A_R2/S05/R1.jpg 352877 3267021740e38a3598fea288f4a76629d17141079b67400e53091a7ced2b7e28
+VERIFIED previews/T7A_R2/S05/T6.jpg 377303 c5a9cce9ead6b014f6ea8b0cb7a18e4211d18fae03e87d61d94a5ec2623c6fc5
+VERIFIED previews/T7A_R2/S05/alley1.jpg 185310 9f476a6fa7bfa7bcc6f292cb42226b629db4e63a2c61f37fd995fe9a3b812aaa
+VERIFIED previews/T7A_R2/S05/cut3.jpg 166868 8202d3711fb9ff82f99f1012daf91235206c778d028c9c4898e77bcba665b8ea
+VERIFIED previews/T7A_R2/S05/distance.jpg 94560 b7a92b9e4f1aebb36bb708c67c2d4e99af76ff12e05e0ac726fb45b0186024ac
+VERIFIED previews/T7A_R2/S05/back2.jpg 141395 30c53d9eaa29921e3b4c97fd66930302810a10a68b5080f288345e81d1c8357f
+VERIFIED previews/T7A_R2/S05/door1.jpg 159695 c736e834fedd24ec334479ae612d7ffd942a95cb15a321d3d88682a604b5360b
+VERIFIED previews/T7A_R2/S05/first_hem.jpg 70082 a870fbb5eaf3bf956c2ecdf1cc520a880b91f3470e661d0d1072752fdc502183
+VERIFIED previews/T7A_R2/S05/east.jpg 208768 5565210624d4ae71499973f6738695093a226b45335dc45fed1ed6fed8068c7f
+VERIFIED previews/T7A_R2/S05/fittedside.jpg 114589 4237c519199922b57925a3fa5136716cd20acaf4224b483ca142cc0ec1dcec2c
+VERIFIED previews/T7A_R2/S05/fittedfront.jpg 140745 08709b082798014d58eaeb71ed1f705dece1588dc095450884a59ec77ecc75a1
+VERIFIED previews/T7A_R2/S05/fixback.jpg 138809 6b54341950704ee32b6ccb9926a9fd08cee1325358e9307d657d54608beef8b8
+VERIFIED previews/T7A_R2/S05/fixfront.jpg 134027 dd6c4763da3619a7c3881d1866f24f7daaf0d6976bbe986580901158a592f8d9
+VERIFIED previews/T7A_R2/S05/fixside.jpg 107845 f83e4a63db4d808c8019e76b42af3e3182ef6a42fc995cee530b63caa72ea190
+VERIFIED previews/T7A_R2/S05/form.jpg 375410 9b03bd6af95b41a7bc3910cebf8a4dc811e67d039f00a5321ca5adaf6ebde85a
+VERIFIED previews/T7A_R2/S05/gray.jpg 381044 4bfea012ba133379a60b909e74cdc353a2e1653e8372871556fbec26cc034354
+VERIFIED previews/T7A_R2/S05/hem.jpg 69541 4c069b5d469153cd6c97546a978dbf590574f55a7ce42c6947812e312959dd02
+VERIFIED previews/T7A_R2/S05/masks.jpg 198453 31f5ae2e47c2d756de7eaa5da3d5de4e7a12639c5f7fcc1f616586221be9754f
+VERIFIED previews/T7A_R2/S05/p6back.jpg 141890 8266722369a62361604909eef2f0d9f924607f2d09b85d0da02ff09c1f0dc603
+VERIFIED previews/T7A_R2/S05/fittedback.jpg 141637 dc11fbd3abccce5b5c233a1b0100a82e9772e213938cc76c405e8f11d4b13d61
+VERIFIED previews/T7A_R2/S05/p6door.jpg 112722 698024f1b639795ce5760a7b63f19c89b72139bb4a04c94dc9d210d9881e3f14
+VERIFIED previews/T7A_R2/S05/p6lime.jpg 108347 8b313a899f0b86029552a7c84c8f7c509c5b322726a2ada85612a4a3bda2955c
+VERIFIED previews/T7A_R2/S05/street.jpg 396248 358cc642b68380c634e9ba10d4dd621402d459e976f8eadad5457551e3cc9eb1
+VERIFIED previews/T7A_R2/S05/west.jpg 324924 ac29ae7e19a0bdef8f880944ef42fb0a94795f4b5b2c93f8e3a908a8933bb94e
+VERIFIED previews/T7A_R2/S05/flags.jpg 130233 06229d7c9f93f350addcd0f532882ae5786b9f86247a8368e6fd8a997dcc4b04
+VERIFIED previews/T7A_R2/S05/AB_cloth.jpg 38646 aa19a1bd73719a1c7eaeb74ccce2595aa172e3edbe38d4075c44ed497e15490d
+
+===== out/T7A_R2/controls/machine.log  raw.sha256 1774169805f62f23bc28504dd098390e79f8d933bee86e5cb6a483cf9635804a =====
+a993be34b765436ea6d6610a7ebd2c097581ea67
+4
+max 100000
+max
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 9V74 80-Core Processor
+CPU family:                              25
+Model:                                   17
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                1
+BogoMIPS:                                5192.26
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx512_bf16 clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm
+Virtualization:                          AMD-V
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+L1d cache:                               64 KiB (2 instances)
+L1i cache:                               64 KiB (2 instances)
+L2 cache:                                2 MiB (2 instances)
+L3 cache:                                32 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode
+Vulnerability Spec store bypass:         Vulnerable
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Vulnerable: No microcode
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   60G   85G  42% /__w
+
+===== out/T7A_R2/regression/machine.log  raw.sha256 37eeb1f72f648ec3a3c6b1b8336cba7dca7d00521cd96d4a2d625bd4e44bb11b =====
+a993be34b765436ea6d6610a7ebd2c097581ea67
+4
+max 100000
+max
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 7763 64-Core Processor
+CPU family:                              25
+Model:                                   1
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                1
+BogoMIPS:                                4890.86
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm
+Virtualization:                          AMD-V
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+L1d cache:                               64 KiB (2 instances)
+L1i cache:                               64 KiB (2 instances)
+L2 cache:                                1 MiB (2 instances)
+L3 cache:                                32 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode
+Vulnerability Spec store bypass:         Vulnerable
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Vulnerable: No microcode
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   60G   85G  42% /__w
+
+===== out/T7A_R2/regression/old-seams.log  raw.sha256 ec8485d7da9762162a543c1513bb62e78e19e718481423754fccae8dc6590d4c =====
+SEAMS S05 1280 0 []
+SEAMS S07 1600 0 []
+Blender 4.3.2
+Read blend: "/__w/gzw-1932/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+===== out/T7A_R2/regression/reopened.log  raw.sha256 929f8fc4f266f490bf12028c88d6e4a115955f0b109bc41120547f255a8545d3 =====
+R2 {'sha': 'a993be34b765436ea6d6610a7ebd2c097581ea67', 'job': {'mode': 'audit', 'id': 'reopened', 'neutral': None, 'view': 'street'}, 'lock': 'd5ec8bdca1243baa2f67eb0f7ec3ef37b5f0b645b9460989897019e55e5b429b', 'manifest': '91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65', 'candidate': '4a280d8977204e4b1bc1f37e4bdf109f8d52c6bcef7032860afb5d4ea44176f8', 'shot': 'S05', 'frame': 288, 'exposure': -0.25, 'look': 'AgX - Medium High Contrast', 'display': 'AgX', 'camera': [-42.25, 13.53493595123291, 6.591183185577393], 'rotation_xyz_rad': [-1.570796251296997, 3.136612892150879, -8.720510180637575e-08], 'lens_mm': 28.0, 'focus': 15.0, 'fstop': 5.599999904632568, 'shift_y': 0.0, 'seed': 1932, 'fps': 24, 'size': [800, 450], 'spp': 12, 'device': 'CPU', 'engine': 'CYCLES', 'blender': '4.3.2', 'adaptive': True, 'threshold': 0.019999999552965164, 'shutter': 0.5, 'blur': True, 'bounces': 4, 'mist': 0.22, 'triangles': 3751104, 'images': 24, 'build_seconds': 8.703727957000012, 'mesh_objects': 2522, 'visible_mesh_objects': 1772, 'evaluated_instances': 0, 'materials': 39, 'decoded_rgb_bytes': 283189248, 'binding_sha256': '34a6f07f0c1241bd1e120f1817d306eb473478c10efaa776a750cf18625aca8c'}
+Info: Saved "check.blend"
+PASS RELOAD 4a280d8977204e4b1bc1f37e4bdf109f8d52c6bcef7032860afb5d4ea44176f8
+Blender 4.3.2
+Read blend: "/__w/gzw-1932/gzw-1932/build/chikan_1932.blend"
+Read blend: "/__w/gzw-1932/gzw-1932/out/T7A_R2/reopened/check.blend"
+
+Blender quit
+
+===== out/T7A_R2/regression/seams.log  raw.sha256 61a1f63cdc85338df0f363a2c39f196966871cd5619407a5e0262190600d578d =====
+poses 8 failures 0 []
+poses 16 failures 0 []
+poses 328 failures 0 []
+poses 648 failures 0 []
+CONTACT {'slip': [587, 0.0, 0.0020040273914572015], 'miss': [], 'gap': [648, -0.0010008811950683594, 0.020999908447265625], 'footprint': [648, -0.0010008811950683594, 0.006967067718505859]}
+Blender 4.3.2
+Read blend: "/__w/gzw-1932/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+===== out/T7A_R2/regression/journey.log  raw.sha256 91c2142bdcad7a77d7aadd151fd52fb183d901a985622b6a428c3bfd71f51474 =====
+REJECT H20
+PASS S04 H20, 1152 rolling intervals, 28 dust cards, track 192 frames, 12 m, 0.9 m/s
+PASS T5 moving end S02 {'front': (0.6224459, 0.4525941), 'corner': (0.1624136, 0.5066733), 'tip': (0.7589923, 0.7386239), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'first_hits': {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 110, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28, 'S02.actor0.head.cane': 3, 'S02.actor0.head.skin': 1}, 'rays': 200, 'treads': 110, 'risers': 21, 'rail': 30, 'blocked': 39, 'external_fraction': 0.195, 'non_step_fraction': 0.345, 'non_tread_fraction': 0.45}
+PASS T5 moving end S03c {'spires': [(0.4196991, 0.596087), (0.5802486, 0.5961164)], 'hits': ['B05.spire-1.E', 'B05.spire1.E']}
+REJECT H04
+PASS S01 nearest steamer 697.0891723632812 m, chain, 4 vendors, 4 skiffs, two visible junks
+PASS S06 to S07 camera, lens, shift, aperture, focus, all 284 visible actor/vehicle mesh transforms x18
+S07 623 ((0.6673501133918762, 0.38077375292778015), (0.531701385974884, 0.8471692204475403), (0.2256576120853424, 0.1231289654970169), 198, 0.1463261842727661, 'B08.floor', 'B08.tower')
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+S07 survey vs moving end matrix max delta 5.960464477539063e-08
+PASS animated sweep S05 576 near sphere 0.135 static 1.3675741021672874 sampled mobile 6.145763516255268
+PASS animated sweep S06 960 near sphere 0.135 static 1.0070455478825935 sampled mobile 7.583292609722788
+PASS animated sweep S07 624 near sphere 0.135 static 0.6637784801760168 sampled mobile 7.583292609722788
+PASS T5 reloaded travel scenes
+Blender 4.3.2
+Read blend: "/__w/gzw-1932/gzw-1932/build/xichi_road_1932.blend"
+Read blend: "/__w/gzw-1932/gzw-1932/build/xiying_1932.blend"
+Read blend: "/__w/gzw-1932/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+===== out/T7A_R2/regression/baseline.log  raw.sha256 83e6ddec50edfc1cb5b5a0dd78088455c6a4f551ce1ab18aa94a84f2509db25c =====
+开发和 CPU 预览基线 Blender 4.3.2 已获批准，正式生产基线未获批准
+Blender 4.3.2
+blender 4.3.2+dfsg-2
+blender-data 4.3.2+dfsg-2
+/usr/bin/blender: OK
+/__w/gzw-1932/gzw-1932/cache/oidn-2.5.1.x86_64.linux/bin/oidnDenoise: OK
+No broken requirements found.
+bpy 4.3.2
+Cycles CPU /usr/bin/blender 4.3.2 3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+Blender 4.3.2
+
+Blender quit
+External OIDN 2.5.1
+  Type: CPU
+ ... ass               V->V       Render ASS subtitles onto input video using the libass library.
+ ... subtitles         V->V       Render text subtitles onto input video using the libass library.
+ V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)
+ V....D libx264rgb           libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB (codec h264)
+Noto Sans CJK SC
+Noto Serif CJK SC
+可选对照图缺失 S-P01_wharf.jpg
+可选对照图缺失 S-P02_government_house.jpg
+可选对照图缺失 S-P03_chinese_area.jpg
+可选对照图缺失 S-P04_chamber.jpg
+可选对照图缺失 S-M05_map_1931.png
+1932 数据校验通过 · H01–H20 · 110 条来源 · 61 条对象/组 · 13 镜头 · 17 字幕 · 4812 帧 / 200.5 s
+几何、构图与渲染未执行。
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 28%]
+........................................................................ [ 38%]
+........................................................................ [ 47%]
+........................................................................ [ 57%]
+........................................................................ [ 66%]
+........................................................................ [ 76%]
+........................................................................ [ 85%]
+........................................................................ [ 95%]
+....................................                                     [100%]
+756 passed in 23.76s
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. D speculative placement, six entrances and four branches.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color', 'location'] {'centerline': [[-42.25, -120], [-42.25, 0], [-42.25, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color', 'location'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+Info: Saved "chikan_1932.blend"
+BUILT chikan 2520 1778244 91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65 11.705
+BUILD_PEAK_KIB chikan 611068
+Blender 4.3.2
+
+Blender quit
+U R09 ['dims', 'location'] {'width': 6, 'centerline': [[0, -300], [0, 0], [0, 300]], 'bend': '直线接缓弯'}
+U fields ['form', 'dims', 'color', 'location'] {'ridges': '同向', 'horizon': '低平无山峰'}
+U village ['form', 'dims', 'color', 'location'] {'roof': '低矮瓦屋群', 'height': 5}
+U kiln ['form', 'dims', 'color', 'location'] {'height': 8, 'chimney': True}
+U pond ['form', 'dims', 'color', 'location'] {}
+U rural_banyan ['form', 'dims', 'color', 'location'] {'height': 12}
+U rural_shrub ['form', 'dims', 'color', 'location'] {'height': 1}
+U bus ['form', 'dims', 'color', 'location'] {'dust': '淡尘'}
+U ox ['dims', 'color', 'location'] {'speed': 0.9}
+Info: Saved "xichi_road_1932.blend"
+BUILT xichi_road 267 1388830 0aa9e8231c92b9aa5422c141de377b87e675f1b6b1c4067f5c656b65c4626175 1.672
+BUILD_PEAK_KIB xichi_road 373500
+Blender 4.3.2
+
+Blender quit
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+Info: Saved "xiying_1932.blend"
+BUILT xiying 1917 7033462 e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae 9.232
+BUILD_PEAK_KIB xiying 523212
+Blender 4.3.2
+
+Blender quit
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS exact historical projection comparison {'SH.1.02': 'pier_U0', 'SH.1.09': 'pier_U2', 'SH.1.12': 'pier_U3', 'SH.1.37': 'pier_U6'}
+pier_U0 y -107 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U1 y -89 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U2 y -71 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U3 y -59 1331 step rays, 0 obstructions through +2.10, R06 joined
+P05 y -46 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U4 y -24.5 1331 step rays, 0 obstructions through +2.10, R06 joined
+P04 y 0 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U5 y 29 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U6 y 47 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U7 y 65 1331 step rays, 0 obstructions through +2.10, R06 joined
+PASS upper headroom all direct/branch faces 42588
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS 84 inside, width 4.225 4.76666 joint 0.1999969482421875 min gap 0.15 rear to bank 2.47161 red 8.89499282836914
+PASS 6 direct + 4 branches, 14 x 891 surface probes, 10 to R06
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 14.766000747680664, 'T_ck.2': 15.003999710083008}
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+D P04 fixed 0 /243 actual step overhead contacts []
+D P04 tree 0 /243 actual step overhead contacts []
+D P05 fixed 0 /243 actual step overhead contacts []
+D P05 tree 0 /243 actual step overhead contacts []
+PASS banyan 9 meshes vs 1185 evaluated meshes, paths clear
+PASS T4_REQUIRED D geometry: 84 shops, six direct and four branch routes
+Blender 4.3.2
+Read blend: "/__w/gzw-1932/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+Info: Saved "xiying.blend"
+PASS widths xiying {'R01': 12, 'R02': 9, 'R02x': 8, 'R02y': 8}
+PASS elevations 3/3.5/4 m, shore 3, mud 0.5..0, sea 0, open drains and landmark envelopes
+PASS B01 E08 footprint 30 21 eave 11.4 tower/roof 15.75
+PASS B02 E09 footprint 22 16 eave 9.2 tower/roof 11
+PASS B03 E10 footprint 12 42 eave 5.5 tower/roof 7
+PASS B05 E12 footprint 38 16 eave 10 tower/roof 16
+PASS B06 E12 footprint 18 14 eave 13.5 tower/roof 14
+PASS walls, B05f fence, 50% verandas, LOD boundaries
+JOINT B01 80 samples 0 duplicate 0 missing
+JOINT B02 96 samples 0 duplicate 0 missing
+JOINT B06 96 samples 0 duplicate 0 missing
+PASS joint inspection single exterior surfaces
+PASS rejected missing source and 2% footprint drift on each of five landmarks
+NDC S02 {'front': (0.6224459, 0.4525941), 'corner': (0.1624135, 0.5066733), 'tip': (0.7589922, 0.7386239), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'first_hits': {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 110, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28, 'S02.actor0.head.cane': 3, 'S02.actor0.head.skin': 1}, 'rays': 200, 'treads': 110, 'risers': 21, 'rail': 30, 'blocked': 39, 'external_fraction': 0.195, 'non_step_fraction': 0.345, 'non_tread_fraction': 0.45}
+HOLD 17 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 18 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 19 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 20 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 21 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 22 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 23 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+NDC S03c {'spires': [(0.4197099, 0.598123), (0.5802901, 0.598123)], 'hits': ['B05.spire-1.E', 'B05.spire1.E']}
+PASS composition limits, 23 rejection cases including original S02 clock occlusion
+PASS trees 194 tallest 13.958077265421549 linked terminalia 5 old leaves 0.05035999486261267 wood poles 29
+PASS swept paths S02 4 minimum camera clearance 25.451 m
+PASS swept paths S03a 2 minimum camera clearance 22.602 m
+PASS swept paths S03b 2 minimum camera clearance 22.417 m
+PASS swept paths S03c 4 minimum camera clearance 17.344 m
+PASS puller 28 poses, max grip error m 0.013868356573622157
+PASS synchronized wheel intervals 1152 rejected wall penetration, wrong diameter and 5% wheel slip
+PASS sky, mist, material modes, evidence, perspective key heights and QA xiying
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+PASS repeat + reload xiying e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae 1917 7033462 8.864
+U R09 ['dims', 'location'] {'width': 6, 'centerline': [[0, -300], [0, 0], [0, 300]], 'bend': '直线接缓弯'}
+U fields ['form', 'dims', 'color', 'location'] {'ridges': '同向', 'horizon': '低平无山峰'}
+U village ['form', 'dims', 'color', 'location'] {'roof': '低矮瓦屋群', 'height': 5}
+U kiln ['form', 'dims', 'color', 'location'] {'height': 8, 'chimney': True}
+U pond ['form', 'dims', 'color', 'location'] {}
+U rural_banyan ['form', 'dims', 'color', 'location'] {'height': 12}
+U rural_shrub ['form', 'dims', 'color', 'location'] {'height': 1}
+U bus ['form', 'dims', 'color', 'location'] {'dust': '淡尘'}
+U ox ['dims', 'color', 'location'] {'speed': 0.9}
+Info: Saved "xichi_road.blend"
+PASS widths xichi_road {'R09': 6}
+PASS field 0 m, pond -0.18 m, road centreline 600.0000146089621
+PASS sky, mist, material modes, evidence, perspective key heights and QA xichi_road
+U R09 ['dims', 'location'] {'width': 6, 'centerline': [[0, -300], [0, 0], [0, 300]], 'bend': '直线接缓弯'}
+U fields ['form', 'dims', 'color', 'location'] {'ridges': '同向', 'horizon': '低平无山峰'}
+U village ['form', 'dims', 'color', 'location'] {'roof': '低矮瓦屋群', 'height': 5}
+U kiln ['form', 'dims', 'color', 'location'] {'height': 8, 'chimney': True}
+U pond ['form', 'dims', 'color', 'location'] {}
+U rural_banyan ['form', 'dims', 'color', 'location'] {'height': 12}
+U rural_shrub ['form', 'dims', 'color', 'location'] {'height': 1}
+U bus ['form', 'dims', 'color', 'location'] {'dust': '淡尘'}
+U ox ['dims', 'color', 'location'] {'speed': 0.9}
+PASS repeat + reload xichi_road 0aa9e8231c92b9aa5422c141de377b87e675f1b6b1c4067f5c656b65c4626175 267 1388830 1.528
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. D speculative placement, six entrances and four branches.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color', 'location'] {'centerline': [[-42.25, -120], [-42.25, 0], [-42.25, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color', 'location'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+Info: Saved "chikan.blend"
+PASS widths chikan {'R06': 8, 'R_dz': 7, 'R08.ns.0': 8, 'R08.ns.1': 8, 'R08.ns.2': 8, 'R08.ns.3': 8, 'R08.ns.4': 8, 'R08.ew.0': 8, 'R08.ew.1': 8, 'R08.ew.2': 8, 'R08.ew.3': 8, 'R08.ew.5': 8, 'R08.ew.6': 8, 'R08.ew.7': 8, 'R08.ew.8': 8}
+PASS terrace 5/0 m, P04/P05 36 steps, B08, R05 401 sections 3.3934364318847656 4.599613189697266
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS exact historical projection comparison {'SH.1.02': 'pier_U0', 'SH.1.09': 'pier_U2', 'SH.1.12': 'pier_U3', 'SH.1.37': 'pier_U6'}
+pier_U0 y -107 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U1 y -89 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U2 y -71 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U3 y -59 1331 step rays, 0 obstructions through +2.10, R06 joined
+P05 y -46 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U4 y -24.5 1331 step rays, 0 obstructions through +2.10, R06 joined
+P04 y 0 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U5 y 29 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U6 y 47 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U7 y 65 1331 step rays, 0 obstructions through +2.10, R06 joined
+PASS upper headroom all direct/branch faces 42588
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS 84 inside, width 4.225 4.76666 joint 0.1999969482421875 min gap 0.15 rear to bank 2.47161 red 8.89499282836914
+PASS 6 direct + 4 branches, 14 x 891 surface probes, 10 to R06
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 14.766000747680664, 'T_ck.2': 15.003999710083008}
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+D P04 fixed 0 /243 actual step overhead contacts []
+D P04 tree 0 /243 actual step overhead contacts []
+D P05 fixed 0 /243 actual step overhead contacts []
+D P05 tree 0 /243 actual step overhead contacts []
+PASS banyan 9 meshes vs 1185 evaluated meshes, paths clear
+PASS T4_REQUIRED D geometry: 84 shops, six direct and four branch routes
+REJECT D layout C T4D unauthorized layout
+REJECT D isolated trial T4D unauthorized layout
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D deleted branch missing or extra connector
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D disconnected endpoint changed connector transform
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D missing pavement missing pavement
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D invented location grade grade
+pier_U0 y -107 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U1 y -89 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U2 y -71 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U3 y -59 1331 step rays, 0 obstructions through +2.10, R06 joined
+P05 y -46 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U4 y -24.5 1331 step rays, 0 obstructions through +2.10, R06 joined
+P04 y 0 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U5 y 29 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U6 y 47 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U7 y 65 1331 step rays, 0 obstructions through +2.10, R06 joined
+REJECT D blocked branch ('D.branch0', Vector((-26.25439453125, -100.46154022216797, 5.00600004196167)))
+REJECT D known projection cannot excuse bank crossing bank
+REJECT D known projection cannot excuse overrun outside
+PASS no mutation persisted
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS H05 ten dry stairways, no arcade or channel across flights
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 14.766000747680664, 'T_ck.2': 15.003999710083008}
+PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+PASS S05 8 actors, swept clearance 2.762226992376016 camera min 6.560264112750585
+PASS S07 12 actors, swept clearance 0.19000000000000006 camera min 8.022468448052631
+PASS moving rickshaw 1248 wheel intervals and stationary handcart
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS rejected trim, open corner, shifted well, narrow P04, low P05, high tower, hidden marker, narrow R05 and water
+P04 projection S05 575 (0.4999999701976776, 0.37536075711250305, 17.75)
+P04 projection S06 0 (0.4999999701976776, 0.26647457480430603, 38.25)
+P04 projection S06 624 (0.4999999701976776, -0.061595454812049866, 9.75)
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+S07 hold 312 frames 137 at 477 200 198
+PASS Chikan geometry, composition and rejection checks
+S05 end (0.4999999701976776, 0.376139760017395, 17.75) 25 /25
+S06 0 (-42.25, 0.0, 6.599999904632568) (0.4999999701976776, 0.31166139245033264, 38.25)
+S06 288 (-26.0, 0.0, 6.599999904632568) (0.4999999701976776, 0.17254763841629028, 22.0)
+S06 624 (-13.75, 0.0, 4.099999904632568) (0.4999999701976776, 0.11567582935094833, 9.75)
+S06 959 (-2.03125, 0.0, 1.600000023841858) (0.4999999701976776, 0.6474897265434265, -1.9687498807907104)
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+Supplement B08.dial.E ['B08.arcade.E', 'B08.arcade.E', 'B08.arcade.E', 'B08.moulding', 'B08'] 0 /5
+Supplement B08.dial ['B08.arcade.E', 'B08', 'B08.spandrels.E', 'B08.spandrels.E', 'B08.arcade.E'] 0 /5
+Supplement B08.dial.N ['B08.arcade.E', 'B08.arcade.E', 'B08.walllime.E', 'B08.arcade.E', 'B08.arcade.E'] 0 /5
+Supplement B08.dial.W ['B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.recess.E'] 0 /5
+S07 hold 312 frames 137 at 477 200 198
+PASS S07 hold min 137 477 end 198
+S05 576 wall frames 0 near radius 0.12425880332791002 swept static margin 1.3970391284712855 sampled mobile margin 6.226808422655011 max step 0.056819915645432255
+S06 960 wall frames 0 near radius 0.12425880332791002 swept static margin 0.8883950245389024 sampled mobile margin None max step 0.1435953896748527
+S07 624 wall frames 0 near radius 0.1340192835896804 swept static margin 0.6647595405246749 sampled mobile margin 7.638922494260311 max step 0.06502457911118367
+S07 623 ((0.6686992645263672, 0.4444023370742798), (0.5060014128684998, 1.0151787996292114), (0.07409119606018066, 0.11622165888547897), 117, -0.025363564491271973, 'B08.floor', 'B08.tower')
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+PASS original S07 rejected, chosen S07 accepted
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS S05 576 frames, minimum lateral/overhead margin 0.3344573974609375 vehicle pair BVH checks 0
+PASS S07 624 frames, minimum lateral/overhead margin 0.41299816131591793 vehicle pair BVH checks 54
+PASS sky, mist, material modes, evidence, perspective key heights and QA chikan
+REJECT SH.1.00 scale (0.999, 1, 1) depth
+REJECT SH.1.00 scale (1, 0.8, 1) width
+REJECT SH.1.00 scale (1, 1.1, 1) width
+REJECT SH.1.00 location (-39, -119, 0) outside
+REJECT SH.1.00 hide_render True hidden
+REJECT SH.1.00.roof hide_viewport True hidden
+REJECT SH.1.00.roof location (-35, -117.4, 0) bank
+REJECT SH.1.00 form A grade
+REJECT SH.1.00 location_grade A grade
+REJECT 5 mm joint joint
+REJECT well on P05 blocked
+REJECT deleted pier lost stair
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. D speculative placement, six entrances and four branches.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color', 'location'] {'centerline': [[-42.25, -120], [-42.25, 0], [-42.25, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color', 'location'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+PASS repeat + reload chikan 91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65 2520 1778244 12.16
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+PASS tide changes physical mesh and digest
+VARIANT B01 {'bays_front': 3, 'veranda_support': '券'} 94 231816 edd21c64e643ef3cdf67b9f5af5885be7c2608dabbe43bf5f3ed4f6fd34b5c9f
+VARIANT B01 {'bays_front': 3, 'veranda_support': '方柱'} 94 211464 d9c81feabcd1cc8ae748937dc0ca85f04437162ee6735c7b812229de650c831f
+VARIANT B01 {'bays_front': 5, 'veranda_support': '券'} 105 250420 4cdb2f90230b2f2a9731b71329c09d1c47735f50b4966d95bb94b5897340fb69
+VARIANT B01 {'bays_front': 5, 'veranda_support': '方柱'} 105 224980 ec101bbd37a5284db577e02f10a3466e4e211a4a1e71b3f12c9662d2c6368988
+VARIANT B01 {'bays_front': 7, 'veranda_support': '券'} 115 266408 ba39a234ee6772ac72881c3b7462f108e7b2a00bedc6aa2fc817449c88d02318
+VARIANT B01 {'bays_front': 7, 'veranda_support': '方柱'} 115 235880 5d398982794fab44ec55991455850f3d76a9862af69c5993a670b50fe1b3e4b6
+VARIANT B01 {'bays_front': 9, 'veranda_support': '券'} 125 280256 15962c03bf6e00abf6c946715ff5d04d7ef72487e3e37dd0460db5c7051e79ae
+VARIANT B01 {'bays_front': 9, 'veranda_support': '方柱'} 125 244640 f3e502bbaed585c4641b160342cbfb589b2a9bf473c2ade29504141f712edeb2
+VARIANT B01 {'bays_front': 11, 'veranda_support': '券'} 135 289396 d41083362e6f5b4d01ef06910f987cc321a99073d1f2318526ae6b34c5a5ead8
+VARIANT B01 {'bays_front': 11, 'veranda_support': '方柱'} 135 248692 ee789cbd11c6a266e7365eebb11779ea6aa6ff40ab817c37f7d855f12350223b
+VARIANT B03 {'floors': 1} 60 84392 0999c676888001ffe428d10b37042821a2f69aaca3fd3c6306365f6f1a8e2de5
+VARIANT B03 {'floors': 2} 89 154292 0f99971c70d6e01a89f8db6aa58736188ff7983ff92bdb9c5e40cc77c30239f8
+PASS 12 distinct geometry variants, 4 invalid specimens rejected; original project unchanged
+PASS wheel Pull 1.1 144
+PASS specimen Pull bd4e55cdd41755da5a3165953ea165d6da9ebe4b69bdf38c88d8bbcdfe751040
+PASS specimen Walk c438f899f00733896c74776ecbc8223b4004229983386eff39a7e1bbde9f0176
+PASS specimen Carry 377b7f7e7be4f4b2e7c7bad2e1bb1e4f7f4db35e3f8eac804b7a12befd49c7b4
+PASS specimen Uniform 534d994bc54ebf8679bb0e1bc23e44e296a307cfda66891cdd737bc5662463a7
+PASS wheel Handcart 0.9 144
+PASS specimen Handcart 790911c35b0817c3ccefe9e8ad730263abc39ef8f36b9e7efa5cf5860a58d425
+PASS wheel Ox 1.6 144
+PASS specimen Ox c789c4a80bfed629a5c9307d1e10c88e734034bfe3a37990fe69e28c38364267
+PASS wheel S04a 0.96 288
+PASS specimen S04a 2b1bcf998bf29878c919eef4818390f3a8c88aea25decdc39a0e860725d6906f
+PASS specimen Sampan 7752549d7c0c928e888ee401efd52ec2c05c9889c882ddde5848325d5c7309ff
+PASS specimen Junk c85902fe4bfc4cb1bee6772dcdaf6ead14d0de2d6b3d2bb0680545fc20df3d8d
+PASS specimen Steamer 590534b6e390f8be247d51ed603846ec5c0023bd9636d99f7bea8eef025aaf77
+PASS specimen Terminalia 00f73df4daa18fcc7883a58a7108793ea3e96d4e2937997e6933c33f7011a003
+PASS specimen Banyan 3f37d26d3e85a323ad6809e622a3bd22a1e1abe855c39e36877bba219841eb56
+PASS specimen Garden 527c6694b15e357669f26c9d3cf6de19ba484e2e36670bf9833cca9a170e5c67
+PASS isolated crowd plan S05 8
+PASS isolated crowd plan S07 12
+PASS rejected extra bus, wrong region, long skiff, extra sail, role, action and nearshore steamer
+SCULL PASS 5 m poses 73 max grip mm 0.62989 tip x range (-0.528, 0.528)
+SCULL PASS 7 m poses 73 max grip mm 0.62966 tip x range (-0.528, 0.528)
+SCULL PASS 6 m poses 73 max grip mm 0.63011 tip x range (-0.528, 0.528)
+SCULL rejected paired side oars frame 9
+SCULL rejected one operator frame 9
+SCULL rejected stern pin frame 9.5
+SCULL rejected pivot slip frame 9.5
+SCULL rejected grip slip frame 9.5
+SCULL rejected body phase frame 9.5
+SCULL rejected deck contact frame 9.5
+SCULL rejected boatman penetration frame 9.5
+SCULL rejected frozen torso frame 9
+SCULL rejected scull penetration frame 9
+SCULL rejected feather phase frame 4.5
+SCULL rejected sweep phase frame 4.5
+SCULL rejected missing scull frame 9
+Info: Saved "isolated.blend"
+PASS isolated east models 40 reloaded 12 x 4.48 m, all rejected on site, bank overrun m 9.500741526766724 10.479432972930336
+PASS T4 RELEASE full regression with approved D
+Blender 4.3.2
+Read blend: "/tmp/tmpvkl7iajl/xiying.blend"
+Read blend: "/tmp/tmpvkl7iajl/xichi_road.blend"
+Read blend: "/tmp/tmpvkl7iajl/chikan.blend"
+Read blend: "/tmp/tmprvf4m_ur/isolated.blend"
+
+Blender quit
+PASS T4 release · 1932 D
+
+===== out/T7A_R2/repeat/machine.log  raw.sha256 1774169805f62f23bc28504dd098390e79f8d933bee86e5cb6a483cf9635804a =====
+a993be34b765436ea6d6610a7ebd2c097581ea67
+4
+max 100000
+max
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 9V74 80-Core Processor
+CPU family:                              25
+Model:                                   17
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                1
+BogoMIPS:                                5192.26
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx512_bf16 clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm
+Virtualization:                          AMD-V
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+L1d cache:                               64 KiB (2 instances)
+L1i cache:                               64 KiB (2 instances)
+L2 cache:                                2 MiB (2 instances)
+L3 cache:                                32 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode
+Vulnerability Spec store bypass:         Vulnerable
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Vulnerable: No microcode
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   60G   85G  42% /__w
+
+===== out/T7A_R2/revised/controls/machine.log  raw.sha256 60d6d1e91356c2a3a37c7e10f41ac7592da7877baf0ae9a082a66048b1475579 =====
+d5b70197111dee6f7a0dd66fb7ed1d86cacd649b
+4
+max 100000
+max
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 9V45 96-Core Processor
+CPU family:                              26
+Model:                                   2
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                1
+BogoMIPS:                                5192.19
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx_vnni avx512_bf16 clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm avx512_vp2intersect
+Virtualization:                          AMD-V
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+L1d cache:                               96 KiB (2 instances)
+L1i cache:                               64 KiB (2 instances)
+L2 cache:                                2 MiB (2 instances)
+L3 cache:                                32 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode
+Vulnerability Spec store bypass:         Vulnerable
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   60G   85G  42% /__w
+
+===== out/T7A_R2/revised/regression/machine.log  raw.sha256 a0ba6bbe1aee6ce12498c1dbdbe01db0df91ef7c441989795a8a319d87149995 =====
+d5b70197111dee6f7a0dd66fb7ed1d86cacd649b
+4
+max 100000
+max
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 57 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+CPU family:                              6
+Model:                                   106
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                6
+CPU(s) scaling MHz:                      123%
+CPU max MHz:                             2800.0000
+CPU min MHz:                             800.0000
+BogoMIPS:                                5586.87
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves vnmi avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm arch_capabilities
+Virtualization:                          VT-x
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+L1d cache:                               96 KiB (2 instances)
+L1i cache:                               64 KiB (2 instances)
+L2 cache:                                2.5 MiB (2 instances)
+L3 cache:                                48 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Vulnerable
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Vulnerable
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Retpoline
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   60G   85G  42% /__w
+
+===== out/T7A_R2/revised/regression/old-seams.log  raw.sha256 ec8485d7da9762162a543c1513bb62e78e19e718481423754fccae8dc6590d4c =====
+SEAMS S05 1280 0 []
+SEAMS S07 1600 0 []
+Blender 4.3.2
+Read blend: "/__w/gzw-1932/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+===== out/T7A_R2/revised/regression/reopened.log  raw.sha256 3771ca672630d9310f264491966961c75c79529c659676ed1f9496762babfa5f =====
+R2 {'sha': 'd5b70197111dee6f7a0dd66fb7ed1d86cacd649b', 'job': {'mode': 'audit', 'id': 'reopened', 'neutral': None, 'view': 'street'}, 'lock': 'd5ec8bdca1243baa2f67eb0f7ec3ef37b5f0b645b9460989897019e55e5b429b', 'manifest': '91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65', 'candidate': '4c1065124add4346b484193618d18a812d39ca1da1d687f96a94a1c85bb05ddc', 'shot': 'S05', 'frame': 288, 'exposure': -0.25, 'look': 'AgX - Medium High Contrast', 'display': 'AgX', 'camera': [-42.25, 13.53493595123291, 6.591183185577393], 'rotation_xyz_rad': [-1.570796251296997, 3.136612892150879, -8.720510180637575e-08], 'lens_mm': 28.0, 'focus': 15.0, 'fstop': 5.599999904632568, 'shift_y': 0.0, 'seed': 1932, 'fps': 24, 'size': [800, 450], 'spp': 12, 'device': 'CPU', 'engine': 'CYCLES', 'blender': '4.3.2', 'adaptive': True, 'threshold': 0.019999999552965164, 'shutter': 0.5, 'blur': True, 'bounces': 4, 'mist': 0.22, 'triangles': 3750368, 'images': 24, 'build_seconds': 8.52409172900002, 'mesh_objects': 2522, 'visible_mesh_objects': 1772, 'evaluated_instances': 0, 'materials': 41, 'decoded_rgb_bytes': 283189248, 'binding_sha256': '83e0fdfef16580ed4a74cb647cfb4f13e99274c230112726ed0c72a93b90ae98'}
+Info: Saved "check.blend"
+PASS RELOAD 4c1065124add4346b484193618d18a812d39ca1da1d687f96a94a1c85bb05ddc
+Blender 4.3.2
+Read blend: "/__w/gzw-1932/gzw-1932/build/chikan_1932.blend"
+Read blend: "/__w/gzw-1932/gzw-1932/out/T7A_R2/reopened/check.blend"
+
+Blender quit
+
+===== out/T7A_R2/revised/regression/seams.log  raw.sha256 61a1f63cdc85338df0f363a2c39f196966871cd5619407a5e0262190600d578d =====
+poses 8 failures 0 []
+poses 16 failures 0 []
+poses 328 failures 0 []
+poses 648 failures 0 []
+CONTACT {'slip': [587, 0.0, 0.0020040273914572015], 'miss': [], 'gap': [648, -0.0010008811950683594, 0.020999908447265625], 'footprint': [648, -0.0010008811950683594, 0.006967067718505859]}
+Blender 4.3.2
+Read blend: "/__w/gzw-1932/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+===== out/T7A_R2/revised/regression/journey.log  raw.sha256 91c2142bdcad7a77d7aadd151fd52fb183d901a985622b6a428c3bfd71f51474 =====
+REJECT H20
+PASS S04 H20, 1152 rolling intervals, 28 dust cards, track 192 frames, 12 m, 0.9 m/s
+PASS T5 moving end S02 {'front': (0.6224459, 0.4525941), 'corner': (0.1624136, 0.5066733), 'tip': (0.7589923, 0.7386239), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'first_hits': {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 110, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28, 'S02.actor0.head.cane': 3, 'S02.actor0.head.skin': 1}, 'rays': 200, 'treads': 110, 'risers': 21, 'rail': 30, 'blocked': 39, 'external_fraction': 0.195, 'non_step_fraction': 0.345, 'non_tread_fraction': 0.45}
+PASS T5 moving end S03c {'spires': [(0.4196991, 0.596087), (0.5802486, 0.5961164)], 'hits': ['B05.spire-1.E', 'B05.spire1.E']}
+REJECT H04
+PASS S01 nearest steamer 697.0891723632812 m, chain, 4 vendors, 4 skiffs, two visible junks
+PASS S06 to S07 camera, lens, shift, aperture, focus, all 284 visible actor/vehicle mesh transforms x18
+S07 623 ((0.6673501133918762, 0.38077375292778015), (0.531701385974884, 0.8471692204475403), (0.2256576120853424, 0.1231289654970169), 198, 0.1463261842727661, 'B08.floor', 'B08.tower')
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+S07 survey vs moving end matrix max delta 5.960464477539063e-08
+PASS animated sweep S05 576 near sphere 0.135 static 1.3675741021672874 sampled mobile 6.145763516255268
+PASS animated sweep S06 960 near sphere 0.135 static 1.0070455478825935 sampled mobile 7.583292609722788
+PASS animated sweep S07 624 near sphere 0.135 static 0.6637784801760168 sampled mobile 7.583292609722788
+PASS T5 reloaded travel scenes
+Blender 4.3.2
+Read blend: "/__w/gzw-1932/gzw-1932/build/xichi_road_1932.blend"
+Read blend: "/__w/gzw-1932/gzw-1932/build/xiying_1932.blend"
+Read blend: "/__w/gzw-1932/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+
+===== out/T7A_R2/revised/regression/baseline.log  raw.sha256 766f9b94aa09a1a2babc4ea449e807f3bdf737424399d5f0966b05dbdf668e07 =====
+开发和 CPU 预览基线 Blender 4.3.2 已获批准，正式生产基线未获批准
+Blender 4.3.2
+blender 4.3.2+dfsg-2
+blender-data 4.3.2+dfsg-2
+/usr/bin/blender: OK
+/__w/gzw-1932/gzw-1932/cache/oidn-2.5.1.x86_64.linux/bin/oidnDenoise: OK
+No broken requirements found.
+bpy 4.3.2
+Cycles CPU /usr/bin/blender 4.3.2 3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+Blender 4.3.2
+
+Blender quit
+External OIDN 2.5.1
+  Type: CPU
+ ... ass               V->V       Render ASS subtitles onto input video using the libass library.
+ ... subtitles         V->V       Render text subtitles onto input video using the libass library.
+ V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)
+ V....D libx264rgb           libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB (codec h264)
+Noto Sans CJK SC
+Noto Serif CJK SC
+可选对照图缺失 S-P01_wharf.jpg
+可选对照图缺失 S-P02_government_house.jpg
+可选对照图缺失 S-P03_chinese_area.jpg
+可选对照图缺失 S-P04_chamber.jpg
+可选对照图缺失 S-M05_map_1931.png
+1932 数据校验通过 · H01–H20 · 110 条来源 · 61 条对象/组 · 13 镜头 · 17 字幕 · 4812 帧 / 200.5 s
+几何、构图与渲染未执行。
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 28%]
+........................................................................ [ 38%]
+........................................................................ [ 47%]
+........................................................................ [ 57%]
+........................................................................ [ 66%]
+........................................................................ [ 76%]
+........................................................................ [ 85%]
+........................................................................ [ 95%]
+....................................                                     [100%]
+756 passed in 21.40s
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. D speculative placement, six entrances and four branches.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color', 'location'] {'centerline': [[-42.25, -120], [-42.25, 0], [-42.25, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color', 'location'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+Info: Saved "chikan_1932.blend"
+BUILT chikan 2520 1778244 91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65 10.715
+BUILD_PEAK_KIB chikan 608488
+Blender 4.3.2
+
+Blender quit
+U R09 ['dims', 'location'] {'width': 6, 'centerline': [[0, -300], [0, 0], [0, 300]], 'bend': '直线接缓弯'}
+U fields ['form', 'dims', 'color', 'location'] {'ridges': '同向', 'horizon': '低平无山峰'}
+U village ['form', 'dims', 'color', 'location'] {'roof': '低矮瓦屋群', 'height': 5}
+U kiln ['form', 'dims', 'color', 'location'] {'height': 8, 'chimney': True}
+U pond ['form', 'dims', 'color', 'location'] {}
+U rural_banyan ['form', 'dims', 'color', 'location'] {'height': 12}
+U rural_shrub ['form', 'dims', 'color', 'location'] {'height': 1}
+U bus ['form', 'dims', 'color', 'location'] {'dust': '淡尘'}
+U ox ['dims', 'color', 'location'] {'speed': 0.9}
+Info: Saved "xichi_road_1932.blend"
+BUILT xichi_road 267 1388830 0aa9e8231c92b9aa5422c141de377b87e675f1b6b1c4067f5c656b65c4626175 1.507
+BUILD_PEAK_KIB xichi_road 373492
+Blender 4.3.2
+
+Blender quit
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+Info: Saved "xiying_1932.blend"
+BUILT xiying 1917 7033462 e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae 8.03
+BUILD_PEAK_KIB xiying 526648
+Blender 4.3.2
+
+Blender quit
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS exact historical projection comparison {'SH.1.02': 'pier_U0', 'SH.1.09': 'pier_U2', 'SH.1.12': 'pier_U3', 'SH.1.37': 'pier_U6'}
+pier_U0 y -107 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U1 y -89 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U2 y -71 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U3 y -59 1331 step rays, 0 obstructions through +2.10, R06 joined
+P05 y -46 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U4 y -24.5 1331 step rays, 0 obstructions through +2.10, R06 joined
+P04 y 0 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U5 y 29 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U6 y 47 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U7 y 65 1331 step rays, 0 obstructions through +2.10, R06 joined
+PASS upper headroom all direct/branch faces 42588
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS 84 inside, width 4.225 4.76666 joint 0.1999969482421875 min gap 0.15 rear to bank 2.47161 red 8.89499282836914
+PASS 6 direct + 4 branches, 14 x 891 surface probes, 10 to R06
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 14.766000747680664, 'T_ck.2': 15.003999710083008}
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+D P04 fixed 0 /243 actual step overhead contacts []
+D P04 tree 0 /243 actual step overhead contacts []
+D P05 fixed 0 /243 actual step overhead contacts []
+D P05 tree 0 /243 actual step overhead contacts []
+PASS banyan 9 meshes vs 1185 evaluated meshes, paths clear
+PASS T4_REQUIRED D geometry: 84 shops, six direct and four branch routes
+Blender 4.3.2
+Read blend: "/__w/gzw-1932/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+Info: Saved "xiying.blend"
+PASS widths xiying {'R01': 12, 'R02': 9, 'R02x': 8, 'R02y': 8}
+PASS elevations 3/3.5/4 m, shore 3, mud 0.5..0, sea 0, open drains and landmark envelopes
+PASS B01 E08 footprint 30 21 eave 11.4 tower/roof 15.75
+PASS B02 E09 footprint 22 16 eave 9.2 tower/roof 11
+PASS B03 E10 footprint 12 42 eave 5.5 tower/roof 7
+PASS B05 E12 footprint 38 16 eave 10 tower/roof 16
+PASS B06 E12 footprint 18 14 eave 13.5 tower/roof 14
+PASS walls, B05f fence, 50% verandas, LOD boundaries
+JOINT B01 80 samples 0 duplicate 0 missing
+JOINT B02 96 samples 0 duplicate 0 missing
+JOINT B06 96 samples 0 duplicate 0 missing
+PASS joint inspection single exterior surfaces
+PASS rejected missing source and 2% footprint drift on each of five landmarks
+NDC S02 {'front': (0.6224459, 0.4525941), 'corner': (0.1624135, 0.5066733), 'tip': (0.7589922, 0.7386239), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'first_hits': {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 110, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28, 'S02.actor0.head.cane': 3, 'S02.actor0.head.skin': 1}, 'rays': 200, 'treads': 110, 'risers': 21, 'rail': 30, 'blocked': 39, 'external_fraction': 0.195, 'non_step_fraction': 0.345, 'non_tread_fraction': 0.45}
+HOLD 17 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 18 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 19 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 20 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 21 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 22 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 23 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+NDC S03c {'spires': [(0.4197099, 0.598123), (0.5802901, 0.598123)], 'hits': ['B05.spire-1.E', 'B05.spire1.E']}
+PASS composition limits, 23 rejection cases including original S02 clock occlusion
+PASS trees 194 tallest 13.958077265421549 linked terminalia 5 old leaves 0.05035999486261267 wood poles 29
+PASS swept paths S02 4 minimum camera clearance 25.451 m
+PASS swept paths S03a 2 minimum camera clearance 22.602 m
+PASS swept paths S03b 2 minimum camera clearance 22.417 m
+PASS swept paths S03c 4 minimum camera clearance 17.344 m
+PASS puller 28 poses, max grip error m 0.013868356573622157
+PASS synchronized wheel intervals 1152 rejected wall penetration, wrong diameter and 5% wheel slip
+PASS sky, mist, material modes, evidence, perspective key heights and QA xiying
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+PASS repeat + reload xiying e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae 1917 7033462 8.075
+U R09 ['dims', 'location'] {'width': 6, 'centerline': [[0, -300], [0, 0], [0, 300]], 'bend': '直线接缓弯'}
+U fields ['form', 'dims', 'color', 'location'] {'ridges': '同向', 'horizon': '低平无山峰'}
+U village ['form', 'dims', 'color', 'location'] {'roof': '低矮瓦屋群', 'height': 5}
+U kiln ['form', 'dims', 'color', 'location'] {'height': 8, 'chimney': True}
+U pond ['form', 'dims', 'color', 'location'] {}
+U rural_banyan ['form', 'dims', 'color', 'location'] {'height': 12}
+U rural_shrub ['form', 'dims', 'color', 'location'] {'height': 1}
+U bus ['form', 'dims', 'color', 'location'] {'dust': '淡尘'}
+U ox ['dims', 'color', 'location'] {'speed': 0.9}
+Info: Saved "xichi_road.blend"
+PASS widths xichi_road {'R09': 6}
+PASS field 0 m, pond -0.18 m, road centreline 600.0000146089621
+PASS sky, mist, material modes, evidence, perspective key heights and QA xichi_road
+U R09 ['dims', 'location'] {'width': 6, 'centerline': [[0, -300], [0, 0], [0, 300]], 'bend': '直线接缓弯'}
+U fields ['form', 'dims', 'color', 'location'] {'ridges': '同向', 'horizon': '低平无山峰'}
+U village ['form', 'dims', 'color', 'location'] {'roof': '低矮瓦屋群', 'height': 5}
+U kiln ['form', 'dims', 'color', 'location'] {'height': 8, 'chimney': True}
+U pond ['form', 'dims', 'color', 'location'] {}
+U rural_banyan ['form', 'dims', 'color', 'location'] {'height': 12}
+U rural_shrub ['form', 'dims', 'color', 'location'] {'height': 1}
+U bus ['form', 'dims', 'color', 'location'] {'dust': '淡尘'}
+U ox ['dims', 'color', 'location'] {'speed': 0.9}
+PASS repeat + reload xichi_road 0aa9e8231c92b9aa5422c141de377b87e675f1b6b1c4067f5c656b65c4626175 267 1388830 1.373
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. D speculative placement, six entrances and four branches.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color', 'location'] {'centerline': [[-42.25, -120], [-42.25, 0], [-42.25, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color', 'location'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+Info: Saved "chikan.blend"
+PASS widths chikan {'R06': 8, 'R_dz': 7, 'R08.ns.0': 8, 'R08.ns.1': 8, 'R08.ns.2': 8, 'R08.ns.3': 8, 'R08.ns.4': 8, 'R08.ew.0': 8, 'R08.ew.1': 8, 'R08.ew.2': 8, 'R08.ew.3': 8, 'R08.ew.5': 8, 'R08.ew.6': 8, 'R08.ew.7': 8, 'R08.ew.8': 8}
+PASS terrace 5/0 m, P04/P05 36 steps, B08, R05 401 sections 3.3934364318847656 4.599613189697266
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS exact historical projection comparison {'SH.1.02': 'pier_U0', 'SH.1.09': 'pier_U2', 'SH.1.12': 'pier_U3', 'SH.1.37': 'pier_U6'}
+pier_U0 y -107 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U1 y -89 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U2 y -71 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U3 y -59 1331 step rays, 0 obstructions through +2.10, R06 joined
+P05 y -46 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U4 y -24.5 1331 step rays, 0 obstructions through +2.10, R06 joined
+P04 y 0 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U5 y 29 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U6 y 47 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U7 y 65 1331 step rays, 0 obstructions through +2.10, R06 joined
+PASS upper headroom all direct/branch faces 42588
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS 84 inside, width 4.225 4.76666 joint 0.1999969482421875 min gap 0.15 rear to bank 2.47161 red 8.89499282836914
+PASS 6 direct + 4 branches, 14 x 891 surface probes, 10 to R06
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 14.766000747680664, 'T_ck.2': 15.003999710083008}
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+D P04 fixed 0 /243 actual step overhead contacts []
+D P04 tree 0 /243 actual step overhead contacts []
+D P05 fixed 0 /243 actual step overhead contacts []
+D P05 tree 0 /243 actual step overhead contacts []
+PASS banyan 9 meshes vs 1185 evaluated meshes, paths clear
+PASS T4_REQUIRED D geometry: 84 shops, six direct and four branch routes
+REJECT D layout C T4D unauthorized layout
+REJECT D isolated trial T4D unauthorized layout
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D deleted branch missing or extra connector
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D disconnected endpoint changed connector transform
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D missing pavement missing pavement
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D invented location grade grade
+pier_U0 y -107 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U1 y -89 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U2 y -71 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U3 y -59 1331 step rays, 0 obstructions through +2.10, R06 joined
+P05 y -46 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U4 y -24.5 1331 step rays, 0 obstructions through +2.10, R06 joined
+P04 y 0 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U5 y 29 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U6 y 47 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U7 y 65 1331 step rays, 0 obstructions through +2.10, R06 joined
+REJECT D blocked branch ('D.branch0', Vector((-26.25439453125, -100.46154022216797, 5.00600004196167)))
+REJECT D known projection cannot excuse bank crossing bank
+REJECT D known projection cannot excuse overrun outside
+PASS no mutation persisted
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS H05 ten dry stairways, no arcade or channel across flights
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 14.766000747680664, 'T_ck.2': 15.003999710083008}
+PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+PASS S05 8 actors, swept clearance 2.762226992376016 camera min 6.560264112750585
+PASS S07 12 actors, swept clearance 0.19000000000000006 camera min 8.022468448052631
+PASS moving rickshaw 1248 wheel intervals and stationary handcart
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS rejected trim, open corner, shifted well, narrow P04, low P05, high tower, hidden marker, narrow R05 and water
+P04 projection S05 575 (0.4999999701976776, 0.37536075711250305, 17.75)
+P04 projection S06 0 (0.4999999701976776, 0.26647457480430603, 38.25)
+P04 projection S06 624 (0.4999999701976776, -0.061595454812049866, 9.75)
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+S07 hold 312 frames 137 at 477 200 198
+PASS Chikan geometry, composition and rejection checks
+S05 end (0.4999999701976776, 0.376139760017395, 17.75) 25 /25
+S06 0 (-42.25, 0.0, 6.599999904632568) (0.4999999701976776, 0.31166139245033264, 38.25)
+S06 288 (-26.0, 0.0, 6.599999904632568) (0.4999999701976776, 0.17254763841629028, 22.0)
+S06 624 (-13.75, 0.0, 4.099999904632568) (0.4999999701976776, 0.11567582935094833, 9.75)
+S06 959 (-2.03125, 0.0, 1.600000023841858) (0.4999999701976776, 0.6474897265434265, -1.9687498807907104)
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+Supplement B08.dial.E ['B08.arcade.E', 'B08.arcade.E', 'B08.arcade.E', 'B08.moulding', 'B08'] 0 /5
+Supplement B08.dial ['B08.arcade.E', 'B08', 'B08.spandrels.E', 'B08.spandrels.E', 'B08.arcade.E'] 0 /5
+Supplement B08.dial.N ['B08.arcade.E', 'B08.arcade.E', 'B08.walllime.E', 'B08.arcade.E', 'B08.arcade.E'] 0 /5
+Supplement B08.dial.W ['B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.recess.E'] 0 /5
+S07 hold 312 frames 137 at 477 200 198
+PASS S07 hold min 137 477 end 198
+S05 576 wall frames 0 near radius 0.12425880332791002 swept static margin 1.3970391284712855 sampled mobile margin 6.226808422655011 max step 0.056819915645432255
+S06 960 wall frames 0 near radius 0.12425880332791002 swept static margin 0.8883950245389024 sampled mobile margin None max step 0.1435953896748527
+S07 624 wall frames 0 near radius 0.1340192835896804 swept static margin 0.6647595405246749 sampled mobile margin 7.638922494260311 max step 0.06502457911118367
+S07 623 ((0.6686992645263672, 0.4444023370742798), (0.5060014128684998, 1.0151787996292114), (0.07409119606018066, 0.11622165888547897), 117, -0.025363564491271973, 'B08.floor', 'B08.tower')
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+PASS original S07 rejected, chosen S07 accepted
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS S05 576 frames, minimum lateral/overhead margin 0.3344573974609375 vehicle pair BVH checks 0
+PASS S07 624 frames, minimum lateral/overhead margin 0.41299816131591793 vehicle pair BVH checks 54
+PASS sky, mist, material modes, evidence, perspective key heights and QA chikan
+REJECT SH.1.00 scale (0.999, 1, 1) depth
+REJECT SH.1.00 scale (1, 0.8, 1) width
+REJECT SH.1.00 scale (1, 1.1, 1) width
+REJECT SH.1.00 location (-39, -119, 0) outside
+REJECT SH.1.00 hide_render True hidden
+REJECT SH.1.00.roof hide_viewport True hidden
+REJECT SH.1.00.roof location (-35, -117.4, 0) bank
+REJECT SH.1.00 form A grade
+REJECT SH.1.00 location_grade A grade
+REJECT 5 mm joint joint
+REJECT well on P05 blocked
+REJECT deleted pier lost stair
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. D speculative placement, six entrances and four branches.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color', 'location'] {'centerline': [[-42.25, -120], [-42.25, 0], [-42.25, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color', 'location'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+PASS repeat + reload chikan 91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65 2520 1778244 10.819
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+PASS tide changes physical mesh and digest
+VARIANT B01 {'bays_front': 3, 'veranda_support': '券'} 94 231816 edd21c64e643ef3cdf67b9f5af5885be7c2608dabbe43bf5f3ed4f6fd34b5c9f
+VARIANT B01 {'bays_front': 3, 'veranda_support': '方柱'} 94 211464 d9c81feabcd1cc8ae748937dc0ca85f04437162ee6735c7b812229de650c831f
+VARIANT B01 {'bays_front': 5, 'veranda_support': '券'} 105 250420 4cdb2f90230b2f2a9731b71329c09d1c47735f50b4966d95bb94b5897340fb69
+VARIANT B01 {'bays_front': 5, 'veranda_support': '方柱'} 105 224980 ec101bbd37a5284db577e02f10a3466e4e211a4a1e71b3f12c9662d2c6368988
+VARIANT B01 {'bays_front': 7, 'veranda_support': '券'} 115 266408 ba39a234ee6772ac72881c3b7462f108e7b2a00bedc6aa2fc817449c88d02318
+VARIANT B01 {'bays_front': 7, 'veranda_support': '方柱'} 115 235880 5d398982794fab44ec55991455850f3d76a9862af69c5993a670b50fe1b3e4b6
+VARIANT B01 {'bays_front': 9, 'veranda_support': '券'} 125 280256 15962c03bf6e00abf6c946715ff5d04d7ef72487e3e37dd0460db5c7051e79ae
+VARIANT B01 {'bays_front': 9, 'veranda_support': '方柱'} 125 244640 f3e502bbaed585c4641b160342cbfb589b2a9bf473c2ade29504141f712edeb2
+VARIANT B01 {'bays_front': 11, 'veranda_support': '券'} 135 289396 d41083362e6f5b4d01ef06910f987cc321a99073d1f2318526ae6b34c5a5ead8
+VARIANT B01 {'bays_front': 11, 'veranda_support': '方柱'} 135 248692 ee789cbd11c6a266e7365eebb11779ea6aa6ff40ab817c37f7d855f12350223b
+VARIANT B03 {'floors': 1} 60 84392 0999c676888001ffe428d10b37042821a2f69aaca3fd3c6306365f6f1a8e2de5
+VARIANT B03 {'floors': 2} 89 154292 0f99971c70d6e01a89f8db6aa58736188ff7983ff92bdb9c5e40cc77c30239f8
+PASS 12 distinct geometry variants, 4 invalid specimens rejected; original project unchanged
+PASS wheel Pull 1.1 144
+PASS specimen Pull bd4e55cdd41755da5a3165953ea165d6da9ebe4b69bdf38c88d8bbcdfe751040
+PASS specimen Walk c438f899f00733896c74776ecbc8223b4004229983386eff39a7e1bbde9f0176
+PASS specimen Carry 377b7f7e7be4f4b2e7c7bad2e1bb1e4f7f4db35e3f8eac804b7a12befd49c7b4
+PASS specimen Uniform 534d994bc54ebf8679bb0e1bc23e44e296a307cfda66891cdd737bc5662463a7
+PASS wheel Handcart 0.9 144
+PASS specimen Handcart 790911c35b0817c3ccefe9e8ad730263abc39ef8f36b9e7efa5cf5860a58d425
+PASS wheel Ox 1.6 144
+PASS specimen Ox c789c4a80bfed629a5c9307d1e10c88e734034bfe3a37990fe69e28c38364267
+PASS wheel S04a 0.96 288
+PASS specimen S04a 2b1bcf998bf29878c919eef4818390f3a8c88aea25decdc39a0e860725d6906f
+PASS specimen Sampan 7752549d7c0c928e888ee401efd52ec2c05c9889c882ddde5848325d5c7309ff
+PASS specimen Junk c85902fe4bfc4cb1bee6772dcdaf6ead14d0de2d6b3d2bb0680545fc20df3d8d
+PASS specimen Steamer 590534b6e390f8be247d51ed603846ec5c0023bd9636d99f7bea8eef025aaf77
+PASS specimen Terminalia 00f73df4daa18fcc7883a58a7108793ea3e96d4e2937997e6933c33f7011a003
+PASS specimen Banyan 3f37d26d3e85a323ad6809e622a3bd22a1e1abe855c39e36877bba219841eb56
+PASS specimen Garden 527c6694b15e357669f26c9d3cf6de19ba484e2e36670bf9833cca9a170e5c67
+PASS isolated crowd plan S05 8
+PASS isolated crowd plan S07 12
+PASS rejected extra bus, wrong region, long skiff, extra sail, role, action and nearshore steamer
+SCULL PASS 5 m poses 73 max grip mm 0.62989 tip x range (-0.528, 0.528)
+SCULL PASS 7 m poses 73 max grip mm 0.62966 tip x range (-0.528, 0.528)
+SCULL PASS 6 m poses 73 max grip mm 0.63011 tip x range (-0.528, 0.528)
+SCULL rejected paired side oars frame 9
+SCULL rejected one operator frame 9
+SCULL rejected stern pin frame 9.5
+SCULL rejected pivot slip frame 9.5
+SCULL rejected grip slip frame 9.5
+SCULL rejected body phase frame 9.5
+SCULL rejected deck contact frame 9.5
+SCULL rejected boatman penetration frame 9.5
+SCULL rejected frozen torso frame 9
+SCULL rejected scull penetration frame 9
+SCULL rejected feather phase frame 4.5
+SCULL rejected sweep phase frame 4.5
+SCULL rejected missing scull frame 9
+Info: Saved "isolated.blend"
+PASS isolated east models 40 reloaded 12 x 4.48 m, all rejected on site, bank overrun m 9.500741526766724 10.479432972930336
+PASS T4 RELEASE full regression with approved D
+Blender 4.3.2
+Read blend: "/tmp/tmp24u4gyoh/xiying.blend"
+Read blend: "/tmp/tmp24u4gyoh/xichi_road.blend"
+Read blend: "/tmp/tmp24u4gyoh/chikan.blend"
+Read blend: "/tmp/tmplx60d22a/isolated.blend"
+
+Blender quit
+PASS T4 release · 1932 D
+
+===== out/T7A_R2/revised/repeat/machine.log  raw.sha256 dbc8678dbe4f62a8d98da55125773cbc9089ac5899602728d5e71ad0166abe34 =====
+d5b70197111dee6f7a0dd66fb7ed1d86cacd649b
+4
+max 100000
+max
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 9V74 80-Core Processor
+CPU family:                              25
+Model:                                   17
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                1
+BogoMIPS:                                5192.27
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx512_bf16 clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm
+Virtualization:                          AMD-V
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+L1d cache:                               64 KiB (2 instances)
+L1i cache:                               64 KiB (2 instances)
+L2 cache:                                2 MiB (2 instances)
+L3 cache:                                32 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode
+Vulnerability Spec store bypass:         Vulnerable
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Vulnerable: No microcode
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   60G   85G  42% /__w
+
+===== LOG END =====

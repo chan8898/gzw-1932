@@ -63,3 +63,189 @@ missing stone
 missing tile
 missing wood
 === G2 clean runner rebuild NOT RUN. No verified item, no approved license, no input file. No low-poly fallback. Baseline CI cannot substitute for asset rebuild. ===
+
+===== ACTUAL INPUTS AFTER NETWORK APPROVAL =====
+
+===== out/T7A_R2/pbr/network.log  raw.sha256 c6af595144674b9a9ee7d5c74a622a68709a001559e1d8709fbd5105572f6a8e =====
+https://polyhaven.com/en/license CONNECT 200 HTTP 200
+https://docs.ambientcg.com/license/ CONNECT 200 HTTP 200
+https://static.makehumancommunity.org/makehuman/faq/can_i_sell_models_created_with_makehuman.html CONNECT 200 HTTP 200
+https://commons.wikimedia.org/wiki/Special:FilePath/Kwangchowan_Wharf_at_Ft_Bayard.jpg CONNECT 200 HTTP 302
+https://commons.wikimedia.org/wiki/Special:FilePath/Kwangchowan_Government_House.jpg CONNECT 200 HTTP 302
+https://commons.wikimedia.org/wiki/Special:FilePath/Kwangchowan._Chinese_area.jpg CONNECT 200 HTTP 302
+https://commons.wikimedia.org/wiki/Special:FilePath/Kwangchowan._Chamber_of_Commerce_building.jpg CONNECT 200 HTTP 302
+https://commons.wikimedia.org/wiki/Special:FilePath/Kwangchowan_drawing_1931.png CONNECT 200 HTTP 302
+
+===== out/T7A_R2/pbr/archive.log  raw.sha256 88b785be9b514889c530d90e5453f7930113b10cfe7c171d56f11c2521b58677 =====
+https://commons.wikimedia.org/wiki/File:Kwangchowan_Wharf_at_Ft_Bayard.jpg HTTP 200
+https://upload.wikimedia.org/wikipedia/commons/d/da/Kwangchowan_Wharf_at_Ft_Bayard.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original HTTP 200
+out/T7A_R2/pbr/archive/S-P01_wharf.jpg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 120x120, segment length 16, Exif Standard: [TIFF image data, big-endian, direntries=1, orientation=upper-left], baseline, precision 8, 803x292, components 3
+f77a66097f278e3ae67c9ef7aed8d39d41104c60edd7247a87840d52ba8ab16c  out/T7A_R2/pbr/archive/S-P01_wharf.jpg
+https://commons.wikimedia.org/wiki/File:Kwangchowan_Government_House.jpg HTTP 200
+https://upload.wikimedia.org/wikipedia/commons/d/dc/Kwangchowan_Government_House.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original HTTP 200
+out/T7A_R2/pbr/archive/S-P02_government_house.jpg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 120x120, segment length 16, Exif Standard: [TIFF image data, big-endian, direntries=1, orientation=upper-left], baseline, precision 8, 473x342, components 3
+8213c9f873b7b5089fdea380b74d1d90bc9feaa2b7fd5fd3bff5419c19b12b0a  out/T7A_R2/pbr/archive/S-P02_government_house.jpg
+https://commons.wikimedia.org/wiki/File:Kwangchowan._Chinese_area.jpg HTTP 200
+https://upload.wikimedia.org/wikipedia/commons/2/21/Kwangchowan._Chinese_area.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original HTTP 200
+out/T7A_R2/pbr/archive/S-P03_chinese_area.jpg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 96x96, segment length 16, baseline, precision 8, 765x465, components 3
+1980d55f5c7a217d31425f75edec6aa6d676e8837708619bb47a05dd0e9d215c  out/T7A_R2/pbr/archive/S-P03_chinese_area.jpg
+https://commons.wikimedia.org/wiki/File:Kwangchowan._Chamber_of_Commerce_building.jpg HTTP 200
+https://upload.wikimedia.org/wikipedia/commons/8/83/Kwangchowan._Chamber_of_Commerce_building.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original HTTP 200
+out/T7A_R2/pbr/archive/S-P04_chamber.jpg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 96x96, segment length 16, baseline, precision 8, 391x634, components 3
+dbb94077c895b01fa8344226c3c4f0e0aee0a44c84af90dca3982ffcfa3b549b  out/T7A_R2/pbr/archive/S-P04_chamber.jpg
+https://commons.wikimedia.org/wiki/File:Kwangchowan_drawing_1931.png HTTP 200
+https://upload.wikimedia.org/wikipedia/commons/d/db/Kwangchowan_drawing_1931.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original HTTP 200
+out/T7A_R2/pbr/archive/S-M05_map_1931.png: PNG image data, 983 x 956, 8-bit/color RGBA, non-interlaced
+943a6794efe3357fd6820109f90251206e63a1539dfdea7c61be53fd55e50907  out/T7A_R2/pbr/archive/S-M05_map_1931.png
+
+===== out/T7A_R2/pbr/rebuild1.log  raw.sha256 13388e72106e205911c4bdae4ff7dcdcfbd5e2abb93630a765f04fc92dd7d6c5 =====
+LICENSE.md 3598 edd99571ca62698f78c943fd4fffb159a413c315fa0d4819d3cec5cadaf8b4f1
+LICENSE.ASSETS.md 6962 f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c
+makehuman/data/3dobjs/base.obj 1749303 8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c
+makehuman/data/rigs/default.mhskel 117790 99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24
+makehuman/data/rigs/default_weights.mhw 897521 0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625
+body-only 13380 13378 2000640 3915c13a01e304e0a09f12f5b32f90aa99b30d24018187f460061d00cc5dbf53
+7048 a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499 https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt
+3814362 644ee79df7ffbf5f6afc330b64dd3f33794bab8820915fe61ffe0c88ecfd7ece https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_diff_2k.jpg
+2601552 9ca3e9e196685f702328f24d66f039b72f5330fc35cf2a2c265cfa50a7916301 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_rough_2k.jpg
+4473242 a498cef4ba6191f6959b6d03fb835263c77271948264a289af24497ab7111dec https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_nor_gl_2k.jpg
+3595623 d51a040a960cbeb34c66b3768d1381e910c752d0f1825156b3f65abac81a55d4 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_brick_wall/dark_brick_wall_diff_2k.jpg
+1517329 68fad0a0f464fadf41ac6a4e36d12dddc44d6de6fa057cff0a3b20e53d9bc7e0 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_brick_wall/dark_brick_wall_rough_2k.jpg
+5245090 f56788cd891ac5a4d8f1a1cdabec7f3881454c77869f0c918afa97526e9dd428 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_brick_wall/dark_brick_wall_nor_gl_2k.jpg
+3510130 80723d094871de5b34698d828e43c0014a6e4c6db7551ac88639a202c8783dd9 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_005/brick_wall_005_diff_2k.jpg
+1555567 b7461fe2867e931e55ac4182b0e22bdea9eb8720091f16bb94b2297ee414e4e6 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_005/brick_wall_005_rough_2k.jpg
+4336107 9142119b7b7eaf7b4ba8dfb4900e68cf3f250ad60cb9830a01f80c5b3df75a1c https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_005/brick_wall_005_nor_gl_2k.jpg
+2568315 0ca5245ba70777d3e41ff4566c9f8d363855461891802c55cb7dc0f6f85f084e https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_diff_2k.jpg
+1604444 a3dc1911f6e25d88fdb0031fe0cfb602eec5496084c508774c60691bed087417 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_rough_2k.jpg
+3379814 083579b03a8f31ec1886512e5972f3b893610bf26a2098f97910e0f46745cdc9 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_nor_gl_2k.jpg
+1681201 de86a6c12fed2284c57be666abfabfa6601dcd5226bd56e70fd6c9722df3291a https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_cabinet_worn_long/wood_cabinet_worn_long_diff_2k.jpg
+1320234 0f63854881c9c94145c9b06a9299493d74cd8d7bfd2ec12875573cd23dd14508 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_cabinet_worn_long/wood_cabinet_worn_long_rough_2k.jpg
+1863837 c39684e3d84e9e639a9f5e53008d1efab9d3661f8bcdd385eadbd0dc67d14775 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_cabinet_worn_long/wood_cabinet_worn_long_nor_gl_2k.jpg
+3607181 e71016e08dfebea1dd4e8a2a675e3b617a889a782af782f1abb795906f4db1b4 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_diff_2k.jpg
+4655974 48400d48fa203882bf5d984d5beb2f95edb1550309924601c018f2c4f3f80731 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_rough_2k.jpg
+3849356 c5733ad50cfe0f90c546f3d4076590c1c78a4fd1a83c967cc9c92dc8175b99e6 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_nor_gl_2k.jpg
+3459427 570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_diff_2k.jpg
+1392056 a70d571203b80f763a6bcd4463330d8e2a5480ee6e29b559d1a05f1a61d5a81e https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_rough_2k.jpg
+3526539 762e2f18ba063fe3c587955be9f8a0a6e8e75cee4057e188970d1ec70a880194 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_2k.jpg
+3254358 cecfb4643700f34f031b9cdfc285f66db0f8e8ab3cf9af8407a7f2803d4018ca https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/raked_dirt/raked_dirt_diff_2k.jpg
+1253571 c328d27b3e3350c057755c1719dbab057fa683aa6c991769214c690035eb35c3 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/raked_dirt/raked_dirt_rough_2k.jpg
+5417351 0b7048b999f5a1aef38ca478b0402ff6b91593eca5a64ff6a57050779a2a555e https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/raked_dirt/raked_dirt_nor_gl_2k.jpg
+d5ec8bdca1243baa2f67eb0f7ec3ef37b5f0b645b9460989897019e55e5b429b 27 verified
+
+===== out/T7A_R2/revised/controls/import.log  raw.sha256 13388e72106e205911c4bdae4ff7dcdcfbd5e2abb93630a765f04fc92dd7d6c5 =====
+LICENSE.md 3598 edd99571ca62698f78c943fd4fffb159a413c315fa0d4819d3cec5cadaf8b4f1
+LICENSE.ASSETS.md 6962 f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c
+makehuman/data/3dobjs/base.obj 1749303 8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c
+makehuman/data/rigs/default.mhskel 117790 99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24
+makehuman/data/rigs/default_weights.mhw 897521 0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625
+body-only 13380 13378 2000640 3915c13a01e304e0a09f12f5b32f90aa99b30d24018187f460061d00cc5dbf53
+7048 a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499 https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt
+3814362 644ee79df7ffbf5f6afc330b64dd3f33794bab8820915fe61ffe0c88ecfd7ece https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_diff_2k.jpg
+2601552 9ca3e9e196685f702328f24d66f039b72f5330fc35cf2a2c265cfa50a7916301 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_rough_2k.jpg
+4473242 a498cef4ba6191f6959b6d03fb835263c77271948264a289af24497ab7111dec https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_nor_gl_2k.jpg
+3595623 d51a040a960cbeb34c66b3768d1381e910c752d0f1825156b3f65abac81a55d4 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_brick_wall/dark_brick_wall_diff_2k.jpg
+1517329 68fad0a0f464fadf41ac6a4e36d12dddc44d6de6fa057cff0a3b20e53d9bc7e0 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_brick_wall/dark_brick_wall_rough_2k.jpg
+5245090 f56788cd891ac5a4d8f1a1cdabec7f3881454c77869f0c918afa97526e9dd428 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_brick_wall/dark_brick_wall_nor_gl_2k.jpg
+3510130 80723d094871de5b34698d828e43c0014a6e4c6db7551ac88639a202c8783dd9 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_005/brick_wall_005_diff_2k.jpg
+1555567 b7461fe2867e931e55ac4182b0e22bdea9eb8720091f16bb94b2297ee414e4e6 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_005/brick_wall_005_rough_2k.jpg
+4336107 9142119b7b7eaf7b4ba8dfb4900e68cf3f250ad60cb9830a01f80c5b3df75a1c https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_005/brick_wall_005_nor_gl_2k.jpg
+2568315 0ca5245ba70777d3e41ff4566c9f8d363855461891802c55cb7dc0f6f85f084e https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_diff_2k.jpg
+1604444 a3dc1911f6e25d88fdb0031fe0cfb602eec5496084c508774c60691bed087417 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_rough_2k.jpg
+3379814 083579b03a8f31ec1886512e5972f3b893610bf26a2098f97910e0f46745cdc9 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_nor_gl_2k.jpg
+1681201 de86a6c12fed2284c57be666abfabfa6601dcd5226bd56e70fd6c9722df3291a https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_cabinet_worn_long/wood_cabinet_worn_long_diff_2k.jpg
+1320234 0f63854881c9c94145c9b06a9299493d74cd8d7bfd2ec12875573cd23dd14508 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_cabinet_worn_long/wood_cabinet_worn_long_rough_2k.jpg
+1863837 c39684e3d84e9e639a9f5e53008d1efab9d3661f8bcdd385eadbd0dc67d14775 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_cabinet_worn_long/wood_cabinet_worn_long_nor_gl_2k.jpg
+3607181 e71016e08dfebea1dd4e8a2a675e3b617a889a782af782f1abb795906f4db1b4 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_diff_2k.jpg
+4655974 48400d48fa203882bf5d984d5beb2f95edb1550309924601c018f2c4f3f80731 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_rough_2k.jpg
+3849356 c5733ad50cfe0f90c546f3d4076590c1c78a4fd1a83c967cc9c92dc8175b99e6 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_nor_gl_2k.jpg
+3459427 570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_diff_2k.jpg
+1392056 a70d571203b80f763a6bcd4463330d8e2a5480ee6e29b559d1a05f1a61d5a81e https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_rough_2k.jpg
+3526539 762e2f18ba063fe3c587955be9f8a0a6e8e75cee4057e188970d1ec70a880194 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_2k.jpg
+3254358 cecfb4643700f34f031b9cdfc285f66db0f8e8ab3cf9af8407a7f2803d4018ca https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/raked_dirt/raked_dirt_diff_2k.jpg
+1253571 c328d27b3e3350c057755c1719dbab057fa683aa6c991769214c690035eb35c3 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/raked_dirt/raked_dirt_rough_2k.jpg
+5417351 0b7048b999f5a1aef38ca478b0402ff6b91593eca5a64ff6a57050779a2a555e https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/raked_dirt/raked_dirt_nor_gl_2k.jpg
+d5ec8bdca1243baa2f67eb0f7ec3ef37b5f0b645b9460989897019e55e5b429b 27 verified
+
+===== out/T7A_R2/revised/regression/import.log  raw.sha256 13388e72106e205911c4bdae4ff7dcdcfbd5e2abb93630a765f04fc92dd7d6c5 =====
+LICENSE.md 3598 edd99571ca62698f78c943fd4fffb159a413c315fa0d4819d3cec5cadaf8b4f1
+LICENSE.ASSETS.md 6962 f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c
+makehuman/data/3dobjs/base.obj 1749303 8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c
+makehuman/data/rigs/default.mhskel 117790 99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24
+makehuman/data/rigs/default_weights.mhw 897521 0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625
+body-only 13380 13378 2000640 3915c13a01e304e0a09f12f5b32f90aa99b30d24018187f460061d00cc5dbf53
+7048 a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499 https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt
+3814362 644ee79df7ffbf5f6afc330b64dd3f33794bab8820915fe61ffe0c88ecfd7ece https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_diff_2k.jpg
+2601552 9ca3e9e196685f702328f24d66f039b72f5330fc35cf2a2c265cfa50a7916301 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_rough_2k.jpg
+4473242 a498cef4ba6191f6959b6d03fb835263c77271948264a289af24497ab7111dec https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_nor_gl_2k.jpg
+3595623 d51a040a960cbeb34c66b3768d1381e910c752d0f1825156b3f65abac81a55d4 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_brick_wall/dark_brick_wall_diff_2k.jpg
+1517329 68fad0a0f464fadf41ac6a4e36d12dddc44d6de6fa057cff0a3b20e53d9bc7e0 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_brick_wall/dark_brick_wall_rough_2k.jpg
+5245090 f56788cd891ac5a4d8f1a1cdabec7f3881454c77869f0c918afa97526e9dd428 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_brick_wall/dark_brick_wall_nor_gl_2k.jpg
+3510130 80723d094871de5b34698d828e43c0014a6e4c6db7551ac88639a202c8783dd9 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_005/brick_wall_005_diff_2k.jpg
+1555567 b7461fe2867e931e55ac4182b0e22bdea9eb8720091f16bb94b2297ee414e4e6 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_005/brick_wall_005_rough_2k.jpg
+4336107 9142119b7b7eaf7b4ba8dfb4900e68cf3f250ad60cb9830a01f80c5b3df75a1c https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_005/brick_wall_005_nor_gl_2k.jpg
+2568315 0ca5245ba70777d3e41ff4566c9f8d363855461891802c55cb7dc0f6f85f084e https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_diff_2k.jpg
+1604444 a3dc1911f6e25d88fdb0031fe0cfb602eec5496084c508774c60691bed087417 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_rough_2k.jpg
+3379814 083579b03a8f31ec1886512e5972f3b893610bf26a2098f97910e0f46745cdc9 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_nor_gl_2k.jpg
+1681201 de86a6c12fed2284c57be666abfabfa6601dcd5226bd56e70fd6c9722df3291a https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_cabinet_worn_long/wood_cabinet_worn_long_diff_2k.jpg
+1320234 0f63854881c9c94145c9b06a9299493d74cd8d7bfd2ec12875573cd23dd14508 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_cabinet_worn_long/wood_cabinet_worn_long_rough_2k.jpg
+1863837 c39684e3d84e9e639a9f5e53008d1efab9d3661f8bcdd385eadbd0dc67d14775 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_cabinet_worn_long/wood_cabinet_worn_long_nor_gl_2k.jpg
+3607181 e71016e08dfebea1dd4e8a2a675e3b617a889a782af782f1abb795906f4db1b4 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_diff_2k.jpg
+4655974 48400d48fa203882bf5d984d5beb2f95edb1550309924601c018f2c4f3f80731 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_rough_2k.jpg
+3849356 c5733ad50cfe0f90c546f3d4076590c1c78a4fd1a83c967cc9c92dc8175b99e6 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_nor_gl_2k.jpg
+3459427 570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_diff_2k.jpg
+1392056 a70d571203b80f763a6bcd4463330d8e2a5480ee6e29b559d1a05f1a61d5a81e https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_rough_2k.jpg
+3526539 762e2f18ba063fe3c587955be9f8a0a6e8e75cee4057e188970d1ec70a880194 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_2k.jpg
+3254358 cecfb4643700f34f031b9cdfc285f66db0f8e8ab3cf9af8407a7f2803d4018ca https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/raked_dirt/raked_dirt_diff_2k.jpg
+1253571 c328d27b3e3350c057755c1719dbab057fa683aa6c991769214c690035eb35c3 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/raked_dirt/raked_dirt_rough_2k.jpg
+5417351 0b7048b999f5a1aef38ca478b0402ff6b91593eca5a64ff6a57050779a2a555e https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/raked_dirt/raked_dirt_nor_gl_2k.jpg
+d5ec8bdca1243baa2f67eb0f7ec3ef37b5f0b645b9460989897019e55e5b429b 27 verified
+
+===== out/T7A_R2/revised/repeat/import.log  raw.sha256 13388e72106e205911c4bdae4ff7dcdcfbd5e2abb93630a765f04fc92dd7d6c5 =====
+LICENSE.md 3598 edd99571ca62698f78c943fd4fffb159a413c315fa0d4819d3cec5cadaf8b4f1
+LICENSE.ASSETS.md 6962 f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c
+makehuman/data/3dobjs/base.obj 1749303 8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c
+makehuman/data/rigs/default.mhskel 117790 99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24
+makehuman/data/rigs/default_weights.mhw 897521 0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625
+body-only 13380 13378 2000640 3915c13a01e304e0a09f12f5b32f90aa99b30d24018187f460061d00cc5dbf53
+7048 a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499 https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt
+3814362 644ee79df7ffbf5f6afc330b64dd3f33794bab8820915fe61ffe0c88ecfd7ece https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_diff_2k.jpg
+2601552 9ca3e9e196685f702328f24d66f039b72f5330fc35cf2a2c265cfa50a7916301 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_rough_2k.jpg
+4473242 a498cef4ba6191f6959b6d03fb835263c77271948264a289af24497ab7111dec https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_nor_gl_2k.jpg
+3595623 d51a040a960cbeb34c66b3768d1381e910c752d0f1825156b3f65abac81a55d4 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_brick_wall/dark_brick_wall_diff_2k.jpg
+1517329 68fad0a0f464fadf41ac6a4e36d12dddc44d6de6fa057cff0a3b20e53d9bc7e0 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_brick_wall/dark_brick_wall_rough_2k.jpg
+5245090 f56788cd891ac5a4d8f1a1cdabec7f3881454c77869f0c918afa97526e9dd428 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_brick_wall/dark_brick_wall_nor_gl_2k.jpg
+3510130 80723d094871de5b34698d828e43c0014a6e4c6db7551ac88639a202c8783dd9 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_005/brick_wall_005_diff_2k.jpg
+1555567 b7461fe2867e931e55ac4182b0e22bdea9eb8720091f16bb94b2297ee414e4e6 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_005/brick_wall_005_rough_2k.jpg
+4336107 9142119b7b7eaf7b4ba8dfb4900e68cf3f250ad60cb9830a01f80c5b3df75a1c https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_005/brick_wall_005_nor_gl_2k.jpg
+2568315 0ca5245ba70777d3e41ff4566c9f8d363855461891802c55cb7dc0f6f85f084e https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_diff_2k.jpg
+1604444 a3dc1911f6e25d88fdb0031fe0cfb602eec5496084c508774c60691bed087417 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_rough_2k.jpg
+3379814 083579b03a8f31ec1886512e5972f3b893610bf26a2098f97910e0f46745cdc9 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_nor_gl_2k.jpg
+1681201 de86a6c12fed2284c57be666abfabfa6601dcd5226bd56e70fd6c9722df3291a https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_cabinet_worn_long/wood_cabinet_worn_long_diff_2k.jpg
+1320234 0f63854881c9c94145c9b06a9299493d74cd8d7bfd2ec12875573cd23dd14508 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_cabinet_worn_long/wood_cabinet_worn_long_rough_2k.jpg
+1863837 c39684e3d84e9e639a9f5e53008d1efab9d3661f8bcdd385eadbd0dc67d14775 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_cabinet_worn_long/wood_cabinet_worn_long_nor_gl_2k.jpg
+3607181 e71016e08dfebea1dd4e8a2a675e3b617a889a782af782f1abb795906f4db1b4 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_diff_2k.jpg
+4655974 48400d48fa203882bf5d984d5beb2f95edb1550309924601c018f2c4f3f80731 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_rough_2k.jpg
+3849356 c5733ad50cfe0f90c546f3d4076590c1c78a4fd1a83c967cc9c92dc8175b99e6 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_nor_gl_2k.jpg
+3459427 570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_diff_2k.jpg
+1392056 a70d571203b80f763a6bcd4463330d8e2a5480ee6e29b559d1a05f1a61d5a81e https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_rough_2k.jpg
+3526539 762e2f18ba063fe3c587955be9f8a0a6e8e75cee4057e188970d1ec70a880194 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_2k.jpg
+3254358 cecfb4643700f34f031b9cdfc285f66db0f8e8ab3cf9af8407a7f2803d4018ca https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/raked_dirt/raked_dirt_diff_2k.jpg
+1253571 c328d27b3e3350c057755c1719dbab057fa683aa6c991769214c690035eb35c3 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/raked_dirt/raked_dirt_rough_2k.jpg
+5417351 0b7048b999f5a1aef38ca478b0402ff6b91593eca5a64ff6a57050779a2a555e https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/raked_dirt/raked_dirt_nor_gl_2k.jpg
+d5ec8bdca1243baa2f67eb0f7ec3ef37b5f0b645b9460989897019e55e5b429b 27 verified
+
+===== out/T7A_R2/pbr/jobs.log  raw.sha256 86f374a10e956ce33c6fca784b3386fe7502ae92922d371179c97c4621650291 =====
+S05-288-controls 17094451045 34421966 2026-12-31T08:08:28Z
+controls verified
+S05-288-regression 17093792487 75195 2026-12-31T08:09:19Z
+regression verified
+S05-288-repeat 17093609615 84428245 2026-12-31T08:10:05Z
+repeat verified
+
+===== out/T7A_R2/revised/pbr/jobs.log  raw.sha256 e1f64cdcfc65524e9788c93a718b873ab98df1ca0f99af612aa42732a99ccf08 =====
+S05-288-controls 17094946112 34319984 2026-12-31T08:15:30Z
+controls verified
+S05-288-regression 17094082336 75330 2026-12-31T08:16:50Z
+regression verified
+S05-288-repeat 17093754154 84401133 2026-12-31T08:18:02Z
+repeat verified
