@@ -1,0 +1,24 @@
+name: S05 original stills
+on:
+  pull_request:
+    types: [synchronize]
+permissions:
+  contents: read
+jobs:
+  archive:
+    if: github.event.before == 'd5b70197111dee6f7a0dd66fb7ed1d86cacd649b' && github.event.number == 8 && github.head_ref == 'codex/t7a-documentary' && github.event.pull_request.head.repo.full_name == github.repository && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - working-directory: review/T7A_R2
+        run: sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: S05-288-originals
+          path: review/T7A_R2/
+          retention-days: 30
+          if-no-files-found: error
