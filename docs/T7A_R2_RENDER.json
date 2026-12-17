@@ -1,0 +1,130 @@
+{
+  "after_still_approval": [
+    0,
+    575,
+    496,
+    394,
+    542
+  ],
+  "candidate": null,
+  "comparison_only_R1": {
+    "cycles_seconds": 534.3291,
+    "oidn_seconds": 4.4559,
+    "params": {
+      "actor_frame": 288,
+      "adaptive": true,
+      "blender": "4.3.2",
+      "blur": true,
+      "bounces": 4,
+      "camera": [
+        -42.25,
+        13.53493595123291,
+        6.591183185577393
+      ],
+      "cast": [
+        "S05.actor0",
+        "S05.actor1",
+        "S05.actor2",
+        "S05.actor3",
+        "S05.actor4",
+        "S05.actor5",
+        "S05.actor6",
+        "S05.actor7"
+      ],
+      "commit": "0d92494d9b0d10e7f8d52860f8a8221d921ee919",
+      "denoise": "OIDN 2.5.1 RT high CPU",
+      "display": "AgX/sRGB",
+      "engine": "Cycles CPU",
+      "exposure": -0.25,
+      "farm": "T7A-static-64",
+      "focus": 15.0,
+      "fps": 24,
+      "frame": 288,
+      "fstop": 5.599999904632568,
+      "lens_mm": 28.0,
+      "look": "AgX - Medium High Contrast",
+      "manifest": "91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65",
+      "mist": 0.22,
+      "mode": "trial",
+      "ortho_width_m": null,
+      "preset": "final",
+      "projection": "PERSP",
+      "region": "chikan",
+      "rotation_xyz_rad": [
+        -1.570796251296997,
+        3.136612892150879,
+        -8.720510180637575e-08
+      ],
+      "seed": 1932,
+      "shift_y": 0.0,
+      "shot": "S05",
+      "shutter": 0.5,
+      "size": [
+        1920,
+        1080
+      ],
+      "spp": 64,
+      "threshold": 0.02,
+      "visible": 1748
+    },
+    "profile": {
+      "blender_kib": 1386992,
+      "bvh_start_to_sample_s": 1.24,
+      "child_kib": 1366208,
+      "prepare_to_sample_s": 1.71
+    },
+    "seconds": 540.963,
+    "sha256": "1df4e14849404144238538fb68fc48fc3e68a56234a8806593dd580d1db8ec30"
+  },
+  "comparison_only_T6": {
+    "params": {
+      "actor_frame": 288,
+      "blender": "4.3.2",
+      "camera": [
+        -42.25,
+        13.53493595123291,
+        6.591183185577393
+      ],
+      "commit": "0ac53806158d5ccbb62ff59b0bae353b05c21ebd",
+      "denoise": "OIDN 2.5.1 RT high CPU",
+      "display": "AgX/sRGB",
+      "engine": "Cycles CPU",
+      "exposure": -0.25,
+      "farm": "T6-static-64",
+      "focus": 15.0,
+      "frame": 288,
+      "fstop": 5.599999904632568,
+      "lens_mm": 28.0,
+      "look": "AgX - Medium High Contrast",
+      "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+      "mist": 0.22,
+      "mode": "trial",
+      "ortho_width_m": null,
+      "preset": "final",
+      "projection": "PERSP",
+      "region": "chikan",
+      "rotation_xyz_rad": [
+        -1.570796251296997,
+        3.136612892150879,
+        -8.720510180637575e-08
+      ],
+      "seed": 1932,
+      "shift_y": 0.0,
+      "shot": "S05",
+      "size": [
+        1920,
+        1080
+      ],
+      "spp": 64
+    },
+    "seconds": 553.488,
+    "sha256": "7687a56d57ffccb2691530456f2448745a4a27d6388abfbab1e4bcc0c1cda56d"
+  },
+  "planned": [
+    288
+  ],
+  "rendered": [],
+  "request_lock_sha256": "d7e06d8fb6b7ae6e6fdc8894b3d82f76fe44b2dfb045891ef9f27aed8e569ac9",
+  "shot": "S05",
+  "status": "BLOCKED_INPUT"
+}

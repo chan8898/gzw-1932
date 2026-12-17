@@ -1,0 +1,27 @@
+{
+  "candidate": null,
+  "decoded": [],
+  "fps": 24,
+  "planned_half_open": {
+    "hd": [
+      276,
+      300,
+      1920,
+      1080,
+      64
+    ],
+    "preview": [
+      240,
+      312,
+      960,
+      540,
+      16
+    ]
+  },
+  "receipts": [],
+  "request_lock_sha256": "d7e06d8fb6b7ae6e6fdc8894b3d82f76fe44b2dfb045891ef9f27aed8e569ac9",
+  "shot": "S05",
+  "stage": "G3 not reached",
+  "status": "BLOCKED_INPUT",
+  "video": null
+}

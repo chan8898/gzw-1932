@@ -1,0 +1,65 @@
+=== 2026-12-17 UTC. Restricted network. HEAD only. CONNECT is not an origin response. curl rc=56 ===
+access sha256 e1a91cfd7baab7bbc592cf59d76a5689fd2505c28f4e3c00d3f5d4f4004c072d
+curl: (56) CONNECT tunnel failed, response 403
+https://polyhaven.com/en/license CONNECT 403 HTTP 000
+curl: (56) CONNECT tunnel failed, response 403
+https://docs.ambientcg.com/license/ CONNECT 403 HTTP 000
+curl: (56) CONNECT tunnel failed, response 403
+https://static.makehumancommunity.org/makehuman/faq/can_i_sell_models_created_with_makehuman.html CONNECT 403 HTTP 000
+curl: (56) CONNECT tunnel failed, response 403
+https://commons.wikimedia.org/wiki/Special:FilePath/Kwangchowan_Wharf_at_Ft_Bayard.jpg CONNECT 403 HTTP 000
+curl: (56) CONNECT tunnel failed, response 403
+https://commons.wikimedia.org/wiki/Special:FilePath/Kwangchowan_Government_House.jpg CONNECT 403 HTTP 000
+curl: (56) CONNECT tunnel failed, response 403
+https://commons.wikimedia.org/wiki/Special:FilePath/Kwangchowan._Chinese_area.jpg CONNECT 403 HTTP 000
+curl: (56) CONNECT tunnel failed, response 403
+https://commons.wikimedia.org/wiki/Special:FilePath/Kwangchowan._Chamber_of_Commerce_building.jpg CONNECT 403 HTTP 000
+curl: (56) CONNECT tunnel failed, response 403
+https://commons.wikimedia.org/wiki/Special:FilePath/Kwangchowan_drawing_1931.png CONNECT 403 HTTP 000
+=== second check under the same cloud network policy, curl rc=56 ===
+retry sha256 e1a91cfd7baab7bbc592cf59d76a5689fd2505c28f4e3c00d3f5d4f4004c072d
+curl: (56) CONNECT tunnel failed, response 403
+https://polyhaven.com/en/license CONNECT 403 HTTP 000
+curl: (56) CONNECT tunnel failed, response 403
+https://docs.ambientcg.com/license/ CONNECT 403 HTTP 000
+curl: (56) CONNECT tunnel failed, response 403
+https://static.makehumancommunity.org/makehuman/faq/can_i_sell_models_created_with_makehuman.html CONNECT 403 HTTP 000
+curl: (56) CONNECT tunnel failed, response 403
+https://commons.wikimedia.org/wiki/Special:FilePath/Kwangchowan_Wharf_at_Ft_Bayard.jpg CONNECT 403 HTTP 000
+curl: (56) CONNECT tunnel failed, response 403
+https://commons.wikimedia.org/wiki/Special:FilePath/Kwangchowan_Government_House.jpg CONNECT 403 HTTP 000
+curl: (56) CONNECT tunnel failed, response 403
+https://commons.wikimedia.org/wiki/Special:FilePath/Kwangchowan._Chinese_area.jpg CONNECT 403 HTTP 000
+curl: (56) CONNECT tunnel failed, response 403
+https://commons.wikimedia.org/wiki/Special:FilePath/Kwangchowan._Chamber_of_Commerce_building.jpg CONNECT 403 HTTP 000
+curl: (56) CONNECT tunnel failed, response 403
+https://commons.wikimedia.org/wiki/Special:FilePath/Kwangchowan_drawing_1931.png CONNECT 403 HTTP 000
+=== python scripts/t7a_r2_check.py exit 2, BLOCKED_INPUT ===
+block.log sha256 33bd323beda84f395695b6420309ef9ec94c720e8ec28345014804a18b99e387
+lock sha256 d7e06d8fb6b7ae6e6fdc8894b3d82f76fe44b2dfb045891ef9f27aed8e569ac9
+sample BLOCKED_INPUT
+requested/stone: blocked
+requested/blue_brick: blocked
+requested/red_brick: blocked
+requested/lime: blocked
+requested/wood: blocked
+requested/cloth: blocked
+requested/tile: blocked
+requested/body: blocked
+unmapped S05.actor0
+unmapped S05.actor1
+unmapped S05.actor2
+unmapped S05.actor3
+unmapped S05.actor4
+unmapped S05.actor5
+unmapped S05.actor6
+unmapped S05.actor7
+missing blue_brick
+missing body
+missing cloth
+missing lime
+missing red_brick
+missing stone
+missing tile
+missing wood
+=== G2 clean runner rebuild NOT RUN. No verified item, no approved license, no input file. No low-poly fallback. Baseline CI cannot substitute for asset rebuild. ===

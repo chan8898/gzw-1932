@@ -1,0 +1,15 @@
+{
+  "benchmark": "BLOCKED/BENCH",
+  "candidate": null,
+  "limits": {
+    "exclusive_vcpu": 4,
+    "peak_bytes": 8000000000,
+    "seconds": 120,
+    "triangles": 20000000
+  },
+  "measurements": null,
+  "request_lock_sha256": "d7e06d8fb6b7ae6e6fdc8894b3d82f76fe44b2dfb045891ef9f27aed8e569ac9",
+  "runs": [],
+  "shot": "S05",
+  "status": "BLOCKED_INPUT"
+}

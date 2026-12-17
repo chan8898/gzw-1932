@@ -1,0 +1,77 @@
+{
+  "ab": [],
+  "candidate": null,
+  "coverage_by_frame": {
+    "0": {
+      "blue_brick": null,
+      "cloth": null,
+      "lime": null,
+      "red_brick": null,
+      "stone": null,
+      "tile": null,
+      "wood": null
+    },
+    "288": {
+      "blue_brick": null,
+      "cloth": null,
+      "lime": null,
+      "red_brick": null,
+      "stone": null,
+      "tile": null,
+      "wood": null
+    },
+    "394": {
+      "blue_brick": null,
+      "cloth": null,
+      "lime": null,
+      "red_brick": null,
+      "stone": null,
+      "tile": null,
+      "wood": null
+    },
+    "496": {
+      "blue_brick": null,
+      "cloth": null,
+      "lime": null,
+      "red_brick": null,
+      "stone": null,
+      "tile": null,
+      "wood": null
+    },
+    "542": {
+      "blue_brick": null,
+      "cloth": null,
+      "lime": null,
+      "red_brick": null,
+      "stone": null,
+      "tile": null,
+      "wood": null
+    },
+    "575": {
+      "blue_brick": null,
+      "cloth": null,
+      "lime": null,
+      "red_brick": null,
+      "stone": null,
+      "tile": null,
+      "wood": null
+    }
+  },
+  "derivatives": [],
+  "evaluated_bindings": [],
+  "note": "Null is unmeasured. R1 survey is not an R2 mask.",
+  "request_lock_sha256": "d7e06d8fb6b7ae6e6fdc8894b3d82f76fe44b2dfb045891ef9f27aed8e569ac9",
+  "rigs": {
+    "S05.actor0": null,
+    "S05.actor1": null,
+    "S05.actor2": null,
+    "S05.actor3": null,
+    "S05.actor4": null,
+    "S05.actor5": null,
+    "S05.actor6": null,
+    "S05.actor7": null
+  },
+  "shot": "S05",
+  "source_files": [],
+  "status": "BLOCKED_INPUT"
+}
