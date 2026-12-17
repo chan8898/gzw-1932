@@ -101,7 +101,7 @@ def batch(path):
         for f in j["frames"]:
             if not 0 <= f < shot["duration_s"] * 24:
                 raise ValueError("frame outside source")
-            if j["identity"] not in ("benchmark", "T6-static-64"):
+            if j["identity"] not in ("benchmark", "T6-static-64", "T7A-static-64"):
                 # A new sample stream per source instant; share the 18 dissolve handles.
                 key = (
                     f"S07/{f - 942}"

@@ -40,10 +40,10 @@ def build(site):
     tree.links.new(ramp.outputs[0], mix.inputs[0])
     tree.links.new(sky.outputs[0], mix.inputs[1])
     tree.links.new(mix.outputs[0], bg.inputs[0])
-    bg.inputs[1].default_value = 0.10
+    bg.inputs[1].default_value = 0.158
     lamp = bpy.data.lights.new("Sun", "SUN")
-    lamp.energy = 4.5
-    lamp.angle = radians(1.8)
+    lamp.energy = 4.2
+    lamp.angle = radians(0.78)
     obj = bpy.data.objects.new("Sun", lamp)
     s.collection.objects.link(obj)
     direction = Vector((cos(alt) * sin(az), cos(alt) * cos(az), sin(alt)))

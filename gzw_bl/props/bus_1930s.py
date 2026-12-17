@@ -23,9 +23,38 @@ def build(site, key, name, speed, seconds, shot):
         y = i * 0.64 - 2.84
         body.box(-1, 1, y, y + 0.069, 1.47, 2.42)
     body.box(-0.036, 0.036, 1.64, 1.685, 1.45, 2.42)
-    body.box(-1.044, 1.044, -2.9, 1.73, 2.4, 2.55)
+    from math import cos, pi, sin
+
+    from ..buildings.architecture import prism
+
+    prism(
+        body,
+        [(1.044 * cos(j * pi / 32), 2.4 + 0.215 * sin(j * pi / 32)) for j in range(33)],
+        -2.9,
+        1.73,
+    )
+    for j in range(17):
+        x = (j - 8) * 0.059
+        body.tube((x, 2.921, 0.738), (x, 2.921, 1.346), 0.012)
+    dark.tube((-1, 2.931, 0.614), (1, 2.931, 0.614), 0.053)
+    for sign in (-1, 1):
+        body.tube((sign, -2.82, 1.41), (sign, 1.68, 1.41), 0.031)
+        body.tube((sign, -1.07, 0.44), (sign, 1.23, 0.44), 0.062)
     for s in (-1, 1):
         m("linen").tube((s * 0.76, 2.51, 1.15), (s * 0.76, 2.72, 1.15), 0.113)
         for y in (-1.86, 1.99):
-            body.box(s * 1.02 - 0.19, s * 1.02 + 0.19, y - 0.66, y + 0.66, 1.004, 1.08)
-    return chassis(m, [(1.035, -1.86, 0.96), (0.94, 1.99, 0.96)], speed, seconds, shot, True)
+            for j in range(24):
+
+                def hood(x, k, y=y):
+                    a = 0.35 + (pi - 0.7) * k / 24
+                    return (x, y + 0.636 * cos(a), 0.48 + 0.636 * sin(a))
+
+                body.quad(
+                    hood(s * 0.835, j),
+                    hood(s * 1.183, j),
+                    hood(s * 1.183, j + 1),
+                    hood(s * 0.835, j + 1),
+                )
+    return chassis(
+        m, [(1.035, -1.86, 0.96), (0.94, 1.99, 0.96)], speed, seconds, shot, True
+    )

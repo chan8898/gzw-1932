@@ -48,21 +48,80 @@ def clothes(site, key, name, role, tone, hat, mode):
         return pieces[label]
 
     torso = part("trunk")
-    torso(tone).profile(
-        0,
-        0,
+    cut = site.rng(name + "/cut")
+    phase = cut.uniform(0, tau)
+    width = cut.uniform(0.94, 1.026)
+    # Short cotton overshirt for old-town residents. Keep a clear overlapping
+    # waistband as the thigh swings; the trouser seam ends under the hem.
+    short = key == "people_ck" and role == "resident"
+    hem = cut.uniform(-0.035, -0.022)
+    lower = (
         [
-            (-0.104, 0.197, 0.132),
-            (0.13, 0.163, 0.117),
-            (0.4, 0.191, 0.127),
-            (0.49, 0.198, 0.113),
-            (0.54, 0.102, 0.088),
-        ],
+            (hem, 0.210, 0.179),
+            (hem + 0.012, 0.212, 0.177),
+            (0.006, 0.204, 0.158),
+            (0.038, 0.198, 0.149),
+            (0.065, 0.189, 0.132),
+            (0.084, 0.180, 0.121),
+        ]
+        if short
+        else [
+            (-0.104, 0.19, 0.13),
+            (-0.096, 0.19, 0.132),
+            (-0.044, 0.182, 0.127),
+            (0.042, 0.177, 0.117),
+            (0.071, 0.174, 0.117),
+        ]
     )
-    torso(tone).tube((0, 0, 0.505), (0, 0, 0.566), 0.092)
+    torso(tone).fabric(
+        [
+            (z, x * (max(width, 1) if short and z < 0.09 else width), y)
+            for z, x, y in [
+                *lower,
+                (0.105, 0.166, 0.109),
+                (0.118, 0.173, 0.122),
+                (0.148, 0.157, 0.11),
+                (0.213, 0.164, 0.108),
+                (0.33, 0.177, 0.123),
+                (0.413, 0.19, 0.132),
+                (0.457, 0.195, 0.114),
+                (0.483, 0.2, 0.106),
+                (0.51, 0.181, 0.096),
+                (0.528, 0.12, 0.088),
+                (0.54, 0.087, 0.077),
+            ]
+        ],
+        40,
+        9,
+        0.041,
+        phase,
+    )
+    if short:
+        # Set a softly rounded rectangular cross-section below the natural waist.
+        panel = torso(tone)
+        from math import copysign
+
+        for j, (x, y, z) in enumerate(panel.verts[: len(lower) * 40]):
+            _, rx, ry = lower[j // 40]
+            power = 0.47 + 0.5 * (j // 40) / len(lower)
+            panel.verts[j] = (
+                copysign((abs(x) / rx) ** power * rx, x),
+                copysign((abs(y) / ry) ** power * ry, y),
+                z,
+            )
+    torso(tone).fabric(
+        [(0.507, 0.093, 0.085), (0.554, 0.088, 0.078), (0.57, 0.088, 0.078)],
+        24,
+        4,
+        0.016,
+    )
+    for sign in (-1, 1):
+        torso(tone).tube(
+            (0.009 * sign, 0.126, 0.44), (0.066 * sign, 0.077, 0.567), 0.009, n=10
+        )
     torso("skin").tube((0, 0, 0.54), (0, 0, 0.63), 0.064)
     trim = torso("iron")
-    trim.tube((0, 0.13, -0.09), (0, 0.12, 0.51), 0.006)
+    trim.tube((0, 0.12, 0.11) if short else (0, 0.13, -0.09), (0, 0.12, 0.51), 0.006)
     for i in range(4):
         z = 0.18 + 0.083 * i
         trim.box(-0.031, 0.031, 0.118, 0.134, z, z + 0.011)
@@ -70,8 +129,49 @@ def clothes(site, key, name, role, tone, hat, mode):
         trim.profile(0, 0, [(0.085, 0.18, 0.13), (0.143, 0.18, 0.13)])
         trim.tube((-0.15, 0.089, 0.48), (0.147, 0.086, 0.126), 0.018)
     head = part("head")
-    head("skin").oval(0, 0.013, 0.123, 0.097, 0.107, 0.13)
-    head("iron").oval(0, -0.013, 0.17, 0.103, 0.107, 0.092)
+    # Jaw, cheek and skull silhouette. No portrait or identity is inferred.
+    head("skin").rings(
+        [
+            [
+                (rx * cos(a), offset + ry * sin(a), z)
+                for a in (i * tau / 24 for i in range(24))
+            ]
+            for z, rx, ry, offset in [
+                (0.004, 0.036, 0.043, 0.058),
+                (0.021, 0.062, 0.069, 0.039),
+                (0.077, 0.081, 0.094, 0.017),
+                (0.123, 0.089, 0.099, 0.012),
+                (0.177, 0.091, 0.107, 0.002),
+                (0.218, 0.079, 0.087, -0.005),
+                (0.242, 0.056, 0.056, -0.011),
+                (0.253, 0.018, 0.018, -0.014),
+            ]
+        ]
+    )
+    for sign in (-1, 1):
+        head("skin").oval(sign * 0.088, 0.005, 0.104, 0.014, 0.017, 0.036, 12)
+    # Shallow orbital rims and lids, tapered nose bridge and defined lip line.
+    for sign in (-1, 1):
+        head("skin").oval(sign * 0.033, 0.101, 0.124, 0.023, 0.007, 0.009, 16)
+        head("iron").oval(sign * 0.033, 0.106, 0.12, 0.013, 0.003, 0.0023, 12)
+        head("iron").tube(
+            (sign * 0.012, 0.113, 0.137), (sign * 0.053, 0.095, 0.143), 0.0037, 0.0025
+        )
+    head("skin").tube((0, 0.107, 0.138), (0, 0.122, 0.083), 0.008, 0.013, 16)
+    head("skin").oval(0, 0.108, 0.054, 0.023, 0.006, 0.005, 16)
+    head("iron").profile(
+        0,
+        -0.014,
+        [
+            (0.103, 0.083, 0.099),
+            (0.159, 0.093, 0.114),
+            (0.181, 0.099, 0.124),
+            (0.226, 0.085, 0.098),
+            (0.251, 0.053, 0.07),
+            (0.263, 0.014, 0.02),
+        ],
+        24,
+    )
     if role == "patrol":
         head("helmet").profile(
             0,
@@ -89,27 +189,155 @@ def clothes(site, key, name, role, tone, hat, mode):
         head("cane").profile(
             0, 0, [(0.145, 0.285, 0.285), (0.158, 0.28, 0.28), (0.311, 0.02, 0.02)], 20
         )
-        head("teak").hoop(0, 0, 0.148, 0.283, 0.006)
+        head("teak").hoop(0, 0, 0.148, 0.283, 0.005)
+        for j in range(28):
+            a = j * tau / 28
+            head("cane").tube(
+                (0.28 * cos(a), 0.28 * sin(a), 0.157),
+                (0.023 * cos(a), 0.023 * sin(a), 0.31),
+                0.0022,
+                n=5,
+            )
+        for sign in (-1, 1):
+            head("teak").tube(
+                (sign * 0.151, 0, 0.148), (sign * 0.022, 0.05, 0.002), 0.0026
+            )
     for sign in (-1, 1):
         k = str(sign)
         trousers = "khaki" if role == "patrol" else "indigo"
-        part("hip" + k)(trousers).tube((0, 0, 0.032), (0, 0, -0.429), 0.103, 0.082, 10)
+        part("hip" + k)(trousers).fabric(
+            [
+                (-0.429, 0.076, 0.082),
+                (-0.38, 0.084, 0.088),
+                (-0.341, 0.079, 0.081),
+                (-0.312, 0.087, 0.093),
+                (-0.249, 0.085, 0.101),
+                (-0.179, 0.087, 0.106),
+                *(
+                    [
+                        (-0.114, 0.081, 0.081),
+                        (-0.079, 0.069, 0.065),
+                        (-0.041, 0.058, 0.049),
+                        (0.017, 0.041, 0.036),
+                    ]
+                    if short
+                    else [(-0.075, 0.089, 0.113), (0.032, 0.09, 0.116)]
+                ),
+            ],
+            28,
+            6,
+            0.043,
+            phase + sign,
+        )
         calf = part("knee" + k)
-        calf(trousers).profile(
-            0, 0, [(-0.36, 0.064, 0.064), (-0.13, 0.087, 0.089), (0.024, 0.082, 0.082)]
+        calf(trousers).fabric(
+            [
+                (-0.36, 0.063, 0.064),
+                (-0.349, 0.065, 0.066),
+                (-0.32, 0.07, 0.073),
+                (-0.295, 0.065, 0.066),
+                (-0.28, 0.074, 0.08),
+                (-0.236, 0.071, 0.073),
+                (-0.131, 0.084, 0.09),
+                (-0.078, 0.082, 0.086),
+                (-0.052, 0.074, 0.085),
+                (-0.023, 0.086, 0.092),
+                (0.024, 0.078, 0.084),
+            ],
+            28,
+            6,
+            0.05,
+            phase + sign,
         )
         calf("skin").tube((0, 0, -0.34), (0, 0, -0.42), 0.046)
         shoe = part("foot" + k)
-        shoe("iron" if role == "patrol" else "skin").oval(0, 0.045, -0.007, 0.055, 0.129, 0.036)
-        shoe("iron" if role == "patrol" else "cane").box(
-            -0.055, 0.055, -0.073, 0.168, -0.05, -0.032
+        shoe("iron" if role == "patrol" else "skin").oval(
+            0, 0.045, -0.007, 0.055, 0.129, 0.036
         )
+        sole = shoe("iron" if role == "patrol" else "cane")
+        sole.profile(
+            0,
+            0.045,
+            [(-0.05, 0.054, 0.128), (-0.042, 0.057, 0.132), (-0.032, 0.053, 0.128)],
+            24,
+        )
+        for j in (-1, 1):
+            sole.tube((j * 0.05, 0.083, -0.037), (0, 0.036, 0.032), 0.008, n=8)
         arm = part("arm" + k)
-        arm(tone).oval(0, 0, -0.02, 0.077, 0.09, 0.094)
-        arm(tone).tube((0, 0, 0), (0, 0, -0.246), 0.082, 0.072)
-        arm("skin").tube((0, 0, -0.226), (0, 0, -0.303), 0.056, 0.047)
+        if not short:
+            arm(tone).oval(0, 0, -0.02, 0.077, 0.09, 0.094)
+        cuff = cut.uniform(0.165, 0.24)
+        arm(tone).fabric(
+            [
+                (-cuff, 0.068, 0.075),
+                (-cuff + 0.012, 0.071, 0.074),
+                (-cuff + 0.019, 0.069, 0.071),
+                (-0.139, 0.061, 0.067),
+                (-0.118, 0.068, 0.077),
+                (-0.103, 0.065, 0.069),
+                (-0.064, 0.071, 0.075),
+                (-0.03, 0.070, 0.08),
+                (0.004, 0.065, 0.075),
+                (0.029, 0.054, 0.064),
+                (0.044, 0.033, 0.045),
+                (0.052, 0.018, 0.027),
+            ]
+            if short
+            else [
+                (-0.246, 0.073, 0.073),
+                (-0.222, 0.081, 0.082),
+                (-0.201, 0.072, 0.077),
+                (-0.192, 0.076, 0.078),
+                (-0.174, 0.07, 0.071),
+                (-0.112, 0.08, 0.083),
+                (-0.073, 0.084, 0.087),
+                (-0.015, 0.084, 0.083),
+                (0.036, 0.059, 0.067),
+            ],
+            24,
+            7,
+            0.04,
+            phase,
+        )
+        if short:
+            sleeve = arm(tone)
+            sleeve.verts[:] = [
+                (x - sign * max(0, z + 0.04) * 0.76, y, z) for x, y, z in sleeve.verts
+            ]
+            arm("skin").tube((0, 0, -0.152), (0, 0, -0.303), 0.046, 0.036, n=14)
+        else:
+            arm("skin").tube((0, 0, -0.226), (0, 0, -0.303), 0.056, 0.047)
         low = part("elbow" + k)
-        low("skin").tube((0, 0, 0.019), (0, 0, -0.226 if mode == "row" else -0.271), 0.05, 0.036)
+        if short:
+            low("skin").profile(
+                0,
+                0,
+                [
+                    (-0.253, 0.027, 0.031),
+                    (-0.204, 0.031, 0.033),
+                    (-0.096, 0.043, 0.046),
+                    (-0.044, 0.042, 0.047),
+                    (0.01, 0.037, 0.039),
+                ],
+                16,
+            )
+            low("skin").oval(0, 0, -0.273, 0.024, 0.042, 0.052, 14)
+            for j in range(4):
+                y = (j - 1.5) * 0.018
+                low("skin").tube(
+                    (0, y, -0.29),
+                    (-sign * 0.015, y, -0.356 + abs(j - 1) * 0.009),
+                    0.010,
+                    0.007,
+                    n=9,
+                )
+            low("skin").tube(
+                (0, 0.031, -0.265), (-sign * 0.026, 0.044, -0.302), 0.014, 0.011, n=10
+            )
+            continue
+        low("skin").tube(
+            (0, 0, 0.019), (0, 0, -0.226 if mode == "row" else -0.271), 0.05, 0.036
+        )
         low("skin").oval(0, 0, -0.298, 0.041, 0.053, 0.077)
     if mode == "carry":
         from .props.shoulder_pole import build
@@ -121,9 +349,11 @@ def clothes(site, key, name, role, tone, hat, mode):
 def animate(rig, mode, hz, phase, speed):
     bones = rig.pose.bones
     moving = mode in ("walk", "carry", "pull")
-    for i in range(25):
-        angle = tau * i / 24 + phase
-        frame = i * 2 / hz
+    rig["phase"] = phase
+    carriage = 0.034 * cos(phase) if mode == "walk" else 0
+    for i in range(97):
+        angle = tau * i / 96 + phase
+        frame = i * 0.5 / hz
         # Pelvis follows the planted leg. Preserve almost-straight knees at midstance.
         stride = speed / hz if moving else 0
         support = (0.5 - 2 * ((angle / tau) % 0.5)) * stride
@@ -140,31 +370,53 @@ def animate(rig, mode, hz, phase, speed):
         root = bones["pelvis"]
         root.location.y = -0.49 if crouch else drop - 0.8
         root.keyframe_insert("location", index=1, frame=frame)
-        rotate("trunk", lean + 0.012 * sin(2 * angle))
-        rotate("head", -lean * 0.85)
+        rotate("trunk", lean + carriage + 0.012 * sin(2 * angle))
+        rotate("head", -lean * 0.85 + carriage * sin(angle))
         for sign in (-1, 1):
             k = str(sign)
             u = (angle / tau + (0.5 if sign == 1 else 0)) % 1
             swing = sin(tau * u)
             # Stance foot retreats at road speed, recovery rises above the surface.
-            reach = (0.5 - 2 * u if u < 0.5 else 2 * u - 1.5) * stride
-            down = drop - (max(0, -swing) * 0.117 if moving else 0)
+            t = max(0, 2 * u - 1)
+            reach = (
+                0.5 - 2 * u if u < 0.5 else -0.5 + 3 * t * t - 2 * t * t * t
+            ) * stride
+            lift = max(0, -swing) ** 1.42 if moving else 0
+            down = drop - 0.105 * lift
             if crouch:
                 reach, down = 0.09, 0.31
             bend = acos(min(1, hypot(reach, down) / 0.8))
             thigh = atan2(reach, down) + bend
             rotate("hip" + k, thigh)
             rotate("knee" + k, -2 * bend)
-            rotate("foot" + k, 2 * bend - thigh)
-            shoulder, elbow = (-0.49 * cos(tau * u) - 0.15 if moving else -0.14, 0.32)
+            rotate("foot" + k, 2 * bend - thigh - 0.27 * lift * cos(pi * t))
+            shoulder, elbow = (
+                -(0.43 + carriage * 3) * cos(tau * u) - 0.15 if moving else -0.14,
+                0.32 + carriage * 2,
+            )
             if mode == "pull":
                 # Two-link reach to the two timber grips in local body space.
                 dy = 0.066 / rig.scale.x + 0.49 * sin(lean)
                 dz = 0.05 + drop + 0.49 * cos(lean) - 0.79 / rig.scale.x
-                elbow = acos(min(1, (dy * dy + dz * dz - 0.29**2 - 0.298**2) / (2 * 0.29 * 0.298)))
-                shoulder = atan2(dy, dz) - atan2(0.298 * sin(elbow), 0.29 + 0.298 * cos(elbow))
+                elbow = acos(
+                    min(
+                        1, (dy * dy + dz * dz - 0.29**2 - 0.298**2) / (2 * 0.29 * 0.298)
+                    )
+                )
+                shoulder = atan2(dy, dz) - atan2(
+                    0.298 * sin(elbow), 0.29 + 0.298 * cos(elbow)
+                )
             if mode == "carry" and sign == 1:
-                shoulder, elbow = 0.7, 1.93
+                # Grip the loaded pole at y=.46 in the shoulder frame.
+                dy, dz = 0.46, -(0.56 - 0.093 * 0.46 / 0.96 - 0.49)
+                elbow = acos(
+                    (dy * dy + dz * dz - 0.29**2 - 0.298**2) / (2 * 0.29 * 0.298)
+                )
+                shoulder = (
+                    atan2(dy, dz)
+                    - atan2(0.298 * sin(elbow), 0.29 + 0.298 * cos(elbow))
+                    + lean
+                )
             if crouch:
                 shoulder, elbow = 0.72, 1.0
             rotate("arm" + k, shoulder - lean)
@@ -184,7 +436,15 @@ def build(site, key, name, role, mode, shot, speed=0, variant=0):
         role, ("linen", "indigo")[variant % 2]
     )
     hat = role in ("porter", "puller") or (role == "resident" and variant % 3 != 0)
-    token = (role, tone, hat, mode == "carry", mode == "row", key)
+    token = (
+        role,
+        tone,
+        hat,
+        mode == "carry",
+        mode == "row",
+        key,
+        variant // 2 % 2 if key == "people_ck" and role == "resident" else 0,
+    )
     if not hasattr(site, "wardrobe"):
         site.wardrobe = {}
     if token not in site.wardrobe:

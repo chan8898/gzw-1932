@@ -66,9 +66,20 @@ def house(site, name, a, b, front, e, top, ear, red):
     wall.box(front - 0.53, front, y - 1.08, y + 1.08, 8.12, 8.32)
     site.put("SH", name, wall, "red_brick" if red else "blue_brick")
     wood = Parts()
-    for j in range(10):
-        l = y - 1.08 + j * 0.216
-        wood.box(front - 0.52, front - 0.32, l, l + 0.21, 5.22, 7.61)
+    # U: removable plank doors. Vary board counts, recess and daylight opening
+    # within the documented brick jambs. The interior backing stays in place.
+    cut = site.rng(name + "/boards")
+    count = cut.choice((10, 12, 14))
+    gap = cut.choice((0, 0, 1, 2, 3))
+    board = 2.16 / count
+    for j in range(count):
+        if count // 2 - gap <= j < count // 2 + gap:
+            continue
+        l = y - 1.08 + j * board
+        face = front - cut.uniform(0.312, 0.32)
+        wood.box(front - 0.52, face, l, l + board - 0.004, 5.22, 7.61)
+        wood.box(face, face + 0.012, l + 0.003, l + 0.016, 5.23, 7.6)
+
     wood.box(x, front, a, b, 8.32, 8.46)
     wood.box(x, front - 0.43, a, b, 8.46, 5 + e)
     for i in range(24):
@@ -81,6 +92,40 @@ def house(site, name, a, b, front, e, top, ear, red):
         wood.box(front - 0.36, front - 0.28, l - 0.018, l + 0.018, 9.1, 10.62)
     for z in (9.1, 9.8, 10.56):
         wood.box(front - 0.36, front - 0.265, y - 1.12, y + 1.12, z, z + 0.06)
+    # Threshold and pegged jambs remain inside the 12 m envelope.
+    rng = site.rng(name + "/joinery")
+    levels = cut.choice(((5.42, 6.27, 7.41), (5.5, 7.22), (5.58, 6.5, 7.26)))
+    for sign in (-1, 1):
+        midpost = y + sign * 1.021
+        wood.box(
+            front - 0.319, front - 0.115, midpost - 0.056, midpost + 0.056, 5.22, 7.61
+        )
+        wood.box(
+            front - 0.274, front - 0.086, midpost - 0.059, midpost + 0.059, 9.1, 10.62
+        )
+        for z in levels:
+            u = y + sign * (0.53 + gap * board / 2)
+            r = 0.443 - gap * board / 2
+            wood.box(front - 0.319, front - 0.276, u - r, u + r, z, z + 0.081)
+        for z in (6.13, 6.49):
+            u = y + sign * (0.13 + gap * board)
+            wood.box(front - 0.32, front - 0.242, u - 0.024, u + 0.024, z, z + 0.097)
+    for z, h in ((5.22, 0.08), (7.49, 0.12), (9.1, 0.084), (10.51, 0.11)):
+        wood.box(front - 0.28, front - 0.064, y - 1.08, y + 1.08, z, z + h)
+    for z in (8.53, 5 + e - 0.34):
+        wood.box(front, front + 0.038, a + 0.03, b - 0.03, z, z + 0.094)
+    for j in range(9):
+        u = a + 0.16 + (b - a - 0.32) * j / 8
+        wood.box(front, front + 0.176, u - 0.042, u + 0.042, 5 + e - 0.23, 5 + e - 0.12)
+    # Panel variation in the existing window reveals, without changing openings.
+    for sign in (-1, 1):
+        width = rng.choice((0.16, 0.27, 0.42, 0.55, 0.92))
+        u = y + sign * (0.94 - width / 2)
+        for j in range(6):
+            lo = u - width / 2 + width * j / 6
+            wood.box(
+                front - 0.256, front - 0.193, lo, lo + width / 6 - 0.003, 9.19, 10.50
+            )
     site.put("SH", name + ".timber", wood, "wood")
     void = Parts()
     void.box(front - 0.54, front - 0.51, y - 1.08, y + 1.08, 7.78, 8.12)

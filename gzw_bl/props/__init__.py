@@ -12,6 +12,16 @@ def wheel(site, key, name, x, y, diameter, distance, frames, solid=False):
     r = diameter / 2
     wood = m("teak")
     wood.tube((-0.11, 0, 0), (0.11, 0, 0), 0.074, n=12)
+    for side in (-1, 1):
+        for a, b, flange in (
+            (0.05, 0.082, 0.119),
+            (0.082, 0.107, 0.092),
+            (0.107, 0.128, 0.047),
+        ):
+            m("iron").tube((side * a, 0, 0), (side * b, 0, 0), flange, n=24)
+        for j in range(6):
+            dy, dz = 0.092 * cos(j * tau / 6), 0.092 * sin(j * tau / 6)
+            wood.tube((side * 0.08, dy, dz), (side * 0.094, dy, dz), 0.008, n=6)
     if solid and diameter < 1:
         m("iron").tube((-0.09, 0, 0), (0.09, 0, 0), r - 0.02, n=36)
         wood.tube((-0.096, 0, 0), (0.096, 0, 0), r * 0.58, n=18)
@@ -26,7 +36,10 @@ def wheel(site, key, name, x, y, diameter, distance, frames, solid=False):
         for i in range(24):
             a = tau * i / 24
             wood.tube(
-                (0.04 * (-1) ** i, 0, 0), (0, (r - 0.02) * cos(a), (r - 0.02) * sin(a)), 0.009, n=5
+                (0.04 * (-1) ** i, 0, 0),
+                (0, (r - 0.02) * cos(a), (r - 0.02) * sin(a)),
+                0.009,
+                n=5,
             )
     m("iron").hoop(0, 0, 0, r - 0.021, 0.021, 48, True)
     parts = m.emit()

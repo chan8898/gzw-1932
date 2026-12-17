@@ -1,0 +1,170 @@
+{
+  "asset_lock": "d5ec8bdca1243baa2f67eb0f7ec3ef37b5f0b645b9460989897019e55e5b429b",
+  "benchmark": "4 CPU; host memory differs. No concurrent heavy local jobs. No speedup claim.",
+  "candidate": "4c1065124add4346b484193618d18a812d39ca1da1d687f96a94a1c85bb05ddc",
+  "code": "d5b70197111dee6f7a0dd66fb7ed1d86cacd649b",
+  "limits": {
+    "exclusive_vcpu": 4,
+    "peak_bytes": 8000000000,
+    "seconds": 120,
+    "triangles": 20000000
+  },
+  "measurements": {
+    "max_rgb_delta": 0,
+    "mean_absolute_rgb_delta": 0.0,
+    "mean_s": 282.891198388,
+    "population_sd_s": 24.695250837000003,
+    "range_s": 49.39050167400001
+  },
+  "request_lock_sha256": "d7e06d8fb6b7ae6e6fdc8894b3d82f76fe44b2dfb045891ef9f27aed8e569ac9",
+  "runs": [
+    {
+      "adaptive": true,
+      "binding_sha256": "83e0fdfef16580ed4a74cb647cfb4f13e99274c230112726ed0c72a93b90ae98",
+      "blender": "4.3.2",
+      "blur": true,
+      "bounces": 4,
+      "build_seconds": 8.09915596399992,
+      "bvh_log_interval_s": [
+        1.89,
+        2.4
+      ],
+      "camera": [
+        -42.25,
+        13.53493595123291,
+        6.591183185577393
+      ],
+      "candidate": "4c1065124add4346b484193618d18a812d39ca1da1d687f96a94a1c85bb05ddc",
+      "cycles_seconds": 253.41872255599992,
+      "decoded_rgb_bytes": 283189248,
+      "device": "CPU",
+      "display": "AgX",
+      "engine": "CYCLES",
+      "evaluated_instances": 0,
+      "exposure": -0.25,
+      "first_sample_start": 3.54,
+      "focus": 15.0,
+      "fps": 24,
+      "frame": 288,
+      "fstop": 5.599999904632568,
+      "host": "Cloud",
+      "images": 24,
+      "job": {
+        "id": "owner288",
+        "mode": "master",
+        "neutral": null,
+        "view": "street"
+      },
+      "last_sample_end": 252.7,
+      "lens_mm": 28.0,
+      "lock": "d5ec8bdca1243baa2f67eb0f7ec3ef37b5f0b645b9460989897019e55e5b429b",
+      "look": "AgX - Medium High Contrast",
+      "manifest": "91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65",
+      "materials": 41,
+      "mesh_objects": 2522,
+      "mist": 0.22,
+      "oidn_seconds": 2.6183966410001176,
+      "passes": "d7143f647eec31dae0b8a515f6d1852625cd11b69e2e199378baa7d909f3c4a6",
+      "path_tracing_s": 249.16,
+      "post_excluding_oidn_s": 2.1588283539999793,
+      "render_log_sha256": "dd6c5ed8e74cb253b81cd43844ae0a74df38f9747e845414808747388607cd4f",
+      "rotation_xyz_rad": [
+        -1.570796251296997,
+        3.136612892150879,
+        -8.720510180637575e-08
+      ],
+      "rss_bytes": 3481030656,
+      "rss_kib": 3399444,
+      "seconds": 258.195947551,
+      "seed": 1932,
+      "sha": "d5b70197111dee6f7a0dd66fb7ed1d86cacd649b",
+      "sha256": "20990efc9ded35a78d63a6f2feda005e9fb26424abfc5b4e8a9c8b60bf1dee9e",
+      "shift_y": 0.0,
+      "shot": "S05",
+      "shutter": 0.5,
+      "size": [
+        1920,
+        1080
+      ],
+      "spp": 64,
+      "threshold": 0.019999999552965164,
+      "triangles": 3750368,
+      "visible_mesh_objects": 1772
+    },
+    {
+      "adaptive": true,
+      "binding_sha256": "83e0fdfef16580ed4a74cb647cfb4f13e99274c230112726ed0c72a93b90ae98",
+      "blender": "4.3.2",
+      "blur": true,
+      "bounces": 4,
+      "build_seconds": 7.401234879,
+      "bvh_log_interval_s": [
+        2.48,
+        3.06
+      ],
+      "camera": [
+        -42.25,
+        13.53493595123291,
+        6.591183185577393
+      ],
+      "candidate": "4c1065124add4346b484193618d18a812d39ca1da1d687f96a94a1c85bb05ddc",
+      "cycles_seconds": 303.06266873699997,
+      "decoded_rgb_bytes": 283189248,
+      "device": "CPU",
+      "display": "AgX",
+      "engine": "CYCLES",
+      "evaluated_instances": 0,
+      "exposure": -0.25,
+      "first_sample_start": 4.29,
+      "focus": 15.0,
+      "fps": 24,
+      "frame": 288,
+      "fstop": 5.599999904632568,
+      "host": "Actions",
+      "images": 24,
+      "job": {
+        "id": "repeat",
+        "mode": "master",
+        "neutral": null,
+        "view": "street"
+      },
+      "last_sample_end": 302.61,
+      "lens_mm": 28.0,
+      "lock": "d5ec8bdca1243baa2f67eb0f7ec3ef37b5f0b645b9460989897019e55e5b429b",
+      "look": "AgX - Medium High Contrast",
+      "manifest": "91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65",
+      "materials": 41,
+      "mesh_objects": 2522,
+      "mist": 0.22,
+      "oidn_seconds": 3.218263664999995,
+      "passes": "074772a5e9eb39b410a806644dd8a3259a55a53f2e8767c7a07020076b369bdb",
+      "path_tracing_s": 298.32,
+      "post_excluding_oidn_s": 1.3055168230000618,
+      "render_log_sha256": "8f22d2cea3796f36b068ea2ef922339d7dc200cddec3b269f50004d3bf4f8814",
+      "rotation_xyz_rad": [
+        -1.570796251296997,
+        3.136612892150879,
+        -8.720510180637575e-08
+      ],
+      "rss_bytes": 3569250304,
+      "rss_kib": 3485596,
+      "seconds": 307.586449225,
+      "seed": 1932,
+      "sha": "d5b70197111dee6f7a0dd66fb7ed1d86cacd649b",
+      "sha256": "20990efc9ded35a78d63a6f2feda005e9fb26424abfc5b4e8a9c8b60bf1dee9e",
+      "shift_y": 0.0,
+      "shot": "S05",
+      "shutter": 0.5,
+      "size": [
+        1920,
+        1080
+      ],
+      "spp": 64,
+      "threshold": 0.019999999552965164,
+      "triangles": 3750368,
+      "visible_mesh_objects": 1772
+    }
+  ],
+  "shot": "S05",
+  "status": "FAIL/PERFORMANCE"
+}

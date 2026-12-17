@@ -270,6 +270,9 @@ def build(region, year=1932, tide=None):
         from .journey import rural
 
         rural(site)
+    from . import surfaces
+
+    surfaces.apply()
     data = bpy.data.cameras.new("Survey")
     data.clip_end = 5000
     s.camera = bpy.data.objects.new("Survey", data)

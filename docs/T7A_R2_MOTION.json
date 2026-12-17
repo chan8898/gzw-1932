@@ -1,0 +1,29 @@
+{
+  "asset_lock": "d5ec8bdca1243baa2f67eb0f7ec3ef37b5f0b645b9460989897019e55e5b429b",
+  "candidate": "4c1065124add4346b484193618d18a812d39ca1da1d687f96a94a1c85bb05ddc",
+  "code": "d5b70197111dee6f7a0dd66fb7ed1d86cacd649b",
+  "decoded": [],
+  "fps": 24,
+  "planned_half_open": {
+    "hd": [
+      276,
+      300,
+      1920,
+      1080,
+      64
+    ],
+    "preview": [
+      240,
+      312,
+      960,
+      540,
+      16
+    ]
+  },
+  "receipts": [],
+  "request_lock_sha256": "d7e06d8fb6b7ae6e6fdc8894b3d82f76fe44b2dfb045891ef9f27aed8e569ac9",
+  "shot": "S05",
+  "stage": "G3 still only",
+  "status": "WAIT_STILL",
+  "video": null
+}

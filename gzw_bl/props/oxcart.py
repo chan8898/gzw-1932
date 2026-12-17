@@ -1,4 +1,4 @@
-from math import sin, tau
+from math import sin
 
 from ..craft import Model, linear
 from . import chassis
@@ -27,6 +27,11 @@ def build(site, key, name, speed, seconds, shot):
     ox.tube((0, 1.97, 1.16), (0.063, 1.694, 0.39), 0.038, 0.012)
     for s in (-1, 1):
         m("cane").tube((s * 0.17, 3.75, 1.25), (s * 0.453, 3.59, 1.48), 0.064, 0.009)
+        ox.oval(s * 0.24, 3.77, 1.23, 0.111, 0.072, 0.048, 16)
+        m("iron").oval(s * 0.194, 3.963, 1.161, 0.025, 0.025, 0.017, 12)
+        for offset in (2.25, 3.27):
+            ox.oval(s * 0.21, offset, 0.917, 0.178, 0.287, 0.279, 18)
+        m("cane").tube((s * 0.185, 4.094, 0.964), (s * 0.53, 3.33, 1.36), 0.012)
     cart = chassis(m, [(0.872, 0, d)], speed, seconds, shot, True)
     for j in range(4):
         leg = Model(site, key, name + ".leg" + str(j))
@@ -36,8 +41,28 @@ def build(site, key, name, speed, seconds, shot):
         for o in leg.emit(shot=shot):
             o.parent = cart
             o.location = ((1 if j % 2 else -1) * 0.21, 2.19 + j // 2 * 1.1, 0.91)
-            for i in range(17):
-                o.rotation_euler.x = 0.32 * sin(tau * i / 16 + tau * j / 4)
-                o.keyframe_insert("rotation_euler", index=0, frame=i * 24 / 16)
+            from math import asin, cos, pi
+
+            for i in range(49):
+                phase = (i / 48 + (0, 0.5, 0.75, 0.25)[j]) % 1
+                t = max(0, phase * 2 - 1)
+                reach = (
+                    speed
+                    * 0.5
+                    * (
+                        (0.5 - phase * 2)
+                        if phase < 0.5
+                        else -0.5 + 3 * t * t - 2 * t * t * t
+                    )
+                )
+                o.rotation_euler.x = asin((reach - 0.048) / 0.851)
+                o.location.z = (
+                    0.851 * cos(o.rotation_euler.x)
+                    - 0.048 * sin(o.rotation_euler.x)
+                    + 0.061
+                    + 0.095 * sin(t * pi) ** 2
+                )
+                o.keyframe_insert("location", index=2, frame=i / 2)
+                o.keyframe_insert("rotation_euler", index=0, frame=i / 2)
             linear(o, True)
     return cart

@@ -12,8 +12,10 @@ def build(site, key, name, sails=2):
     for y, h in [(0.7, 10.2), (-3.8, 7.84)][:sails]:
         w.tube((0, y, 0.07), (0, y, h), 0.14, 0.065)
         previous = None
-        for i in range(8):
-            t = i / 7
+        for sign in (-1, 1):
+            w.tube((0, y, h - 0.14), (sign * 1.83, y + 0.7, 1.23), 0.021)
+        for i in range(29):
+            t = i / 28
             z = 2.32 + (h - 2.46) * t
             span = h * (0.41 - 0.23 * t * t)
             edge = [
@@ -21,8 +23,22 @@ def build(site, key, name, sails=2):
                 (-0.41, y, z),
                 (0.24, y + 0.36 * span, z - 0.7 * t * t),
             ]
-            for j in range(2):
-                w.tube(edge[j], edge[j + 1], 0.046)
+            from math import pi, sin
+
+            from mathutils import Vector
+
+            a, b, c = map(Vector, edge)
+            edge = [
+                a.lerp(b, j / 6) if j <= 6 else b.lerp(c, (j - 6) / 6)
+                for j in range(13)
+            ]
+            for j, v in enumerate(edge):
+                v.x -= 0.097 * sin(pi * j / 12) * sin(pi * (i % 4) / 4)
+            for j in range(12):
+                if i % 4 == 0:
+                    w.tube(edge[j], edge[j + 1], 0.044)
+                if j in (0, 11) and previous:
+                    w.tube(previous[j], edge[j], 0.022)
                 if previous:
                     m("sail").quad(previous[j], previous[j + 1], edge[j + 1], edge[j])
             previous = edge

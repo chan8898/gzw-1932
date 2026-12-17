@@ -143,7 +143,9 @@ def unit(site, key, name, side, a, b, rng, cache):
                 top,
                 sign,
             )
-        ret("lime").box(4.27, 20, *sorted((sign * 3.5, sign * 3.76)), h, h + p["parapet"])
+        ret("lime").box(
+            4.27, 20, *sorted((sign * 3.5, sign * 3.76)), h, h + p["parapet"]
+        )
         for obj in ret.emit():
             obj["form"] = "U"
             obj["lod_center"] = [side * 4, y]
@@ -173,10 +175,10 @@ def unit(site, key, name, side, a, b, rng, cache):
         x = sign * (r - 1.04) / 2 + sign * 1.04
         lime.box(x - (r - 1.04) / 2, x + (r - 1.04) / 2, 0, 0.62, g, h)
     if arch:
-        for j in range(16):
+        for j in range(48):
 
             def arc(i, r=r):
-                t = pi * (i / 16 - 0.5)
+                t = pi * (i / 48 - 0.5)
                 return (r - 0.242) * sin(t), 2.56 + 1.04 * cos(t)
 
             (x, z), (xx, zz) = arc(j), arc(j + 1)

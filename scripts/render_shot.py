@@ -73,6 +73,20 @@ def render(scene, args, shot, frame, sha):
     }
     if getattr(args, "stage", None) == "T6":
         params["farm"] = args.farm
+        params["adaptive"] = scene.cycles.use_adaptive_sampling
+        params["threshold"] = round(scene.cycles.adaptive_threshold, 4)
+        params["blur"] = scene.render.use_motion_blur
+        params["shutter"] = scene.render.motion_blur_shutter
+        params["fps"] = scene.render.fps
+        params["bounces"] = scene.cycles.max_bounces
+        params["visible"] = sum(
+            o.type == "MESH" and not o.hide_render for o in scene.objects
+        )
+        params["cast"] = sorted(
+            o.name
+            for o in scene.objects
+            if o.type == "ARMATURE" and o.get("shot") == scene.get("active_shot")
+        )
         params["engine"] = "Cycles " + args.device
     if meta.exists() and png.is_file() and not args.force:
         prior = json.loads(meta.read_text())
@@ -86,8 +100,10 @@ def render(scene, args, shot, frame, sha):
         settings.color_depth = "32"
         settings.color_mode = "RGBA"
         scene.render.filepath = str(path / "passes.exr")
+        cycle_start = time.monotonic()
         if bpy.ops.render.render(write_still=True) != {"FINISHED"}:
             raise RuntimeError("Cycles render failed")
+        cycle_elapsed = time.monotonic() - cycle_start
         subprocess.run(
             [
                 os.environ["DEV"],
@@ -100,6 +116,8 @@ def render(scene, args, shot, frame, sha):
             ],
             check=True,
         )
+        oidn = path / "oidn_seconds.txt"
+        denoise = float(oidn.read_text()) if oidn.exists() else 0.0
         rendered = bpy.data.images.load(str(path / "display.exr"))
         settings.file_format = "PNG"
         settings.color_depth = "8"
@@ -109,7 +127,14 @@ def render(scene, args, shot, frame, sha):
     elapsed = round(time.monotonic() - start, 3)
     meta.write_text(
         json.dumps(
-            {"params": params, "seconds": elapsed, "sha256": checksum(png)}, indent=2
+            {
+                "params": params,
+                "seconds": elapsed,
+                "cycles_seconds": round(cycle_elapsed, 4),
+                "oidn_seconds": round(denoise, 4),
+                "sha256": checksum(png),
+            },
+            indent=2,
         )
         + "\n"
     )

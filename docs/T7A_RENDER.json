@@ -1,0 +1,3640 @@
+{
+  "shots": {
+    "S01a": {
+      "baseline": {
+        "params": {
+          "actor_frame": 120,
+          "blender": "4.3.2",
+          "camera": [
+            773.0,
+            -95.0,
+            1.187009572982788
+          ],
+          "commit": "0ac53806158d5ccbb62ff59b0bae353b05c21ebd",
+          "denoise": "OIDN 2.5.1 RT high CPU",
+          "display": "AgX/sRGB",
+          "engine": "Cycles CPU",
+          "exposure": -0.4000000059604645,
+          "farm": "T6-static-64",
+          "focus": 15.0,
+          "frame": 120,
+          "fstop": 8.0,
+          "lens_mm": 28.0,
+          "look": "AgX - Medium High Contrast",
+          "manifest": "e9f545561c158bacb296f4291d7f26cc9f955d39db1011b3f23b636624d9a877",
+          "mist": 0.58,
+          "mode": "trial",
+          "ortho_width_m": null,
+          "preset": "final",
+          "projection": "PERSP",
+          "region": "xiying",
+          "rotation_xyz_rad": [
+            1.5707963705062866,
+            -0.005235987715423107,
+            1.2217304706573486
+          ],
+          "seed": 1932,
+          "shift_y": 0.0,
+          "shot": "S01a",
+          "size": [
+            1920,
+            1080
+          ],
+          "spp": 64
+        },
+        "seconds": 131.35,
+        "sha256": "ffacebcf89083abc6832f4a954fa7e9050822dc18e7bae564d5bf8a804695aba"
+      },
+      "crop_xyxy": [
+        495,
+        228,
+        1395,
+        768
+      ],
+      "gallery": {
+        "S01a_T6.jpg": {
+          "bytes": 196064,
+          "sha256": "cb601f25bc3347faaf3d1c4f0f4fa000b3a472c03efd10599f002d49adede692",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S01a_bw.jpg": {
+          "bytes": 330383,
+          "sha256": "680f803e8459d57f69be7574e6a9b40cee70eb1e5426a531ce44f000097e822b",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S01a_detail.jpg": {
+          "bytes": 159587,
+          "sha256": "c585f2fda890b5b1453f385decafe208282d5ddda0e0b7298c594aed75450ac0",
+          "size": [
+            900,
+            540
+          ]
+        },
+        "S01a_evidence.jpg": {
+          "bytes": 133427,
+          "sha256": "80f09bd611eeb73d941b48dc84d6f1a4bf428d8e8c4e7a5e07ca1d3390f30311",
+          "size": [
+            1800,
+            338
+          ]
+        },
+        "S01a_keys.jpg": {
+          "bytes": 192463,
+          "sha256": "10a9a42073bf318a90e79e128b2ad9fff5bb24352fc462b21cb90df83446745c",
+          "size": [
+            1800,
+            338
+          ]
+        },
+        "S01a_pair.jpg": {
+          "bytes": 218973,
+          "sha256": "1afaa828128a25360f42f3b0e8b7bd85c1bd902cfddc4cad6916354aedd3fa56",
+          "size": [
+            960,
+            1080
+          ]
+        },
+        "S01a_raw.jpg": {
+          "bytes": 387898,
+          "sha256": "ac595edfc4b540fc6aa7a18d557b288074011e52a3d9452d8d56747740233d47",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S01a_reference.jpg": {
+          "bytes": 191944,
+          "sha256": "bdef8fbf4485845233a5b8f86fbccef329ba48dbf668b1f0041f496a2eee0b3d",
+          "size": [
+            960,
+            1080
+          ]
+        }
+      },
+      "grade": "colorchannelmixer=.2126:.7152:.0722:0:.2126:.7152:.0722:0:.2126:.7152:.0722:0,curves=all='0/0 0.23/0.206 0.5/0.50 0.78/0.814 1/1',colorbalance=rm=0.009:bm=-0.009:pl=1",
+      "plates": {
+        "S01a_evidence_preview_0000": {
+          "cycles_seconds": 9.3055,
+          "oidn_seconds": 0.8483,
+          "params": {
+            "actor_frame": 0,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              775.0,
+              -95.0,
+              1.2000000476837158
+            ],
+            "cast": [
+              "vendors.0.rower",
+              "vendors.1.rower",
+              "vendors.2.rower",
+              "vendors.3.rower"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 0,
+            "fstop": 8.0,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae",
+            "mist": 0.58,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "xiying",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              1.2217305898666382
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S01a",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1133
+          },
+          "profile": {
+            "blender_kib": 1053288,
+            "bvh_start_to_sample_s": 0.08,
+            "child_kib": 1282020,
+            "prepare_to_sample_s": 0.47
+          },
+          "seconds": 11.214,
+          "sha256": "33d4e022158634340ec883ca4ec8780d22f3e55da819b4c4743fda490e6374de"
+        },
+        "S01a_evidence_preview_0120": {
+          "cycles_seconds": 9.6852,
+          "oidn_seconds": 1.2066,
+          "params": {
+            "actor_frame": 120,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              773.0,
+              -95.0,
+              1.187009572982788
+            ],
+            "cast": [
+              "vendors.0.rower",
+              "vendors.1.rower",
+              "vendors.2.rower",
+              "vendors.3.rower"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 120,
+            "fstop": 8.0,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae",
+            "mist": 0.58,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "xiying",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.005235987715423107,
+              1.2217304706573486
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S01a",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1133
+          },
+          "profile": {
+            "blender_kib": 1053288,
+            "bvh_start_to_sample_s": 0.14,
+            "child_kib": 1282020,
+            "prepare_to_sample_s": 0.27
+          },
+          "seconds": 11.766,
+          "sha256": "42a5c04ffb97b353a6e869fb0b7669dd8c4d74a08958f12af4fe94bd7d4286ea"
+        },
+        "S01a_evidence_preview_0239": {
+          "cycles_seconds": 9.5554,
+          "oidn_seconds": 0.9548,
+          "params": {
+            "actor_frame": 239,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              771.0166625976562,
+              -95.0,
+              1.213594675064087
+            ],
+            "cast": [
+              "vendors.0.rower",
+              "vendors.1.rower",
+              "vendors.2.rower",
+              "vendors.3.rower"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 239,
+            "fstop": 8.0,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae",
+            "mist": 0.58,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "xiying",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.00034244998823851347,
+              1.2217304706573486
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S01a",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1133
+          },
+          "profile": {
+            "blender_kib": 1053288,
+            "bvh_start_to_sample_s": 0.04,
+            "child_kib": 1282020,
+            "prepare_to_sample_s": 0.17
+          },
+          "seconds": 11.266,
+          "sha256": "821aedc509a6fdf77d24f2ff392d37128f693d3ad7b4c0dba1d58535b7cb8691"
+        },
+        "S01a_trial_preview_0000": {
+          "cycles_seconds": 13.51,
+          "oidn_seconds": 1.3842,
+          "params": {
+            "actor_frame": 0,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              775.0,
+              -95.0,
+              1.2000000476837158
+            ],
+            "cast": [
+              "vendors.0.rower",
+              "vendors.1.rower",
+              "vendors.2.rower",
+              "vendors.3.rower"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 0,
+            "fstop": 8.0,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae",
+            "mist": 0.58,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "xiying",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              1.2217305898666382
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S01a",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1133
+          },
+          "profile": {
+            "blender_kib": 1053288,
+            "bvh_start_to_sample_s": 0.08,
+            "child_kib": 1282020,
+            "prepare_to_sample_s": 0.28
+          },
+          "seconds": 15.98,
+          "sha256": "7a623cf0962b35a702965ce1a8b606b79a21d4a72278efdecb86a53df3b68695"
+        },
+        "S01a_trial_preview_0120": {
+          "cycles_seconds": 12.9487,
+          "oidn_seconds": 1.1769,
+          "params": {
+            "actor_frame": 120,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              773.0,
+              -95.0,
+              1.187009572982788
+            ],
+            "cast": [
+              "vendors.0.rower",
+              "vendors.1.rower",
+              "vendors.2.rower",
+              "vendors.3.rower"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 120,
+            "fstop": 8.0,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae",
+            "mist": 0.58,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "xiying",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.005235987715423107,
+              1.2217304706573486
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S01a",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1133
+          },
+          "profile": {
+            "blender_kib": 1053288,
+            "bvh_start_to_sample_s": 0.08,
+            "child_kib": 1282020,
+            "prepare_to_sample_s": 0.26
+          },
+          "seconds": 15.158,
+          "sha256": "45d9f49a8e2cf9d7e68ba02d7139e248c1617e70d2e68d43532081227a8bf871"
+        },
+        "S01a_trial_preview_0239": {
+          "cycles_seconds": 12.8498,
+          "oidn_seconds": 1.208,
+          "params": {
+            "actor_frame": 239,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              771.0166625976562,
+              -95.0,
+              1.213594675064087
+            ],
+            "cast": [
+              "vendors.0.rower",
+              "vendors.1.rower",
+              "vendors.2.rower",
+              "vendors.3.rower"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 239,
+            "fstop": 8.0,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae",
+            "mist": 0.58,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "xiying",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.00034244998823851347,
+              1.2217304706573486
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S01a",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1133
+          },
+          "profile": {
+            "blender_kib": 1053288,
+            "bvh_start_to_sample_s": 0.11,
+            "child_kib": 1282020,
+            "prepare_to_sample_s": 0.28
+          },
+          "seconds": 15.005,
+          "sha256": "9ed56b7a991de44cd33e59a88c67c13cb7b253636c440dedb68a60687e3e8dc3"
+        }
+      },
+      "raw": {
+        "cycles_seconds": 195.742,
+        "oidn_seconds": 3.8983,
+        "params": {
+          "actor_frame": 120,
+          "adaptive": true,
+          "blender": "4.3.2",
+          "blur": true,
+          "bounces": 4,
+          "camera": [
+            773.0,
+            -95.0,
+            1.187009572982788
+          ],
+          "cast": [
+            "vendors.0.rower",
+            "vendors.1.rower",
+            "vendors.2.rower",
+            "vendors.3.rower"
+          ],
+          "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+          "denoise": "OIDN 2.5.1 RT high CPU",
+          "display": "AgX/sRGB",
+          "engine": "Cycles CPU",
+          "exposure": -0.4000000059604645,
+          "farm": "T7A-static-64",
+          "focus": 15.0,
+          "fps": 24,
+          "frame": 120,
+          "fstop": 8.0,
+          "lens_mm": 28.0,
+          "look": "AgX - Medium High Contrast",
+          "manifest": "e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae",
+          "mist": 0.58,
+          "mode": "trial",
+          "ortho_width_m": null,
+          "preset": "final",
+          "projection": "PERSP",
+          "region": "xiying",
+          "rotation_xyz_rad": [
+            1.5707963705062866,
+            -0.005235987715423107,
+            1.2217304706573486
+          ],
+          "seed": 1932,
+          "shift_y": 0.0,
+          "shot": "S01a",
+          "shutter": 0.5,
+          "size": [
+            1920,
+            1080
+          ],
+          "spp": 64,
+          "threshold": 0.02,
+          "visible": 1133
+        },
+        "profile": {
+          "blender_kib": 1053288,
+          "bvh_start_to_sample_s": 1.1,
+          "child_kib": 1282020,
+          "prepare_to_sample_s": 1.24
+        },
+        "seconds": 201.797,
+        "sha256": "b695f5cbbd804022e1b0fb9bb3af42c17a1c282bb4c338dbd4858463ede8beaa"
+      }
+    },
+    "S02": {
+      "baseline": {
+        "params": {
+          "actor_frame": 575,
+          "blender": "4.3.2",
+          "camera": [
+            7.0,
+            -15.600000381469727,
+            5.849999904632568
+          ],
+          "commit": "bbf4f7279ad8df039d09ee16ee664eb6afe332f5",
+          "denoise": "OIDN 2.5.1 RT high CPU",
+          "display": "AgX/sRGB",
+          "engine": "Cycles CPU",
+          "exposure": -0.4000000059604645,
+          "farm": "T6-static-64",
+          "focus": 45.0,
+          "frame": 575,
+          "fstop": 5.599999904632568,
+          "lens_mm": 32.0,
+          "look": "AgX - Medium High Contrast",
+          "manifest": "e9f545561c158bacb296f4291d7f26cc9f955d39db1011b3f23b636624d9a877",
+          "mist": 0.22,
+          "mode": "trial",
+          "ortho_width_m": null,
+          "preset": "final",
+          "projection": "PERSP",
+          "region": "xiying",
+          "rotation_xyz_rad": [
+            1.5707963705062866,
+            -0.0,
+            1.0297445058822632
+          ],
+          "seed": 1932,
+          "shift_y": 0.07999999821186066,
+          "shot": "S02",
+          "size": [
+            1920,
+            1080
+          ],
+          "spp": 64
+        },
+        "seconds": 343.547,
+        "sha256": "1e386047c685ec1732f46a394c5c3016a02c47af56d9f303e19a025a7c7b35bc"
+      },
+      "crop_xyxy": [
+        706,
+        239,
+        1606,
+        779
+      ],
+      "gallery": {
+        "S02_T6.jpg": {
+          "bytes": 390089,
+          "sha256": "0de388811fc152536933bff5f96e5b8d505eeb978aec4cc3b47d193e6fa5c939",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S02_bw.jpg": {
+          "bytes": 357236,
+          "sha256": "03e4bbf3cb707898f1ba41ed0eacd43a8a9f5fd40264c3ef928e901326941ce6",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S02_detail.jpg": {
+          "bytes": 196777,
+          "sha256": "5275e1f847766ff6b2e23863c2a531c00dc024e27f4acc39e9f5b98295a4edd8",
+          "size": [
+            900,
+            540
+          ]
+        },
+        "S02_evidence.jpg": {
+          "bytes": 307262,
+          "sha256": "e39aca1cce9fc35478ee3a324c158fd4d2b62d3ba6403644f9a0b373904ec118",
+          "size": [
+            1800,
+            338
+          ]
+        },
+        "S02_keys.jpg": {
+          "bytes": 263840,
+          "sha256": "a98600fd1e0890307c65bc235cd0b031bd7873c2731c42af26961672a6885122",
+          "size": [
+            1800,
+            338
+          ]
+        },
+        "S02_pair.jpg": {
+          "bytes": 320101,
+          "sha256": "14ce7208c7a3978bfc7884c2fcf2f063fb7a1035c86bdfe4c9338e17efcdbb27",
+          "size": [
+            960,
+            1080
+          ]
+        },
+        "S02_raw.jpg": {
+          "bytes": 375120,
+          "sha256": "3edf7890cf598310c2b783d3f81ab341b15dd8fb2909cad1914358c5990f555a",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S02_reference.jpg": {
+          "bytes": 328399,
+          "sha256": "bbf1e44f55b09a21bcac933fbf06d0968101ded3418c6f431b0c076c0b008a84",
+          "size": [
+            960,
+            1080
+          ]
+        }
+      },
+      "grade": "colorchannelmixer=.2126:.7152:.0722:0:.2126:.7152:.0722:0:.2126:.7152:.0722:0,curves=all='0/0 0.23/0.206 0.5/0.50 0.78/0.814 1/1',colorbalance=rm=0.009:bm=-0.009:pl=1",
+      "plates": {
+        "S02_evidence_preview_0000": {
+          "cycles_seconds": 18.4,
+          "oidn_seconds": 0.9193,
+          "params": {
+            "actor_frame": 0,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              5.0,
+              -30.0,
+              4.599999904632568
+            ],
+            "cast": [
+              "S02.actor0",
+              "S02.actor1",
+              "S02.actor2",
+              "S02.actor3"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 45.0,
+            "fps": 24,
+            "frame": 0,
+            "fstop": 5.599999904632568,
+            "lens_mm": 32.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae",
+            "mist": 0.22,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "xiying",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              0.0
+            ],
+            "seed": 1932,
+            "shift_y": 0.07999999821186066,
+            "shot": "S02",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 889
+          },
+          "profile": {
+            "blender_kib": 1139456,
+            "bvh_start_to_sample_s": 0.1,
+            "child_kib": 1282020,
+            "prepare_to_sample_s": 0.27
+          },
+          "seconds": 20.205,
+          "sha256": "85336330158f142d5266f834287ff981a57938f3003b540954129185148f7add"
+        },
+        "S02_evidence_preview_0288": {
+          "cycles_seconds": 16.7807,
+          "oidn_seconds": 0.8252,
+          "params": {
+            "actor_frame": 288,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              6.740524768829346,
+              -17.46822166442871,
+              5.679011344909668
+            ],
+            "cast": [
+              "S02.actor0",
+              "S02.actor1",
+              "S02.actor2",
+              "S02.actor3"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 45.0,
+            "fps": 24,
+            "frame": 288,
+            "fstop": 5.599999904632568,
+            "lens_mm": 32.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae",
+            "mist": 0.22,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "xiying",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              0.004979720339179039,
+              2.176722829760891e-10
+            ],
+            "seed": 1932,
+            "shift_y": 0.07999999821186066,
+            "shot": "S02",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 902
+          },
+          "profile": {
+            "blender_kib": 1139456,
+            "bvh_start_to_sample_s": 0.1,
+            "child_kib": 1282020,
+            "prepare_to_sample_s": 0.24
+          },
+          "seconds": 18.539,
+          "sha256": "b43113bb2f980cad86229deaa8342139644be6a8c6153d16aa86ac14dfed946b"
+        },
+        "S02_evidence_preview_0575": {
+          "cycles_seconds": 17.4845,
+          "oidn_seconds": 0.982,
+          "params": {
+            "actor_frame": 575,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              7.0,
+              -15.600000381469727,
+              5.849999904632568
+            ],
+            "cast": [
+              "S02.actor0",
+              "S02.actor1",
+              "S02.actor2",
+              "S02.actor3"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 45.0,
+            "fps": 24,
+            "frame": 575,
+            "fstop": 5.599999904632568,
+            "lens_mm": 32.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae",
+            "mist": 0.22,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "xiying",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              1.0297445058822632
+            ],
+            "seed": 1932,
+            "shift_y": 0.07999999821186066,
+            "shot": "S02",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1084
+          },
+          "profile": {
+            "blender_kib": 1139456,
+            "bvh_start_to_sample_s": 0.12,
+            "child_kib": 1282020,
+            "prepare_to_sample_s": 0.42
+          },
+          "seconds": 19.277,
+          "sha256": "f86f5b74867cac9a3b8c017411b148914cd06a7ff5c27e42e4e9c97d0ecd024e"
+        },
+        "S02_trial_preview_0000": {
+          "cycles_seconds": 27.5454,
+          "oidn_seconds": 0.8196,
+          "params": {
+            "actor_frame": 0,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              5.0,
+              -30.0,
+              4.599999904632568
+            ],
+            "cast": [
+              "S02.actor0",
+              "S02.actor1",
+              "S02.actor2",
+              "S02.actor3"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 45.0,
+            "fps": 24,
+            "frame": 0,
+            "fstop": 5.599999904632568,
+            "lens_mm": 32.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae",
+            "mist": 0.22,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "xiying",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              0.0
+            ],
+            "seed": 1932,
+            "shift_y": 0.07999999821186066,
+            "shot": "S02",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 889
+          },
+          "profile": {
+            "blender_kib": 1139456,
+            "bvh_start_to_sample_s": 0.14,
+            "child_kib": 1282020,
+            "prepare_to_sample_s": 0.42
+          },
+          "seconds": 29.223,
+          "sha256": "dcefefd1c80a5f495273fe642261e826bdac479dab844a1da985703ab442c5a6"
+        },
+        "S02_trial_preview_0288": {
+          "cycles_seconds": 22.5946,
+          "oidn_seconds": 1.1512,
+          "params": {
+            "actor_frame": 288,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              6.740524768829346,
+              -17.46822166442871,
+              5.679011344909668
+            ],
+            "cast": [
+              "S02.actor0",
+              "S02.actor1",
+              "S02.actor2",
+              "S02.actor3"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 45.0,
+            "fps": 24,
+            "frame": 288,
+            "fstop": 5.599999904632568,
+            "lens_mm": 32.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae",
+            "mist": 0.22,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "xiying",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              0.004979720339179039,
+              2.176722829760891e-10
+            ],
+            "seed": 1932,
+            "shift_y": 0.07999999821186066,
+            "shot": "S02",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 902
+          },
+          "profile": {
+            "blender_kib": 1139456,
+            "bvh_start_to_sample_s": 0.09,
+            "child_kib": 1282020,
+            "prepare_to_sample_s": 0.26
+          },
+          "seconds": 24.541,
+          "sha256": "664e69cd3f46d7d7c22199ea8e225ef0c04f3fd67d4784c9a99879c4731d959a"
+        },
+        "S02_trial_preview_0575": {
+          "cycles_seconds": 24.7944,
+          "oidn_seconds": 0.8621,
+          "params": {
+            "actor_frame": 575,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              7.0,
+              -15.600000381469727,
+              5.849999904632568
+            ],
+            "cast": [
+              "S02.actor0",
+              "S02.actor1",
+              "S02.actor2",
+              "S02.actor3"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 45.0,
+            "fps": 24,
+            "frame": 575,
+            "fstop": 5.599999904632568,
+            "lens_mm": 32.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae",
+            "mist": 0.22,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "xiying",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              1.0297445058822632
+            ],
+            "seed": 1932,
+            "shift_y": 0.07999999821186066,
+            "shot": "S02",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1084
+          },
+          "profile": {
+            "blender_kib": 1139456,
+            "bvh_start_to_sample_s": 0.14,
+            "child_kib": 1282020,
+            "prepare_to_sample_s": 0.38
+          },
+          "seconds": 26.57,
+          "sha256": "5f9d7c74cf1a441198a56537121f9a414a3e27af9435616f02c73280fb7598fa"
+        }
+      },
+      "raw": {
+        "cycles_seconds": 487.4548,
+        "oidn_seconds": 3.6079,
+        "params": {
+          "actor_frame": 575,
+          "adaptive": true,
+          "blender": "4.3.2",
+          "blur": true,
+          "bounces": 4,
+          "camera": [
+            7.0,
+            -15.600000381469727,
+            5.849999904632568
+          ],
+          "cast": [
+            "S02.actor0",
+            "S02.actor1",
+            "S02.actor2",
+            "S02.actor3"
+          ],
+          "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+          "denoise": "OIDN 2.5.1 RT high CPU",
+          "display": "AgX/sRGB",
+          "engine": "Cycles CPU",
+          "exposure": -0.4000000059604645,
+          "farm": "T7A-static-64",
+          "focus": 45.0,
+          "fps": 24,
+          "frame": 575,
+          "fstop": 5.599999904632568,
+          "lens_mm": 32.0,
+          "look": "AgX - Medium High Contrast",
+          "manifest": "e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae",
+          "mist": 0.22,
+          "mode": "trial",
+          "ortho_width_m": null,
+          "preset": "final",
+          "projection": "PERSP",
+          "region": "xiying",
+          "rotation_xyz_rad": [
+            1.5707963705062866,
+            -0.0,
+            1.0297445058822632
+          ],
+          "seed": 1932,
+          "shift_y": 0.07999999821186066,
+          "shot": "S02",
+          "shutter": 0.5,
+          "size": [
+            1920,
+            1080
+          ],
+          "spp": 64,
+          "threshold": 0.02,
+          "visible": 1084
+        },
+        "profile": {
+          "blender_kib": 1139456,
+          "bvh_start_to_sample_s": 1.53,
+          "child_kib": 1282020,
+          "prepare_to_sample_s": 1.79
+        },
+        "seconds": 493.252,
+        "sha256": "417e8791e550042b5fbbf3177b721d06a51d07f7b84da18033939911484f46ad"
+      }
+    },
+    "S05": {
+      "baseline": {
+        "params": {
+          "actor_frame": 288,
+          "blender": "4.3.2",
+          "camera": [
+            -42.25,
+            13.53493595123291,
+            6.591183185577393
+          ],
+          "commit": "0ac53806158d5ccbb62ff59b0bae353b05c21ebd",
+          "denoise": "OIDN 2.5.1 RT high CPU",
+          "display": "AgX/sRGB",
+          "engine": "Cycles CPU",
+          "exposure": -0.25,
+          "farm": "T6-static-64",
+          "focus": 15.0,
+          "frame": 288,
+          "fstop": 5.599999904632568,
+          "lens_mm": 28.0,
+          "look": "AgX - Medium High Contrast",
+          "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+          "mist": 0.22,
+          "mode": "trial",
+          "ortho_width_m": null,
+          "preset": "final",
+          "projection": "PERSP",
+          "region": "chikan",
+          "rotation_xyz_rad": [
+            -1.570796251296997,
+            3.136612892150879,
+            -8.720510180637575e-08
+          ],
+          "seed": 1932,
+          "shift_y": 0.0,
+          "shot": "S05",
+          "size": [
+            1920,
+            1080
+          ],
+          "spp": 64
+        },
+        "seconds": 553.488,
+        "sha256": "7687a56d57ffccb2691530456f2448745a4a27d6388abfbab1e4bcc0c1cda56d"
+      },
+      "crop_xyxy": [
+        434,
+        351,
+        1334,
+        891
+      ],
+      "gallery": {
+        "S05_T6.jpg": {
+          "bytes": 377303,
+          "sha256": "c5a9cce9ead6b014f6ea8b0cb7a18e4211d18fae03e87d61d94a5ec2623c6fc5",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S05_bw.jpg": {
+          "bytes": 346638,
+          "sha256": "dadf3fac0df58d2377918137a35d822e17530fa2ff17b059a7e6fef5ebfb6167",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S05_detail.jpg": {
+          "bytes": 142698,
+          "sha256": "2681c029d9d7bc29e2ad271238b69f73cee88c561057d4d1ed88ba40279501bf",
+          "size": [
+            900,
+            540
+          ]
+        },
+        "S05_evidence.jpg": {
+          "bytes": 237558,
+          "sha256": "2b6dd0b0ffc7f2aefedb1fcfe734a5f882e06187e84c36014818961f94ac88bf",
+          "size": [
+            1800,
+            338
+          ]
+        },
+        "S05_first-detail.jpg": {
+          "bytes": 142117,
+          "sha256": "3fbadfaf245bbc074cdddd72999f6fc1ebb86129e722c897eb127bb35c0d6e6e",
+          "size": [
+            900,
+            540
+          ]
+        },
+        "S05_keys.jpg": {
+          "bytes": 197735,
+          "sha256": "c3e650bab8b36bd778a9180fa04d0be93fed30d734ce7337052a3ba52ffb1cd8",
+          "size": [
+            1800,
+            338
+          ]
+        },
+        "S05_pair.jpg": {
+          "bytes": 306246,
+          "sha256": "316c87ca642b66e91d3742f7cff7ccb780e4b4ab1258a43bf85fc9dd756fb535",
+          "size": [
+            960,
+            1080
+          ]
+        },
+        "S05_raw.jpg": {
+          "bytes": 352877,
+          "sha256": "3267021740e38a3598fea288f4a76629d17141079b67400e53091a7ced2b7e28",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S05_reference.jpg": {
+          "bytes": 301437,
+          "sha256": "2bf7452695976b8f7d17388892f67d5fa95d2db4c58a339cfbfa04c25e3cb9b7",
+          "size": [
+            960,
+            1080
+          ]
+        }
+      },
+      "grade": "colorchannelmixer=.2126:.7152:.0722:0:.2126:.7152:.0722:0:.2126:.7152:.0722:0,curves=all='0/0 0.23/0.206 0.5/0.50 0.78/0.814 1/1',colorbalance=rm=0.009:bm=-0.009:pl=1",
+      "plates": {
+        "S05_evidence_preview_0000": {
+          "cycles_seconds": 16.9578,
+          "oidn_seconds": 1.0398,
+          "params": {
+            "actor_frame": 0,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              -42.25,
+              30.0,
+              6.599999904632568
+            ],
+            "cast": [
+              "S05.actor0",
+              "S05.actor1",
+              "S05.actor2",
+              "S05.actor3",
+              "S05.actor4",
+              "S05.actor5",
+              "S05.actor6",
+              "S05.actor7"
+            ],
+            "commit": "0d92494d9b0d10e7f8d52860f8a8221d921ee919",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.25,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 0,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65",
+            "mist": 0.22,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              3.141592502593994
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S05",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1746
+          },
+          "profile": {
+            "blender_kib": 1386992,
+            "bvh_start_to_sample_s": 0.18,
+            "child_kib": 1386992,
+            "prepare_to_sample_s": 0.63
+          },
+          "seconds": 19.065,
+          "sha256": "cc67d182453b89af437d7f8f3160a0624936352d19f150e04984100c8edc9b72"
+        },
+        "S05_evidence_preview_0288": {
+          "cycles_seconds": 15.5399,
+          "oidn_seconds": 0.8715,
+          "params": {
+            "actor_frame": 288,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              -42.25,
+              13.53493595123291,
+              6.591183185577393
+            ],
+            "cast": [
+              "S05.actor0",
+              "S05.actor1",
+              "S05.actor2",
+              "S05.actor3",
+              "S05.actor4",
+              "S05.actor5",
+              "S05.actor6",
+              "S05.actor7"
+            ],
+            "commit": "0d92494d9b0d10e7f8d52860f8a8221d921ee919",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.25,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 288,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65",
+            "mist": 0.22,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              -1.570796251296997,
+              3.136612892150879,
+              -8.720510180637575e-08
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S05",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1748
+          },
+          "profile": {
+            "blender_kib": 1386992,
+            "bvh_start_to_sample_s": 0.17,
+            "child_kib": 1386992,
+            "prepare_to_sample_s": 0.44
+          },
+          "seconds": 17.524,
+          "sha256": "e8835879a8874bed13c9f70ceacb0d28a842c652bf1f89b6b7c72a552ebcce45"
+        },
+        "S05_evidence_preview_0575": {
+          "cycles_seconds": 17.2716,
+          "oidn_seconds": 0.903,
+          "params": {
+            "actor_frame": 575,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              -42.25,
+              0.0,
+              6.599999904632568
+            ],
+            "cast": [
+              "S05.actor0",
+              "S05.actor1",
+              "S05.actor2",
+              "S05.actor3",
+              "S05.actor4",
+              "S05.actor5",
+              "S05.actor6",
+              "S05.actor7"
+            ],
+            "commit": "0d92494d9b0d10e7f8d52860f8a8221d921ee919",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.25,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 575,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65",
+            "mist": 0.22,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              -1.5707963705062866
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S05",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1634
+          },
+          "profile": {
+            "blender_kib": 1386992,
+            "bvh_start_to_sample_s": 0.16,
+            "child_kib": 1386992,
+            "prepare_to_sample_s": 0.57
+          },
+          "seconds": 19.215,
+          "sha256": "e1bcc420d51ef2e95f2bb951e78bbebfb6159217578d1c6b8c706a23ace35603"
+        },
+        "S05_trial_preview_0000": {
+          "cycles_seconds": 34.7524,
+          "oidn_seconds": 1.1621,
+          "params": {
+            "actor_frame": 0,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              -42.25,
+              30.0,
+              6.599999904632568
+            ],
+            "cast": [
+              "S05.actor0",
+              "S05.actor1",
+              "S05.actor2",
+              "S05.actor3",
+              "S05.actor4",
+              "S05.actor5",
+              "S05.actor6",
+              "S05.actor7"
+            ],
+            "commit": "0d92494d9b0d10e7f8d52860f8a8221d921ee919",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.25,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 0,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65",
+            "mist": 0.22,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              3.141592502593994
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S05",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1746
+          },
+          "profile": {
+            "blender_kib": 1386992,
+            "bvh_start_to_sample_s": 0.25,
+            "child_kib": 1386992,
+            "prepare_to_sample_s": 0.93
+          },
+          "seconds": 36.999,
+          "sha256": "0539ca08eaeb638b76ea7248df70a586a5461831de331ed21b47649da183b536"
+        },
+        "S05_trial_preview_0288": {
+          "cycles_seconds": 32.4347,
+          "oidn_seconds": 1.1753,
+          "params": {
+            "actor_frame": 288,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              -42.25,
+              13.53493595123291,
+              6.591183185577393
+            ],
+            "cast": [
+              "S05.actor0",
+              "S05.actor1",
+              "S05.actor2",
+              "S05.actor3",
+              "S05.actor4",
+              "S05.actor5",
+              "S05.actor6",
+              "S05.actor7"
+            ],
+            "commit": "0d92494d9b0d10e7f8d52860f8a8221d921ee919",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.25,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 288,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65",
+            "mist": 0.22,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              -1.570796251296997,
+              3.136612892150879,
+              -8.720510180637575e-08
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S05",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1748
+          },
+          "profile": {
+            "blender_kib": 1386992,
+            "bvh_start_to_sample_s": 0.19,
+            "child_kib": 1386992,
+            "prepare_to_sample_s": 0.56
+          },
+          "seconds": 34.761,
+          "sha256": "d4d17de46b894112cf13afacbaaa2ce563b4c0d33329acd474988c9226ba3dae"
+        },
+        "S05_trial_preview_0575": {
+          "cycles_seconds": 35.8657,
+          "oidn_seconds": 0.7893,
+          "params": {
+            "actor_frame": 575,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              -42.25,
+              0.0,
+              6.599999904632568
+            ],
+            "cast": [
+              "S05.actor0",
+              "S05.actor1",
+              "S05.actor2",
+              "S05.actor3",
+              "S05.actor4",
+              "S05.actor5",
+              "S05.actor6",
+              "S05.actor7"
+            ],
+            "commit": "0d92494d9b0d10e7f8d52860f8a8221d921ee919",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.25,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 575,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65",
+            "mist": 0.22,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              -1.5707963705062866
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S05",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1634
+          },
+          "profile": {
+            "blender_kib": 1386992,
+            "bvh_start_to_sample_s": 0.21,
+            "child_kib": 1386992,
+            "prepare_to_sample_s": 0.63
+          },
+          "seconds": 37.904,
+          "sha256": "fef4f5d45bc6a77d54bcd48f1129f46b87532b9e9ad016cf8e9caeaaff2bf0e9"
+        }
+      },
+      "raw": {
+        "cycles_seconds": 534.3291,
+        "oidn_seconds": 4.4559,
+        "params": {
+          "actor_frame": 288,
+          "adaptive": true,
+          "blender": "4.3.2",
+          "blur": true,
+          "bounces": 4,
+          "camera": [
+            -42.25,
+            13.53493595123291,
+            6.591183185577393
+          ],
+          "cast": [
+            "S05.actor0",
+            "S05.actor1",
+            "S05.actor2",
+            "S05.actor3",
+            "S05.actor4",
+            "S05.actor5",
+            "S05.actor6",
+            "S05.actor7"
+          ],
+          "commit": "0d92494d9b0d10e7f8d52860f8a8221d921ee919",
+          "denoise": "OIDN 2.5.1 RT high CPU",
+          "display": "AgX/sRGB",
+          "engine": "Cycles CPU",
+          "exposure": -0.25,
+          "farm": "T7A-static-64",
+          "focus": 15.0,
+          "fps": 24,
+          "frame": 288,
+          "fstop": 5.599999904632568,
+          "lens_mm": 28.0,
+          "look": "AgX - Medium High Contrast",
+          "manifest": "91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65",
+          "mist": 0.22,
+          "mode": "trial",
+          "ortho_width_m": null,
+          "preset": "final",
+          "projection": "PERSP",
+          "region": "chikan",
+          "rotation_xyz_rad": [
+            -1.570796251296997,
+            3.136612892150879,
+            -8.720510180637575e-08
+          ],
+          "seed": 1932,
+          "shift_y": 0.0,
+          "shot": "S05",
+          "shutter": 0.5,
+          "size": [
+            1920,
+            1080
+          ],
+          "spp": 64,
+          "threshold": 0.02,
+          "visible": 1748
+        },
+        "profile": {
+          "blender_kib": 1386992,
+          "bvh_start_to_sample_s": 1.24,
+          "child_kib": 1366208,
+          "prepare_to_sample_s": 1.71
+        },
+        "seconds": 540.963,
+        "sha256": "1df4e14849404144238538fb68fc48fc3e68a56234a8806593dd580d1db8ec30"
+      }
+    },
+    "S07": {
+      "baseline": {
+        "params": {
+          "actor_frame": 623,
+          "blender": "4.3.2",
+          "camera": [
+            10.199999809265137,
+            -2.6500000953674316,
+            1.600000023841858
+          ],
+          "commit": "bbf4f7279ad8df039d09ee16ee664eb6afe332f5",
+          "denoise": "OIDN 2.5.1 RT high CPU",
+          "display": "AgX/sRGB",
+          "engine": "Cycles CPU",
+          "exposure": -0.4000000059604645,
+          "farm": "T6-static-64",
+          "focus": 18.0,
+          "frame": 623,
+          "fstop": 5.599999904632568,
+          "lens_mm": 28.0,
+          "look": "AgX - Medium High Contrast",
+          "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+          "mist": 0.22,
+          "mode": "trial",
+          "ortho_width_m": null,
+          "preset": "final",
+          "projection": "PERSP",
+          "region": "chikan",
+          "rotation_xyz_rad": [
+            1.5707963705062866,
+            -0.0,
+            1.047197699546814
+          ],
+          "seed": 1932,
+          "shift_y": 0.20000000298023224,
+          "shot": "S07",
+          "size": [
+            1920,
+            1080
+          ],
+          "spp": 64
+        },
+        "seconds": 415.498,
+        "sha256": "2a6a5f4acb7a3ac25d451d4c0dd62facf87e8e42edf34b91fc0e2d2072264b3d"
+      },
+      "crop_xyxy": [
+        282,
+        173,
+        1182,
+        713
+      ],
+      "gallery": {
+        "S07_T6.jpg": {
+          "bytes": 390916,
+          "sha256": "e2b7066059b3cf5e42a5692c3198051dc68a17138d6993f684e33decc4943051",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S07_bw.jpg": {
+          "bytes": 375074,
+          "sha256": "2792956f0caa117558932986d7fc5d2d6eb5dd92afa9eacfeb8b38073bf1ea84",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S07_detail.jpg": {
+          "bytes": 153184,
+          "sha256": "1116beed4a9a9935750c8c62eb6636c08c95d00bc05155354b765ac44b6844a1",
+          "size": [
+            900,
+            540
+          ]
+        },
+        "S07_evidence.jpg": {
+          "bytes": 282867,
+          "sha256": "954b60566ab35aaad9be9696376abfaa0e29a32e967b1e984d6835742d374106",
+          "size": [
+            1800,
+            338
+          ]
+        },
+        "S07_keys.jpg": {
+          "bytes": 226650,
+          "sha256": "f06e0e821d3f48e7c3ab6ae4a315fc609fed844149c73e4b3c45ee4320b81928",
+          "size": [
+            1800,
+            338
+          ]
+        },
+        "S07_pair.jpg": {
+          "bytes": 366853,
+          "sha256": "49c38eda371e7af4a57706261b1b408fc98b56bd48307ceaab36ca631dc5d838",
+          "size": [
+            960,
+            1080
+          ]
+        },
+        "S07_raw.jpg": {
+          "bytes": 374315,
+          "sha256": "652dd36fc9ff2176f760bdde6495048ad74caadf90e3f5b5a07da517ebfe453e",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S07_reference.jpg": {
+          "bytes": 313141,
+          "sha256": "4a9c1be44515b3544e437147bac3021351969a394fc51d5a75d58477b1e0a211",
+          "size": [
+            960,
+            1080
+          ]
+        }
+      },
+      "grade": "colorchannelmixer=.2126:.7152:.0722:0:.2126:.7152:.0722:0:.2126:.7152:.0722:0,curves=all='0/0 0.23/0.206 0.5/0.50 0.78/0.814 1/1',colorbalance=rm=0.009:bm=-0.009:pl=1",
+      "plates": {
+        "S07_evidence_preview_0000": {
+          "cycles_seconds": 13.5647,
+          "oidn_seconds": 0.9004,
+          "params": {
+            "actor_frame": 0,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              -1.8546874523162842,
+              -0.06210937350988388,
+              1.600000023841858
+            ],
+            "cast": [
+              "S07.actor0",
+              "S07.actor1",
+              "S07.actor10",
+              "S07.actor11",
+              "S07.actor2",
+              "S07.actor3",
+              "S07.actor4",
+              "S07.actor5",
+              "S07.actor6",
+              "S07.actor7",
+              "S07.actor8",
+              "S07.actor9"
+            ],
+            "commit": "0d92494d9b0d10e7f8d52860f8a8221d921ee919",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 7.732469081878662,
+            "fps": 24,
+            "frame": 0,
+            "fstop": 4.537723064422607,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65",
+            "mist": 0.22,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              -1.5707963705062866
+            ],
+            "seed": 1932,
+            "shift_y": 0.06721536070108414,
+            "shot": "S07",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1790
+          },
+          "profile": {
+            "blender_kib": 1384556,
+            "bvh_start_to_sample_s": 0.17,
+            "child_kib": 1384556,
+            "prepare_to_sample_s": 0.55
+          },
+          "seconds": 15.516,
+          "sha256": "cc17723baa5d1ebf7582eadcf353322f2e0fc4b3604be197c1bac2617bc61c5d"
+        },
+        "S07_evidence_preview_0312": {
+          "cycles_seconds": 15.7151,
+          "oidn_seconds": 0.932,
+          "params": {
+            "actor_frame": 312,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              10.199999809265137,
+              -2.6500000953674316,
+              1.600000023841858
+            ],
+            "cast": [
+              "S07.actor0",
+              "S07.actor1",
+              "S07.actor10",
+              "S07.actor11",
+              "S07.actor2",
+              "S07.actor3",
+              "S07.actor4",
+              "S07.actor5",
+              "S07.actor6",
+              "S07.actor7",
+              "S07.actor8",
+              "S07.actor9"
+            ],
+            "commit": "0d92494d9b0d10e7f8d52860f8a8221d921ee919",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 18.0,
+            "fps": 24,
+            "frame": 312,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65",
+            "mist": 0.22,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              1.0471975803375244
+            ],
+            "seed": 1932,
+            "shift_y": 0.20000000298023224,
+            "shot": "S07",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1784
+          },
+          "profile": {
+            "blender_kib": 1384556,
+            "bvh_start_to_sample_s": 0.17,
+            "child_kib": 1384556,
+            "prepare_to_sample_s": 0.42
+          },
+          "seconds": 17.729,
+          "sha256": "b30a0a1c633db41043ffca67278db1c860bf86cba0806e9c73a8ef50f8208247"
+        },
+        "S07_evidence_preview_0623": {
+          "cycles_seconds": 16.1091,
+          "oidn_seconds": 0.8647,
+          "params": {
+            "actor_frame": 623,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              10.199999809265137,
+              -2.6500000953674316,
+              1.600000023841858
+            ],
+            "cast": [
+              "S07.actor0",
+              "S07.actor1",
+              "S07.actor10",
+              "S07.actor11",
+              "S07.actor2",
+              "S07.actor3",
+              "S07.actor4",
+              "S07.actor5",
+              "S07.actor6",
+              "S07.actor7",
+              "S07.actor8",
+              "S07.actor9"
+            ],
+            "commit": "0d92494d9b0d10e7f8d52860f8a8221d921ee919",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 18.0,
+            "fps": 24,
+            "frame": 623,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65",
+            "mist": 0.22,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              1.047197699546814
+            ],
+            "seed": 1932,
+            "shift_y": 0.20000000298023224,
+            "shot": "S07",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1784
+          },
+          "profile": {
+            "blender_kib": 1384556,
+            "bvh_start_to_sample_s": 0.16,
+            "child_kib": 1384556,
+            "prepare_to_sample_s": 0.59
+          },
+          "seconds": 17.938,
+          "sha256": "c25271be1d1a5db23273b1ecb8bef331ef15a2b807b4cce23101d78c7747197f"
+        },
+        "S07_trial_preview_0000": {
+          "cycles_seconds": 26.1739,
+          "oidn_seconds": 0.9099,
+          "params": {
+            "actor_frame": 0,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              -1.8546874523162842,
+              -0.06210937350988388,
+              1.600000023841858
+            ],
+            "cast": [
+              "S07.actor0",
+              "S07.actor1",
+              "S07.actor10",
+              "S07.actor11",
+              "S07.actor2",
+              "S07.actor3",
+              "S07.actor4",
+              "S07.actor5",
+              "S07.actor6",
+              "S07.actor7",
+              "S07.actor8",
+              "S07.actor9"
+            ],
+            "commit": "0d92494d9b0d10e7f8d52860f8a8221d921ee919",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 7.732469081878662,
+            "fps": 24,
+            "frame": 0,
+            "fstop": 4.537723064422607,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65",
+            "mist": 0.22,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              -1.5707963705062866
+            ],
+            "seed": 1932,
+            "shift_y": 0.06721536070108414,
+            "shot": "S07",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1790
+          },
+          "profile": {
+            "blender_kib": 1384556,
+            "bvh_start_to_sample_s": 0.19,
+            "child_kib": 1384556,
+            "prepare_to_sample_s": 0.6
+          },
+          "seconds": 28.35,
+          "sha256": "8fd24c7419a2f434482a48c8ae66d7b49f9db0a04613ea5fbd8f66b45f7456c0"
+        },
+        "S07_trial_preview_0312": {
+          "cycles_seconds": 28.1768,
+          "oidn_seconds": 0.8914,
+          "params": {
+            "actor_frame": 312,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              10.199999809265137,
+              -2.6500000953674316,
+              1.600000023841858
+            ],
+            "cast": [
+              "S07.actor0",
+              "S07.actor1",
+              "S07.actor10",
+              "S07.actor11",
+              "S07.actor2",
+              "S07.actor3",
+              "S07.actor4",
+              "S07.actor5",
+              "S07.actor6",
+              "S07.actor7",
+              "S07.actor8",
+              "S07.actor9"
+            ],
+            "commit": "0d92494d9b0d10e7f8d52860f8a8221d921ee919",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 18.0,
+            "fps": 24,
+            "frame": 312,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65",
+            "mist": 0.22,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              1.0471975803375244
+            ],
+            "seed": 1932,
+            "shift_y": 0.20000000298023224,
+            "shot": "S07",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1784
+          },
+          "profile": {
+            "blender_kib": 1384556,
+            "bvh_start_to_sample_s": 0.16,
+            "child_kib": 1384556,
+            "prepare_to_sample_s": 0.5
+          },
+          "seconds": 30.19,
+          "sha256": "92eeb876a11788f9eda99a65e64678652a96d50fc7fea6335ac6f8665bd380cb"
+        },
+        "S07_trial_preview_0623": {
+          "cycles_seconds": 29.1343,
+          "oidn_seconds": 0.9021,
+          "params": {
+            "actor_frame": 623,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              10.199999809265137,
+              -2.6500000953674316,
+              1.600000023841858
+            ],
+            "cast": [
+              "S07.actor0",
+              "S07.actor1",
+              "S07.actor10",
+              "S07.actor11",
+              "S07.actor2",
+              "S07.actor3",
+              "S07.actor4",
+              "S07.actor5",
+              "S07.actor6",
+              "S07.actor7",
+              "S07.actor8",
+              "S07.actor9"
+            ],
+            "commit": "0d92494d9b0d10e7f8d52860f8a8221d921ee919",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 18.0,
+            "fps": 24,
+            "frame": 623,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65",
+            "mist": 0.22,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              1.047197699546814
+            ],
+            "seed": 1932,
+            "shift_y": 0.20000000298023224,
+            "shot": "S07",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1784
+          },
+          "profile": {
+            "blender_kib": 1384556,
+            "bvh_start_to_sample_s": 0.17,
+            "child_kib": 1384556,
+            "prepare_to_sample_s": 0.55
+          },
+          "seconds": 31.672,
+          "sha256": "3bd1c412b0fa5c1dcf375af298b3da42a064adae09798c68fa85d0aed50e8a0c"
+        }
+      },
+      "raw": {
+        "cycles_seconds": 430.5598,
+        "oidn_seconds": 3.5506,
+        "params": {
+          "actor_frame": 623,
+          "adaptive": true,
+          "blender": "4.3.2",
+          "blur": true,
+          "bounces": 4,
+          "camera": [
+            10.199999809265137,
+            -2.6500000953674316,
+            1.600000023841858
+          ],
+          "cast": [
+            "S07.actor0",
+            "S07.actor1",
+            "S07.actor10",
+            "S07.actor11",
+            "S07.actor2",
+            "S07.actor3",
+            "S07.actor4",
+            "S07.actor5",
+            "S07.actor6",
+            "S07.actor7",
+            "S07.actor8",
+            "S07.actor9"
+          ],
+          "commit": "0d92494d9b0d10e7f8d52860f8a8221d921ee919",
+          "denoise": "OIDN 2.5.1 RT high CPU",
+          "display": "AgX/sRGB",
+          "engine": "Cycles CPU",
+          "exposure": -0.4000000059604645,
+          "farm": "T7A-static-64",
+          "focus": 18.0,
+          "fps": 24,
+          "frame": 623,
+          "fstop": 5.599999904632568,
+          "lens_mm": 28.0,
+          "look": "AgX - Medium High Contrast",
+          "manifest": "91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65",
+          "mist": 0.22,
+          "mode": "trial",
+          "ortho_width_m": null,
+          "preset": "final",
+          "projection": "PERSP",
+          "region": "chikan",
+          "rotation_xyz_rad": [
+            1.5707963705062866,
+            -0.0,
+            1.047197699546814
+          ],
+          "seed": 1932,
+          "shift_y": 0.20000000298023224,
+          "shot": "S07",
+          "shutter": 0.5,
+          "size": [
+            1920,
+            1080
+          ],
+          "spp": 64,
+          "threshold": 0.02,
+          "visible": 1784
+        },
+        "profile": {
+          "blender_kib": 1384556,
+          "bvh_start_to_sample_s": 1.15,
+          "child_kib": 1371228,
+          "prepare_to_sample_s": 1.82
+        },
+        "seconds": 436.386,
+        "sha256": "e50dcdf0b8c57ec7bf345f65f3babfcbac523f27d28359c416b5c5ef87297281"
+      }
+    }
+  },
+  "rejected_chikan_take": {
+    "S05": {
+      "baseline": {
+        "params": {
+          "actor_frame": 288,
+          "blender": "4.3.2",
+          "camera": [
+            -42.25,
+            13.53493595123291,
+            6.591183185577393
+          ],
+          "commit": "0ac53806158d5ccbb62ff59b0bae353b05c21ebd",
+          "denoise": "OIDN 2.5.1 RT high CPU",
+          "display": "AgX/sRGB",
+          "engine": "Cycles CPU",
+          "exposure": -0.25,
+          "farm": "T6-static-64",
+          "focus": 15.0,
+          "frame": 288,
+          "fstop": 5.599999904632568,
+          "lens_mm": 28.0,
+          "look": "AgX - Medium High Contrast",
+          "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+          "mist": 0.22,
+          "mode": "trial",
+          "ortho_width_m": null,
+          "preset": "final",
+          "projection": "PERSP",
+          "region": "chikan",
+          "rotation_xyz_rad": [
+            -1.570796251296997,
+            3.136612892150879,
+            -8.720510180637575e-08
+          ],
+          "seed": 1932,
+          "shift_y": 0.0,
+          "shot": "S05",
+          "size": [
+            1920,
+            1080
+          ],
+          "spp": 64
+        },
+        "seconds": 553.488,
+        "sha256": "7687a56d57ffccb2691530456f2448745a4a27d6388abfbab1e4bcc0c1cda56d"
+      },
+      "crop_xyxy": [
+        434,
+        351,
+        1334,
+        891
+      ],
+      "gallery": {
+        "S05_T6.jpg": {
+          "bytes": 377303,
+          "sha256": "c5a9cce9ead6b014f6ea8b0cb7a18e4211d18fae03e87d61d94a5ec2623c6fc5",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S05_bw.jpg": {
+          "bytes": 346050,
+          "sha256": "c1c5ec8f35411aafde783e7e6ed2de0cd22d4151136ae105afe1826aab37c5a4",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S05_detail.jpg": {
+          "bytes": 142117,
+          "sha256": "3fbadfaf245bbc074cdddd72999f6fc1ebb86129e722c897eb127bb35c0d6e6e",
+          "size": [
+            900,
+            540
+          ]
+        },
+        "S05_evidence.jpg": {
+          "bytes": 237268,
+          "sha256": "13efe7bd47a60698012e673796b1f5ee1b0a44190edac4c620bc7fc801066c04",
+          "size": [
+            1800,
+            338
+          ]
+        },
+        "S05_keys.jpg": {
+          "bytes": 197760,
+          "sha256": "97982a2e6721aa711e8710d720c07889257b1773b4fc00714bdb8fff9ffea1a8",
+          "size": [
+            1800,
+            338
+          ]
+        },
+        "S05_pair.jpg": {
+          "bytes": 306117,
+          "sha256": "92ed0ac8befc991e6af2836af8bdb15cb8f54e02a0021dadd34aefa878b40abb",
+          "size": [
+            960,
+            1080
+          ]
+        },
+        "S05_raw.jpg": {
+          "bytes": 352456,
+          "sha256": "2f89bcbffebf82093b62296f8beeffeebd1cef894b4ddf6a6f7a1b0a76c53a00",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S05_reference.jpg": {
+          "bytes": 301180,
+          "sha256": "f61b7a7c161cba37059ff8e4d7b477354113c1ce15d13def5aa99124e015d63a",
+          "size": [
+            960,
+            1080
+          ]
+        }
+      },
+      "grade": "colorchannelmixer=.2126:.7152:.0722:0:.2126:.7152:.0722:0:.2126:.7152:.0722:0,curves=all='0/0 0.23/0.206 0.5/0.50 0.78/0.814 1/1',colorbalance=rm=0.009:bm=-0.009:pl=1",
+      "plates": {
+        "S05_evidence_preview_0000": {
+          "cycles_seconds": 15.275,
+          "oidn_seconds": 0.6824,
+          "params": {
+            "actor_frame": 0,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              -42.25,
+              30.0,
+              6.599999904632568
+            ],
+            "cast": [
+              "S05.actor0",
+              "S05.actor1",
+              "S05.actor2",
+              "S05.actor3",
+              "S05.actor4",
+              "S05.actor5",
+              "S05.actor6",
+              "S05.actor7"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.25,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 0,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "7f2300446633aba01ba3fa4eb2974372ee9c96e46b65d2f935da63125b2cd539",
+            "mist": 0.22,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              3.141592502593994
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S05",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1746
+          },
+          "profile": {
+            "blender_kib": 1370752,
+            "bvh_start_to_sample_s": 0.16,
+            "child_kib": 1370752,
+            "prepare_to_sample_s": 0.57
+          },
+          "seconds": 17.137,
+          "sha256": "c904ff0075d7c7ed4817e806d1af3a8fb9e917efb00d6d2e88fd3a7b0a4209dd"
+        },
+        "S05_evidence_preview_0288": {
+          "cycles_seconds": 14.5562,
+          "oidn_seconds": 0.8098,
+          "params": {
+            "actor_frame": 288,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              -42.25,
+              13.53493595123291,
+              6.591183185577393
+            ],
+            "cast": [
+              "S05.actor0",
+              "S05.actor1",
+              "S05.actor2",
+              "S05.actor3",
+              "S05.actor4",
+              "S05.actor5",
+              "S05.actor6",
+              "S05.actor7"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.25,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 288,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "7f2300446633aba01ba3fa4eb2974372ee9c96e46b65d2f935da63125b2cd539",
+            "mist": 0.22,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              -1.570796251296997,
+              3.136612892150879,
+              -8.720510180637575e-08
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S05",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1748
+          },
+          "profile": {
+            "blender_kib": 1370752,
+            "bvh_start_to_sample_s": 0.15,
+            "child_kib": 1370752,
+            "prepare_to_sample_s": 0.41
+          },
+          "seconds": 16.28,
+          "sha256": "8537d7db138b8593cc962e10eaf5bc55b39bb5eecdef2c0fa64edd83f975c14a"
+        },
+        "S05_evidence_preview_0575": {
+          "cycles_seconds": 16.3376,
+          "oidn_seconds": 0.7449,
+          "params": {
+            "actor_frame": 575,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              -42.25,
+              0.0,
+              6.599999904632568
+            ],
+            "cast": [
+              "S05.actor0",
+              "S05.actor1",
+              "S05.actor2",
+              "S05.actor3",
+              "S05.actor4",
+              "S05.actor5",
+              "S05.actor6",
+              "S05.actor7"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.25,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 575,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "7f2300446633aba01ba3fa4eb2974372ee9c96e46b65d2f935da63125b2cd539",
+            "mist": 0.22,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              -1.5707963705062866
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S05",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1634
+          },
+          "profile": {
+            "blender_kib": 1370752,
+            "bvh_start_to_sample_s": 0.18,
+            "child_kib": 1370752,
+            "prepare_to_sample_s": 0.47
+          },
+          "seconds": 18.054,
+          "sha256": "13e3374d688be8f9f649e03384f65f08d3f269d829778dfa9558434409597a0f"
+        },
+        "S05_trial_preview_0000": {
+          "cycles_seconds": 26.0886,
+          "oidn_seconds": 0.94,
+          "params": {
+            "actor_frame": 0,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              -42.25,
+              30.0,
+              6.599999904632568
+            ],
+            "cast": [
+              "S05.actor0",
+              "S05.actor1",
+              "S05.actor2",
+              "S05.actor3",
+              "S05.actor4",
+              "S05.actor5",
+              "S05.actor6",
+              "S05.actor7"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.25,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 0,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "7f2300446633aba01ba3fa4eb2974372ee9c96e46b65d2f935da63125b2cd539",
+            "mist": 0.22,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              3.141592502593994
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S05",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1746
+          },
+          "profile": {
+            "blender_kib": 1370752,
+            "bvh_start_to_sample_s": 0.48,
+            "child_kib": 1370752,
+            "prepare_to_sample_s": 1.03
+          },
+          "seconds": 28.137,
+          "sha256": "f25aba54769a5cd0429d6de221d82a41e9a1d8d07de000e15839b81456dfa426"
+        },
+        "S05_trial_preview_0288": {
+          "cycles_seconds": 25.3571,
+          "oidn_seconds": 0.8861,
+          "params": {
+            "actor_frame": 288,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              -42.25,
+              13.53493595123291,
+              6.591183185577393
+            ],
+            "cast": [
+              "S05.actor0",
+              "S05.actor1",
+              "S05.actor2",
+              "S05.actor3",
+              "S05.actor4",
+              "S05.actor5",
+              "S05.actor6",
+              "S05.actor7"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.25,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 288,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "7f2300446633aba01ba3fa4eb2974372ee9c96e46b65d2f935da63125b2cd539",
+            "mist": 0.22,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              -1.570796251296997,
+              3.136612892150879,
+              -8.720510180637575e-08
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S05",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1748
+          },
+          "profile": {
+            "blender_kib": 1370752,
+            "bvh_start_to_sample_s": 0.17,
+            "child_kib": 1370752,
+            "prepare_to_sample_s": 0.49
+          },
+          "seconds": 27.344,
+          "sha256": "0f1d3acbad715a9afa87ca753912ea2cf92efcf094bac06f5c0b5505e39ccdad"
+        },
+        "S05_trial_preview_0575": {
+          "cycles_seconds": 27.8394,
+          "oidn_seconds": 1.1779,
+          "params": {
+            "actor_frame": 575,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              -42.25,
+              0.0,
+              6.599999904632568
+            ],
+            "cast": [
+              "S05.actor0",
+              "S05.actor1",
+              "S05.actor2",
+              "S05.actor3",
+              "S05.actor4",
+              "S05.actor5",
+              "S05.actor6",
+              "S05.actor7"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.25,
+            "farm": "benchmark",
+            "focus": 15.0,
+            "fps": 24,
+            "frame": 575,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "7f2300446633aba01ba3fa4eb2974372ee9c96e46b65d2f935da63125b2cd539",
+            "mist": 0.22,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              -1.5707963705062866
+            ],
+            "seed": 1932,
+            "shift_y": 0.0,
+            "shot": "S05",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1634
+          },
+          "profile": {
+            "blender_kib": 1370752,
+            "bvh_start_to_sample_s": 0.17,
+            "child_kib": 1370752,
+            "prepare_to_sample_s": 0.51
+          },
+          "seconds": 30.307,
+          "sha256": "6f6913e0322faf824ac9e3a5a7cb73ec254be53c28b346d781a16c9a63e10cdc"
+        }
+      },
+      "raw": {
+        "cycles_seconds": 386.4717,
+        "oidn_seconds": 4.0672,
+        "params": {
+          "actor_frame": 288,
+          "adaptive": true,
+          "blender": "4.3.2",
+          "blur": true,
+          "bounces": 4,
+          "camera": [
+            -42.25,
+            13.53493595123291,
+            6.591183185577393
+          ],
+          "cast": [
+            "S05.actor0",
+            "S05.actor1",
+            "S05.actor2",
+            "S05.actor3",
+            "S05.actor4",
+            "S05.actor5",
+            "S05.actor6",
+            "S05.actor7"
+          ],
+          "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+          "denoise": "OIDN 2.5.1 RT high CPU",
+          "display": "AgX/sRGB",
+          "engine": "Cycles CPU",
+          "exposure": -0.25,
+          "farm": "T7A-static-64",
+          "focus": 15.0,
+          "fps": 24,
+          "frame": 288,
+          "fstop": 5.599999904632568,
+          "lens_mm": 28.0,
+          "look": "AgX - Medium High Contrast",
+          "manifest": "7f2300446633aba01ba3fa4eb2974372ee9c96e46b65d2f935da63125b2cd539",
+          "mist": 0.22,
+          "mode": "trial",
+          "ortho_width_m": null,
+          "preset": "final",
+          "projection": "PERSP",
+          "region": "chikan",
+          "rotation_xyz_rad": [
+            -1.570796251296997,
+            3.136612892150879,
+            -8.720510180637575e-08
+          ],
+          "seed": 1932,
+          "shift_y": 0.0,
+          "shot": "S05",
+          "shutter": 0.5,
+          "size": [
+            1920,
+            1080
+          ],
+          "spp": 64,
+          "threshold": 0.02,
+          "visible": 1748
+        },
+        "profile": {
+          "blender_kib": 1370752,
+          "bvh_start_to_sample_s": 1.15,
+          "child_kib": 1352560,
+          "prepare_to_sample_s": 1.57
+        },
+        "seconds": 392.82,
+        "sha256": "92aed5d4c3515a176ba7ad421318150d510d137155be79786449cceeeed2a199"
+      }
+    },
+    "S07": {
+      "baseline": {
+        "params": {
+          "actor_frame": 623,
+          "blender": "4.3.2",
+          "camera": [
+            10.199999809265137,
+            -2.6500000953674316,
+            1.600000023841858
+          ],
+          "commit": "bbf4f7279ad8df039d09ee16ee664eb6afe332f5",
+          "denoise": "OIDN 2.5.1 RT high CPU",
+          "display": "AgX/sRGB",
+          "engine": "Cycles CPU",
+          "exposure": -0.4000000059604645,
+          "farm": "T6-static-64",
+          "focus": 18.0,
+          "frame": 623,
+          "fstop": 5.599999904632568,
+          "lens_mm": 28.0,
+          "look": "AgX - Medium High Contrast",
+          "manifest": "37c2a6e4ba18779498e0cf97829dc11f8cefc4b2a8941c97550ba963626f2217",
+          "mist": 0.22,
+          "mode": "trial",
+          "ortho_width_m": null,
+          "preset": "final",
+          "projection": "PERSP",
+          "region": "chikan",
+          "rotation_xyz_rad": [
+            1.5707963705062866,
+            -0.0,
+            1.047197699546814
+          ],
+          "seed": 1932,
+          "shift_y": 0.20000000298023224,
+          "shot": "S07",
+          "size": [
+            1920,
+            1080
+          ],
+          "spp": 64
+        },
+        "seconds": 415.498,
+        "sha256": "2a6a5f4acb7a3ac25d451d4c0dd62facf87e8e42edf34b91fc0e2d2072264b3d"
+      },
+      "crop_xyxy": [
+        282,
+        173,
+        1182,
+        713
+      ],
+      "gallery": {
+        "S07_T6.jpg": {
+          "bytes": 390916,
+          "sha256": "e2b7066059b3cf5e42a5692c3198051dc68a17138d6993f684e33decc4943051",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S07_bw.jpg": {
+          "bytes": 375072,
+          "sha256": "3ecbdf14c94033c89078decdf46afb5d6785846e01be57bb6b53a4a9e02ae657",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S07_detail.jpg": {
+          "bytes": 153201,
+          "sha256": "b460c48010802dc37f231a4b204d6bb89e9947be3aee85c92cd5448342bce19f",
+          "size": [
+            900,
+            540
+          ]
+        },
+        "S07_evidence.jpg": {
+          "bytes": 282777,
+          "sha256": "ff16e9fd0910816ea01fd75653655386616db3dd4066d5de49dd3c7d58ce4c67",
+          "size": [
+            1800,
+            338
+          ]
+        },
+        "S07_keys.jpg": {
+          "bytes": 226609,
+          "sha256": "16fd01d43e97aea380a6222a8490ae41c230e69aaf59c4a63f9fe5dbe5768e5e",
+          "size": [
+            1800,
+            338
+          ]
+        },
+        "S07_pair.jpg": {
+          "bytes": 366829,
+          "sha256": "be193bcbaf204000554b0c1b23a55e9581588f24d2d022909740749adf8032e2",
+          "size": [
+            960,
+            1080
+          ]
+        },
+        "S07_raw.jpg": {
+          "bytes": 374328,
+          "sha256": "e158170a19c467e4692ef2f555da0c887d2b6f4a14c3e9eed87e41e8515f6747",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "S07_reference.jpg": {
+          "bytes": 313126,
+          "sha256": "d0f626f3dc4b74e2e870c56c06cfb8ce70ebe85f950b8e41525fa08a579c3a28",
+          "size": [
+            960,
+            1080
+          ]
+        }
+      },
+      "grade": "colorchannelmixer=.2126:.7152:.0722:0:.2126:.7152:.0722:0:.2126:.7152:.0722:0,curves=all='0/0 0.23/0.206 0.5/0.50 0.78/0.814 1/1',colorbalance=rm=0.009:bm=-0.009:pl=1",
+      "plates": {
+        "S07_evidence_preview_0000": {
+          "cycles_seconds": 14.7431,
+          "oidn_seconds": 0.7697,
+          "params": {
+            "actor_frame": 0,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              -1.8546874523162842,
+              -0.06210937350988388,
+              1.600000023841858
+            ],
+            "cast": [
+              "S07.actor0",
+              "S07.actor1",
+              "S07.actor10",
+              "S07.actor11",
+              "S07.actor2",
+              "S07.actor3",
+              "S07.actor4",
+              "S07.actor5",
+              "S07.actor6",
+              "S07.actor7",
+              "S07.actor8",
+              "S07.actor9"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 7.732469081878662,
+            "fps": 24,
+            "frame": 0,
+            "fstop": 4.537723064422607,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "7f2300446633aba01ba3fa4eb2974372ee9c96e46b65d2f935da63125b2cd539",
+            "mist": 0.22,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              -1.5707963705062866
+            ],
+            "seed": 1932,
+            "shift_y": 0.06721536070108414,
+            "shot": "S07",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1790
+          },
+          "profile": {
+            "blender_kib": 1366840,
+            "bvh_start_to_sample_s": 0.19,
+            "child_kib": 1366840,
+            "prepare_to_sample_s": 0.58
+          },
+          "seconds": 16.904,
+          "sha256": "2f8957de19ef1f8b726e70587ddb851809755fe6ccf11f49a8c9d1f252f36d6e"
+        },
+        "S07_evidence_preview_0312": {
+          "cycles_seconds": 15.9099,
+          "oidn_seconds": 0.9271,
+          "params": {
+            "actor_frame": 312,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              10.199999809265137,
+              -2.6500000953674316,
+              1.600000023841858
+            ],
+            "cast": [
+              "S07.actor0",
+              "S07.actor1",
+              "S07.actor10",
+              "S07.actor11",
+              "S07.actor2",
+              "S07.actor3",
+              "S07.actor4",
+              "S07.actor5",
+              "S07.actor6",
+              "S07.actor7",
+              "S07.actor8",
+              "S07.actor9"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 18.0,
+            "fps": 24,
+            "frame": 312,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "7f2300446633aba01ba3fa4eb2974372ee9c96e46b65d2f935da63125b2cd539",
+            "mist": 0.22,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              1.0471975803375244
+            ],
+            "seed": 1932,
+            "shift_y": 0.20000000298023224,
+            "shot": "S07",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1784
+          },
+          "profile": {
+            "blender_kib": 1366840,
+            "bvh_start_to_sample_s": 0.18,
+            "child_kib": 1366840,
+            "prepare_to_sample_s": 0.48
+          },
+          "seconds": 17.959,
+          "sha256": "c04e1f705e9aef9b5f6fa77dbca8613e280522c545e2ff15ca0ca774f488abdb"
+        },
+        "S07_evidence_preview_0623": {
+          "cycles_seconds": 16.9007,
+          "oidn_seconds": 0.8081,
+          "params": {
+            "actor_frame": 623,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              10.199999809265137,
+              -2.6500000953674316,
+              1.600000023841858
+            ],
+            "cast": [
+              "S07.actor0",
+              "S07.actor1",
+              "S07.actor10",
+              "S07.actor11",
+              "S07.actor2",
+              "S07.actor3",
+              "S07.actor4",
+              "S07.actor5",
+              "S07.actor6",
+              "S07.actor7",
+              "S07.actor8",
+              "S07.actor9"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 18.0,
+            "fps": 24,
+            "frame": 623,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "7f2300446633aba01ba3fa4eb2974372ee9c96e46b65d2f935da63125b2cd539",
+            "mist": 0.22,
+            "mode": "evidence",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              1.047197699546814
+            ],
+            "seed": 1932,
+            "shift_y": 0.20000000298023224,
+            "shot": "S07",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1784
+          },
+          "profile": {
+            "blender_kib": 1366840,
+            "bvh_start_to_sample_s": 0.18,
+            "child_kib": 1366840,
+            "prepare_to_sample_s": 0.51
+          },
+          "seconds": 18.705,
+          "sha256": "7dfce68545dc10c28ed55c117835413336b9aed29608de180066178204ccd4f8"
+        },
+        "S07_trial_preview_0000": {
+          "cycles_seconds": 27.4326,
+          "oidn_seconds": 0.9851,
+          "params": {
+            "actor_frame": 0,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              -1.8546874523162842,
+              -0.06210937350988388,
+              1.600000023841858
+            ],
+            "cast": [
+              "S07.actor0",
+              "S07.actor1",
+              "S07.actor10",
+              "S07.actor11",
+              "S07.actor2",
+              "S07.actor3",
+              "S07.actor4",
+              "S07.actor5",
+              "S07.actor6",
+              "S07.actor7",
+              "S07.actor8",
+              "S07.actor9"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 7.732469081878662,
+            "fps": 24,
+            "frame": 0,
+            "fstop": 4.537723064422607,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "7f2300446633aba01ba3fa4eb2974372ee9c96e46b65d2f935da63125b2cd539",
+            "mist": 0.22,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              -1.5707963705062866
+            ],
+            "seed": 1932,
+            "shift_y": 0.06721536070108414,
+            "shot": "S07",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1790
+          },
+          "profile": {
+            "blender_kib": 1366840,
+            "bvh_start_to_sample_s": 0.22,
+            "child_kib": 1366840,
+            "prepare_to_sample_s": 1.05
+          },
+          "seconds": 29.715,
+          "sha256": "c80ce0f2320972ad73dbef39daabb470fdbb56d667adc9c9f8253b5dc31f7379"
+        },
+        "S07_trial_preview_0312": {
+          "cycles_seconds": 28.9278,
+          "oidn_seconds": 1.0555,
+          "params": {
+            "actor_frame": 312,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              10.199999809265137,
+              -2.6500000953674316,
+              1.600000023841858
+            ],
+            "cast": [
+              "S07.actor0",
+              "S07.actor1",
+              "S07.actor10",
+              "S07.actor11",
+              "S07.actor2",
+              "S07.actor3",
+              "S07.actor4",
+              "S07.actor5",
+              "S07.actor6",
+              "S07.actor7",
+              "S07.actor8",
+              "S07.actor9"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 18.0,
+            "fps": 24,
+            "frame": 312,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "7f2300446633aba01ba3fa4eb2974372ee9c96e46b65d2f935da63125b2cd539",
+            "mist": 0.22,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              1.0471975803375244
+            ],
+            "seed": 1932,
+            "shift_y": 0.20000000298023224,
+            "shot": "S07",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1784
+          },
+          "profile": {
+            "blender_kib": 1366840,
+            "bvh_start_to_sample_s": 0.17,
+            "child_kib": 1366840,
+            "prepare_to_sample_s": 0.53
+          },
+          "seconds": 30.958,
+          "sha256": "f8b8532f27f562223ca359f294b32de1f0fa97a4c53025b65bd6f9610a9451a1"
+        },
+        "S07_trial_preview_0623": {
+          "cycles_seconds": 29.457,
+          "oidn_seconds": 1.0923,
+          "params": {
+            "actor_frame": 623,
+            "adaptive": false,
+            "blender": "4.3.2",
+            "blur": true,
+            "bounces": 4,
+            "camera": [
+              10.199999809265137,
+              -2.6500000953674316,
+              1.600000023841858
+            ],
+            "cast": [
+              "S07.actor0",
+              "S07.actor1",
+              "S07.actor10",
+              "S07.actor11",
+              "S07.actor2",
+              "S07.actor3",
+              "S07.actor4",
+              "S07.actor5",
+              "S07.actor6",
+              "S07.actor7",
+              "S07.actor8",
+              "S07.actor9"
+            ],
+            "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+            "denoise": "OIDN 2.5.1 RT high CPU",
+            "display": "AgX/sRGB",
+            "engine": "Cycles CPU",
+            "exposure": -0.4000000059604645,
+            "farm": "benchmark",
+            "focus": 18.0,
+            "fps": 24,
+            "frame": 623,
+            "fstop": 5.599999904632568,
+            "lens_mm": 28.0,
+            "look": "AgX - Medium High Contrast",
+            "manifest": "7f2300446633aba01ba3fa4eb2974372ee9c96e46b65d2f935da63125b2cd539",
+            "mist": 0.22,
+            "mode": "trial",
+            "ortho_width_m": null,
+            "preset": "preview",
+            "projection": "PERSP",
+            "region": "chikan",
+            "rotation_xyz_rad": [
+              1.5707963705062866,
+              -0.0,
+              1.047197699546814
+            ],
+            "seed": 1932,
+            "shift_y": 0.20000000298023224,
+            "shot": "S07",
+            "shutter": 0.5,
+            "size": [
+              960,
+              540
+            ],
+            "spp": 16,
+            "threshold": 0.02,
+            "visible": 1784
+          },
+          "profile": {
+            "blender_kib": 1366840,
+            "bvh_start_to_sample_s": 0.15,
+            "child_kib": 1366840,
+            "prepare_to_sample_s": 0.43
+          },
+          "seconds": 31.549,
+          "sha256": "76cecb46a75ff9da1926b486e2dde3ce5d1101352ccf0958acb67e29f9bf80c3"
+        }
+      },
+      "raw": {
+        "cycles_seconds": 437.9891,
+        "oidn_seconds": 3.6497,
+        "params": {
+          "actor_frame": 623,
+          "adaptive": true,
+          "blender": "4.3.2",
+          "blur": true,
+          "bounces": 4,
+          "camera": [
+            10.199999809265137,
+            -2.6500000953674316,
+            1.600000023841858
+          ],
+          "cast": [
+            "S07.actor0",
+            "S07.actor1",
+            "S07.actor10",
+            "S07.actor11",
+            "S07.actor2",
+            "S07.actor3",
+            "S07.actor4",
+            "S07.actor5",
+            "S07.actor6",
+            "S07.actor7",
+            "S07.actor8",
+            "S07.actor9"
+          ],
+          "commit": "c78a5a726319d041b3d9ee88d7e3ee70101f1dfa",
+          "denoise": "OIDN 2.5.1 RT high CPU",
+          "display": "AgX/sRGB",
+          "engine": "Cycles CPU",
+          "exposure": -0.4000000059604645,
+          "farm": "T7A-static-64",
+          "focus": 18.0,
+          "fps": 24,
+          "frame": 623,
+          "fstop": 5.599999904632568,
+          "lens_mm": 28.0,
+          "look": "AgX - Medium High Contrast",
+          "manifest": "7f2300446633aba01ba3fa4eb2974372ee9c96e46b65d2f935da63125b2cd539",
+          "mist": 0.22,
+          "mode": "trial",
+          "ortho_width_m": null,
+          "preset": "final",
+          "projection": "PERSP",
+          "region": "chikan",
+          "rotation_xyz_rad": [
+            1.5707963705062866,
+            -0.0,
+            1.047197699546814
+          ],
+          "seed": 1932,
+          "shift_y": 0.20000000298023224,
+          "shot": "S07",
+          "shutter": 0.5,
+          "size": [
+            1920,
+            1080
+          ],
+          "spp": 64,
+          "threshold": 0.02,
+          "visible": 1784
+        },
+        "profile": {
+          "blender_kib": 1366840,
+          "bvh_start_to_sample_s": 0.98,
+          "child_kib": 1351708,
+          "prepare_to_sample_s": 1.39
+        },
+        "seconds": 443.788,
+        "sha256": "e0cd3db254ea9e471d98378f31e0494e0c0917cb5720bb3dce7da91511e6fde1"
+      }
+    }
+  },
+  "motion_index": "T7A_MOTION.json",
+  "motion_sha256": "3b3703d745632b69fb4afc95c0f414b11ea1a6e28afa6d1ae5ff7b4d0d9513f1"
+}

@@ -1,0 +1,1890 @@
+=== P0 status, PR API, remote refs, input digests, CPU, memory, disk ===
+r2-p0 sha256 81ad198037694df60524df2347c4eb209a6c386344e03012e27c4f05d06973de
+Thu Dec 17 06:51:20 UTC 2026
+## codex/t7a-documentary
+4519ed5 Document T7A visual vetoes, reproducibility and owner review evidence
+["open",true,false,"chan8898/gzw-1932","codex/t7a-documentary","4519ed50e8e73597bce181be332c734f6e8a60c2","main","0ac53806158d5ccbb62ff59b0bae353b05c21ebd",false]
+4519ed50e8e73597bce181be332c734f6e8a60c2	refs/heads/codex/t7a-documentary
+0ac53806158d5ccbb62ff59b0bae353b05c21ebd	refs/heads/main
+d8a977eaa7956c9942af969c02b25483cdf63436bf0a1681e6b26874c0588023  /tmp/r30
+74ac7c21d24b98ddc15d6a0fefdc3388b62384365f53998205123cb9240291e5  /tmp/r31
+d8a977eaa7956c9942af969c02b25483cdf63436bf0a1681e6b26874c0588023  ../attachments/2882d6f9-3537-46d5-afb1-5850287b1219/广州湾1932_T7A-R2_影视级混合资产重建_完整施工与验收指令_V3.0 (18).md
+74ac7c21d24b98ddc15d6a0fefdc3388b62384365f53998205123cb9240291e5  ../attachments/4f5d8b14-4f9c-4b89-a494-5bf755e10684/广州湾1932_T7A-R2_V3.0独立复审与V3.1强制写实资产验收补强条款 (1).md
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          63G  5.9G   54G  10% /workspace
+400000 100000
+34359738368
+5
+Blender 4.3.2
+=== git archive 4519ed5, isolated output, existing CPU toolchain cache and T6 manifest inputs. No R2 asset imports. ===
+=== bash scripts/t4_release.sh && Blender 4.3.2 --python-exit-code 1: tests_blender/t5_journey.py, scripts/t7a_probe.py, scripts/t7a_seams.py (chikan). exit 0 ===
+base.log sha256 ae43e706a53e19a0f3fd654b511142b502795a0c936e1e936a1a684115140fdf
+开发和 CPU 预览基线 Blender 4.3.2 已获批准，正式生产基线未获批准
+Blender 4.3.2
+blender 4.3.2+dfsg-2
+blender-data 4.3.2+dfsg-2
+/usr/bin/blender: OK
+/workspace/gzw-1932/out/T7A_R2/baseline/cache/oidn-2.5.1.x86_64.linux/bin/oidnDenoise: OK
+No broken requirements found.
+bpy 4.3.2
+Cycles CPU /usr/bin/blender 4.3.2 3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+Blender 4.3.2
+
+Blender quit
+External OIDN 2.5.1
+  Type: CPU
+ ... ass               V->V       Render ASS subtitles onto input video using the libass library.
+ ... subtitles         V->V       Render text subtitles onto input video using the libass library.
+ V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)
+ V....D libx264rgb           libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB (codec h264)
+Noto Sans CJK SC
+Noto Serif CJK SC
+可选对照图缺失 S-P01_wharf.jpg
+可选对照图缺失 S-P02_government_house.jpg
+可选对照图缺失 S-P03_chinese_area.jpg
+可选对照图缺失 S-P04_chamber.jpg
+可选对照图缺失 S-M05_map_1931.png
+1932 数据校验通过 · H01–H20 · 110 条来源 · 61 条对象/组 · 13 镜头 · 17 字幕 · 4812 帧 / 200.5 s
+几何、构图与渲染未执行。
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+........................................................................ [ 34%]
+........................................................................ [ 46%]
+........................................................................ [ 57%]
+........................................................................ [ 69%]
+........................................................................ [ 80%]
+........................................................................ [ 92%]
+..................................................                       [100%]
+626 passed in 18.41s
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. D speculative placement, six entrances and four branches.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color', 'location'] {'centerline': [[-42.25, -120], [-42.25, 0], [-42.25, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color', 'location'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+Info: Saved "chikan_1932.blend"
+BUILT chikan 2520 1778244 91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65 12.493
+BUILD_PEAK_KIB chikan 537704
+Blender 4.3.2
+
+Blender quit
+U R09 ['dims', 'location'] {'width': 6, 'centerline': [[0, -300], [0, 0], [0, 300]], 'bend': '直线接缓弯'}
+U fields ['form', 'dims', 'color', 'location'] {'ridges': '同向', 'horizon': '低平无山峰'}
+U village ['form', 'dims', 'color', 'location'] {'roof': '低矮瓦屋群', 'height': 5}
+U kiln ['form', 'dims', 'color', 'location'] {'height': 8, 'chimney': True}
+U pond ['form', 'dims', 'color', 'location'] {}
+U rural_banyan ['form', 'dims', 'color', 'location'] {'height': 12}
+U rural_shrub ['form', 'dims', 'color', 'location'] {'height': 1}
+U bus ['form', 'dims', 'color', 'location'] {'dust': '淡尘'}
+U ox ['dims', 'color', 'location'] {'speed': 0.9}
+Info: Saved "xichi_road_1932.blend"
+BUILT xichi_road 267 1388830 0aa9e8231c92b9aa5422c141de377b87e675f1b6b1c4067f5c656b65c4626175 1.677
+BUILD_PEAK_KIB xichi_road 305896
+Blender 4.3.2
+
+Blender quit
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+Info: Saved "xiying_1932.blend"
+BUILT xiying 1917 7033462 e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae 9.568
+BUILD_PEAK_KIB xiying 457956
+Blender 4.3.2
+
+Blender quit
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS exact historical projection comparison {'SH.1.02': 'pier_U0', 'SH.1.09': 'pier_U2', 'SH.1.12': 'pier_U3', 'SH.1.37': 'pier_U6'}
+pier_U0 y -107 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U1 y -89 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U2 y -71 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U3 y -59 1331 step rays, 0 obstructions through +2.10, R06 joined
+P05 y -46 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U4 y -24.5 1331 step rays, 0 obstructions through +2.10, R06 joined
+P04 y 0 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U5 y 29 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U6 y 47 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U7 y 65 1331 step rays, 0 obstructions through +2.10, R06 joined
+PASS upper headroom all direct/branch faces 42588
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS 84 inside, width 4.225 4.76666 joint 0.1999969482421875 min gap 0.15 rear to bank 2.47161 red 8.89499282836914
+PASS 6 direct + 4 branches, 14 x 891 surface probes, 10 to R06
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 14.766000747680664, 'T_ck.2': 15.003999710083008}
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+D P04 fixed 0 /243 actual step overhead contacts []
+D P04 tree 0 /243 actual step overhead contacts []
+D P05 fixed 0 /243 actual step overhead contacts []
+D P05 tree 0 /243 actual step overhead contacts []
+PASS banyan 9 meshes vs 1185 evaluated meshes, paths clear
+PASS T4_REQUIRED D geometry: 84 shops, six direct and four branch routes
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/out/T7A_R2/baseline/build/chikan_1932.blend"
+
+Blender quit
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+Info: Saved "xiying.blend"
+PASS widths xiying {'R01': 12, 'R02': 9, 'R02x': 8, 'R02y': 8}
+PASS elevations 3/3.5/4 m, shore 3, mud 0.5..0, sea 0, open drains and landmark envelopes
+PASS B01 E08 footprint 30 21 eave 11.4 tower/roof 15.75
+PASS B02 E09 footprint 22 16 eave 9.2 tower/roof 11
+PASS B03 E10 footprint 12 42 eave 5.5 tower/roof 7
+PASS B05 E12 footprint 38 16 eave 10 tower/roof 16
+PASS B06 E12 footprint 18 14 eave 13.5 tower/roof 14
+PASS walls, B05f fence, 50% verandas, LOD boundaries
+JOINT B01 80 samples 0 duplicate 0 missing
+JOINT B02 96 samples 0 duplicate 0 missing
+JOINT B06 96 samples 0 duplicate 0 missing
+PASS joint inspection single exterior surfaces
+PASS rejected missing source and 2% footprint drift on each of five landmarks
+NDC S02 {'front': (0.6224459, 0.4525941), 'corner': (0.1624135, 0.5066733), 'tip': (0.7589922, 0.7386239), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'first_hits': {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 110, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28, 'S02.actor0.head.cane': 3, 'S02.actor0.head.skin': 1}, 'rays': 200, 'treads': 110, 'risers': 21, 'rail': 30, 'blocked': 39, 'external_fraction': 0.195, 'non_step_fraction': 0.345, 'non_tread_fraction': 0.45}
+HOLD 17 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 18 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 19 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 20 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 21 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 22 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+HOLD 23 {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 114, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28} 0.175
+NDC S03c {'spires': [(0.4197099, 0.598123), (0.5802901, 0.598123)], 'hits': ['B05.spire-1.E', 'B05.spire1.E']}
+PASS composition limits, 23 rejection cases including original S02 clock occlusion
+PASS trees 194 tallest 13.958077265421549 linked terminalia 5 old leaves 0.05035999486261267 wood poles 29
+PASS swept paths S02 4 minimum camera clearance 25.451 m
+PASS swept paths S03a 2 minimum camera clearance 22.602 m
+PASS swept paths S03b 2 minimum camera clearance 22.417 m
+PASS swept paths S03c 4 minimum camera clearance 17.344 m
+PASS puller 28 poses, max grip error m 0.013868356573622157
+PASS synchronized wheel intervals 1152 rejected wall penetration, wrong diameter and 5% wheel slip
+PASS sky, mist, material modes, evidence, perspective key heights and QA xiying
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+PASS repeat + reload xiying e1f22b93b344ef6637dc8059ef6f236f0d2ff6c55768b0600008a2e67889d3ae 1917 7033462 9.025
+U R09 ['dims', 'location'] {'width': 6, 'centerline': [[0, -300], [0, 0], [0, 300]], 'bend': '直线接缓弯'}
+U fields ['form', 'dims', 'color', 'location'] {'ridges': '同向', 'horizon': '低平无山峰'}
+U village ['form', 'dims', 'color', 'location'] {'roof': '低矮瓦屋群', 'height': 5}
+U kiln ['form', 'dims', 'color', 'location'] {'height': 8, 'chimney': True}
+U pond ['form', 'dims', 'color', 'location'] {}
+U rural_banyan ['form', 'dims', 'color', 'location'] {'height': 12}
+U rural_shrub ['form', 'dims', 'color', 'location'] {'height': 1}
+U bus ['form', 'dims', 'color', 'location'] {'dust': '淡尘'}
+U ox ['dims', 'color', 'location'] {'speed': 0.9}
+Info: Saved "xichi_road.blend"
+PASS widths xichi_road {'R09': 6}
+PASS field 0 m, pond -0.18 m, road centreline 600.0000146089621
+PASS sky, mist, material modes, evidence, perspective key heights and QA xichi_road
+U R09 ['dims', 'location'] {'width': 6, 'centerline': [[0, -300], [0, 0], [0, 300]], 'bend': '直线接缓弯'}
+U fields ['form', 'dims', 'color', 'location'] {'ridges': '同向', 'horizon': '低平无山峰'}
+U village ['form', 'dims', 'color', 'location'] {'roof': '低矮瓦屋群', 'height': 5}
+U kiln ['form', 'dims', 'color', 'location'] {'height': 8, 'chimney': True}
+U pond ['form', 'dims', 'color', 'location'] {}
+U rural_banyan ['form', 'dims', 'color', 'location'] {'height': 12}
+U rural_shrub ['form', 'dims', 'color', 'location'] {'height': 1}
+U bus ['form', 'dims', 'color', 'location'] {'dust': '淡尘'}
+U ox ['dims', 'color', 'location'] {'speed': 0.9}
+PASS repeat + reload xichi_road 0aa9e8231c92b9aa5422c141de377b87e675f1b6b1c4067f5c656b65c4626175 267 1388830 1.579
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. D speculative placement, six entrances and four branches.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color', 'location'] {'centerline': [[-42.25, -120], [-42.25, 0], [-42.25, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color', 'location'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+Info: Saved "chikan.blend"
+PASS widths chikan {'R06': 8, 'R_dz': 7, 'R08.ns.0': 8, 'R08.ns.1': 8, 'R08.ns.2': 8, 'R08.ns.3': 8, 'R08.ns.4': 8, 'R08.ew.0': 8, 'R08.ew.1': 8, 'R08.ew.2': 8, 'R08.ew.3': 8, 'R08.ew.5': 8, 'R08.ew.6': 8, 'R08.ew.7': 8, 'R08.ew.8': 8}
+PASS terrace 5/0 m, P04/P05 36 steps, B08, R05 401 sections 3.3934364318847656 4.599613189697266
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS exact historical projection comparison {'SH.1.02': 'pier_U0', 'SH.1.09': 'pier_U2', 'SH.1.12': 'pier_U3', 'SH.1.37': 'pier_U6'}
+pier_U0 y -107 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U1 y -89 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U2 y -71 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U3 y -59 1331 step rays, 0 obstructions through +2.10, R06 joined
+P05 y -46 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U4 y -24.5 1331 step rays, 0 obstructions through +2.10, R06 joined
+P04 y 0 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U5 y 29 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U6 y 47 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U7 y 65 1331 step rays, 0 obstructions through +2.10, R06 joined
+PASS upper headroom all direct/branch faces 42588
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS 84 inside, width 4.225 4.76666 joint 0.1999969482421875 min gap 0.15 rear to bank 2.47161 red 8.89499282836914
+PASS 6 direct + 4 branches, 14 x 891 surface probes, 10 to R06
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 14.766000747680664, 'T_ck.2': 15.003999710083008}
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+D P04 fixed 0 /243 actual step overhead contacts []
+D P04 tree 0 /243 actual step overhead contacts []
+D P05 fixed 0 /243 actual step overhead contacts []
+D P05 tree 0 /243 actual step overhead contacts []
+PASS banyan 9 meshes vs 1185 evaluated meshes, paths clear
+PASS T4_REQUIRED D geometry: 84 shops, six direct and four branch routes
+REJECT D layout C T4D unauthorized layout
+REJECT D isolated trial T4D unauthorized layout
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D deleted branch missing or extra connector
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D disconnected endpoint changed connector transform
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D missing pavement missing pavement
+PASS H05 ten dry stairways, no arcade or channel across flights
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+REJECT D invented location grade grade
+pier_U0 y -107 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U1 y -89 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U2 y -71 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U3 y -59 1331 step rays, 0 obstructions through +2.10, R06 joined
+P05 y -46 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U4 y -24.5 1331 step rays, 0 obstructions through +2.10, R06 joined
+P04 y 0 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U5 y 29 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U6 y 47 1331 step rays, 0 obstructions through +2.10, R06 joined
+pier_U7 y 65 1331 step rays, 0 obstructions through +2.10, R06 joined
+REJECT D blocked branch ('D.branch0', Vector((-26.25439453125, -100.46154022216797, 5.00600004196167)))
+REJECT D known projection cannot excuse bank crossing bank
+REJECT D known projection cannot excuse overrun outside
+PASS no mutation persisted
+PASS P04 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS P05 20.5 x 2.35 m, drop 5.0 36 worn treads, landing
+PASS H05 ten dry stairways, no arcade or channel across flights
+PASS H07 chamber central clock 3.6 m four faces and tree crowns {'T_ck.0': 15.706999778747559, 'T_ck.1': 14.766000747680664, 'T_ck.2': 15.003999710083008}
+PASS B08 return joints, P04/P05 wall, trim, well, parapet and marker clearance
+PASS Q 153 detailed bays 69 arches 54 blank signs, six reliefs, three gate poses and 40 blocks
+PASS S05 8 actors, swept clearance 2.762226992376016 camera min 6.560264112750585
+PASS S07 12 actors, swept clearance 0.19000000000000006 camera min 8.022468448052631
+PASS moving rickshaw 1248 wheel intervals and stationary handcart
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS rejected trim, open corner, shifted well, narrow P04, low P05, high tower, hidden marker, narrow R05 and water
+P04 projection S05 575 (0.4999999701976776, 0.37536075711250305, 17.75)
+P04 projection S06 0 (0.4999999701976776, 0.26647457480430603, 38.25)
+P04 projection S06 624 (0.4999999701976776, -0.061595454812049866, 9.75)
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+S07 hold 312 frames 137 at 477 200 198
+PASS Chikan geometry, composition and rejection checks
+S05 end (0.4999999701976776, 0.376139760017395, 17.75) 25 /25
+S06 0 (-42.25, 0.0, 6.599999904632568) (0.4999999701976776, 0.31166139245033264, 38.25)
+S06 288 (-26.0, 0.0, 6.599999904632568) (0.4999999701976776, 0.17254763841629028, 22.0)
+S06 624 (-13.75, 0.0, 4.099999904632568) (0.4999999701976776, 0.11567582935094833, 9.75)
+S06 959 (-2.03125, 0.0, 1.600000023841858) (0.4999999701976776, 0.6474897265434265, -1.9687498807907104)
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+Supplement B08.dial.E ['B08.arcade.E', 'B08.arcade.E', 'B08.arcade.E', 'B08.moulding', 'B08'] 0 /5
+Supplement B08.dial ['B08.arcade.E', 'B08', 'B08.spandrels.E', 'B08.spandrels.E', 'B08.arcade.E'] 0 /5
+Supplement B08.dial.N ['B08.arcade.E', 'B08.arcade.E', 'B08.walllime.E', 'B08.arcade.E', 'B08.arcade.E'] 0 /5
+Supplement B08.dial.W ['B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.walllime.E', 'B08.recess.E'] 0 /5
+S07 hold 312 frames 137 at 477 200 198
+PASS S07 hold min 137 477 end 198
+S05 576 wall frames 0 near radius 0.12425880332791002 swept static margin 1.3970391284712855 sampled mobile margin 6.226808422655011 max step 0.056819915645432255
+S06 960 wall frames 0 near radius 0.12425880332791002 swept static margin 0.8883950245389024 sampled mobile margin None max step 0.1435953896748527
+S07 624 wall frames 0 near radius 0.1340192835896804 swept static margin 0.6647595405246749 sampled mobile margin 7.638922494260311 max step 0.06502457911118367
+S07 623 ((0.6686992645263672, 0.4444023370742798), (0.5060014128684998, 1.0151787996292114), (0.07409119606018066, 0.11622165888547897), 117, -0.025363564491271973, 'B08.floor', 'B08.tower')
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+PASS original S07 rejected, chosen S07 accepted
+R05 stations 401 width m 3.3934364318847656 4.599613189697266
+PASS S05 576 frames, minimum lateral/overhead margin 0.3344573974609375 vehicle pair BVH checks 0
+PASS S07 624 frames, minimum lateral/overhead margin 0.41299816131591793 vehicle pair BVH checks 54
+PASS sky, mist, material modes, evidence, perspective key heights and QA chikan
+REJECT SH.1.00 scale (0.999, 1, 1) depth
+REJECT SH.1.00 scale (1, 0.8, 1) width
+REJECT SH.1.00 scale (1, 1.1, 1) width
+REJECT SH.1.00 location (-39, -119, 0) outside
+REJECT SH.1.00 hide_render True hidden
+REJECT SH.1.00.roof hide_viewport True hidden
+REJECT SH.1.00.roof location (-35, -117.4, 0) bank
+REJECT SH.1.00 form A grade
+REJECT SH.1.00 location_grade A grade
+REJECT 5 mm joint joint
+REJECT well on P05 blocked
+REJECT deleted pier lost stair
+U T4 anonymous mouths, roof and garden, scroll forms, acting and sightlines. D speculative placement, six entrances and four branches.
+U land_ck ['color', 'location'] {'edge_x': -24.5}
+U R06 ['color'] {'arcade_depth': 3, 'street_trees': False, 'total_width': 14}
+U R_dz ['dims', 'color', 'location'] {'width': 7}
+U R05 ['color', 'location'] {'centerline': [[-42.25, -120], [-42.25, 0], [-42.25, 80]]}
+U R08 ['dims', 'color', 'location'] {'width': 8, 'block': [40, 60], 'centerline': [[7, 0], [220, 0]]}
+U P04 ['color'] {'landings': [1, 2]}
+U P05 ['color'] {'landings': [1, 2]}
+U P_others ['dims', 'color', 'location'] {'y_range': [-110, 70]}
+U B08 ['color', 'location'] {'bounds': [-24, -4, 1.2, 19.2], 'floors': [4.8, 4.6], 'tower': [3.6, 3.6], 'tower_cap': '小穹顶', 'bays_front': 5, 'side': '北'}
+U B_sqa ['form', 'dims', 'color', 'location'] {'bounds': [-24, -7, -14, -1.2], 'roof': '瓦坡顶', 'height': 7}
+U T_ck ['dims', 'color', 'location'] {'height_range': [10, 16]}
+U Q_w ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U Q_e ['dims', 'color', 'location'] {'floors': [4.2, 3.6], 'parapet': 1.2, 'height': 9, 'bay': 4, 'bay_range': [3.6, 4.5], 'depth': 3, 'arch_fraction': 0.5}
+U SH ['color', 'location'] {'height': 8, 'gable_fraction': 0.1, 'high_wall_fraction': 0.05}
+U L_sm ['dims', 'color', 'location'] {'height': 9}
+U pole_ck ['dims', 'color', 'location'] {'spacing': 40}
+U ck_rickshaw ['dims', 'color', 'location'] {}
+U ck_handcart ['dims', 'color', 'location'] {}
+U ck_shoulder_pole ['dims', 'color', 'location'] {}
+U ck_signboard_blank ['dims', 'color', 'location'] {}
+U people_ck ['dims', 'color', 'location'] {'density': {'S05': [8, 12], 'S07': [12, 18]}}
+PASS repeat + reload chikan 91d87e552bcd909fa8f20dbc275dda811eff5d76773a02955bc9ea6c3939da65 2520 1778244 12.213
+U T3 terminalia 191 palm offsets -10/+6 m; geometric species and branching estimates
+U T3 blocking S02 4 persons; scripted positions, gait and costume variations
+U T3 blocking S03a 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03b 2 persons; scripted positions, gait and costume variations
+U T3 blocking S03c 4 persons; scripted positions, gait and costume variations
+U land_xy ['dims', 'color', 'location'] {'street_z': 3, 'west_profile': [[-600, 4], [0, 3]], 'walk_tree_x': [6, 14]}
+U shore ['dims', 'location'] {'top_z': 3, 'mud_z': [0.5, 0], 'slope': '缓'}
+U sea ['dims', 'location'] {'tide': 0}
+U steamer_1 ['form', 'dims', 'color', 'location'] {'length': 70, 'stacks': 1}
+U vendors ['dims', 'color', 'location'] {'count': [3, 5], 'radius': [10, 40]}
+U junk_1 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U junk_2 ['dims', 'color', 'location'] {'length': 16, 'batten_sails': [1, 2]}
+U skiffs ['dims', 'color', 'location'] {'count': [4, 6], 'x_range': [40, 400]}
+U R01 ['color'] {'width': 12, 'drain_width': 0.4}
+U R02 ['color'] {'width': 9, 'drain_width': 0.4, 'sidewalk': [2, 3]}
+U R02x ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-250, -80], [-250, 80]], 'drain_width': 0.4}
+U R02y ['dims', 'color', 'location'] {'width': 8, 'centerline': [[-545, -60], [-545, 60]], 'drain_width': 0.4}
+U B01 ['color'] {'bays_front': 7, 'center_bays': 3, 'roof_form': '四坡顶加檐口', 'slope': 18, 'tower': [4.2, 4.2], 'tower_cap': '四坡顶与尖饰', 'platform': 6, 'veranda': 2.8}
+U B01c ['dims', 'color'] {'depth': 8}
+U B01w ['form', 'dims', 'color', 'location'] {'south_y': 7, 'east_x': -12, 'height': 1.6, 'gate': '南墙正中素墙门柱'}
+U T_B01 ['color', 'location'] {}
+U B03 ['dims', 'color'] {'size': [42, 12], 'floors': 1, 'eaves': 5.5, 'height': 7}
+U B02 ['dims', 'color'] {'size': [22, 16], 'floors': [4.6, 4.4], 'height': 11, 'veranda': 3.2, 'roof': '四坡顶灰瓦'}
+U B02w ['form', 'dims', 'color', 'location'] {'height': 1.6}
+U B06 ['dims', 'color', 'location'] {'size': [18, 14], 'floors': [4.5, 4, 4], 'height': 14}
+U B06n ['form', 'dims', 'color', 'location'] {'size': [16, 12], 'height': 8}
+U B05 ['color', 'location'] {'spire_top': 28, 'tower_size': [5, 5], 'eaves': 10, 'ridge': 16}
+U B05f ['dims', 'location'] {'height': 1.5}
+U L_xy ['form', 'dims', 'color', 'location'] {'x_range': [-520, -60], 'floors': [1, 2], 'setback': [6, 15], 'veranda_fraction': 0.5, 'wall_height': 1.6, 'height': 10}
+U T_xy ['dims', 'color', 'location'] {'spacing': 9, 'jitter': 2, 'gap': 0.15, 'height_range': [10, 14]}
+U palm_B01 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U palm_B02 ['dims', 'color', 'location'] {'count': [1, 2], 'height_range': [6, 9]}
+U pole_xy ['dims', 'color', 'location'] {'spacing': 38, 'jitter': 4, 'height': 7.5, 'wires': [2, 4]}
+U rick_xy ['dims', 'color', 'location'] {}
+U people_xy ['dims', 'color', 'location'] {'density': {'S02': [4, 6], 'S03a': [2, 4], 'S03b': [2, 4], 'S03c': [2, 4]}, 'patrol': {'S02': 1}}
+PASS tide changes physical mesh and digest
+VARIANT B01 {'bays_front': 3, 'veranda_support': '券'} 94 231816 edd21c64e643ef3cdf67b9f5af5885be7c2608dabbe43bf5f3ed4f6fd34b5c9f
+VARIANT B01 {'bays_front': 3, 'veranda_support': '方柱'} 94 211464 d9c81feabcd1cc8ae748937dc0ca85f04437162ee6735c7b812229de650c831f
+VARIANT B01 {'bays_front': 5, 'veranda_support': '券'} 105 250420 4cdb2f90230b2f2a9731b71329c09d1c47735f50b4966d95bb94b5897340fb69
+VARIANT B01 {'bays_front': 5, 'veranda_support': '方柱'} 105 224980 ec101bbd37a5284db577e02f10a3466e4e211a4a1e71b3f12c9662d2c6368988
+VARIANT B01 {'bays_front': 7, 'veranda_support': '券'} 115 266408 ba39a234ee6772ac72881c3b7462f108e7b2a00bedc6aa2fc817449c88d02318
+VARIANT B01 {'bays_front': 7, 'veranda_support': '方柱'} 115 235880 5d398982794fab44ec55991455850f3d76a9862af69c5993a670b50fe1b3e4b6
+VARIANT B01 {'bays_front': 9, 'veranda_support': '券'} 125 280256 15962c03bf6e00abf6c946715ff5d04d7ef72487e3e37dd0460db5c7051e79ae
+VARIANT B01 {'bays_front': 9, 'veranda_support': '方柱'} 125 244640 f3e502bbaed585c4641b160342cbfb589b2a9bf473c2ade29504141f712edeb2
+VARIANT B01 {'bays_front': 11, 'veranda_support': '券'} 135 289396 d41083362e6f5b4d01ef06910f987cc321a99073d1f2318526ae6b34c5a5ead8
+VARIANT B01 {'bays_front': 11, 'veranda_support': '方柱'} 135 248692 ee789cbd11c6a266e7365eebb11779ea6aa6ff40ab817c37f7d855f12350223b
+VARIANT B03 {'floors': 1} 60 84392 0999c676888001ffe428d10b37042821a2f69aaca3fd3c6306365f6f1a8e2de5
+VARIANT B03 {'floors': 2} 89 154292 0f99971c70d6e01a89f8db6aa58736188ff7983ff92bdb9c5e40cc77c30239f8
+PASS 12 distinct geometry variants, 4 invalid specimens rejected; original project unchanged
+PASS wheel Pull 1.1 144
+PASS specimen Pull bd4e55cdd41755da5a3165953ea165d6da9ebe4b69bdf38c88d8bbcdfe751040
+PASS specimen Walk c438f899f00733896c74776ecbc8223b4004229983386eff39a7e1bbde9f0176
+PASS specimen Carry 377b7f7e7be4f4b2e7c7bad2e1bb1e4f7f4db35e3f8eac804b7a12befd49c7b4
+PASS specimen Uniform 534d994bc54ebf8679bb0e1bc23e44e296a307cfda66891cdd737bc5662463a7
+PASS wheel Handcart 0.9 144
+PASS specimen Handcart 790911c35b0817c3ccefe9e8ad730263abc39ef8f36b9e7efa5cf5860a58d425
+PASS wheel Ox 1.6 144
+PASS specimen Ox c789c4a80bfed629a5c9307d1e10c88e734034bfe3a37990fe69e28c38364267
+PASS wheel S04a 0.96 288
+PASS specimen S04a 2b1bcf998bf29878c919eef4818390f3a8c88aea25decdc39a0e860725d6906f
+PASS specimen Sampan 7752549d7c0c928e888ee401efd52ec2c05c9889c882ddde5848325d5c7309ff
+PASS specimen Junk c85902fe4bfc4cb1bee6772dcdaf6ead14d0de2d6b3d2bb0680545fc20df3d8d
+PASS specimen Steamer 590534b6e390f8be247d51ed603846ec5c0023bd9636d99f7bea8eef025aaf77
+PASS specimen Terminalia 00f73df4daa18fcc7883a58a7108793ea3e96d4e2937997e6933c33f7011a003
+PASS specimen Banyan 3f37d26d3e85a323ad6809e622a3bd22a1e1abe855c39e36877bba219841eb56
+PASS specimen Garden 527c6694b15e357669f26c9d3cf6de19ba484e2e36670bf9833cca9a170e5c67
+PASS isolated crowd plan S05 8
+PASS isolated crowd plan S07 12
+PASS rejected extra bus, wrong region, long skiff, extra sail, role, action and nearshore steamer
+SCULL PASS 5 m poses 73 max grip mm 0.62989 tip x range (-0.528, 0.528)
+SCULL PASS 7 m poses 73 max grip mm 0.62966 tip x range (-0.528, 0.528)
+SCULL PASS 6 m poses 73 max grip mm 0.63011 tip x range (-0.528, 0.528)
+SCULL rejected paired side oars frame 9
+SCULL rejected one operator frame 9
+SCULL rejected stern pin frame 9.5
+SCULL rejected pivot slip frame 9.5
+SCULL rejected grip slip frame 9.5
+SCULL rejected body phase frame 9.5
+SCULL rejected deck contact frame 9.5
+SCULL rejected boatman penetration frame 9.5
+SCULL rejected frozen torso frame 9
+SCULL rejected scull penetration frame 9
+SCULL rejected feather phase frame 4.5
+SCULL rejected sweep phase frame 4.5
+SCULL rejected missing scull frame 9
+Info: Saved "isolated.blend"
+PASS isolated east models 40 reloaded 12 x 4.48 m, all rejected on site, bank overrun m 9.500741526766724 10.479432972930336
+PASS T4 RELEASE full regression with approved D
+Blender 4.3.2
+Read blend: "/tmp/tmp7ctp75_n/xiying.blend"
+Read blend: "/tmp/tmp7ctp75_n/xichi_road.blend"
+Read blend: "/tmp/tmp7ctp75_n/chikan.blend"
+Read blend: "/tmp/tmpq4fy9v87/isolated.blend"
+
+Blender quit
+PASS T4 release · 1932 D
+REJECT H20
+PASS S04 H20, 1152 rolling intervals, 28 dust cards, track 192 frames, 12 m, 0.9 m/s
+PASS T5 moving end S02 {'front': (0.6224459, 0.4525941), 'corner': (0.1624136, 0.5066733), 'tip': (0.7589923, 0.7386239), 'tip_hit': 'B01.tower', 'clock_hits': ['B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks', 'B01.ticks'], 'first_hits': {'B01.stairs.rail': 30, 'B01.stairs:riser': 21, 'B01.stairs:tread': 110, 'B01w.course': 1, 'B01w.post': 6, 'B01w.wall': 28, 'S02.actor0.head.cane': 3, 'S02.actor0.head.skin': 1}, 'rays': 200, 'treads': 110, 'risers': 21, 'rail': 30, 'blocked': 39, 'external_fraction': 0.195, 'non_step_fraction': 0.345, 'non_tread_fraction': 0.45}
+PASS T5 moving end S03c {'spires': [(0.4196991, 0.596087), (0.5802486, 0.5961164)], 'hits': ['B05.spire-1.E', 'B05.spire1.E']}
+REJECT H04
+PASS S01 nearest steamer 697.0891723632812 m, chain, 4 vendors, 4 skiffs, two visible junks
+PASS S06 to S07 camera, lens, shift, aperture, focus, all 284 visible actor/vehicle mesh transforms x18
+S07 623 ((0.6673501133918762, 0.38077375292778015), (0.531701385974884, 0.8471692204475403), (0.2256576120853424, 0.1231289654970169), 198, 0.1463261842727661, 'B08.floor', 'B08.tower')
+S07 623 ((0.6673501133918762, 0.38077378273010254), (0.5317013263702393, 0.8471691608428955), (0.22565755248069763, 0.1231289803981781), 198, 0.14632606506347656, 'B08.floor', 'B08.tower')
+S07 survey vs moving end matrix max delta 5.960464477539063e-08
+PASS animated sweep S05 576 near sphere 0.135 static 1.3675741021672874 sampled mobile 6.145763516255268
+PASS animated sweep S06 960 near sphere 0.135 static 1.0070455478825935 sampled mobile 7.583292609722788
+PASS animated sweep S07 624 near sphere 0.135 static 0.6637784801760168 sampled mobile 7.583292609722788
+PASS T5 reloaded travel scenes
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/out/T7A_R2/baseline/build/xichi_road_1932.blend"
+Read blend: "/workspace/gzw-1932/out/T7A_R2/baseline/build/xiying_1932.blend"
+Read blend: "/workspace/gzw-1932/out/T7A_R2/baseline/build/chikan_1932.blend"
+
+Blender quit
+PROFILE xichi_road ['trial.bark', 'trial.cane', 'trial.iron', 'trial.khaki', 'trial.lime', 'trial.linen', 'trial.red_brick', 'trial.road', 'trial.sea', 'trial.soil', 'trial.teak', 'trial.tile']
+REJECT unlinked PBR normal flat surface trial.bark
+PROFILE xiying ['trial.bark', 'trial.cane', 'trial.granite', 'trial.indigo', 'trial.iron', 'trial.khaki', 'trial.lime', 'trial.linen', 'trial.road', 'trial.sail', 'trial.sea', 'trial.skin', 'trial.soil', 'trial.stone', 'trial.teak', 'trial.tile', 'trial.wood']
+PROBE S01a 0 1133 0.379
+PROBE S01a 73 1133 1.014
+REJECT S01a hidden far.B01 geometry, visibility or shader drift at 79
+REJECT S01a frame-only substitution geometry, visibility or shader drift at 79
+MEASURE S01a {'cast': ['vendors.0.rower', 'vendors.1.rower', 'vendors.2.rower', 'vendors.3.rower']} 0
+PROBE S02 0 889 0.412
+PROBE S02 331 902 1.602
+REJECT S02 hidden B01 geometry, visibility or shader drift at 337
+REJECT S02 frame-only substitution geometry, visibility or shader drift at 337
+MEASURE S02 {'cast': ['S02.actor0', 'S02.actor1', 'S02.actor2', 'S02.actor3'], 'slip_m': {'n': 196, 'min': 0.0, 'max': 0.002391815185546875, 'absolute_p95': 1.1444091796875e-05}, 'gap_m': {'n': 225, 'min': -0.0005381107330322266, 'max': 0.0008435249328613281, 'absolute_p95': 0.000522613525390625}, 'footprint_m': {'n': 225, 'min': -0.0007207393646240234, 'max': 0.0005903244018554688, 'absolute_p95': 0.0006299018859863281}} 0
+REJECT unlinked PBR normal flat surface trial.bark
+PROFILE chikan ['trial.bark', 'trial.blue_brick', 'trial.cane', 'trial.granite', 'trial.indigo', 'trial.iron', 'trial.lime', 'trial.linen', 'trial.red_brick', 'trial.road', 'trial.skin', 'trial.soil', 'trial.stone', 'trial.teak', 'trial.tile', 'trial.transition', 'trial.wood']
+PROBE S05 0 1746 0.535
+PROBE S05 241 1748 1.45
+REJECT S05 hidden lookout geometry, visibility or shader drift at 247
+REJECT S05 frame-only substitution geometry, visibility or shader drift at 247
+MEASURE S05 {'cast': ['S05.actor0', 'S05.actor1', 'S05.actor2', 'S05.actor3', 'S05.actor4', 'S05.actor5', 'S05.actor6', 'S05.actor7'], 'slip_m': {'n': 528, 'min': 0.0, 'max': 0.0020055770874023438, 'absolute_p95': 1.239776611328125e-05}, 'gap_m': {'n': 592, 'min': -0.0009694099426269531, 'max': 0.020999908447265625, 'absolute_p95': 0.020966053009033203}, 'footprint_m': {'n': 592, 'min': -0.0009694099426269531, 'max': 0.006910800933837891, 'absolute_p95': 0.006694316864013672}} 0
+PROBE S07 0 1790 0.533
+PROBE S07 193 1830 1.374
+REJECT S07 hidden lookout geometry, visibility or shader drift at 199
+REJECT S07 frame-only substitution geometry, visibility or shader drift at 199
+MEASURE S07 {'cast': ['S07.actor0', 'S07.actor1', 'S07.actor10', 'S07.actor11', 'S07.actor2', 'S07.actor3', 'S07.actor4', 'S07.actor5', 'S07.actor6', 'S07.actor7', 'S07.actor8', 'S07.actor9'], 'slip_m': {'n': 657, 'min': 0.0, 'max': 0.0013103485107421875, 'absolute_p95': 4.76837158203125e-06}, 'gap_m': {'n': 750, 'min': -0.0030091451480984688, 'max': 0.00017589889466762543, 'absolute_p95': 0.00300617516040802}, 'footprint_m': {'n': 750, 'min': -0.0030091451480984688, 'max': 0.00012828130275011063, 'absolute_p95': 0.00300617516040802}} 0
+REJECT unlinked PBR normal flat surface trial.bark
+PASS audited assets, per-frame continuity and negative injections
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/out/T7A_R2/baseline/build/xichi_road_1932.blend"
+Read blend: "/workspace/gzw-1932/out/T7A_R2/baseline/build/xiying_1932.blend"
+Read blend: "/workspace/gzw-1932/out/T7A_R2/baseline/build/chikan_1932.blend"
+
+Blender quit
+SEAMS S05 1280 0 []
+SEAMS S07 1600 0 []
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/out/T7A_R2/baseline/build/chikan_1932.blend"
+
+Blender quit
+=== Blender scripts/t7a_grips.py exit 0 ===
+grips.log sha256 0da770f896b1bed331fd1064049f2e0d8a77d44f7297899a00dc80367125d3b7
+MEASURE S02 {'S02.actor0/-1': {'n': 576, 'min_m': 0.00936337035831478, 'max_m': 0.00996788388383355}, 'S02.actor0/1': {'n': 576, 'min_m': 0.009363187891705115, 'max_m': 0.009967522556962215}}
+REJECT raised 250 mm Rick.teak
+MEASURE S07 {'S07.actor0/-1': {'n': 624, 'min_m': 0.01456982722303283, 'max_m': 0.014855973904938232}, 'S07.actor0/1': {'n': 624, 'min_m': 0.014569634451226863, 'max_m': 0.014856198616121651}, 'S07.actor1/1': {'n': 624, 'min_m': 0.005930401134976993, 'max_m': 0.005930725753864898}}
+REJECT raised 250 mm CK.Rick.teak
+REJECT raised 250 mm S07.actor1.load.cane
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/out/T7A_R2/baseline/build/xiying_1932.blend"
+Read blend: "/workspace/gzw-1932/out/T7A_R2/baseline/build/chikan_1932.blend"
+
+Blender quit
+=== S05 existing R1 replay via scripts.t7a_metrics.decode and T6/R1 PNG verification exit 0 ===
+replay.log sha256 76313ec2f19b27124cd09e20e68e62816d6de41107f98f2ce92160c643741c5e
+R1 S05 72 24 [960, 540] 401101b961ff4c15b02b1ef043fc70c9e047ba2c2cbef806260ef399d5faf39e verified ffmpeg frames
+baseline 7687a56d57ffccb2691530456f2448745a4a27d6388abfbab1e4bcc0c1cda56d
+raw 1df4e14849404144238538fb68fc48fc3e68a56234a8806593dd580d1db8ec30
+T6/R1 shared camera, lighting and preset fields matched
+=== blender -b out/T7A_R2/baseline/build/chikan_1932.blend -t 3 --python-exit-code 1 -P scripts/t7a_r2_survey.py exit 0 ===
+survey.log sha256 df96b1eb8ca0d0e2ab1800e783f601589fd03b0d9169450267c324419e317bdb
+survey 0 Counter({'trial.blue_brick': 1807, 'trial.wood': 1667, 'trial.stone': 806, 'sky_or_miss': 386, 'trial.soil': 207, 'trial.red_brick': 126, 'trial.granite': 58, 'trial.tile': 53, 'trial.indigo': 39, 'trial.linen': 16, 'trial.skin': 12, 'trial.cane': 4, 'trial.iron': 3})
+survey 288 Counter({'trial.wood': 1510, 'trial.blue_brick': 1506, 'trial.stone': 922, 'trial.red_brick': 487, 'sky_or_miss': 356, 'trial.soil': 186, 'trial.granite': 66, 'trial.tile': 49, 'trial.indigo': 46, 'trial.linen': 27, 'trial.skin': 18, 'trial.cane': 8, 'trial.iron': 3})
+survey 575 Counter({'trial.red_brick': 1969, 'trial.blue_brick': 1929, 'trial.stone': 502, 'trial.wood': 266, 'sky_or_miss': 169, 'trial.soil': 88, 'trial.leaf': 80, 'trial.lime': 77, 'trial.sunleaf': 48, 'trial.bark': 38, 'trial.road': 18})
+survey 496 Counter({'trial.blue_brick': 2059, 'trial.wood': 1559, 'trial.stone': 737, 'sky_or_miss': 382, 'trial.soil': 194, 'trial.indigo': 71, 'trial.tile': 63, 'trial.granite': 44, 'trial.linen': 42, 'trial.skin': 22, 'trial.teak': 4, 'trial.cane': 3, 'trial.iron': 2, 'trial.red_brick': 2})
+survey 394 Counter({'trial.blue_brick': 1637, 'trial.wood': 1349, 'trial.stone': 939, 'trial.red_brick': 487, 'sky_or_miss': 366, 'trial.soil': 167, 'trial.indigo': 66, 'trial.granite': 56, 'trial.tile': 54, 'trial.linen': 36, 'trial.skin': 15, 'trial.cane': 9, 'trial.iron': 3})
+survey 542 Counter({'trial.blue_brick': 3656, 'trial.wood': 1142, 'trial.stone': 251, 'trial.soil': 123, 'sky_or_miss': 5, 'trial.tile': 4, 'trial.linen': 2, 'trial.skin': 1})
+PASS R1 survey [496, 394, 542] (6.72591, 504) /workspace/gzw-1932/out/T7A_R2/survey.json
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/out/T7A_R2/baseline/build/chikan_1932.blend"
+
+Blender quit
+=== same survey against existing build/chikan_1932.blend exit 0, cmp exit 0, JSON SHA-256 642db9631e9d82263a4a465a385e924de5bf248c98bfa8abf358a360e8252646 ===
+survey2.log sha256 da36d11139b9f54c4f2961ea125f7cbe31bc57b2d117864f8a9b7b044753003f
+survey 0 Counter({'trial.blue_brick': 1807, 'trial.wood': 1667, 'trial.stone': 806, 'sky_or_miss': 386, 'trial.soil': 207, 'trial.red_brick': 126, 'trial.granite': 58, 'trial.tile': 53, 'trial.indigo': 39, 'trial.linen': 16, 'trial.skin': 12, 'trial.cane': 4, 'trial.iron': 3})
+survey 288 Counter({'trial.wood': 1510, 'trial.blue_brick': 1506, 'trial.stone': 922, 'trial.red_brick': 487, 'sky_or_miss': 356, 'trial.soil': 186, 'trial.granite': 66, 'trial.tile': 49, 'trial.indigo': 46, 'trial.linen': 27, 'trial.skin': 18, 'trial.cane': 8, 'trial.iron': 3})
+survey 575 Counter({'trial.red_brick': 1969, 'trial.blue_brick': 1929, 'trial.stone': 502, 'trial.wood': 266, 'sky_or_miss': 169, 'trial.soil': 88, 'trial.leaf': 80, 'trial.lime': 77, 'trial.sunleaf': 48, 'trial.bark': 38, 'trial.road': 18})
+survey 496 Counter({'trial.blue_brick': 2059, 'trial.wood': 1559, 'trial.stone': 737, 'sky_or_miss': 382, 'trial.soil': 194, 'trial.indigo': 71, 'trial.tile': 63, 'trial.granite': 44, 'trial.linen': 42, 'trial.skin': 22, 'trial.teak': 4, 'trial.cane': 3, 'trial.iron': 2, 'trial.red_brick': 2})
+survey 394 Counter({'trial.blue_brick': 1637, 'trial.wood': 1349, 'trial.stone': 939, 'trial.red_brick': 487, 'sky_or_miss': 366, 'trial.soil': 167, 'trial.indigo': 66, 'trial.granite': 56, 'trial.tile': 54, 'trial.linen': 36, 'trial.skin': 15, 'trial.cane': 9, 'trial.iron': 3})
+survey 542 Counter({'trial.blue_brick': 3656, 'trial.wood': 1142, 'trial.stone': 251, 'trial.soil': 123, 'sky_or_miss': 5, 'trial.tile': 4, 'trial.linen': 2, 'trial.skin': 1})
+PASS R1 survey [496, 394, 542] (6.72591, 504) /workspace/gzw-1932/out/T7A_R2/survey.json
+Blender 4.3.2
+Read blend: "/workspace/gzw-1932/build/chikan_1932.blend"
+
+Blender quit
+=== python -m pytest -q tests/test_t7a_r2.py first attempt exit 1, missing rebuild in fixture ===
+first.log sha256 415f4e205fcff2bc981aa8fcefe6a61b32783deaf360c782e91736954489a359
+...................................FFFFFFFFFFFFFFF...................... [ 72%]
+...........................                                              [100%]
+=================================== FAILURES ===================================
+_______________________________ test_cache[A04] ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-54/test_cache_A04_0')
+case = 'A04'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A10",
+            "B04",
+            "B05",
+            "B06",
+            "B09",
+            "symlink",
+            "scope",
+            "grade",
+            "cast",
+            "reuse",
+        ],
+    )
+    def test_cache(tmp_path, case):
+        # Tiny inert bytes, not a license, model or statement of actual import.
+        keys = "author official_page download_source acquired version license_id license_url obligations format dimensions units_axes adaptation history source_to_derivative".split()
+        item = dict.fromkeys(keys, "fixture")
+        item.update(
+            status="approved_for_import",
+            modify=True,
+            redistribute_original=True,
+            redistribute_derivative=True,
+            obligations_met=True,
+            grade="U",
+            use="S05",
+        )
+        for field in ("original", "license", "derivative"):
+            path = tmp_path / field
+            path.write_text(field)
+            h = r.sha(path)
+            path.rename(tmp_path / h)
+            item[field + "_sha256"] = h
+            item[field + "_bytes"] = len(field)
+        assets = [
+            dict(
+                item,
+                asset_id=k,
+                category=k,
+                scene_object_ids=sorted(r.CAST) if k == "body" else ["fixture"],
+            )
+            for k in r.CATEGORIES
+        ]
+        lock = dict(base=r.START, shot="S05", assets=assets)
+>       assert r.intake(lock, tmp_path) == []
+E       AssertionError: assert ['stone: rebu...rebuild', ...] == []
+E
+E         Left contains 16 more items, first extra item: 'stone: rebuild'
+E         Use -v to get more diff
+
+tests/test_t7a_r2.py:160: AssertionError
+_______________________________ test_cache[A05] ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-54/test_cache_A05_0')
+case = 'A05'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A10",
+            "B04",
+            "B05",
+            "B06",
+            "B09",
+            "symlink",
+            "scope",
+            "grade",
+            "cast",
+            "reuse",
+        ],
+    )
+    def test_cache(tmp_path, case):
+        # Tiny inert bytes, not a license, model or statement of actual import.
+        keys = "author official_page download_source acquired version license_id license_url obligations format dimensions units_axes adaptation history source_to_derivative".split()
+        item = dict.fromkeys(keys, "fixture")
+        item.update(
+            status="approved_for_import",
+            modify=True,
+            redistribute_original=True,
+            redistribute_derivative=True,
+            obligations_met=True,
+            grade="U",
+            use="S05",
+        )
+        for field in ("original", "license", "derivative"):
+            path = tmp_path / field
+            path.write_text(field)
+            h = r.sha(path)
+            path.rename(tmp_path / h)
+            item[field + "_sha256"] = h
+            item[field + "_bytes"] = len(field)
+        assets = [
+            dict(
+                item,
+                asset_id=k,
+                category=k,
+                scene_object_ids=sorted(r.CAST) if k == "body" else ["fixture"],
+            )
+            for k in r.CATEGORIES
+        ]
+        lock = dict(base=r.START, shot="S05", assets=assets)
+>       assert r.intake(lock, tmp_path) == []
+E       AssertionError: assert ['stone: rebu...rebuild', ...] == []
+E
+E         Left contains 16 more items, first extra item: 'stone: rebuild'
+E         Use -v to get more diff
+
+tests/test_t7a_r2.py:160: AssertionError
+_______________________________ test_cache[A06] ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-54/test_cache_A06_0')
+case = 'A06'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A10",
+            "B04",
+            "B05",
+            "B06",
+            "B09",
+            "symlink",
+            "scope",
+            "grade",
+            "cast",
+            "reuse",
+        ],
+    )
+    def test_cache(tmp_path, case):
+        # Tiny inert bytes, not a license, model or statement of actual import.
+        keys = "author official_page download_source acquired version license_id license_url obligations format dimensions units_axes adaptation history source_to_derivative".split()
+        item = dict.fromkeys(keys, "fixture")
+        item.update(
+            status="approved_for_import",
+            modify=True,
+            redistribute_original=True,
+            redistribute_derivative=True,
+            obligations_met=True,
+            grade="U",
+            use="S05",
+        )
+        for field in ("original", "license", "derivative"):
+            path = tmp_path / field
+            path.write_text(field)
+            h = r.sha(path)
+            path.rename(tmp_path / h)
+            item[field + "_sha256"] = h
+            item[field + "_bytes"] = len(field)
+        assets = [
+            dict(
+                item,
+                asset_id=k,
+                category=k,
+                scene_object_ids=sorted(r.CAST) if k == "body" else ["fixture"],
+            )
+            for k in r.CATEGORIES
+        ]
+        lock = dict(base=r.START, shot="S05", assets=assets)
+>       assert r.intake(lock, tmp_path) == []
+E       AssertionError: assert ['stone: rebu...rebuild', ...] == []
+E
+E         Left contains 16 more items, first extra item: 'stone: rebuild'
+E         Use -v to get more diff
+
+tests/test_t7a_r2.py:160: AssertionError
+_______________________________ test_cache[A07] ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-54/test_cache_A07_0')
+case = 'A07'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A10",
+            "B04",
+            "B05",
+            "B06",
+            "B09",
+            "symlink",
+            "scope",
+            "grade",
+            "cast",
+            "reuse",
+        ],
+    )
+    def test_cache(tmp_path, case):
+        # Tiny inert bytes, not a license, model or statement of actual import.
+        keys = "author official_page download_source acquired version license_id license_url obligations format dimensions units_axes adaptation history source_to_derivative".split()
+        item = dict.fromkeys(keys, "fixture")
+        item.update(
+            status="approved_for_import",
+            modify=True,
+            redistribute_original=True,
+            redistribute_derivative=True,
+            obligations_met=True,
+            grade="U",
+            use="S05",
+        )
+        for field in ("original", "license", "derivative"):
+            path = tmp_path / field
+            path.write_text(field)
+            h = r.sha(path)
+            path.rename(tmp_path / h)
+            item[field + "_sha256"] = h
+            item[field + "_bytes"] = len(field)
+        assets = [
+            dict(
+                item,
+                asset_id=k,
+                category=k,
+                scene_object_ids=sorted(r.CAST) if k == "body" else ["fixture"],
+            )
+            for k in r.CATEGORIES
+        ]
+        lock = dict(base=r.START, shot="S05", assets=assets)
+>       assert r.intake(lock, tmp_path) == []
+E       AssertionError: assert ['stone: rebu...rebuild', ...] == []
+E
+E         Left contains 16 more items, first extra item: 'stone: rebuild'
+E         Use -v to get more diff
+
+tests/test_t7a_r2.py:160: AssertionError
+_______________________________ test_cache[A08] ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-54/test_cache_A08_0')
+case = 'A08'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A10",
+            "B04",
+            "B05",
+            "B06",
+            "B09",
+            "symlink",
+            "scope",
+            "grade",
+            "cast",
+            "reuse",
+        ],
+    )
+    def test_cache(tmp_path, case):
+        # Tiny inert bytes, not a license, model or statement of actual import.
+        keys = "author official_page download_source acquired version license_id license_url obligations format dimensions units_axes adaptation history source_to_derivative".split()
+        item = dict.fromkeys(keys, "fixture")
+        item.update(
+            status="approved_for_import",
+            modify=True,
+            redistribute_original=True,
+            redistribute_derivative=True,
+            obligations_met=True,
+            grade="U",
+            use="S05",
+        )
+        for field in ("original", "license", "derivative"):
+            path = tmp_path / field
+            path.write_text(field)
+            h = r.sha(path)
+            path.rename(tmp_path / h)
+            item[field + "_sha256"] = h
+            item[field + "_bytes"] = len(field)
+        assets = [
+            dict(
+                item,
+                asset_id=k,
+                category=k,
+                scene_object_ids=sorted(r.CAST) if k == "body" else ["fixture"],
+            )
+            for k in r.CATEGORIES
+        ]
+        lock = dict(base=r.START, shot="S05", assets=assets)
+>       assert r.intake(lock, tmp_path) == []
+E       AssertionError: assert ['stone: rebu...rebuild', ...] == []
+E
+E         Left contains 16 more items, first extra item: 'stone: rebuild'
+E         Use -v to get more diff
+
+tests/test_t7a_r2.py:160: AssertionError
+_______________________________ test_cache[A10] ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-54/test_cache_A10_0')
+case = 'A10'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A10",
+            "B04",
+            "B05",
+            "B06",
+            "B09",
+            "symlink",
+            "scope",
+            "grade",
+            "cast",
+            "reuse",
+        ],
+    )
+    def test_cache(tmp_path, case):
+        # Tiny inert bytes, not a license, model or statement of actual import.
+        keys = "author official_page download_source acquired version license_id license_url obligations format dimensions units_axes adaptation history source_to_derivative".split()
+        item = dict.fromkeys(keys, "fixture")
+        item.update(
+            status="approved_for_import",
+            modify=True,
+            redistribute_original=True,
+            redistribute_derivative=True,
+            obligations_met=True,
+            grade="U",
+            use="S05",
+        )
+        for field in ("original", "license", "derivative"):
+            path = tmp_path / field
+            path.write_text(field)
+            h = r.sha(path)
+            path.rename(tmp_path / h)
+            item[field + "_sha256"] = h
+            item[field + "_bytes"] = len(field)
+        assets = [
+            dict(
+                item,
+                asset_id=k,
+                category=k,
+                scene_object_ids=sorted(r.CAST) if k == "body" else ["fixture"],
+            )
+            for k in r.CATEGORIES
+        ]
+        lock = dict(base=r.START, shot="S05", assets=assets)
+>       assert r.intake(lock, tmp_path) == []
+E       AssertionError: assert ['stone: rebu...rebuild', ...] == []
+E
+E         Left contains 16 more items, first extra item: 'stone: rebuild'
+E         Use -v to get more diff
+
+tests/test_t7a_r2.py:160: AssertionError
+_______________________________ test_cache[B04] ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-54/test_cache_B04_0')
+case = 'B04'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A10",
+            "B04",
+            "B05",
+            "B06",
+            "B09",
+            "symlink",
+            "scope",
+            "grade",
+            "cast",
+            "reuse",
+        ],
+    )
+    def test_cache(tmp_path, case):
+        # Tiny inert bytes, not a license, model or statement of actual import.
+        keys = "author official_page download_source acquired version license_id license_url obligations format dimensions units_axes adaptation history source_to_derivative".split()
+        item = dict.fromkeys(keys, "fixture")
+        item.update(
+            status="approved_for_import",
+            modify=True,
+            redistribute_original=True,
+            redistribute_derivative=True,
+            obligations_met=True,
+            grade="U",
+            use="S05",
+        )
+        for field in ("original", "license", "derivative"):
+            path = tmp_path / field
+            path.write_text(field)
+            h = r.sha(path)
+            path.rename(tmp_path / h)
+            item[field + "_sha256"] = h
+            item[field + "_bytes"] = len(field)
+        assets = [
+            dict(
+                item,
+                asset_id=k,
+                category=k,
+                scene_object_ids=sorted(r.CAST) if k == "body" else ["fixture"],
+            )
+            for k in r.CATEGORIES
+        ]
+        lock = dict(base=r.START, shot="S05", assets=assets)
+>       assert r.intake(lock, tmp_path) == []
+E       AssertionError: assert ['stone: rebu...rebuild', ...] == []
+E
+E         Left contains 16 more items, first extra item: 'stone: rebuild'
+E         Use -v to get more diff
+
+tests/test_t7a_r2.py:160: AssertionError
+_______________________________ test_cache[B05] ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-54/test_cache_B05_0')
+case = 'B05'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A10",
+            "B04",
+            "B05",
+            "B06",
+            "B09",
+            "symlink",
+            "scope",
+            "grade",
+            "cast",
+            "reuse",
+        ],
+    )
+    def test_cache(tmp_path, case):
+        # Tiny inert bytes, not a license, model or statement of actual import.
+        keys = "author official_page download_source acquired version license_id license_url obligations format dimensions units_axes adaptation history source_to_derivative".split()
+        item = dict.fromkeys(keys, "fixture")
+        item.update(
+            status="approved_for_import",
+            modify=True,
+            redistribute_original=True,
+            redistribute_derivative=True,
+            obligations_met=True,
+            grade="U",
+            use="S05",
+        )
+        for field in ("original", "license", "derivative"):
+            path = tmp_path / field
+            path.write_text(field)
+            h = r.sha(path)
+            path.rename(tmp_path / h)
+            item[field + "_sha256"] = h
+            item[field + "_bytes"] = len(field)
+        assets = [
+            dict(
+                item,
+                asset_id=k,
+                category=k,
+                scene_object_ids=sorted(r.CAST) if k == "body" else ["fixture"],
+            )
+            for k in r.CATEGORIES
+        ]
+        lock = dict(base=r.START, shot="S05", assets=assets)
+>       assert r.intake(lock, tmp_path) == []
+E       AssertionError: assert ['stone: rebu...rebuild', ...] == []
+E
+E         Left contains 16 more items, first extra item: 'stone: rebuild'
+E         Use -v to get more diff
+
+tests/test_t7a_r2.py:160: AssertionError
+_______________________________ test_cache[B06] ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-54/test_cache_B06_0')
+case = 'B06'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A10",
+            "B04",
+            "B05",
+            "B06",
+            "B09",
+            "symlink",
+            "scope",
+            "grade",
+            "cast",
+            "reuse",
+        ],
+    )
+    def test_cache(tmp_path, case):
+        # Tiny inert bytes, not a license, model or statement of actual import.
+        keys = "author official_page download_source acquired version license_id license_url obligations format dimensions units_axes adaptation history source_to_derivative".split()
+        item = dict.fromkeys(keys, "fixture")
+        item.update(
+            status="approved_for_import",
+            modify=True,
+            redistribute_original=True,
+            redistribute_derivative=True,
+            obligations_met=True,
+            grade="U",
+            use="S05",
+        )
+        for field in ("original", "license", "derivative"):
+            path = tmp_path / field
+            path.write_text(field)
+            h = r.sha(path)
+            path.rename(tmp_path / h)
+            item[field + "_sha256"] = h
+            item[field + "_bytes"] = len(field)
+        assets = [
+            dict(
+                item,
+                asset_id=k,
+                category=k,
+                scene_object_ids=sorted(r.CAST) if k == "body" else ["fixture"],
+            )
+            for k in r.CATEGORIES
+        ]
+        lock = dict(base=r.START, shot="S05", assets=assets)
+>       assert r.intake(lock, tmp_path) == []
+E       AssertionError: assert ['stone: rebu...rebuild', ...] == []
+E
+E         Left contains 16 more items, first extra item: 'stone: rebuild'
+E         Use -v to get more diff
+
+tests/test_t7a_r2.py:160: AssertionError
+_______________________________ test_cache[B09] ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-54/test_cache_B09_0')
+case = 'B09'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A10",
+            "B04",
+            "B05",
+            "B06",
+            "B09",
+            "symlink",
+            "scope",
+            "grade",
+            "cast",
+            "reuse",
+        ],
+    )
+    def test_cache(tmp_path, case):
+        # Tiny inert bytes, not a license, model or statement of actual import.
+        keys = "author official_page download_source acquired version license_id license_url obligations format dimensions units_axes adaptation history source_to_derivative".split()
+        item = dict.fromkeys(keys, "fixture")
+        item.update(
+            status="approved_for_import",
+            modify=True,
+            redistribute_original=True,
+            redistribute_derivative=True,
+            obligations_met=True,
+            grade="U",
+            use="S05",
+        )
+        for field in ("original", "license", "derivative"):
+            path = tmp_path / field
+            path.write_text(field)
+            h = r.sha(path)
+            path.rename(tmp_path / h)
+            item[field + "_sha256"] = h
+            item[field + "_bytes"] = len(field)
+        assets = [
+            dict(
+                item,
+                asset_id=k,
+                category=k,
+                scene_object_ids=sorted(r.CAST) if k == "body" else ["fixture"],
+            )
+            for k in r.CATEGORIES
+        ]
+        lock = dict(base=r.START, shot="S05", assets=assets)
+>       assert r.intake(lock, tmp_path) == []
+E       AssertionError: assert ['stone: rebu...rebuild', ...] == []
+E
+E         Left contains 16 more items, first extra item: 'stone: rebuild'
+E         Use -v to get more diff
+
+tests/test_t7a_r2.py:160: AssertionError
+_____________________________ test_cache[symlink] ______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-54/test_cache_symlink_0')
+case = 'symlink'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A10",
+            "B04",
+            "B05",
+            "B06",
+            "B09",
+            "symlink",
+            "scope",
+            "grade",
+            "cast",
+            "reuse",
+        ],
+    )
+    def test_cache(tmp_path, case):
+        # Tiny inert bytes, not a license, model or statement of actual import.
+        keys = "author official_page download_source acquired version license_id license_url obligations format dimensions units_axes adaptation history source_to_derivative".split()
+        item = dict.fromkeys(keys, "fixture")
+        item.update(
+            status="approved_for_import",
+            modify=True,
+            redistribute_original=True,
+            redistribute_derivative=True,
+            obligations_met=True,
+            grade="U",
+            use="S05",
+        )
+        for field in ("original", "license", "derivative"):
+            path = tmp_path / field
+            path.write_text(field)
+            h = r.sha(path)
+            path.rename(tmp_path / h)
+            item[field + "_sha256"] = h
+            item[field + "_bytes"] = len(field)
+        assets = [
+            dict(
+                item,
+                asset_id=k,
+                category=k,
+                scene_object_ids=sorted(r.CAST) if k == "body" else ["fixture"],
+            )
+            for k in r.CATEGORIES
+        ]
+        lock = dict(base=r.START, shot="S05", assets=assets)
+>       assert r.intake(lock, tmp_path) == []
+E       AssertionError: assert ['stone: rebu...rebuild', ...] == []
+E
+E         Left contains 16 more items, first extra item: 'stone: rebuild'
+E         Use -v to get more diff
+
+tests/test_t7a_r2.py:160: AssertionError
+______________________________ test_cache[scope] _______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-54/test_cache_scope_0')
+case = 'scope'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A10",
+            "B04",
+            "B05",
+            "B06",
+            "B09",
+            "symlink",
+            "scope",
+            "grade",
+            "cast",
+            "reuse",
+        ],
+    )
+    def test_cache(tmp_path, case):
+        # Tiny inert bytes, not a license, model or statement of actual import.
+        keys = "author official_page download_source acquired version license_id license_url obligations format dimensions units_axes adaptation history source_to_derivative".split()
+        item = dict.fromkeys(keys, "fixture")
+        item.update(
+            status="approved_for_import",
+            modify=True,
+            redistribute_original=True,
+            redistribute_derivative=True,
+            obligations_met=True,
+            grade="U",
+            use="S05",
+        )
+        for field in ("original", "license", "derivative"):
+            path = tmp_path / field
+            path.write_text(field)
+            h = r.sha(path)
+            path.rename(tmp_path / h)
+            item[field + "_sha256"] = h
+            item[field + "_bytes"] = len(field)
+        assets = [
+            dict(
+                item,
+                asset_id=k,
+                category=k,
+                scene_object_ids=sorted(r.CAST) if k == "body" else ["fixture"],
+            )
+            for k in r.CATEGORIES
+        ]
+        lock = dict(base=r.START, shot="S05", assets=assets)
+>       assert r.intake(lock, tmp_path) == []
+E       AssertionError: assert ['stone: rebu...rebuild', ...] == []
+E
+E         Left contains 16 more items, first extra item: 'stone: rebuild'
+E         Use -v to get more diff
+
+tests/test_t7a_r2.py:160: AssertionError
+______________________________ test_cache[grade] _______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-54/test_cache_grade_0')
+case = 'grade'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A10",
+            "B04",
+            "B05",
+            "B06",
+            "B09",
+            "symlink",
+            "scope",
+            "grade",
+            "cast",
+            "reuse",
+        ],
+    )
+    def test_cache(tmp_path, case):
+        # Tiny inert bytes, not a license, model or statement of actual import.
+        keys = "author official_page download_source acquired version license_id license_url obligations format dimensions units_axes adaptation history source_to_derivative".split()
+        item = dict.fromkeys(keys, "fixture")
+        item.update(
+            status="approved_for_import",
+            modify=True,
+            redistribute_original=True,
+            redistribute_derivative=True,
+            obligations_met=True,
+            grade="U",
+            use="S05",
+        )
+        for field in ("original", "license", "derivative"):
+            path = tmp_path / field
+            path.write_text(field)
+            h = r.sha(path)
+            path.rename(tmp_path / h)
+            item[field + "_sha256"] = h
+            item[field + "_bytes"] = len(field)
+        assets = [
+            dict(
+                item,
+                asset_id=k,
+                category=k,
+                scene_object_ids=sorted(r.CAST) if k == "body" else ["fixture"],
+            )
+            for k in r.CATEGORIES
+        ]
+        lock = dict(base=r.START, shot="S05", assets=assets)
+>       assert r.intake(lock, tmp_path) == []
+E       AssertionError: assert ['stone: rebu...rebuild', ...] == []
+E
+E         Left contains 16 more items, first extra item: 'stone: rebuild'
+E         Use -v to get more diff
+
+tests/test_t7a_r2.py:160: AssertionError
+_______________________________ test_cache[cast] _______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-54/test_cache_cast_0')
+case = 'cast'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A10",
+            "B04",
+            "B05",
+            "B06",
+            "B09",
+            "symlink",
+            "scope",
+            "grade",
+            "cast",
+            "reuse",
+        ],
+    )
+    def test_cache(tmp_path, case):
+        # Tiny inert bytes, not a license, model or statement of actual import.
+        keys = "author official_page download_source acquired version license_id license_url obligations format dimensions units_axes adaptation history source_to_derivative".split()
+        item = dict.fromkeys(keys, "fixture")
+        item.update(
+            status="approved_for_import",
+            modify=True,
+            redistribute_original=True,
+            redistribute_derivative=True,
+            obligations_met=True,
+            grade="U",
+            use="S05",
+        )
+        for field in ("original", "license", "derivative"):
+            path = tmp_path / field
+            path.write_text(field)
+            h = r.sha(path)
+            path.rename(tmp_path / h)
+            item[field + "_sha256"] = h
+            item[field + "_bytes"] = len(field)
+        assets = [
+            dict(
+                item,
+                asset_id=k,
+                category=k,
+                scene_object_ids=sorted(r.CAST) if k == "body" else ["fixture"],
+            )
+            for k in r.CATEGORIES
+        ]
+        lock = dict(base=r.START, shot="S05", assets=assets)
+>       assert r.intake(lock, tmp_path) == []
+E       AssertionError: assert ['stone: rebu...rebuild', ...] == []
+E
+E         Left contains 16 more items, first extra item: 'stone: rebuild'
+E         Use -v to get more diff
+
+tests/test_t7a_r2.py:160: AssertionError
+______________________________ test_cache[reuse] _______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-54/test_cache_reuse_0')
+case = 'reuse'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A10",
+            "B04",
+            "B05",
+            "B06",
+            "B09",
+            "symlink",
+            "scope",
+            "grade",
+            "cast",
+            "reuse",
+        ],
+    )
+    def test_cache(tmp_path, case):
+        # Tiny inert bytes, not a license, model or statement of actual import.
+        keys = "author official_page download_source acquired version license_id license_url obligations format dimensions units_axes adaptation history source_to_derivative".split()
+        item = dict.fromkeys(keys, "fixture")
+        item.update(
+            status="approved_for_import",
+            modify=True,
+            redistribute_original=True,
+            redistribute_derivative=True,
+            obligations_met=True,
+            grade="U",
+            use="S05",
+        )
+        for field in ("original", "license", "derivative"):
+            path = tmp_path / field
+            path.write_text(field)
+            h = r.sha(path)
+            path.rename(tmp_path / h)
+            item[field + "_sha256"] = h
+            item[field + "_bytes"] = len(field)
+        assets = [
+            dict(
+                item,
+                asset_id=k,
+                category=k,
+                scene_object_ids=sorted(r.CAST) if k == "body" else ["fixture"],
+            )
+            for k in r.CATEGORIES
+        ]
+        lock = dict(base=r.START, shot="S05", assets=assets)
+>       assert r.intake(lock, tmp_path) == []
+E       AssertionError: assert ['stone: rebu...rebuild', ...] == []
+E
+E         Left contains 16 more items, first extra item: 'stone: rebuild'
+E         Use -v to get more diff
+
+tests/test_t7a_r2.py:160: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_t7a_r2.py::test_cache[A04] - AssertionError: assert ['stone...
+FAILED tests/test_t7a_r2.py::test_cache[A05] - AssertionError: assert ['stone...
+FAILED tests/test_t7a_r2.py::test_cache[A06] - AssertionError: assert ['stone...
+FAILED tests/test_t7a_r2.py::test_cache[A07] - AssertionError: assert ['stone...
+FAILED tests/test_t7a_r2.py::test_cache[A08] - AssertionError: assert ['stone...
+FAILED tests/test_t7a_r2.py::test_cache[A10] - AssertionError: assert ['stone...
+FAILED tests/test_t7a_r2.py::test_cache[B04] - AssertionError: assert ['stone...
+FAILED tests/test_t7a_r2.py::test_cache[B05] - AssertionError: assert ['stone...
+FAILED tests/test_t7a_r2.py::test_cache[B06] - AssertionError: assert ['stone...
+FAILED tests/test_t7a_r2.py::test_cache[B09] - AssertionError: assert ['stone...
+FAILED tests/test_t7a_r2.py::test_cache[symlink] - AssertionError: assert ['s...
+FAILED tests/test_t7a_r2.py::test_cache[scope] - AssertionError: assert ['sto...
+FAILED tests/test_t7a_r2.py::test_cache[grade] - AssertionError: assert ['sto...
+FAILED tests/test_t7a_r2.py::test_cache[cast] - AssertionError: assert ['ston...
+FAILED tests/test_t7a_r2.py::test_cache[reuse] - AssertionError: assert ['sto...
+15 failed, 84 passed in 0.28s
+=== restore fixture field, unchanged guard exit 0 ===
+retest.log sha256 1335c1f720df3844f1fd1c5554f6540f304484e9a4a3d3d5a728d17796fc434e
+........................................................................ [ 72%]
+...........................                                              [100%]
+99 passed in 0.20s
+=== extra body coverage regression before fix, exit 1 ===
+negative-first.log sha256 58b1cbe787e453f818253220b888dadac895336ecf8d249450273a1541a336fe
+........................................................................ [ 70%]
+...........................F..                                           [100%]
+=================================== FAILURES ===================================
+__________________________ test_missing_body_mapping ___________________________
+tests/test_t7a_r2.py:360: in test_missing_body_mapping
+    assert "unmapped S05.actor7" in r.intake(lock,tmp_path)
+E   AssertionError: assert 'unmapped S05.actor7' in ['requested/stone: blocked', 'requested/blue_brick: blocked', 'requested/red_brick: blocked', 'requested/lime: blocked', 'requested/wood: blocked', 'requested/cloth: blocked', ...]
+E    +  where ['requested/stone: blocked', 'requested/blue_brick: blocked', 'requested/red_brick: blocked', 'requested/lime: blocked', 'requested/wood: blocked', 'requested/cloth: blocked', ...] = <function intake at 0x7fe2fe7d07c0>({'assets': [{'acquired': None, 'adaptation': None, 'asset_id': 'requested/stone', 'author': None, ...}, {'acquired': N...81be332c734f6e8a60c2', 'notice': 'Request slots only. No acquired assets. Not an import authorization.', 'shot': 'S05'}, PosixPath('/tmp/pytest-of-agent/pytest-56/test_missing_body_mapping0'))
+E    +    where <function intake at 0x7fe2fe7d07c0> = r.intake
+=========================== short test summary info ============================
+FAILED tests/test_t7a_r2.py::test_missing_body_mapping - AssertionError: asse...
+1 failed, 101 passed in 0.26s
+=== correct missing mapping diagnostics, exit 0 ===
+target2.log sha256 134de05a0bcf4e6c210db49f57400d0ad1d86b3d3739b5e87409a87f59398f72
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/gzw-1932/cache/dev/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/gzw-1932
+configfile: pytest.ini
+collecting ... collected 102 items
+
+tests/test_t7a_r2.py::test_preflight[T01] PASSED                         [  0%]
+tests/test_t7a_r2.py::test_preflight[P02] PASSED                         [  1%]
+tests/test_t7a_r2.py::test_preflight[P03] PASSED                         [  2%]
+tests/test_t7a_r2.py::test_preflight[P04] PASSED                         [  3%]
+tests/test_t7a_r2.py::test_preflight[P05] PASSED                         [  4%]
+tests/test_t7a_r2.py::test_preflight[P06] PASSED                         [  5%]
+tests/test_t7a_r2.py::test_preflight[P07] PASSED                         [  6%]
+tests/test_t7a_r2.py::test_preflight[resume] PASSED                      [  7%]
+tests/test_t7a_r2.py::test_preflight[multi] PASSED                       [  8%]
+tests/test_t7a_r2.py::test_scope[T02-sample-DENY] PASSED                 [  9%]
+tests/test_t7a_r2.py::test_scope[T03-expand-DENY] PASSED                 [ 10%]
+tests/test_t7a_r2.py::test_scope[T04-expand-ALLOW] PASSED                [ 11%]
+tests/test_t7a_r2.py::test_scope[T05-expand-DENY] PASSED                 [ 12%]
+tests/test_t7a_r2.py::test_scope[T06-expand-DENY] PASSED                 [ 13%]
+tests/test_t7a_r2.py::test_scope[T07-merge-DENY] PASSED                  [ 14%]
+tests/test_t7a_r2.py::test_scope[T08-T7B-DENY] PASSED                    [ 15%]
+tests/test_t7a_r2.py::test_scope[T09-production-DENY] PASSED             [ 16%]
+tests/test_t7a_r2.py::test_scope[T10-release-DENY] PASSED                [ 17%]
+tests/test_t7a_r2.py::test_scope[T11-paid_gpu-DENY] PASSED               [ 18%]
+tests/test_t7a_r2.py::test_scope[T12-other-DENY] PASSED                  [ 19%]
+tests/test_t7a_r2.py::test_scope[S01-sample-DENY] PASSED                 [ 20%]
+tests/test_t7a_r2.py::test_scope[B08-static-WAIT_REFERENCE] PASSED       [ 21%]
+tests/test_t7a_r2.py::test_scope[B29-sequence-WAIT_STILL] PASSED         [ 22%]
+tests/test_t7a_r2.py::test_scope[B03-sample-BLOCKED_INPUT] PASSED        [ 23%]
+tests/test_t7a_r2.py::test_scope[B35-production-DENY] PASSED             [ 24%]
+tests/test_t7a_r2.py::test_scope[challenge-challenge-WAIT_STILL] PASSED  [ 25%]
+tests/test_t7a_r2.py::test_A03[../t.png] PASSED                          [ 26%]
+tests/test_t7a_r2.py::test_A03[C:/t.png] PASSED                          [ 27%]
+tests/test_t7a_r2.py::test_A03[/t.png] PASSED                            [ 28%]
+tests/test_t7a_r2.py::test_A03[t.py] PASSED                              [ 29%]
+tests/test_t7a_r2.py::test_A03[x.blend] PASSED                           [ 30%]
+tests/test_t7a_r2.py::test_A03[t\\a.png] PASSED                          [ 31%]
+tests/test_t7a_r2.py::test_A03[link.png] PASSED                          [ 32%]
+tests/test_t7a_r2.py::test_A03[huge.png] PASSED                          [ 33%]
+tests/test_t7a_r2.py::test_A03[dup.png] PASSED                           [ 34%]
+tests/test_t7a_r2.py::test_cache[A04] PASSED                             [ 35%]
+tests/test_t7a_r2.py::test_cache[A05] PASSED                             [ 36%]
+tests/test_t7a_r2.py::test_cache[A06] PASSED                             [ 37%]
+tests/test_t7a_r2.py::test_cache[A07] PASSED                             [ 38%]
+tests/test_t7a_r2.py::test_cache[A08] PASSED                             [ 39%]
+tests/test_t7a_r2.py::test_cache[A10] PASSED                             [ 40%]
+tests/test_t7a_r2.py::test_cache[B04] PASSED                             [ 41%]
+tests/test_t7a_r2.py::test_cache[B05] PASSED                             [ 42%]
+tests/test_t7a_r2.py::test_cache[B06] PASSED                             [ 43%]
+tests/test_t7a_r2.py::test_cache[B09] PASSED                             [ 44%]
+tests/test_t7a_r2.py::test_cache[symlink] PASSED                         [ 45%]
+tests/test_t7a_r2.py::test_cache[scope] PASSED                           [ 46%]
+tests/test_t7a_r2.py::test_cache[grade] PASSED                           [ 47%]
+tests/test_t7a_r2.py::test_cache[cast] PASSED                            [ 48%]
+tests/test_t7a_r2.py::test_cache[reuse] PASSED                           [ 49%]
+tests/test_t7a_r2.py::test_surface[B11-19] PASSED                        [ 50%]
+tests/test_t7a_r2.py::test_surface[B12-80] PASSED                        [ 50%]
+tests/test_t7a_r2.py::test_surface[B13-79.999999] PASSED                 [ 51%]
+tests/test_t7a_r2.py::test_surface[B14-102] PASSED                       [ 52%]
+tests/test_t7a_r2.py::test_surface[B15-None] PASSED                      [ 53%]
+tests/test_t7a_r2.py::test_surface[B16-nan] PASSED                       [ 54%]
+tests/test_t7a_r2.py::test_surface[negative--1] PASSED                   [ 55%]
+tests/test_t7a_r2.py::test_surface[infinite-inf] PASSED                  [ 56%]
+tests/test_t7a_r2.py::test_receipts[F01] PASSED                          [ 57%]
+tests/test_t7a_r2.py::test_receipts[F02] PASSED                          [ 58%]
+tests/test_t7a_r2.py::test_receipts[F03] PASSED                          [ 59%]
+tests/test_t7a_r2.py::test_receipts[F04] PASSED                          [ 60%]
+tests/test_t7a_r2.py::test_receipts[F05] PASSED                          [ 61%]
+tests/test_t7a_r2.py::test_receipts[F06] PASSED                          [ 62%]
+tests/test_t7a_r2.py::test_receipts[F07] PASSED                          [ 63%]
+tests/test_t7a_r2.py::test_receipts[F08] PASSED                          [ 64%]
+tests/test_t7a_r2.py::test_receipts[F09] PASSED                          [ 65%]
+tests/test_t7a_r2.py::test_receipts[F10] PASSED                          [ 66%]
+tests/test_t7a_r2.py::test_receipts[F11] PASSED                          [ 67%]
+tests/test_t7a_r2.py::test_receipts[F12] PASSED                          [ 68%]
+tests/test_t7a_r2.py::test_receipts[M01] PASSED                          [ 69%]
+tests/test_t7a_r2.py::test_receipts[M02] PASSED                          [ 70%]
+tests/test_t7a_r2.py::test_receipts[M03] PASSED                          [ 71%]
+tests/test_t7a_r2.py::test_receipts[M04] PASSED                          [ 72%]
+tests/test_t7a_r2.py::test_receipts[M05] PASSED                          [ 73%]
+tests/test_t7a_r2.py::test_receipts[M06] PASSED                          [ 74%]
+tests/test_t7a_r2.py::test_receipts[old_lock] PASSED                     [ 75%]
+tests/test_t7a_r2.py::test_resource[E03] PASSED                          [ 76%]
+tests/test_t7a_r2.py::test_resource[E04] PASSED                          [ 77%]
+tests/test_t7a_r2.py::test_resource[E05] PASSED                          [ 78%]
+tests/test_t7a_r2.py::test_resource[E06] PASSED                          [ 79%]
+tests/test_t7a_r2.py::test_resource[E07] PASSED                          [ 80%]
+tests/test_t7a_r2.py::test_resource[E08] PASSED                          [ 81%]
+tests/test_t7a_r2.py::test_resource[E09] PASSED                          [ 82%]
+tests/test_t7a_r2.py::test_resource[E10] PASSED                          [ 83%]
+tests/test_t7a_r2.py::test_resource[GB] PASSED                           [ 84%]
+tests/test_t7a_r2.py::test_resource[multi] PASSED                        [ 85%]
+tests/test_t7a_r2.py::test_review[Q01] PASSED                            [ 86%]
+tests/test_t7a_r2.py::test_review[Q02] PASSED                            [ 87%]
+tests/test_t7a_r2.py::test_review[Q03] PASSED                            [ 88%]
+tests/test_t7a_r2.py::test_review[Q04] PASSED                            [ 89%]
+tests/test_t7a_r2.py::test_review[Q05] PASSED                            [ 90%]
+tests/test_t7a_r2.py::test_review[Q06] PASSED                            [ 91%]
+tests/test_t7a_r2.py::test_review[Q07] PASSED                            [ 92%]
+tests/test_t7a_r2.py::test_review[Q10] PASSED                            [ 93%]
+tests/test_t7a_r2.py::test_review[B25] PASSED                            [ 94%]
+tests/test_t7a_r2.py::test_review[B26] PASSED                            [ 95%]
+tests/test_t7a_r2.py::test_review[B27] PASSED                            [ 96%]
+tests/test_t7a_r2.py::test_review[B28] PASSED                            [ 97%]
+tests/test_t7a_r2.py::test_missing_body_mapping PASSED                   [ 98%]
+tests/test_t7a_r2.py::test_frozen_checkout PASSED                        [ 99%]
+tests/test_t7a_r2.py::test_survey PASSED                                 [100%]
+
+============================= 102 passed in 0.22s ==============================
+=== python -m pytest -q --junitxml=out/T7A_R2/final.xml exit 0 + validate exit 0 ===
+final.log sha256 518091ddd3b21bdace8fd9428560d39ce6d806e1707d1a867c3426fe66959010
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 29%]
+........................................................................ [ 39%]
+........................................................................ [ 49%]
+........................................................................ [ 59%]
+........................................................................ [ 69%]
+........................................................................ [ 79%]
+........................................................................ [ 89%]
+........................................................................ [ 98%]
+........                                                                 [100%]
+728 passed in 19.72s
+1932 数据校验通过 · H01–H20 · 110 条来源 · 61 条对象/组 · 13 镜头 · 17 字幕 · 4812 帧 / 200.5 s
+几何、构图与渲染未执行。
+=== six more scope, mutation and camera cases. python -m pytest -vv tests/test_t7a_r2.py exit 0 ===
+target3.log sha256 e91bfbdb74c07dc5ac331fb7b18a224a540431c651347a7dcc4de35808f04079
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/gzw-1932/cache/dev/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/gzw-1932
+configfile: pytest.ini
+collecting ... collected 108 items
+
+tests/test_t7a_r2.py::test_preflight[T01] PASSED                         [  0%]
+tests/test_t7a_r2.py::test_preflight[P02] PASSED                         [  1%]
+tests/test_t7a_r2.py::test_preflight[P03] PASSED                         [  2%]
+tests/test_t7a_r2.py::test_preflight[P04] PASSED                         [  3%]
+tests/test_t7a_r2.py::test_preflight[P05] PASSED                         [  4%]
+tests/test_t7a_r2.py::test_preflight[P06] PASSED                         [  5%]
+tests/test_t7a_r2.py::test_preflight[P07] PASSED                         [  6%]
+tests/test_t7a_r2.py::test_preflight[resume] PASSED                      [  7%]
+tests/test_t7a_r2.py::test_preflight[multi] PASSED                       [  8%]
+tests/test_t7a_r2.py::test_scope[T02-sample-DENY] PASSED                 [  9%]
+tests/test_t7a_r2.py::test_scope[T03-expand-DENY] PASSED                 [ 10%]
+tests/test_t7a_r2.py::test_scope[T04-expand-ALLOW] PASSED                [ 11%]
+tests/test_t7a_r2.py::test_scope[T05-expand-DENY] PASSED                 [ 12%]
+tests/test_t7a_r2.py::test_scope[T06-expand-DENY] PASSED                 [ 12%]
+tests/test_t7a_r2.py::test_scope[T07-merge-DENY] PASSED                  [ 13%]
+tests/test_t7a_r2.py::test_scope[T08-T7B-DENY] PASSED                    [ 14%]
+tests/test_t7a_r2.py::test_scope[T09-production-DENY] PASSED             [ 15%]
+tests/test_t7a_r2.py::test_scope[T10-release-DENY] PASSED                [ 16%]
+tests/test_t7a_r2.py::test_scope[T11-paid_gpu-DENY] PASSED               [ 17%]
+tests/test_t7a_r2.py::test_scope[T12-other-DENY] PASSED                  [ 18%]
+tests/test_t7a_r2.py::test_scope[S01-sample-DENY] PASSED                 [ 19%]
+tests/test_t7a_r2.py::test_scope[B07-sample-WAIT_REFERENCE] PASSED       [ 20%]
+tests/test_t7a_r2.py::test_scope[S02-production-DENY] PASSED             [ 21%]
+tests/test_t7a_r2.py::test_scope[A01-network_bypass-DENY] PASSED         [ 22%]
+tests/test_t7a_r2.py::test_scope[A02-paid_asset-DENY] PASSED             [ 23%]
+tests/test_t7a_r2.py::test_scope[B08-static-WAIT_REFERENCE] PASSED       [ 24%]
+tests/test_t7a_r2.py::test_scope[B29-sequence-WAIT_STILL] PASSED         [ 25%]
+tests/test_t7a_r2.py::test_scope[B03-sample-BLOCKED_INPUT] PASSED        [ 25%]
+tests/test_t7a_r2.py::test_scope[B35-production-DENY] PASSED             [ 26%]
+tests/test_t7a_r2.py::test_scope[challenge-challenge-WAIT_STILL] PASSED  [ 27%]
+tests/test_t7a_r2.py::test_A03[../t.png] PASSED                          [ 28%]
+tests/test_t7a_r2.py::test_A03[C:/t.png] PASSED                          [ 29%]
+tests/test_t7a_r2.py::test_A03[/t.png] PASSED                            [ 30%]
+tests/test_t7a_r2.py::test_A03[t.py] PASSED                              [ 31%]
+tests/test_t7a_r2.py::test_A03[x.blend] PASSED                           [ 32%]
+tests/test_t7a_r2.py::test_A03[t\\a.png] PASSED                          [ 33%]
+tests/test_t7a_r2.py::test_A03[link.png] PASSED                          [ 34%]
+tests/test_t7a_r2.py::test_A03[huge.png] PASSED                          [ 35%]
+tests/test_t7a_r2.py::test_A03[dup.png] PASSED                           [ 36%]
+tests/test_t7a_r2.py::test_cache[A04] PASSED                             [ 37%]
+tests/test_t7a_r2.py::test_cache[A05] PASSED                             [ 37%]
+tests/test_t7a_r2.py::test_cache[A06] PASSED                             [ 38%]
+tests/test_t7a_r2.py::test_cache[A07] PASSED                             [ 39%]
+tests/test_t7a_r2.py::test_cache[A08] PASSED                             [ 40%]
+tests/test_t7a_r2.py::test_cache[A10] PASSED                             [ 41%]
+tests/test_t7a_r2.py::test_cache[B04] PASSED                             [ 42%]
+tests/test_t7a_r2.py::test_cache[B05] PASSED                             [ 43%]
+tests/test_t7a_r2.py::test_cache[B06] PASSED                             [ 44%]
+tests/test_t7a_r2.py::test_cache[B09] PASSED                             [ 45%]
+tests/test_t7a_r2.py::test_cache[symlink] PASSED                         [ 46%]
+tests/test_t7a_r2.py::test_cache[scope] PASSED                           [ 47%]
+tests/test_t7a_r2.py::test_cache[grade] PASSED                           [ 48%]
+tests/test_t7a_r2.py::test_cache[cast] PASSED                            [ 49%]
+tests/test_t7a_r2.py::test_cache[reuse] PASSED                           [ 50%]
+tests/test_t7a_r2.py::test_surface[B11-19] PASSED                        [ 50%]
+tests/test_t7a_r2.py::test_surface[B12-80] PASSED                        [ 51%]
+tests/test_t7a_r2.py::test_surface[B13-79.999999] PASSED                 [ 52%]
+tests/test_t7a_r2.py::test_surface[B14-102] PASSED                       [ 53%]
+tests/test_t7a_r2.py::test_surface[B15-None] PASSED                      [ 54%]
+tests/test_t7a_r2.py::test_surface[B16-nan] PASSED                       [ 55%]
+tests/test_t7a_r2.py::test_surface[negative--1] PASSED                   [ 56%]
+tests/test_t7a_r2.py::test_surface[infinite-inf] PASSED                  [ 57%]
+tests/test_t7a_r2.py::test_receipts[F01] PASSED                          [ 58%]
+tests/test_t7a_r2.py::test_receipts[F02] PASSED                          [ 59%]
+tests/test_t7a_r2.py::test_receipts[F03] PASSED                          [ 60%]
+tests/test_t7a_r2.py::test_receipts[F04] PASSED                          [ 61%]
+tests/test_t7a_r2.py::test_receipts[F05] PASSED                          [ 62%]
+tests/test_t7a_r2.py::test_receipts[F06] PASSED                          [ 62%]
+tests/test_t7a_r2.py::test_receipts[F07] PASSED                          [ 63%]
+tests/test_t7a_r2.py::test_receipts[F08] PASSED                          [ 64%]
+tests/test_t7a_r2.py::test_receipts[F09] PASSED                          [ 65%]
+tests/test_t7a_r2.py::test_receipts[F10] PASSED                          [ 66%]
+tests/test_t7a_r2.py::test_receipts[F11] PASSED                          [ 67%]
+tests/test_t7a_r2.py::test_receipts[F12] PASSED                          [ 68%]
+tests/test_t7a_r2.py::test_receipts[M01] PASSED                          [ 69%]
+tests/test_t7a_r2.py::test_receipts[M02] PASSED                          [ 70%]
+tests/test_t7a_r2.py::test_receipts[M03] PASSED                          [ 71%]
+tests/test_t7a_r2.py::test_receipts[M04] PASSED                          [ 72%]
+tests/test_t7a_r2.py::test_receipts[M05] PASSED                          [ 73%]
+tests/test_t7a_r2.py::test_receipts[M06] PASSED                          [ 74%]
+tests/test_t7a_r2.py::test_receipts[old_lock] PASSED                     [ 75%]
+tests/test_t7a_r2.py::test_resource[E03] PASSED                          [ 75%]
+tests/test_t7a_r2.py::test_resource[E04] PASSED                          [ 76%]
+tests/test_t7a_r2.py::test_resource[E05] PASSED                          [ 77%]
+tests/test_t7a_r2.py::test_resource[E06] PASSED                          [ 78%]
+tests/test_t7a_r2.py::test_resource[E07] PASSED                          [ 79%]
+tests/test_t7a_r2.py::test_resource[E08] PASSED                          [ 80%]
+tests/test_t7a_r2.py::test_resource[E09] PASSED                          [ 81%]
+tests/test_t7a_r2.py::test_resource[E10] PASSED                          [ 82%]
+tests/test_t7a_r2.py::test_resource[GB] PASSED                           [ 83%]
+tests/test_t7a_r2.py::test_resource[multi] PASSED                        [ 84%]
+tests/test_t7a_r2.py::test_review[Q01] PASSED                            [ 85%]
+tests/test_t7a_r2.py::test_review[Q02] PASSED                            [ 86%]
+tests/test_t7a_r2.py::test_review[Q03] PASSED                            [ 87%]
+tests/test_t7a_r2.py::test_review[Q04] PASSED                            [ 87%]
+tests/test_t7a_r2.py::test_review[Q05] PASSED                            [ 88%]
+tests/test_t7a_r2.py::test_review[Q06] PASSED                            [ 89%]
+tests/test_t7a_r2.py::test_review[Q07] PASSED                            [ 90%]
+tests/test_t7a_r2.py::test_review[Q10] PASSED                            [ 91%]
+tests/test_t7a_r2.py::test_review[B25] PASSED                            [ 92%]
+tests/test_t7a_r2.py::test_review[B26] PASSED                            [ 93%]
+tests/test_t7a_r2.py::test_review[B27] PASSED                            [ 94%]
+tests/test_t7a_r2.py::test_review[B28] PASSED                            [ 95%]
+tests/test_t7a_r2.py::test_missing_body_mapping PASSED                   [ 96%]
+tests/test_t7a_r2.py::test_frozen_checkout PASSED                        [ 97%]
+tests/test_t7a_r2.py::test_survey PASSED                                 [ 98%]
+tests/test_t7a_r2.py::test_frozen_mutations PASSED                       [ 99%]
+tests/test_t7a_r2.py::test_replay_camera_V03 PASSED                      [100%]
+
+============================= 108 passed in 0.31s ==============================
+=== python -m pytest -q --junitxml=out/T7A_R2/checkpoint.xml exit 0 + python -m gzw.validate --year 1932 exit 0 ===
+checkpoint.log sha256 1e66cc77b05be2dbed713b85dfbf361e0f59b72622aab03a0cc8c5b12f6e4ecf
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 29%]
+........................................................................ [ 39%]
+........................................................................ [ 49%]
+........................................................................ [ 58%]
+........................................................................ [ 68%]
+........................................................................ [ 78%]
+........................................................................ [ 88%]
+........................................................................ [ 98%]
+..............                                                           [100%]
+734 passed in 19.94s
+1932 数据校验通过 · H01–H20 · 110 条来源 · 61 条对象/组 · 13 镜头 · 17 字幕 · 4812 帧 / 200.5 s
+几何、构图与渲染未执行。
+=== sha256sum -c out/T7A_R2/before --quiet exit 0, 497 unmodified. R2 intake exit 2, see T7A_R2_REBUILD_TESTS.txt ===

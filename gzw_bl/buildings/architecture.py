@@ -20,11 +20,16 @@ def prism(mesh, outline, front, back):
 
 def turn(mesh, x, y, profile, n=12):
     """Solid of revolution, profile ordered from bottom to top."""
+    n = max(24, n)
     rings = [
         (x + r * cos(2 * pi * i / n), y + r * sin(2 * pi * i / n), z)
         for z, r in profile
         for i in range(n)
     ]
+    if not hasattr(mesh, "silk"):
+        mesh.silk = []
+    # Keep horizontal fillets sharp at each change of shaft radius.
+    mesh.silk.append((len(mesh.faces) + 2, len(mesh.faces) + 2 + len(rings) - n))
     mesh.add(
         rings,
         [tuple(reversed(range(n))), tuple(range(len(rings) - n, len(rings)))]
@@ -54,7 +59,9 @@ class Building:
         templates = {}
         for (name, material, side, uncertain), mesh in self.items.items():
             mesh.verts = [self.face(side).world(x, y, z) for x, y, z in mesh.verts]
-            obj = self.site.put(self.key, self.key + name, mesh, material, approx=uncertain)
+            obj = self.site.put(
+                self.key, self.key + name, mesh, material, approx=uncertain
+            )
             self.tag(obj)
         for name, side, mesh, material, origin, count, offset in self.instances:
             cache = (side, material, tuple(mesh.verts))
@@ -97,7 +104,9 @@ class Building:
             (-0.16, -0.055, over),
             (-0.055, 0, over - 0.045),
         ]:
-            f.part("cornice").box(-w / 2 - r, w / 2 + r, -d / 2 - r, d / 2 + r, z + h, z + hh)
+            f.part("cornice").box(
+                -w / 2 - r, w / 2 + r, -d / 2 - r, d / 2 + r, z + h, z + hh
+            )
 
     def hip(self, w, d, eave, top, unknown=True):
         f = self.face()
@@ -117,7 +126,9 @@ class Face:
         return (x + self.b.x, y + self.b.y, z + self.b.z)
 
     def part(self, name, material="lime", unknown=False):
-        tag = ("." + name if name else "") + ("." + self.side if self.side != "S" else "")
+        tag = ("." + name if name else "") + (
+            "." + self.side if self.side != "S" else ""
+        )
         return self.b.items.setdefault((tag, material, self.side, unknown), Parts())
 
     def repeat(self, label, mesh, mat, origin, n, offset):
@@ -157,31 +168,48 @@ class Face:
         for left, (a, b) in enumerate([(c - r - ring, c - r), (c + r, c + r + ring)]):
             frame.box(a, b, y - 0.08, y + depth, z + 0.23, spring - 0.15)
             frame.box(
-                a - left * 0.065, b + (1 - left) * 0.065, y - 0.15, y + depth, spring - 0.15, spring
+                a - left * 0.065,
+                b + (1 - left) * 0.065,
+                y - 0.15,
+                y + depth,
+                spring - 0.15,
+                spring,
             )
-            frame.box(a - left * 0.055, b + (1 - left) * 0.055, y - 0.12, y + depth, z, z + 0.23)
+            frame.box(
+                a - left * 0.055,
+                b + (1 - left) * 0.055,
+                y - 0.12,
+                y + depth,
+                z,
+                z + 0.23,
+            )
 
         def xy(t, outer):
             radius = r + outer
             if point:
-                return c + radius * sin(t), spring + (rise + outer) * (1 - abs(sin(t))) ** 0.61
+                return c + radius * sin(t), spring + (rise + outer) * (
+                    1 - abs(sin(t))
+                ) ** 0.61
             return c + radius * sin(t), spring + (rise + outer) * cos(t)
 
         for i in range(blocks):
             start = -pi / 2 + i * pi / blocks
             end = start + pi / blocks
             s = 0.004 if stone == "granite" else 0.0002
-            prism(
-                frame,
-                [
-                    xy(start + s, 0),
-                    xy(end - s, 0),
-                    xy(end - s, ring),
-                    xy(start + s, ring),
-                ],
-                y - (0.13 if abs(i - blocks // 2) == 0 else 0.082),
-                y + depth,
-            )
+            # Keep the number of stones. Curve the intrados and dress the outer lip.
+            curve = [start + s + (end - start - 2 * s) * j / 4 for j in range(5)]
+            face = y - (0.13 if i == blocks // 2 else 0.082)
+            for inner, outer, lo, hi in (
+                (0, ring, face, y + depth),
+                (ring * 0.67, ring * 0.90, face - 0.022, face),
+            ):
+                prism(
+                    frame,
+                    [xy(t, inner) for t in curve]
+                    + [xy(t, outer) for t in reversed(curve)],
+                    lo,
+                    hi,
+                )
             # Oversail by a few mm to close the crown without a degenerate face.
             a, b = xy(start, ring), xy(end, ring)
             prism(
@@ -231,7 +259,16 @@ class Face:
             trim.box(l - 0.11, u + 0.11, y - 0.165, y + depth, bot - 0.09, bot)
             for x in (l - 0.095, u):
                 trim.box(x, x + 0.095, y - 0.07, y + 0.01, bot, head)
+            trim.box(l - 0.15, u + 0.15, y - 0.125, y - 0.071, head - 0.047, head)
+            trim.box(
+                l - 0.085, u + 0.085, y - 0.147, y - 0.052, bot - 0.132, bot - 0.09
+            )
             v = y + depth
+            for x in (l + 0.08, u - 0.108):
+                wood.box(x, x + 0.028, v - 0.019, v + 0.034, bot + 0.09, head - 0.09)
+            for jx in range(1, 5):
+                x = l + jx * (u - l) / 5
+                wood.box(x - 0.014, x + 0.014, v, v + 0.08, head - 0.37, head - 0.09)
             for x in (l, c - 0.036, u - 0.08):
                 wood.box(x, x + 0.08, v, v + 0.12, bot, head)
             for h in (bot, head - 0.09, head - 0.46):
@@ -239,9 +276,13 @@ class Face:
             self.part("recess", "shadow").box(l, u, v + 0.13, v + 0.155, bot, head)
             if j == door:
                 for x in (l + 0.10, c + 0.065):
-                    wood.box(x, x + r - 0.164, v + 0.045, v + 0.09, bot + 0.1, head - 0.46)
+                    wood.box(
+                        x, x + r - 0.164, v + 0.045, v + 0.09, bot + 0.1, head - 0.46
+                    )
                     for t in (bot + 0.2, bot + 1.04):
-                        wood.box(x + 0.085, x + r - 0.25, v + 0.01, v + 0.045, t, t + 0.68)
+                        wood.box(
+                            x + 0.085, x + r - 0.25, v + 0.01, v + 0.045, t, t + 0.68
+                        )
             else:
                 slat = Parts()
                 for x in (-r + 0.08, 0.04):
@@ -287,4 +328,6 @@ def quoins(face, a, b, y, z, top, stone="granite"):
         # The front/back quoins own the whole outside corner.
         overhang = -0.012 if face.side in ("E", "W") else 0.085
         for left, right in ((a - overhang, a + w), (b - w, b + overhang)):
-            mesh.box(left, right, y - 0.085, y + 0.012, z + i * 0.42, z + i * 0.42 + 0.397)
+            mesh.box(
+                left, right, y - 0.085, y + 0.012, z + i * 0.42, z + i * 0.42 + 0.397
+            )
